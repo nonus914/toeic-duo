@@ -24,6 +24,8 @@ import { sfx } from '../engine/sfx';
 import { ETS_THEMES, type EtsThemeId, type UserStatsRecord } from '../types/toeic';
 import { TopAppBar } from '../components/ui/TopAppBar';
 import { MatchMadnessGame } from '../components/vocab/MatchMadnessGame';
+import { HandsFreePodcastModal } from '../components/vocab/HandsFreePodcastModal';
+import { AppIcon } from '../components/ui/AppIcon';
 
 export interface VocabPageProps {
   userStats: UserStatsRecord | null;
@@ -53,6 +55,7 @@ export const VocabPage: React.FC<VocabPageProps> = ({
   const [cardIdx, setCardIdx] = useState(0);
   const [flipped, setFlipped] = useState(false);
   const [ratedFeedback, setRatedFeedback] = useState<string | null>(null);
+  const [podcastOpen, setPodcastOpen] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
@@ -198,9 +201,6 @@ export const VocabPage: React.FC<VocabPageProps> = ({
     }, 320);
   };
 
-  const selectedThemeMeta =
-    selectedTheme !== 'all' ? ETS_THEMES.find((t) => t.id === selectedTheme) : null;
-
   return (
     <div className="mx-auto flex w-full max-w-md flex-col bg-white pb-28 dark:bg-[#131F24]">
       <audio ref={audioRef} preload="none" className="hidden" />
@@ -211,26 +211,25 @@ export const VocabPage: React.FC<VocabPageProps> = ({
       />
 
       <main className="space-y-4 px-4 pt-4">
-        <div className="flex items-start justify-between gap-2">
-          <div>
+        <div className="flex items-start justify-between gap-2 min-w-0">
+          <div className="min-w-0">
             <h1 className="text-2xl font-black tracking-tight text-[#3C3C3C] dark:text-white">
               Vocabulaire TSL
             </h1>
             <p className="text-xs font-bold text-[#777777] dark:text-slate-400">
               {loading
-                ? 'Chargement de la banque…'
-                : `${bundle?.count ?? 0}/${bundle?.totalAvailable ?? 1250} mots officiels · CC BY-SA 4.0`}
+                ? 'Chargement…'
+                : `${bundle?.count ?? 0}/${bundle?.totalAvailable ?? 1250} mots · CC BY-SA 4.0`}
             </p>
           </div>
-          {selectedThemeMeta && (
-            <button
-              type="button"
-              onClick={() => handleThemeChange('all')}
-              className="shrink-0 rounded-full border-2 border-[#84D8FF] bg-[#DDF4FF] px-2.5 py-1 text-[10px] font-black text-[#1899D6]"
-            >
-              {selectedThemeMeta.titleFr} ×
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={() => setPodcastOpen(true)}
+            className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-xl border-2 border-[#84D8FF] border-b-[3px] bg-[#EAF7FF] px-2.5 text-[11px] font-black text-[#1899D6] active:translate-y-[1px]"
+          >
+            <AppIcon name="headphones" size={16} />
+            Trajet
+          </button>
         </div>
 
         {/* Deck selector: TSL 1250 / Faux amis 50 / Verbes irréguliers 60 */}
@@ -612,6 +611,12 @@ export const VocabPage: React.FC<VocabPageProps> = ({
           )
         )}
       </main>
+
+      <HandsFreePodcastModal
+        open={podcastOpen}
+        items={filtered.length > 0 ? filtered : allItems.slice(0, 30)}
+        onClose={() => setPodcastOpen(false)}
+      />
     </div>
   );
 };

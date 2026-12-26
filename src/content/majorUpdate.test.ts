@@ -16,11 +16,23 @@ describe('TSL 1.2 vocabulary bank & foundation decks', () => {
     expect(data.items[0].packIndex).toBe(1);
     expect(data.items[1249].packIndex).toBe(50);
 
-    for (const item of data.items.slice(0, 400)) {
+    const seenIds = new Set<string>();
+    const seenWords = new Set<string>();
+    for (const item of data.items) {
       expect(typeof item.word).toBe('string');
-      expect(item.translationFr.length).toBeGreaterThan(0);
-      expect(item.exampleEn.length).toBeGreaterThan(5);
+      expect(item.word.trim().length).toBeGreaterThan(0);
+      expect(seenIds.has(item.id)).toBe(false);
+      expect(seenWords.has(item.word.toLowerCase())).toBe(false);
+      seenIds.add(item.id);
+      seenWords.add(item.word.toLowerCase());
+      expect(item.partOfSpeech).not.toBe('vocab');
+      expect(item.translationFr.trim().length).toBeGreaterThan(0);
+      expect(item.translationFr).not.toContain('TSL #');
+      expect(item.exampleEn.trim().length).toBeGreaterThan(5);
+      expect(item.exampleEn).not.toContain('Please review the term');
+      expect(item.exampleFr.trim().length).toBeGreaterThan(5);
       expect(typeof item.unitId).toBe('string');
+      expect(typeof item.cefrLevel).toBe('string');
       expect(typeof item.frequencyRank).toBe('number');
     }
   });
@@ -38,13 +50,15 @@ describe('TSL 1.2 vocabulary bank & foundation decks', () => {
 });
 
 describe('3 complete ETS mock exams (600 questions)', () => {
-  it('validates exam_01, exam_02, and exam_03 part counts', () => {
+  it('validates exam_01, exam_02, and exam_03 part counts and docType coverage', () => {
     const expected = { 1: 6, 2: 25, 3: 39, 4: 30, 5: 30, 6: 16, 7: 54 };
+    const validDocTypes = new Set(['email', 'slack', 'invoice', 'boarding-pass', 'job-notice']);
     for (const n of [1, 2, 3]) {
       const file = path.join(ROOT, `public/data/exams/exam_0${n}.json`);
       expect(fs.existsSync(file)).toBe(true);
       const exam = JSON.parse(fs.readFileSync(file, 'utf-8'));
       const counts: Record<number, number> = {};
+      const seenDocTypes = new Set<string>();
       for (const secKey of ['listening', 'reading'] as const) {
         const sec = exam[secKey];
         const all = [
@@ -54,8 +68,17 @@ describe('3 complete ETS mock exams (600 questions)', () => {
         for (const q of all) {
           counts[q.part] = (counts[q.part] ?? 0) + 1;
         }
+        for (const g of sec.groups ?? []) {
+          if (g.part === 6 || g.part === 7) {
+            for (const d of g.documents ?? []) {
+              expect(validDocTypes.has(d.docType)).toBe(true);
+              seenDocTypes.add(d.docType);
+            }
+          }
+        }
       }
       expect(counts).toEqual(expected);
+      expect(seenDocTypes.size).toBe(5);
     }
   });
 });
@@ -104,10 +127,9 @@ describe('Courses sections and chapters coverage', () => {
 });
 
 describe('Cloudflare Pages PWA assets', () => {
-  it('has Milo 192/512 PNG icons and _redirects SPA rule', () => {
+  it('has Milo 192/512 PNG icons and omits _redirects to avoid error 100324 loop', () => {
     expect(fs.existsSync(path.join(ROOT, 'public/icons/icon-192.png'))).toBe(true);
     expect(fs.existsSync(path.join(ROOT, 'public/icons/icon-512.png'))).toBe(true);
-    const redirects = fs.readFileSync(path.join(ROOT, 'public/_redirects'), 'utf-8');
-    expect(redirects).toContain('/* /index.html 200');
+    expect(fs.existsSync(path.join(ROOT, 'public/_redirects'))).toBe(false);
   });
 });

@@ -1,9 +1,14 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { ensureUserStats, unlockUnitTheme } from './db/database';
+import { ensureUserStats, unlockUnitTheme, updateUserSettings } from './db/database';
 import { getDueCards } from './engine/fsrs';
 import { PASS_THRESHOLD_PCT } from './engine/pathLock';
 import { sfx } from './engine/sfx';
-import { getDailyMixQuestions, getDrillQuestions, getQuestionsByIds } from './services/contentLoader';
+import {
+  getDailyMixQuestions,
+  getDrillQuestions,
+  getPlacementTestQuestions,
+  getQuestionsByIds,
+} from './services/contentLoader';
 import { loadFoundationDeck } from './services/vocabLoader';
 import type {
   AppTab,
@@ -33,6 +38,9 @@ interface ActiveSession {
   questions: ToeicQuestion[];
   nodeId?: string;
   jumpToUnitTheme?: EtsThemeId;
+  blitzSecondsPerQuestion?: number;
+  preReadOverrideSeconds?: number;
+  preReadHighlightMode?: boolean;
 }
 
 function applyThemePreference(pref: ThemePreference): void {
@@ -263,6 +271,53 @@ export const App: React.FC = () => {
     });
   }, [showTempNotice]);
 
+  const handleStartBlitzPart5 = useCallback(async () => {
+    sfx.unlock();
+    const questions = await getDrillQuestions({ part: 5, limit: 10 });
+    if (questions.length === 0) {
+      showTempNotice('Aucune question Part 5 disponible.');
+      return;
+    }
+    setActiveSession({
+      title: 'Blitz Part 5 (20 s / Q)',
+      mode: 'drill',
+      questions,
+      blitzSecondsPerQuestion: 20,
+    });
+  }, [showTempNotice]);
+
+  const handleStartPreReadSim = useCallback(async () => {
+    sfx.unlock();
+    const questions = await getDrillQuestions({ part: 3, limit: 3 });
+    if (questions.length === 0) {
+      showTempNotice('Aucun dialogue Part 3 disponible.');
+      return;
+    }
+    setActiveSession({
+      title: 'Simulateur Pre-reading (8 s)',
+      mode: 'drill',
+      questions,
+      preReadOverrideSeconds: 8,
+      preReadHighlightMode: true,
+    });
+  }, [showTempNotice]);
+
+  const handleStartPlacementTest = useCallback(async () => {
+    sfx.unlock();
+    const questions = await getPlacementTestQuestions();
+    if (questions.length === 0) {
+      showTempNotice('Impossible de lancer le test de placement.');
+      return;
+    }
+    setSettingsOpen(false);
+    setStatsOpen(false);
+    setActiveSession({
+      title: 'Test de placement (5 min)',
+      mode: 'hub',
+      questions,
+    });
+  }, [showTempNotice]);
+
   const handleExitSession = useCallback(() => {
     setActiveSession(null);
     void refreshStatsAndDue();
@@ -287,6 +342,7 @@ export const App: React.FC = () => {
   const handleSfxChange = useCallback((enabled: boolean) => {
     sfx.setEnabled(enabled);
     setUserStats((prev) => (prev ? { ...prev, sfxEnabled: enabled } : prev));
+    void updateUserSettings({ sfxEnabled: enabled });
   }, []);
 
   if (activeSession) {
@@ -297,6 +353,9 @@ export const App: React.FC = () => {
           mode={activeSession.mode}
           questions={activeSession.questions}
           nodeId={activeSession.nodeId}
+          blitzSecondsPerQuestion={activeSession.blitzSecondsPerQuestion}
+          preReadOverrideSeconds={activeSession.preReadOverrideSeconds}
+          preReadHighlightMode={activeSession.preReadHighlightMode}
           onComplete={(summary) => void handleSessionComplete(summary)}
           onExit={handleExitSession}
         />
@@ -306,35 +365,44 @@ export const App: React.FC = () => {
 
   if (settingsOpen) {
     return (
-      <SettingsPage
-        onClose={() => {
-          setSettingsOpen(false);
-          void refreshStatsAndDue();
-        }}
-        onThemeChange={handleThemeChange}
-        onSfxChange={handleSfxChange}
-        onDataImported={() => void refreshStatsAndDue()}
-      />
+      <div className="min-h-[100dvh] w-full max-w-[430px] mx-auto overflow-x-clip bg-white dark:bg-[#131F24]">
+        <SettingsPage
+          onClose={() => {
+            setSettingsOpen(false);
+            void refreshStatsAndDue();
+          }}
+          onThemeChange={handleThemeChange}
+          onSfxChange={handleSfxChange}
+          onDataImported={() => void refreshStatsAndDue()}
+          onStartPlacementTest={() => void handleStartPlacementTest()}
+        />
+      </div>
     );
   }
 
   if (statsOpen) {
     return (
-      <StatsPage
-        onClose={() => setStatsOpen(false)}
-        onOpenSettings={() => {
-          setStatsOpen(false);
-          setSettingsOpen(true);
-        }}
-        refreshKey={statsRefreshKey}
-      />
+      <div className="min-h-[100dvh] w-full max-w-[430px] mx-auto overflow-x-clip bg-white dark:bg-[#131F24]">
+        <StatsPage
+          onClose={() => setStatsOpen(false)}
+          onStartGrammarDrill={(tag, label) => {
+            setStatsOpen(false);
+            void handleStartGrammarDrill(tag, label);
+          }}
+          onOpenSettings={() => {
+            setStatsOpen(false);
+            setSettingsOpen(true);
+          }}
+          refreshKey={statsRefreshKey}
+        />
+      </div>
     );
   }
 
   const hideBottomNav = activeTab === 'exam' && examFocusMode;
 
   return (
-    <div className="min-h-[100dvh] bg-white text-[#3C3C3C] dark:bg-[#131F24] dark:text-slate-100">
+    <div className="min-h-[100dvh] w-full max-w-[430px] mx-auto overflow-x-clip bg-white text-[#3C3C3C] dark:bg-[#131F24] dark:text-slate-100">
       {notice && (
         <div
           role="status"
@@ -351,6 +419,8 @@ export const App: React.FC = () => {
           onClearFocusUnit={() => setPathFocusUnit(null)}
           onStartNode={(node, unit) => void handleStartNode(node, unit)}
           onJumpToUnit={(unit) => void handleJumpToUnit(unit)}
+          onStartPlacementTest={() => void handleStartPlacementTest()}
+          onToggleSfx={() => handleSfxChange(!(userStats?.sfxEnabled ?? true))}
           onOpenStats={() => setStatsOpen(true)}
           onOpenSettings={() => setSettingsOpen(true)}
         />
@@ -391,6 +461,8 @@ export const App: React.FC = () => {
           onStartDueReview={(ids) => void handleStartDueReview(ids)}
           onStartDailyMix={() => void handleStartDailyMix()}
           onStartFoundationsBlitz={() => void handleStartFoundationsBlitz()}
+          onStartBlitzPart5={() => void handleStartBlitzPart5()}
+          onStartPreReadSim={() => void handleStartPreReadSim()}
           onStartLeechDrill={(ids) => void handleStartLeechDrill(ids)}
           onStartGrammarDrill={(tag, label) => void handleStartGrammarDrill(tag, label)}
           onStartPartDrill={(part) => void handleStartPartDrill(part)}

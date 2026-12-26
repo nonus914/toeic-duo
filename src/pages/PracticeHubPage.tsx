@@ -42,6 +42,8 @@ export interface PracticeHubPageProps {
   onStartDueReview: (questionIds: string[]) => void;
   onStartDailyMix: () => void;
   onStartFoundationsBlitz: () => void;
+  onStartBlitzPart5: () => void;
+  onStartPreReadSim: () => void;
   onStartLeechDrill: (questionIds: string[]) => void;
   onStartGrammarDrill: (tag: GrammarTag, labelFr: string) => void;
   onStartPartDrill: (part: ToeicPart) => void;
@@ -112,6 +114,8 @@ export const PracticeHubPage: React.FC<PracticeHubPageProps> = ({
   onStartDueReview,
   onStartDailyMix,
   onStartFoundationsBlitz,
+  onStartBlitzPart5,
+  onStartPreReadSim,
   onStartLeechDrill,
   onStartGrammarDrill,
   onStartPartDrill,
@@ -391,8 +395,31 @@ export const PracticeHubPage: React.FC<PracticeHubPageProps> = ({
           </div>
         </section>
 
-        {/* BLOC 4 — Pièges fréquents & Mode Blitz */}
+        {/* BLOC 4 — Score Boosters (Blitz 20s, Pre-reading 8s, Blitz Fondations) & Erreurs récurrentes */}
         <section className="space-y-3">
+          <div className="grid grid-cols-2 gap-2.5">
+            <button
+              type="button"
+              onClick={onStartBlitzPart5}
+              className="flex min-h-[82px] flex-col items-start justify-between rounded-2xl border-b-[4px] border-[#E07B00] bg-[#FF9600] p-3 text-left text-white active:translate-y-[2px] active:border-b-2"
+            >
+              <span className="rounded-lg bg-white/25 px-2 py-0.5 text-[10px] font-black uppercase">
+                20 s / Q
+              </span>
+              <span className="text-xs font-black leading-tight">Blitz Part 5</span>
+            </button>
+            <button
+              type="button"
+              onClick={onStartPreReadSim}
+              className="flex min-h-[82px] flex-col items-start justify-between rounded-2xl border-b-[4px] border-[#1899D6] bg-[#1CB0F6] p-3 text-left text-white active:translate-y-[2px] active:border-b-2"
+            >
+              <span className="rounded-lg bg-white/25 px-2 py-0.5 text-[10px] font-black uppercase">
+                8 s chrono
+              </span>
+              <span className="text-xs font-black leading-tight">Pre-reading P3/P4</span>
+            </button>
+          </div>
+
           {/* Blitz mode: Faux amis & Verbes irréguliers */}
           <div className="duo-card flex items-center gap-3.5 border-[#CE82FF] bg-[#F8F0FF] p-4">
             <MiloMascot mood="speaking" size={62} interactive hintText="Idéal dans les transports : 2 minutes chrono !" />

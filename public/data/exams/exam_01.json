@@ -2945,7 +2945,8 @@
             "id": "p6-g1-doc1",
             "title": "Memo: Conference Room Renovation",
             "type": "memo",
-            "content": "To: All Staff\nFrom: Facilities Management\n\nPlease be informed that Conference Room C will be closed for renovations next week. During this period, all [1] should be moved to Room A or conducted virtually. Contractors will install soundproof panels and upgraded video equipment. [2] We expect the space to reopen fully by Monday, June 12. Thank you for your [3] while we improve our shared workspace. Please contact Facilities [4] you have any scheduling conflicts."
+            "content": "To: All Staff\nFrom: Facilities Management\n\nPlease be informed that Conference Room C will be closed for renovations next week. During this period, all [1] should be moved to Room A or conducted virtually. Contractors will install soundproof panels and upgraded video equipment. [2] We expect the space to reopen fully by Monday, June 12. Thank you for your [3] while we improve our shared workspace. Please contact Facilities [4] you have any scheduling conflicts.",
+            "docType": "job-notice"
           }
         ],
         "questions": [
@@ -3020,7 +3021,8 @@
             "id": "p6-g2-doc1",
             "title": "Email: Revised Order Confirmation",
             "type": "email",
-            "content": "Dear Ms. Laurent,\n\nThank you for your recent purchase of thirty standing desks. Your order [1] from our Lyon warehouse yesterday afternoon. Please note that the matching monitor arms are temporarily out of stock and will ship separately. [2] We apologize for any inconvenience caused by this [3] delay. You can track both parcels [4] the customer portal using order code #LX-904."
+            "content": "Dear Ms. Laurent,\n\nThank you for your recent purchase of thirty standing desks. Your order [1] from our Lyon warehouse yesterday afternoon. Please note that the matching monitor arms are temporarily out of stock and will ship separately. [2] We apologize for any inconvenience caused by this [3] delay. You can track both parcels [4] the customer portal using order code #LX-904.",
+            "docType": "email"
           }
         ],
         "questions": [
@@ -3095,7 +3097,8 @@
             "id": "p6-g3-doc1",
             "title": "Notice: Internal Mobility Program",
             "type": "notice",
-            "content": "We are pleased to announce the launch of our Internal Mobility Program. Employees who have worked with the company for at least two years are [1] to apply for open roles across other departments. [2] Interested staff should discuss their goals with their direct supervisor before [3] an application. Full guidelines and workshop dates [4] on the HR intranet page."
+            "content": "We are sharing an update that the launch of our Internal Mobility Program. Employees who have worked with the company for at least two years are [1] to apply for open roles across other departments. [2] Interested staff should discuss their goals with their direct supervisor before [3] an application. Full guidelines and workshop dates [4] on the HR intranet page.",
+            "docType": "job-notice"
           }
         ],
         "questions": [
@@ -3170,7 +3173,8 @@
             "id": "p6-g4-doc1",
             "title": "Notice: Scheduled Cloud Maintenance",
             "type": "notice",
-            "content": "Our engineering team will perform routine database upgrades this Saturday from 01:00 to 04:00 UTC. During this maintenance window, the analytics dashboard will be temporarily [1]. [2] All automated data backups will continue to run normally in the background. Users are advised [3] their active reports before midnight on Friday. We appreciate your patience as we work to [4] system reliability."
+            "content": "Our engineering team will perform routine database upgrades this Saturday from 01:00 to 04:00 UTC. During this maintenance window, the analytics dashboard will be temporarily [1]. [2] All automated data backups will continue to run normally in the background. Users are advised [3] their active reports before midnight on Friday. We appreciate your patience as we work to [4] system reliability.",
+            "docType": "job-notice"
           }
         ],
         "questions": [
@@ -3245,7 +3249,8 @@
             "id": "p7-s1-d1",
             "title": "Email: Updated Parking Permits",
             "type": "email",
-            "content": "From: Security Office\nTo: All Employees\nSubject: 2027 Parking Permits\n\nStarting November 1, current parking decals will expire. Employees who drive to headquarters must submit a renewal form online by October 20 to avoid delays. New hangtags can be picked up at the front desk between 8:30 A.M. and 4:30 P.M. Please note that visitors should continue using the metered lot on Pine Street."
+            "content": "From: Security Office\nTo: All Employees\nSubject: 2027 Parking Permits\n\nStarting November 1, current parking decals will expire. Employees who drive to headquarters must submit a renewal form online by October 20 to avoid delays. New hangtags can be picked up at the front desk between 8:30 A.M. and 4:30 P.M. Please note that visitors should continue using the metered lot on Pine Street.",
+            "docType": "email"
           }
         ],
         "questions": [
@@ -3302,7 +3307,8 @@
             "id": "p7-s2-d1",
             "title": "Notice: Express Shuttle Timetable",
             "type": "notice",
-            "content": "Riverview Airport Express Shuttle\n\nShuttles depart Central Station every 30 minutes from 5:00 A.M. to 11:00 P.M. Travel time to Terminal A is approximately 35 minutes under normal traffic conditions. One-way tickets cost $14 when purchased online and $18 onboard. Riders carrying oversized luggage must inform the driver prior to boarding."
+            "content": "Riverview Airport Express Shuttle\n\nShuttles depart Central Station every 30 minutes from 5:00 A.M. to 11:00 P.M. Travel time to Terminal A is approximately 35 minutes under normal traffic conditions. One-way tickets cost $14 when purchased online and $18 onboard. Riders carrying oversized luggage must inform the driver prior to boarding.",
+            "docType": "boarding-pass"
           }
         ],
         "questions": [
@@ -3359,7 +3365,8 @@
             "id": "p7-s3-d1",
             "title": "Notice: Harbor Bistro Catering",
             "type": "notice",
-            "content": "Harbor Bistro offers corporate lunch catering for groups of 10 to 150 people. Orders must be placed at least 48 hours before the event. All platters include recyclable serving utensils and clearly labeled allergen cards. A 15% discount applies to nonprofit organizations booking on weekdays."
+            "content": "Harbor Bistro offers corporate lunch catering for groups of 10 to 150 people. Orders must be placed at least 48 hours before the event. All platters include recyclable serving utensils and clearly labeled allergen cards. A 15% discount applies to nonprofit organizations booking on weekdays.",
+            "docType": "job-notice"
           }
         ],
         "questions": [
@@ -3416,7 +3423,8 @@
             "id": "p7-s4-d1",
             "title": "Memo: Remote Work Stipend",
             "type": "memo",
-            "content": "To: Full-Time Staff\nSubject: Home Office Allowance\n\nEligible employees working remotely at least three days a week may claim up to $400 annually for ergonomic equipment, including office chairs, keyboards, and monitor stands. Receipts must be uploaded to the expense portal within 30 days of purchase. Software subscriptions are not covered by this program."
+            "content": "To: Full-Time Staff\nSubject: Home Office Allowance\n\nEligible employees working remotely at least three days a week may claim up to $400 annually for ergonomic equipment, including office chairs, keyboards, and monitor stands. Receipts must be uploaded to the expense portal within 30 days of purchase. Software subscriptions are not covered by this program.",
+            "docType": "job-notice"
           }
         ],
         "questions": [
@@ -3473,7 +3481,8 @@
             "id": "p7-s5-d1",
             "title": "Article: Solar-Powered Assembly Plant",
             "type": "article",
-            "content": "Nordic Precision Motors announced Tuesday that its Gothenburg assembly plant now generates 65% of its daytime electricity from newly installed rooftop solar panels. The company invested €4.2 million in the upgrade and expects to recover the cost within five years through lower utility bills. Local officials praised the move as a model for regional industry."
+            "content": "Nordic Precision Motors announced Tuesday that its Gothenburg assembly plant now generates 65% of its daytime electricity from newly installed rooftop solar panels. The company invested €4.2 million in the upgrade and expects to recover the cost within five years through lower utility bills. Local officials praised the move as a model for regional industry.",
+            "docType": "job-notice"
           }
         ],
         "questions": [
@@ -3530,7 +3539,8 @@
             "id": "p7-s6-d1",
             "title": "Chat: App Deployment Issue",
             "type": "chat",
-            "content": "Alex (09:14): Did the Android build pass automated tests?\nMaya (09:16): Yes, all 420 tests are green. However, iOS push notifications are failing on staging.\nAlex (09:17): Let's hold the public release until we verify the iOS certificate.\nMaya (09:19): Agreed. I'll regenerate the certificate and ping you in twenty minutes."
+            "content": "Alex (09:14): Did the Android build pass automated tests?\nMaya (09:16): Yes, all 420 tests are green. However, iOS push notifications are failing on staging.\nAlex (09:17): Let's hold the public release until we verify the iOS certificate.\nMaya (09:19): Agreed. I'll regenerate the certificate and ping you in twenty minutes.",
+            "docType": "slack"
           }
         ],
         "questions": [
@@ -3587,7 +3597,8 @@
             "id": "p7-s7-d1",
             "title": "Article: Small Business Lending Trends",
             "type": "article",
-            "content": "A recent survey by Meridian Economics reveals that 58% of small manufacturers plan to increase equipment spending next year despite higher borrowing rates. Most respondents cited labor shortages as their primary motivation for investing in automation. Analysts predict steady demand for industrial robotics through 2028."
+            "content": "A recent survey by Meridian Economics reveals that 58% of small manufacturers plan to increase equipment spending next year despite higher borrowing rates. Most respondents cited labor shortages as their primary motivation for investing in automation. Analysts predict steady demand for industrial robotics through 2028.",
+            "docType": "job-notice"
           }
         ],
         "questions": [
@@ -3644,7 +3655,8 @@
             "id": "p7-s8-d1",
             "title": "Notice: Dental Clinic Extended Hours",
             "type": "notice",
-            "content": "Oakwood Dental Associates is pleased to announce extended evening hours starting October 1. Patients may now book routine cleanings until 7:30 P.M. on Tuesdays and Thursdays. Emergency appointments remain available Monday through Saturday. Online booking requires at least 12 hours' advance notice."
+            "content": "Oakwood Dental Associates is pleased to announce extended evening hours starting October 1. Patients may now book routine cleanings until 7:30 P.M. on Tuesdays and Thursdays. Emergency appointments remain available Monday through Saturday. Online booking requires at least 12 hours' advance notice.",
+            "docType": "job-notice"
           }
         ],
         "questions": [
@@ -3701,7 +3713,8 @@
             "id": "p7-s9-d1",
             "title": "Article: GreenGrid Expansion Report",
             "type": "article",
-            "content": "GreenGrid Energy reported a 22% jump in annual revenue following its expansion into southern France and northern Spain. The firm now operates 14 commercial battery stations that stabilize local power grids during peak demand. CEO Henri Delacroix attributed the growth to faster municipal permitting and rising corporate demand for clean energy backups.\n\nLooking ahead, GreenGrid intends to hire 45 electrical engineers across its Marseille and Barcelona offices over the next twelve months. A pilot program integrating AI forecasting software will also begin in November to reduce energy waste by an estimated 15%."
+            "content": "GreenGrid Energy reported a 22% jump in annual revenue following its expansion into southern France and northern Spain. The firm now operates 14 commercial battery stations that stabilize local power grids during peak demand. CEO Henri Delacroix attributed the growth to faster municipal permitting and rising corporate demand for clean energy backups.\n\nLooking ahead, GreenGrid intends to hire 45 electrical engineers across its Marseille and Barcelona offices over the next twelve months. A pilot program integrating AI forecasting software will also begin in November to reduce energy waste by an estimated 15%.",
+            "docType": "job-notice"
           }
         ],
         "questions": [
@@ -3786,13 +3799,15 @@
             "id": "p7-m1-d1",
             "title": "Invoice #INV-4082",
             "type": "invoice",
-            "content": "Vendor: Summit Printing Co.\nInvoice #: INV-4082\nDate: May 5\nItems:\n- 500 Color Brochures: $300\n- 200 Event Badges: $150\n- Express Delivery: $45\nTotal Due: $495\nPayment Terms: Net 30 days"
+            "content": "Vendor: Summit Printing Co.\nInvoice #: INV-4082\nDate: May 5\nItems:\n- 500 Color Brochures: $300\n- 200 Event Badges: $150\n- Express Delivery: $45\nTotal Due: $495\nPayment Terms: Net 30 days",
+            "docType": "invoice"
           },
           {
             "id": "p7-m1-d2",
             "title": "Email: Billing Adjustment",
             "type": "email",
-            "content": "From: Clara Gomez <billing@summitprint.com>\nTo: Marc Duval\nSubject: INV-4082 Adjustment\n\nHi Marc, since your event badges arrived one day late, we have waived the $45 express delivery fee. Your updated balance is $450. Please reference INV-4082 when submitting payment by June 4."
+            "content": "From: Clara Gomez <billing@summitprint.com>\nTo: Marc Duval\nSubject: INV-4082 Adjustment\n\nHi Marc, since your event badges arrived one day late, we have waived the $45 express delivery fee. Your updated balance is $450. Please reference INV-4082 when submitting payment by June 4.",
+            "docType": "email"
           }
         ],
         "questions": [
@@ -3877,13 +3892,15 @@
             "id": "p7-m2-d1",
             "title": "Flight Itinerary",
             "type": "schedule",
-            "content": "Passenger: Elena Rostova\nOutbound: Flight BA-214 | London (LHR) -> New York (JFK)\nDate: September 14 | Departs: 10:15 A.M. | Arrives: 1:05 P.M.\nReturn: Flight BA-215 | Departs: September 18, 7:30 P.M."
+            "content": "Passenger: Elena Rostova\nOutbound: Flight BA-214 | London (LHR) -> New York (JFK)\nDate: September 14 | Departs: 10:15 A.M. | Arrives: 1:05 P.M.\nReturn: Flight BA-215 | Departs: September 18, 7:30 P.M.",
+            "docType": "boarding-pass"
           },
           {
             "id": "p7-m2-d2",
             "title": "Hotel Confirmation: Midtown Suites",
             "type": "email",
-            "content": "Guest: Elena Rostova\nCheck-in: September 14 (from 3:00 P.M.)\nCheck-out: September 18 (by 11:00 A.M.)\nNote: Complimentary luggage storage is available at reception for guests departing on evening flights."
+            "content": "Guest: Elena Rostova\nCheck-in: September 14 (from 3:00 P.M.)\nCheck-out: September 18 (by 11:00 A.M.)\nNote: Complimentary luggage storage is available at reception for guests departing on evening flights.",
+            "docType": "email"
           }
         ],
         "questions": [
@@ -3968,13 +3985,15 @@
             "id": "p7-m3-d1",
             "title": "Workshop Schedule",
             "type": "schedule",
-            "content": "Design Thinking Forum — Saturday\n09:30 - 11:00: User Research Basics (Room 101)\n11:15 - 12:45: Prototyping Lab (Room 204)\n13:00 - 14:00: Networking Lunch (Main Atrium)\n14:15 - 15:45: Accessibility Testing (Room 101)"
+            "content": "Design Thinking Forum — Saturday\n09:30 - 11:00: User Research Basics (Room 101)\n11:15 - 12:45: Prototyping Lab (Room 204)\n13:00 - 14:00: Networking Lunch (Main Atrium)\n14:15 - 15:45: Accessibility Testing (Room 101)",
+            "docType": "boarding-pass"
           },
           {
             "id": "p7-m3-d2",
             "title": "Email: Session Room Change",
             "type": "email",
-            "content": "From: Forum Organizers\nSubject: Room Update for Prototyping Lab\n\nDue to higher-than-expected registration, the Prototyping Lab has moved from Room 204 to the Grand Hall. All other sessions remain in their originally assigned rooms."
+            "content": "From: Forum Organizers\nSubject: Room Update for Prototyping Lab\n\nDue to higher-than-expected registration, the Prototyping Lab has moved from Room 204 to the Grand Hall. All other sessions remain in their originally assigned rooms.",
+            "docType": "email"
           }
         ],
         "questions": [
@@ -4059,19 +4078,22 @@
             "id": "p7-m4-d1",
             "title": "Internal Policy: Software Requests",
             "type": "notice",
-            "content": "All requests for software licenses over $200/year require manager approval and an IT security review. Standard licenses under $200 can be approved directly by department leads."
+            "content": "All requests for software licenses over $200/year require manager approval and an IT security review. Standard licenses under $200 can be approved directly by department leads.",
+            "docType": "job-notice"
           },
           {
             "id": "p7-m4-d2",
             "title": "Email: Design Tool Request",
             "type": "email",
-            "content": "From: Julia Park (Product)\nTo: IT Procurement\nSubject: License Request\n\nI'd like to request an annual license for VectorPro Studio ($260/year) for our upcoming mobile app redesign. My manager, David Chen, has already approved this request."
+            "content": "From: Julia Park (Product)\nTo: IT Procurement\nSubject: License Request\n\nI'd like to request an annual license for VectorPro Studio ($260/year) for our upcoming mobile app redesign. My manager, David Chen, has already approved this request.",
+            "docType": "email"
           },
           {
             "id": "p7-m4-d3",
             "title": "Ticket Reply: IT Security",
             "type": "email",
-            "content": "Ticket #SEC-882: VectorPro Studio passed our encryption and privacy checks on Tuesday. Procurement may now issue the license key to Julia Park."
+            "content": "Ticket #SEC-882: VectorPro Studio passed our encryption and privacy checks on Tuesday. Procurement may now issue the license key to Julia Park.",
+            "docType": "email"
           }
         ],
         "questions": [
@@ -4156,19 +4178,22 @@
             "id": "p7-m5-d1",
             "title": "Advertisement: Oakridge Office Park",
             "type": "notice",
-            "content": "Oakridge Office Park — Suite 300 available!\nSize: 2,400 sq ft | Monthly Rent: $4,800\nIncludes 10 reserved parking spaces and fiber internet. Optional conference room access available for $200/month."
+            "content": "Oakridge Office Park — Suite 300 available!\nSize: 2,400 sq ft | Monthly Rent: $4,800\nIncludes 10 reserved parking spaces and fiber internet. Optional conference room access available for $200/month.",
+            "docType": "job-notice"
           },
           {
             "id": "p7-m5-d2",
             "title": "Email: Inquiry from Nova Analytics",
             "type": "email",
-            "content": "From: Omar Haddad <omar@nova-analytics.io>\nTo: Oakridge Leasing\n\nWe are interested in Suite 300 with the optional conference room package. Could we schedule a walkthrough next Wednesday at 10:00 A.M.?"
+            "content": "From: Omar Haddad <omar@nova-analytics.io>\nTo: Oakridge Leasing\n\nWe are interested in Suite 300 with the optional conference room package. Could we schedule a walkthrough next Wednesday at 10:00 A.M.?",
+            "docType": "email"
           },
           {
             "id": "p7-m5-d3",
             "title": "Reply: Oakridge Leasing",
             "type": "email",
-            "content": "From: Lisa Bennett\nTo: Omar Haddad\n\nThank you for reaching out! Next Wednesday at 10:00 A.M. works great. Please meet me in the main lobby. Note that your total monthly lease with the conference room add-on would be $5,000."
+            "content": "From: Lisa Bennett\nTo: Omar Haddad\n\nThank you for reaching out! Next Wednesday at 10:00 A.M. works great. Please meet me in the main lobby. Note that your total monthly lease with the conference room add-on would be $5,000.",
+            "docType": "email"
           }
         ],
         "questions": [

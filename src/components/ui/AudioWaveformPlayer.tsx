@@ -58,14 +58,68 @@ export const AudioWaveformPlayer: React.FC<AudioWaveformPlayerProps> = ({
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const scrubRef = useRef<HTMLDivElement | null>(null);
   const draggingRef = useRef(false);
+  const ambientCtxRef = useRef<AudioContext | null>(null);
+  const ambientSrcRef = useRef<AudioBufferSourceNode | null>(null);
 
   const [state, setState] = useState<AudioPlaybackState>('idle');
   const [currentSec, setCurrentSec] = useState(0);
   const [durationSec, setDurationSec] = useState(0);
   const [playbackRate, setPlaybackRate] = useState<number>(1);
+  const [realConditions, setRealConditions] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [hasConsumedExam, setHasConsumedExam] = useState(false);
+
+  const stopAmbientNoise = () => {
+    try {
+      ambientSrcRef.current?.stop();
+      ambientSrcRef.current = null;
+      if (ambientCtxRef.current && ambientCtxRef.current.state !== 'closed') {
+        void ambientCtxRef.current.close();
+      }
+      ambientCtxRef.current = null;
+    } catch {
+      // ignore cleanup errors
+    }
+  };
+
+  const startAmbientNoise = () => {
+    if (examMode || typeof window === 'undefined') return;
+    stopAmbientNoise();
+    try {
+      const Ctx =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+      if (!Ctx) return;
+      const ctx = new Ctx();
+      const bufferSize = ctx.sampleRate * 2;
+      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i += 1) {
+        data[i] = Math.random() * 2 - 1;
+      }
+      const noise = ctx.createBufferSource();
+      noise.buffer = buffer;
+      noise.loop = true;
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.value = 420;
+      const gain = ctx.createGain();
+      gain.gain.value = 0.014;
+      noise.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      noise.start();
+      ambientCtxRef.current = ctx;
+      ambientSrcRef.current = noise;
+    } catch {
+      // ignore Web Audio failure
+    }
+  };
+
+  useEffect(() => {
+    return () => stopAmbientNoise();
+  }, []);
 
   const src = resolveAudioUrl(audio);
   const progress =
@@ -371,13 +425,16 @@ export const AudioWaveformPlayer: React.FC<AudioWaveformPlayerProps> = ({
         }}
         onPlaying={() => {
           updateState('playing');
+          if (!examMode && realConditions) startAmbientNoise();
         }}
         onPause={(e) => {
+          stopAmbientNoise();
           if (!e.currentTarget.ended && state !== 'idle' && state !== 'error') {
             updateState('paused');
           }
         }}
         onEnded={() => {
+          stopAmbientNoise();
           setCurrentSec(durationSec);
           updateState('ended');
           onEnded?.();
@@ -469,6 +526,26 @@ export const AudioWaveformPlayer: React.FC<AudioWaveformPlayerProps> = ({
               {playbackRate}x
             </button>
           </div>
+
+          <button
+            type="button"
+            onClick={() => {
+              const next = !realConditions;
+              setRealConditions(next);
+              const targetRate = next ? 1.08 : 1;
+              setPlaybackRate(targetRate);
+              if (audioRef.current) audioRef.current.playbackRate = targetRate;
+              if (next && state === 'playing') startAmbientNoise();
+              else stopAmbientNoise();
+            }}
+            className={`w-full min-h-[38px] rounded-xl border-2 text-[11px] font-black transition-colors ${
+              realConditions
+                ? 'border-[#FF9600] bg-[#FFF3D6] text-[#C76C00]'
+                : 'border-[#E5E5E5] bg-white text-[#777777]'
+            }`}
+          >
+            {realConditions ? 'Conditions réelles : ON (1.08x + ambiance)' : 'Conditions réelles (1.08x + ambiance)'}
+          </button>
         </div>
       )}
 

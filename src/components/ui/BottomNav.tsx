@@ -23,10 +23,10 @@ export const BottomNav: React.FC<BottomNavProps> = ({ activeTab, onSelect, dueCo
   return (
     <nav
       aria-label="Navigation principale"
-      className="fixed bottom-0 left-0 right-0 z-40 border-t-2 border-[#E5E5E5] bg-white pb-safe dark:border-[#2B3E47] dark:bg-[#131F24]"
-      style={{ height: 'calc(4.5rem + env(safe-area-inset-bottom, 0px))' }}
+      className="fixed bottom-0 left-0 right-0 z-40 border-t-2 border-[#E5E5E5] bg-white dark:border-[#2B3E47] dark:bg-[#131F24]"
+      style={{ paddingBottom: 'max(env(safe-area-inset-bottom, 0px), 12px)' }}
     >
-      <div className="mx-auto grid h-[68px] max-w-md grid-cols-5 items-center gap-1 px-1.5">
+      <div className="mx-auto grid h-[64px] w-full max-w-[430px] grid-cols-5 items-center gap-1 px-1.5 pt-1">
         {NAV_ITEMS.map(({ id, label, iconSrc }) => {
           const active = activeTab === id;
           return (

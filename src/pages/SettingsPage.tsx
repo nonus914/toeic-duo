@@ -29,6 +29,7 @@ export interface SettingsPageProps {
   onThemeChange?: (theme: ThemePreference) => void;
   onSfxChange?: (enabled: boolean) => void;
   onDataImported?: () => void;
+  onStartPlacementTest?: () => void;
 }
 
 interface FeedbackState {
@@ -41,6 +42,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
   onThemeChange,
   onSfxChange,
   onDataImported,
+  onStartPlacementTest,
 }) => {
   const [stats, setStats] = useState<UserStatsRecord | null>(null);
   const [tokenDraft, setTokenDraft] = useState('');
@@ -283,7 +285,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
                 onChange={(e) => setTokenDraft(e.target.value)}
                 placeholder="Token personnel"
                 autoComplete="off"
-                className="min-h-[44px] w-full rounded-2xl border-2 border-slate-200 bg-slate-50 px-3 pr-11 font-mono text-xs text-slate-900 outline-none focus:border-[#1CB0F6] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                className="min-h-[44px] w-full rounded-2xl border-2 border-slate-200 bg-slate-50 px-3 pr-11 font-mono text-[16px] text-slate-900 outline-none focus:border-[#1CB0F6] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
               />
               <button
                 type="button"
@@ -337,13 +339,13 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
         </section>
 
         {/* Backup Export / Import */}
-        <section className="rounded-2xl border-2 border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900/60">
-          <div className="mb-2 flex items-center gap-2">
+        <section className="rounded-2xl border-2 border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900/60 space-y-3">
+          <div className="flex items-center gap-2">
             <Database className="h-4 w-4 text-[#FF9600]" />
-            <h2 className="text-sm font-extrabold">Sauvegarde complète (JSON)</h2>
+            <h2 className="text-sm font-extrabold">Sauvegarder / Transférer ma progression</h2>
           </div>
-          <p className="mb-3 text-xs font-semibold text-slate-500 dark:text-slate-400">
-            Exporte ou restaure tes cartes FSRS, historiques, scores d’examens blancs et cache IA.
+          <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+            Exporte ou restaure tes cartes FSRS, historiques, scores d’examens blancs et cache IA en 1 clic.
           </p>
           <div className="grid grid-cols-2 gap-2.5">
             <button
@@ -365,6 +367,15 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
               <span>Importer</span>
             </button>
           </div>
+          {onStartPlacementTest && (
+            <button
+              type="button"
+              onClick={onStartPlacementTest}
+              className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-2xl border-b-4 border-[#A560E8] bg-[#CE82FF] px-3 text-xs font-extrabold text-white"
+            >
+              Test de placement (5 min)
+            </button>
+          )}
           <input
             ref={fileInputRef}
             type="file"

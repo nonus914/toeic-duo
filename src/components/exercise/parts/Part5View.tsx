@@ -1,7 +1,9 @@
 import React from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { EyeOff } from 'lucide-react';
 import { GRAMMAR_TAGS, type ToeicQuestion } from '../../../types/toeic';
 import { MiloMascot } from '../../ui/MiloMascot';
+import { useEliminatedChoices } from '../../../hooks/useEliminatedChoices';
 
 const LETTERS = ['A', 'B', 'C', 'D'] as const;
 
@@ -23,6 +25,8 @@ export const Part5View: React.FC<Part5ViewProps> = ({
   examMode = false,
 }) => {
   const prompt = question.prompt ?? '';
+  const { isEliminated, toggleEliminated, startLongPress, cancelLongPress } =
+    useEliminatedChoices(question.id);
   const parts = prompt.split(/_{3,}/g);
   const tagMeta = question.grammarTag
     ? GRAMMAR_TAGS.find((t) => t.id === question.grammarTag)
@@ -135,30 +139,53 @@ export const Part5View: React.FC<Part5ViewProps> = ({
               'bg-[#DDF4FF] dark:bg-sky-950/50 border-[#1CB0F6] text-[#1899D6] dark:text-sky-100 scale-[0.99]';
           }
 
+          const barred = isEliminated(question.id, idx) && !revealed;
           return (
-            <motion.button
-              key={LETTERS[idx]}
-              type="button"
-              disabled={disabled}
-              whileTap={!disabled ? { scale: 0.97, y: 2 } : undefined}
-              onClick={() => onSelect(idx)}
-              className={`min-h-[54px] w-full px-4 py-3 rounded-2xl border-2 border-b-4 text-left flex items-center gap-3 transition-colors ${style}`}
-            >
-              <span
-                className={`w-8 h-8 rounded-xl flex items-center justify-center font-black text-sm shrink-0 ${
-                  isCorrect
-                    ? 'bg-[#58CC02] text-white'
-                    : isWrongSelected
-                      ? 'bg-[#FF4B4B] text-white'
-                      : isSelected
-                        ? 'bg-[#1CB0F6] text-white'
-                        : 'bg-[#F0F0F0] dark:bg-slate-700 text-[#777777] dark:text-slate-200'
+            <div key={LETTERS[idx]} className="flex items-stretch gap-1.5 min-w-0">
+              <motion.button
+                type="button"
+                disabled={disabled}
+                whileTap={!disabled ? { scale: 0.97, y: 2 } : undefined}
+                onClick={() => onSelect(idx)}
+                onPointerDown={() => startLongPress(question.id, idx)}
+                onPointerUp={cancelLongPress}
+                onPointerLeave={cancelLongPress}
+                className={`min-h-[54px] flex-1 min-w-0 px-4 py-3 rounded-2xl border-2 border-b-4 text-left flex items-center gap-3 transition-colors ${style} ${
+                  barred ? 'opacity-45 line-through' : ''
                 }`}
               >
-                {LETTERS[idx]}
-              </span>
-              <span className="text-sm sm:text-base font-extrabold">{choiceText}</span>
-            </motion.button>
+                <span
+                  className={`w-8 h-8 rounded-xl flex items-center justify-center font-black text-sm shrink-0 ${
+                    isCorrect
+                      ? 'bg-[#58CC02] text-white'
+                      : isWrongSelected
+                        ? 'bg-[#FF4B4B] text-white'
+                        : isSelected
+                          ? 'bg-[#1CB0F6] text-white'
+                          : 'bg-[#F0F0F0] dark:bg-slate-700 text-[#777777] dark:text-slate-200'
+                  }`}
+                >
+                  {LETTERS[idx]}
+                </span>
+                <span className="text-sm sm:text-base font-extrabold break-words min-w-0">
+                  {choiceText}
+                </span>
+              </motion.button>
+              {!revealed && (
+                <button
+                  type="button"
+                  aria-label={`Éliminer choix ${LETTERS[idx]}`}
+                  onClick={() => toggleEliminated(question.id, idx)}
+                  className={`flex min-h-[54px] w-10 shrink-0 items-center justify-center rounded-2xl border-2 border-b-4 ${
+                    barred
+                      ? 'border-[#FF4B4B] bg-[#FFDFE0] text-[#EA2B2B]'
+                      : 'border-[#E5E5E5] bg-white text-[#94A3B8]'
+                  }`}
+                >
+                  <EyeOff className="h-4 w-4" />
+                </button>
+              )}
+            </div>
           );
         })}
       </div>

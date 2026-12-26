@@ -15,11 +15,13 @@ export interface PathPageProps {
   onClearFocusUnit?: () => void;
   onStartNode: (node: PathNode, unit: PathUnit) => void;
   onJumpToUnit: (unit: PathUnit) => void;
+  onStartPlacementTest?: () => void;
+  onToggleSfx?: () => void;
   onOpenStats: () => void;
   onOpenSettings: () => void;
 }
 
-const S_CURVE_OFFSETS = [0, -48, -68, -28, 36, 62, 22];
+const S_CURVE_OFFSETS = [0, -34, -46, -20, 26, 44, 14];
 const CAST_CYCLE: ToeicAccent[] = ['US', 'UK', 'CA', 'AU'];
 
 const UNIT_GUIDES: Record<string, string[]> = {
@@ -62,6 +64,8 @@ export const PathPage: React.FC<PathPageProps> = ({
   onClearFocusUnit,
   onStartNode,
   onJumpToUnit,
+  onStartPlacementTest,
+  onToggleSfx,
   onOpenStats,
   onOpenSettings,
 }) => {
@@ -157,6 +161,7 @@ export const PathPage: React.FC<PathPageProps> = ({
         userStats={userStats}
         onOpenStats={onOpenStats}
         onOpenSettings={onOpenSettings}
+        onToggleSfx={onToggleSfx}
       />
 
       <AnimatePresence>
@@ -241,6 +246,15 @@ export const PathPage: React.FC<PathPageProps> = ({
                 </div>
               ))}
             </div>
+            {onStartPlacementTest && (
+              <button
+                type="button"
+                onClick={onStartPlacementTest}
+                className="w-full min-h-[44px] rounded-2xl border-2 border-b-[3px] border-[#84D8FF] bg-[#DDF4FF] px-3 py-2 text-xs font-black text-[#1899D6] transition-transform active:translate-y-[2px] active:border-b-2 dark:border-[#1CB0F6]/50 dark:bg-sky-950/50 dark:text-[#7ED6FF]"
+              >
+                Test de placement express (5 min)
+              </button>
+            )}
           </section>
         );
       })()}
@@ -278,8 +292,8 @@ export const PathPage: React.FC<PathPageProps> = ({
                 key={unit.theme}
                 data-unit-theme={unit.theme}
                 aria-label={unit.titleFr}
-                className={`flex flex-col scroll-mt-20 rounded-3xl transition-all ${
-                  focusUnitTheme === unit.theme ? 'ring-4 ring-[#FFC800]/70 p-2 -mx-2' : ''
+                className={`flex flex-col scroll-mt-20 overflow-x-hidden rounded-3xl transition-all ${
+                  focusUnitTheme === unit.theme ? 'ring-4 ring-[#FFC800]/70 p-2' : ''
                 }`}
               >
                 {/* Jump ahead button above locked units */}

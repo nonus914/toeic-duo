@@ -317,6 +317,14 @@ export async function getDailyMixQuestions(limit = 10): Promise<ToeicQuestion[]>
   return shuffleArray(singles.length >= limit ? singles : bundle.allQuestions).slice(0, limit);
 }
 
+/** 12-question express placement test covering Parts 1, 2, 5, 6 & 7. */
+export async function getPlacementTestQuestions(): Promise<ToeicQuestion[]> {
+  const bundle = await loadAllContent();
+  const pick = (part: ToeicPart, n: number) =>
+    shuffleArray(bundle.allQuestions.filter((q) => q.part === part)).slice(0, n);
+  return [...pick(1, 2), ...pick(2, 3), ...pick(5, 4), ...pick(6, 1), ...pick(7, 2)].slice(0, 12);
+}
+
 export async function loadExamByNumber(examNumber: 1 | 2 | 3): Promise<{
   title: string;
   listening: ListeningExamPayload;

@@ -1,10 +1,11 @@
 import React, { useMemo, useState } from 'react';
-import { Headphones } from 'lucide-react';
+import { EyeOff, Headphones } from 'lucide-react';
 import type { ToeicQuestion } from '../../../types/toeic';
 import { AudioWaveformPlayer } from '../../ui/AudioWaveformPlayer';
 import { CastCharacter, pickCastForQuestion } from '../../ui/CastCharacter';
 import { MiloMascot } from '../../ui/MiloMascot';
 import { AudioScriptToggle } from '../AudioScriptToggle';
+import { useEliminatedChoices } from '../../../hooks/useEliminatedChoices';
 import type { AudioPlaybackState } from '../../../engine/audioEngine';
 
 const LETTERS = ['A', 'B', 'C'] as const;
@@ -27,6 +28,8 @@ export const Part2View: React.FC<Part2ViewProps> = ({
   disabled = false,
 }) => {
   const [audioState, setAudioState] = useState<AudioPlaybackState>('idle');
+  const { isEliminated, toggleEliminated, startLongPress, cancelLongPress } =
+    useEliminatedChoices(question.id);
   const cast = useMemo(
     () => pickCastForQuestion(question.id, question.audio?.speakers, 1)[0],
     [question.id, question.audio?.speakers],
@@ -136,31 +139,52 @@ export const Part2View: React.FC<Part2ViewProps> = ({
               'bg-[#DDF4FF] dark:bg-sky-950/50 border-[#1CB0F6] text-[#1899D6] dark:text-sky-100';
           }
 
+          const barred = isEliminated(question.id, idx) && !revealed;
           return (
-            <button
-              key={LETTERS[idx]}
-              type="button"
-              disabled={disabled}
-              onClick={() => onSelect(idx)}
-              className={`min-h-[54px] w-full px-4 py-3 rounded-2xl border-2 border-b-4 text-left flex items-center gap-3 transition-all active:translate-y-0.5 ${style}`}
-            >
-              <span
-                className={`w-9 h-9 rounded-xl flex items-center justify-center font-black text-sm shrink-0 ${
-                  isCorrect
-                    ? 'bg-[#58CC02] text-white'
-                    : isWrongSelected
-                      ? 'bg-[#FF4B4B] text-white'
-                      : isSelected
-                        ? 'bg-[#1CB0F6] text-white'
-                        : 'bg-[#F0F0F0] dark:bg-slate-700 text-[#777777] dark:text-slate-200'
+            <div key={LETTERS[idx]} className="flex items-stretch gap-1.5 min-w-0">
+              <button
+                type="button"
+                disabled={disabled}
+                onClick={() => onSelect(idx)}
+                onPointerDown={() => startLongPress(question.id, idx)}
+                onPointerUp={cancelLongPress}
+                onPointerLeave={cancelLongPress}
+                className={`min-h-[54px] flex-1 min-w-0 px-4 py-3 rounded-2xl border-2 border-b-4 text-left flex items-center gap-3 transition-all active:translate-y-0.5 ${style} ${
+                  barred ? 'opacity-45 line-through' : ''
                 }`}
               >
-                {LETTERS[idx]}
-              </span>
-              <span className="text-sm font-extrabold leading-snug">
-                {revealed ? choiceText : `Réponse ${LETTERS[idx]}`}
-              </span>
-            </button>
+                <span
+                  className={`w-9 h-9 rounded-xl flex items-center justify-center font-black text-sm shrink-0 ${
+                    isCorrect
+                      ? 'bg-[#58CC02] text-white'
+                      : isWrongSelected
+                        ? 'bg-[#FF4B4B] text-white'
+                        : isSelected
+                          ? 'bg-[#1CB0F6] text-white'
+                          : 'bg-[#F0F0F0] dark:bg-slate-700 text-[#777777] dark:text-slate-200'
+                  }`}
+                >
+                  {LETTERS[idx]}
+                </span>
+                <span className="text-sm font-extrabold leading-snug break-words min-w-0">
+                  {revealed ? choiceText : `Réponse ${LETTERS[idx]}`}
+                </span>
+              </button>
+              {!revealed && (
+                <button
+                  type="button"
+                  aria-label={`Éliminer choix ${LETTERS[idx]}`}
+                  onClick={() => toggleEliminated(question.id, idx)}
+                  className={`flex min-h-[54px] w-10 shrink-0 items-center justify-center rounded-2xl border-2 border-b-4 ${
+                    barred
+                      ? 'border-[#FF4B4B] bg-[#FFDFE0] text-[#EA2B2B]'
+                      : 'border-[#E5E5E5] bg-white text-[#94A3B8]'
+                  }`}
+                >
+                  <EyeOff className="h-4 w-4" />
+                </button>
+              )}
+            </div>
           );
         })}
       </div>

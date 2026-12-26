@@ -198,10 +198,18 @@ export type ToeicDocumentType =
   | 'schedule'
   | 'invoice';
 
+export type ToeicDocTemplate =
+  | 'email'
+  | 'slack'
+  | 'invoice'
+  | 'boarding-pass'
+  | 'job-notice';
+
 export interface ToeicDocument {
   id: string;
   title: string;
   type: ToeicDocumentType;
+  docType?: ToeicDocTemplate;
   content: string;
 }
 

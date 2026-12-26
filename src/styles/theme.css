@@ -22,7 +22,7 @@
   --text-secondary: #777777;
 
   --safe-top: env(safe-area-inset-top, 0px);
-  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-bottom: max(env(safe-area-inset-bottom, 0px), 12px);
   --safe-left: env(safe-area-inset-left, 0px);
   --safe-right: env(safe-area-inset-right, 0px);
 }
@@ -41,7 +41,7 @@
     padding-top: var(--safe-top);
   }
   .pb-safe {
-    padding-bottom: var(--safe-bottom);
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), 12px);
   }
   .pl-safe {
     padding-left: var(--safe-left);
@@ -58,13 +58,31 @@
 html,
 body,
 #root {
+  width: 100%;
+  max-width: 100%;
   min-height: 100%;
   min-height: 100dvh;
+  overflow-x: clip;
+  overscroll-behavior-x: none;
+  overscroll-behavior-y: none;
+  touch-action: pan-y;
   font-family: 'Nunito', system-ui, -apple-system, sans-serif;
   background-color: var(--surface-bg);
   color: var(--text-primary);
   -webkit-tap-highlight-color: transparent;
-  overscroll-behavior-y: none;
+}
+
+button,
+[role='button'] {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Prevent automatic Safari iOS zoom on focused inputs */
+input,
+textarea,
+select {
+  font-size: 16px;
 }
 
 .font-mono {
@@ -78,6 +96,8 @@ body,
   border: 2px solid var(--surface-border);
   box-shadow: 0 4px 0 var(--surface-shadow);
   background-color: var(--surface-card);
+  max-width: 100%;
+  min-width: 0;
 }
 
 /* Floating bounce for the active node "COMMENCER" bubble */

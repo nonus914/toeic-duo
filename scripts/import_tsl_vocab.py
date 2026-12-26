@@ -26,6 +26,7 @@ TSL_URL = (
 )
 ROOT = Path(__file__).resolve().parent.parent
 LOCAL_CSV = ROOT / "scripts" / "data" / "TOEIC_Service_List.csv"
+FULL_ENRICHMENT_PATH = ROOT / "scripts" / "data" / "tsl_full_enrichment.json"
 ENRICHMENT_PATH = ROOT / "scripts" / "data" / "tsl_top400_enrichment.json"
 OUT_JSON = ROOT / "public" / "data" / "vocab" / "tsl_vocab.json"
 AUDIO_DIR = ROOT / "public" / "audio" / "vocab"
@@ -139,6 +140,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Import TSL 1.2 vocabulary into JSON.")
     parser.add_argument("--limit", type=int, default=400, help="Number of words to export (default 400, max 1250).")
     parser.add_argument("--audio-limit", type=int, default=30, help="Pre-generate MP3 pronunciation for top N words.")
+    parser.add_argument("--strict", action="store_true", help="Fail if any word lacks full enrichment or contains placeholders/duplicates.")
     args = parser.parse_args()
 
     csv_path = ensure_csv()
@@ -146,8 +148,9 @@ def main() -> None:
     total_available = len(rows)
 
     enrichment: dict[str, dict[str, Any]] = {}
-    if ENRICHMENT_PATH.exists():
-        raw_enrich = json.loads(ENRICHMENT_PATH.read_text(encoding="utf-8"))
+    enrich_source = FULL_ENRICHMENT_PATH if FULL_ENRICHMENT_PATH.exists() else ENRICHMENT_PATH
+    if enrich_source.exists():
+        raw_enrich = json.loads(enrich_source.read_text(encoding="utf-8"))
         for key, val in raw_enrich.items():
             enrichment[key.lower()] = val
 
@@ -223,6 +226,36 @@ def main() -> None:
     )
     if missing_enrichment:
         print("Missing enrichment sample:", ", ".join(missing_enrichment[:15]))
+
+    if args.strict:
+        seen_ids: set[str] = set()
+        seen_words: set[str] = set()
+        strict_errors: list[str] = []
+        if missing_enrichment:
+            strict_errors.append(f"{len(missing_enrichment)} words missing enrichment")
+        for it in items:
+            wid = it["id"]
+            wl = it["word"].lower()
+            if wid in seen_ids:
+                strict_errors.append(f"Duplicate id: {wid}")
+            if wl in seen_words:
+                strict_errors.append(f"Duplicate word: {wl}")
+            seen_ids.add(wid)
+            seen_words.add(wl)
+            if it["partOfSpeech"] == "vocab" or not it["partOfSpeech"].strip():
+                strict_errors.append(f"Bad partOfSpeech for {it['word']}: {it['partOfSpeech']}")
+            for field in ("translationFr", "exampleEn", "exampleFr", "unitId", "cefrLevel"):
+                val = str(it.get(field, "")).strip()
+                if not val:
+                    strict_errors.append(f"Empty {field} for {it['word']}")
+            if "TSL #" in it["translationFr"] or "Please review the term" in it["exampleEn"]:
+                strict_errors.append(f"Placeholder text in {it['word']}")
+        if strict_errors:
+            print("STRICT VALIDATION FAILED:")
+            for e in strict_errors[:25]:
+                print(" -", e)
+            raise SystemExit(1)
+        print(f"STRICT VALIDATION OK: {len(items)} entries clean (0 empty, 0 duplicate, 0 placeholder).")
 
 
 if __name__ == "__main__":

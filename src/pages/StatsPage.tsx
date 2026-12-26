@@ -1,13 +1,23 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowLeft, Award, Flame, Settings, Target, TrendingUp, Zap } from 'lucide-react';
+import { ArrowLeft, Award, Download, Flame, Settings, Target, TrendingUp, Zap } from 'lucide-react';
 import { db, ensureUserStats } from '../db/database';
+import { downloadBackup } from '../db/backup';
+import { getGrammarMastery } from '../engine/fsrs';
 import { getTotalCefr } from '../engine/scoring';
-import type { PartAccuracyStat, SessionRecord, ToeicPart, UserStatsRecord } from '../types/toeic';
+import type {
+  GrammarMasteryStat,
+  GrammarTag,
+  PartAccuracyStat,
+  SessionRecord,
+  ToeicPart,
+  UserStatsRecord,
+} from '../types/toeic';
 import { ChunkyButton } from '../components/ui/ChunkyButton';
 import { ProgressBar } from '../components/ui/ProgressBar';
 
 export interface StatsPageProps {
   onOpenSettings: () => void;
+  onStartGrammarDrill?: (tag: GrammarTag, labelFr: string) => void;
   onClose?: () => void;
   refreshKey?: number;
 }
@@ -24,21 +34,33 @@ const PART_NAMES: Record<ToeicPart, string> = {
   7: 'Lecture',
 };
 
-export const StatsPage: React.FC<StatsPageProps> = ({ onOpenSettings, onClose, refreshKey = 0 }) => {
+export const StatsPage: React.FC<StatsPageProps> = ({
+  onOpenSettings,
+  onStartGrammarDrill,
+  onClose,
+  refreshKey = 0,
+}) => {
   const [stats, setStats] = useState<UserStatsRecord | null>(null);
   const [partStats, setPartStats] = useState<PartAccuracyStat[]>([]);
+  const [topPriorities, setTopPriorities] = useState<GrammarMasteryStat[]>([]);
   const [recentSessions, setRecentSessions] = useState<SessionRecord[]>([]);
   const [globalAccuracy, setGlobalAccuracy] = useState<number>(0);
+  const [backupMsg, setBackupMsg] = useState<string | null>(null);
 
   useEffect(() => {
     let active = true;
     (async () => {
-      const [userStats, reviews, sessions] = await Promise.all([
+      const [userStats, reviews, sessions, grammar] = await Promise.all([
         ensureUserStats(),
         db.reviews.toArray(),
         db.sessions.orderBy('startedAt').reverse().limit(12).toArray(),
+        getGrammarMastery(),
       ]);
       if (!active) return;
+      const sortedPriorities = [...grammar]
+        .sort((a, b) => a.accuracyPct - b.accuracyPct)
+        .slice(0, 3);
+      setTopPriorities(sortedPriorities);
 
       const byPart: PartAccuracyStat[] = ALL_PARTS.map((part) => {
         const subset = reviews.filter((r) => r.part === part);
@@ -150,6 +172,56 @@ export const StatsPage: React.FC<StatsPageProps> = ({ onOpenSettings, onClose, r
           </div>
         </div>
       </div>
+
+      {/* L/R breakdown + 3 profitable priorities + 1-click backup reminder */}
+      <section className="duo-card space-y-3 p-4">
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="text-sm font-black text-[#3C3C3C] dark:text-white">
+            Tes 3 chantiers les plus rentables
+          </h2>
+          {estimatedScore !== null && (
+            <span className="font-mono text-[10px] font-black text-[#1899D6]">
+              L {latestExam?.listeningScore ?? Math.round(estimatedScore / 2)}/495 · R{' '}
+              {latestExam?.readingScore ?? Math.round(estimatedScore / 2)}/495
+            </span>
+          )}
+        </div>
+        <div className="space-y-2">
+          {topPriorities.map((item) => (
+            <div
+              key={item.tag}
+              className="flex items-center justify-between gap-2 rounded-xl border-2 border-[#E5E5E5] bg-[#FAFAFA] px-3 py-2"
+            >
+              <div className="min-w-0">
+                <div className="truncate text-xs font-black text-[#3C3C3C]">{item.labelFr}</div>
+                <div className="text-[10px] font-bold text-[#777777]">
+                  {item.totalReviews > 0 ? `${item.accuracyPct}% réussite` : 'À lancer en priorité'}
+                </div>
+              </div>
+              {onStartGrammarDrill && (
+                <button
+                  type="button"
+                  onClick={() => onStartGrammarDrill(item.tag, item.shortFr)}
+                  className="min-h-[36px] shrink-0 rounded-xl border-b-[3px] border-[#46A302] bg-[#58CC02] px-3 text-[11px] font-black text-white"
+                >
+                  Travailler
+                </button>
+              )}
+            </div>
+          ))}
+        </div>
+        <button
+          type="button"
+          onClick={() => {
+            void downloadBackup().then((name) => setBackupMsg(`Exporté : ${name}`));
+          }}
+          className="flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl border-2 border-[#84D8FF] bg-[#EAF7FF] px-3 text-xs font-black text-[#1899D6]"
+        >
+          <Download className="h-4 w-4" />
+          Sauvegarder / Transférer (.json)
+        </button>
+        {backupMsg && <p className="text-center text-[11px] font-bold text-[#46A302]">{backupMsg}</p>}
+      </section>
 
       {/* Daily goal with glossy thick progress bar */}
       <section className="duo-card p-4">

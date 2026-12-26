@@ -1,3 +1,5 @@
+import { haptics } from './haptics';
+
 export type SfxEvent = 'correct' | 'combo' | 'wrong' | 'celebrate' | 'tap';
 
 class SfxEngine {
@@ -30,6 +32,10 @@ class SfxEngine {
   }
 
   play(event: SfxEvent): void {
+    if (event === 'tap') haptics.tap();
+    else if (event === 'correct') haptics.success();
+    else if (event === 'wrong') haptics.error();
+    else if (event === 'celebrate') haptics.celebrate();
     if (!this.enabled || this.focusMuted) return;
     if (typeof window === 'undefined') return;
 

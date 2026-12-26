@@ -362,6 +362,7 @@ export const ToeicVisual: React.FC<ToeicVisualProps> = ({
             <div className="text-xs font-black uppercase tracking-wider text-slate-500 mb-2">
               Tuesday Conference Schedule
             </div>
+            <div className="overflow-x-auto max-w-full">
             <table className="w-full text-xs border-collapse">
               <thead>
                 <tr className="bg-slate-100 dark:bg-slate-800 text-left">
@@ -406,6 +407,7 @@ export const ToeicVisual: React.FC<ToeicVisualProps> = ({
                 })}
               </tbody>
             </table>
+            </div>
           </div>
           {showPointer && (
             <MiloCallout
@@ -480,6 +482,7 @@ export const ToeicVisual: React.FC<ToeicVisualProps> = ({
             <div className="text-xs font-black uppercase tracking-wider text-slate-500 mb-2">
               Annual Summit Registration Fees
             </div>
+            <div className="overflow-x-auto max-w-full">
             <table className="w-full text-xs border-collapse">
               <thead>
                 <tr className="bg-slate-100 dark:bg-slate-800 text-left">
@@ -512,6 +515,7 @@ export const ToeicVisual: React.FC<ToeicVisualProps> = ({
                 ))}
               </tbody>
             </table>
+            </div>
           </div>
           {showPointer && (
             <MiloCallout

@@ -269,12 +269,12 @@
         "due": "attendu / à rendre"
       },
       "choices": [
-        "By five o'clock this Friday.",
+        "I left it with Priya—she's finalizing the totals.",
         "Yes, I read it yesterday.",
         "In the second-floor office."
       ],
       "correctIndex": 0,
-      "explanationFr": "Question en « When » → réponse de temps (« By five o'clock this Friday »).",
+      "explanationFr": "Réponse indirecte réaliste (renvoi à Priya) ; (B) est oui/non, (C) répond à « Where ».",
       "audioUrl": "/audio/interactive/ix-conv-1.mp3"
     },
     {
@@ -293,11 +293,11 @@
       },
       "choices": [
         "Because the printer broke.",
-        "Please put it on Mr. Sato's desk.",
+        "Ask Ms. Novak—she's locking the cabinet now.",
         "No, I didn't sign it yet."
       ],
       "correctIndex": 1,
-      "explanationFr": "Question en « Where » → réponse de lieu (« on Mr. Sato's desk »).",
+      "explanationFr": "Réponse indirecte fréquente en Part 2. (C) répète « sign ».",
       "audioUrl": "/audio/interactive/ix-conv-2.mp3"
     },
     {
@@ -307,7 +307,7 @@
       "theme": "personnel",
       "speaker": "Liam",
       "accent": "CA",
-      "incomingText": "Didn't you receive the orientation schedule yet?",
+      "incomingText": "Could you check the totals on yesterday's invoice?",
       "glossary": {
         "receive": "recevoir",
         "orientation": "intégration",
@@ -315,12 +315,12 @@
         "yet": "encore / déjà"
       },
       "choices": [
-        "No, it hasn't arrived in my inbox.",
-        "At the main train station.",
-        "Yes, she started last April."
+        "Yes, I deposited the cheque at noon.",
+        "Sure, give me five minutes.",
+        "At the main reception desk."
       ],
-      "correctIndex": 0,
-      "explanationFr": "Réponse directe et logique à une interro-négative Part 2 : « No, it hasn't arrived ».",
+      "correctIndex": 1,
+      "explanationFr": "Acceptation directe ; piège homophone « check/cheque » en (A).",
       "audioUrl": "/audio/interactive/ix-conv-3.mp3"
     },
     {
@@ -666,14 +666,14 @@
       "cefrTier": "A2/B1",
       "speaker": "Alex",
       "accent": "US",
-      "incomingText": "When did the audit begin?",
+      "incomingText": "Aren't you taking the train to Manchester tomorrow?",
       "choices": [
-        "Yesterday at nine.",
-        "Yes, I reviewed it last year.",
-        "No, the printer is broken."
+        "My flight departs earlier instead.",
+        "No, the training starts Friday.",
+        "At platform four."
       ],
       "correctIndex": 0,
-      "explanationFr": "Réponse logique au mot interrogatif de la question (foundations).",
+      "explanationFr": "Réponse indirecte (changement de transport). Piège « train/training » en (B).",
       "audioUrl": "/audio/interactive/gen-foundations-conv.mp3"
     },
     {
@@ -817,14 +817,14 @@
       "cefrTier": "A2/B1",
       "speaker": "Claire",
       "accent": "UK",
-      "incomingText": "When is the quarterly report due?",
+      "incomingText": "Who is leading the morning safety briefing?",
       "choices": [
-        "By five o'clock Friday.",
-        "Yes, I reviewed it last year.",
-        "No, the printer is broken."
+        "Around nine thirty.",
+        "Probably Marco from Facilities.",
+        "Yes, safety is very important."
       ],
-      "correctIndex": 0,
-      "explanationFr": "Réponse logique au mot interrogatif de la question (general-business).",
+      "correctIndex": 1,
+      "explanationFr": "« Who » attend une personne ; « Probably Marco » est typique ETS.",
       "audioUrl": "/audio/interactive/gen-general-business-conv.mp3"
     },
     {
@@ -968,14 +968,14 @@
       "cefrTier": "A2/B1",
       "speaker": "Alex",
       "accent": "CA",
-      "incomingText": "Where is the updated memo?",
+      "incomingText": "Did you pick up the extra coffee beans?",
       "choices": [
-        "On your desk.",
-        "Yes, I reviewed it last year.",
-        "No, the printer is broken."
+        "No, I didn't copy the report.",
+        "I ran out of time before the meeting.",
+        "On the third floor."
       ],
-      "correctIndex": 0,
-      "explanationFr": "Réponse logique au mot interrogatif de la question (offices).",
+      "correctIndex": 1,
+      "explanationFr": "Réponse indirecte (non, pas eu le temps). Piège homophone « coffee/copy » en (A).",
       "audioUrl": "/audio/interactive/gen-offices-conv.mp3"
     },
     {

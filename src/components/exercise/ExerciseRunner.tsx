@@ -39,6 +39,9 @@ export interface ExerciseRunnerProps {
   mode: SessionMode;
   questions: ToeicQuestion[];
   nodeId?: string;
+  blitzSecondsPerQuestion?: number;
+  preReadOverrideSeconds?: number;
+  preReadHighlightMode?: boolean;
   onComplete?: (summary: { correct: number; total: number; xpEarned: number; scorePct: number }) => void;
   onExit: () => void;
 }
@@ -56,6 +59,9 @@ export const ExerciseRunner: React.FC<ExerciseRunnerProps> = ({
   mode,
   questions,
   nodeId,
+  blitzSecondsPerQuestion,
+  preReadOverrideSeconds,
+  preReadHighlightMode = false,
   onComplete,
   onExit,
 }) => {
@@ -81,6 +87,10 @@ export const ExerciseRunner: React.FC<ExerciseRunnerProps> = ({
     documents?: ToeicPassageGroup['documents'];
   } | null>(null);
   const stepStartRef = useRef<number>(Date.now());
+  const stepDurationsRef = useRef<number[]>([]);
+  const [blitzLeftMs, setBlitzLeftMs] = useState<number>(
+    blitzSecondsPerQuestion ? blitzSecondsPerQuestion * 1000 : 0,
+  );
 
   useEffect(() => {
     let active = true;
@@ -93,7 +103,7 @@ export const ExerciseRunner: React.FC<ExerciseRunnerProps> = ({
         (q) => q.part === 3 || q.part === 4 || q.part === 6 || q.part === 7,
       );
 
-      if ((mode === 'path' || mode === 'drill') && !hasLongGroup) {
+      if ((mode === 'path' || mode === 'drill') && !hasLongGroup && !blitzSecondsPerQuestion) {
         const interactiveBank = await loadInteractiveExercises();
         if (interactiveBank.length >= 6) {
           const mixed = buildMixedLessonSteps(questions, interactiveBank, {
@@ -141,6 +151,7 @@ export const ExerciseRunner: React.FC<ExerciseRunnerProps> = ({
           }
 
           const useWordBank =
+            !blitzSecondsPerQuestion &&
             (mode === 'path' || mode === 'drill') &&
             q.part === 5 &&
             (q.prompt ?? '').includes('___') &&
@@ -155,7 +166,7 @@ export const ExerciseRunner: React.FC<ExerciseRunnerProps> = ({
           });
         }
 
-        if ((mode === 'path' || mode === 'drill') && questions.length >= 4) {
+        if (!blitzSecondsPerQuestion && (mode === 'path' || mode === 'drill') && questions.length >= 4) {
           const tfCandidate = questions.find((q) => q.part === 5 && (q.prompt ?? '').includes('___'));
           if (tfCandidate) {
             const isTrueShown = tfCandidate.id.length % 2 === 0;
@@ -186,13 +197,15 @@ export const ExerciseRunner: React.FC<ExerciseRunnerProps> = ({
       setDisplayXp(0);
       setFinished(false);
       stepStartRef.current = Date.now();
+      stepDurationsRef.current = [];
+      setBlitzLeftMs(blitzSecondsPerQuestion ? blitzSecondsPerQuestion * 1000 : 0);
       setLoadingGroups(false);
     };
     void build();
     return () => {
       active = false;
     };
-  }, [questions, mode, nodeId]);
+  }, [questions, mode, nodeId, blitzSecondsPerQuestion]);
 
   useEffect(() => {
     if (!finished) return;
@@ -282,6 +295,7 @@ export const ExerciseRunner: React.FC<ExerciseRunnerProps> = ({
   const handleCheck = async () => {
     if (!canCheck || submitted || !currentStep) return;
     const elapsedMs = Math.max(500, Date.now() - stepStartRef.current);
+    stepDurationsRef.current.push(elapsedMs);
 
     if (currentStep.kind === 'interactive') {
       const val = interactiveValues[currentStep.key] ?? null;
@@ -336,6 +350,9 @@ export const ExerciseRunner: React.FC<ExerciseRunnerProps> = ({
       setStepIdx((i) => i + 1);
       setSubmitted(false);
       stepStartRef.current = Date.now();
+      if (blitzSecondsPerQuestion) {
+        setBlitzLeftMs(blitzSecondsPerQuestion * 1000);
+      }
       return;
     }
 
@@ -420,6 +437,39 @@ export const ExerciseRunner: React.FC<ExerciseRunnerProps> = ({
     setExplainOpen(true);
   };
 
+  const avgStepSeconds =
+    stepDurationsRef.current.length > 0
+      ? (
+          stepDurationsRef.current.reduce((sum, ms) => sum + ms, 0) /
+          stepDurationsRef.current.length /
+          1000
+        ).toFixed(1)
+      : null;
+
+  useEffect(() => {
+    if (!blitzSecondsPerQuestion || submitted || finished || loadingGroups || !currentStep) return;
+    setBlitzLeftMs(blitzSecondsPerQuestion * 1000);
+    const interval = window.setInterval(() => {
+      setBlitzLeftMs((prev) => Math.max(0, prev - 100));
+    }, 100);
+    return () => window.clearInterval(interval);
+  }, [blitzSecondsPerQuestion, stepIdx, submitted, finished, loadingGroups, currentStep]);
+
+  useEffect(() => {
+    if (!blitzSecondsPerQuestion || blitzLeftMs > 0 || submitted || finished || loadingGroups || !currentStep) {
+      return;
+    }
+    if (canCheck) {
+      void handleCheck();
+    } else {
+      stepDurationsRef.current.push(blitzSecondsPerQuestion * 1000);
+      setCombo(0);
+      setSubmitted(true);
+      sfx.play('wrong');
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [blitzLeftMs, blitzSecondsPerQuestion, submitted, finished, loadingGroups, currentStep, canCheck]);
+
   if (loadingGroups) {
     return (
       <div className="min-h-dvh flex flex-col items-center justify-center gap-3 p-6 bg-white dark:bg-[#131F24]">
@@ -473,6 +523,12 @@ export const ExerciseRunner: React.FC<ExerciseRunnerProps> = ({
             <div className="text-[10px] font-black uppercase text-[#E07B00]/80">XP</div>
           </div>
         </div>
+
+        {blitzSecondsPerQuestion && avgStepSeconds && (
+          <div className="rounded-full border-2 border-[#1CB0F6] bg-[#DDF4FF] px-4 py-1.5 font-mono text-xs font-black text-[#1899D6]">
+            Temps moyen : {avgStepSeconds} s / Q
+          </div>
+        )}
 
         <ChunkyButton variant="green" fullWidth size="lg" onClick={onExit}>
           Continuer
@@ -543,6 +599,38 @@ export const ExerciseRunner: React.FC<ExerciseRunnerProps> = ({
             </motion.div>
           )}
         </div>
+        {blitzSecondsPerQuestion && (
+          <div className="max-w-md mx-auto mt-2 flex items-center gap-2">
+            <div className="flex-1 h-2 rounded-full bg-[#E5E5E5] dark:bg-slate-700 overflow-hidden">
+              <div
+                className={`h-full rounded-full transition-[width] duration-100 ease-linear ${
+                  blitzLeftMs <= 4000
+                    ? 'bg-[#FF4B4B]'
+                    : blitzLeftMs <= 7000
+                      ? 'bg-[#FF9600]'
+                      : 'bg-[#58CC02]'
+                }`}
+                style={{
+                  width: `${Math.max(
+                    0,
+                    Math.min(100, (blitzLeftMs / (blitzSecondsPerQuestion * 1000)) * 100),
+                  )}%`,
+                }}
+              />
+            </div>
+            <span
+              className={`font-mono text-xs font-black w-10 text-right ${
+                blitzLeftMs <= 4000
+                  ? 'text-[#FF4B4B]'
+                  : blitzLeftMs <= 7000
+                    ? 'text-[#E07B00]'
+                    : 'text-[#46A302]'
+              }`}
+            >
+              {(blitzLeftMs / 1000).toFixed(0)}s
+            </span>
+          </div>
+        )}
       </header>
 
       <main className="flex-1 max-w-md w-full mx-auto px-4 pt-4 pb-36">
@@ -617,7 +705,8 @@ export const ExerciseRunner: React.FC<ExerciseRunnerProps> = ({
               groupId={currentStep.group.groupId}
               audio={currentStep.group.audio}
               visualId={currentStep.group.visualId}
-              preReadSeconds={currentStep.group.preReadSeconds ?? 15}
+              preReadSeconds={preReadOverrideSeconds ?? currentStep.group.preReadSeconds ?? 15}
+              preReadHighlightMode={preReadHighlightMode}
               questions={currentStep.questions}
               answers={answers}
               onSelectAnswer={handleSelect}

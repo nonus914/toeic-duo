@@ -15,6 +15,7 @@ export interface ListeningGroupViewProps {
   audio?: ToeicAudioSpec;
   visualId?: string;
   preReadSeconds?: number;
+  preReadHighlightMode?: boolean;
   questions: ToeicQuestion[];
   answers: Record<string, number>;
   onSelectAnswer: (questionId: string, choiceIndex: number) => void;
@@ -29,6 +30,7 @@ export const ListeningGroupView: React.FC<ListeningGroupViewProps> = ({
   audio,
   visualId,
   preReadSeconds = 15,
+  preReadHighlightMode = false,
   questions,
   answers,
   onSelectAnswer,
@@ -41,6 +43,7 @@ export const ListeningGroupView: React.FC<ListeningGroupViewProps> = ({
   const [activeTab, setActiveTab] = useState<'questions' | 'visual'>('questions');
   const [audioState, setAudioState] = useState<AudioPlaybackState>('idle');
   const [turnIdx, setTurnIdx] = useState(0);
+  const [highlightedTokens, setHighlightedTokens] = useState<Record<string, boolean>>({});
 
   const castMembers = useMemo(
     () => pickCastForQuestion(groupId, audio?.speakers, part === 3 ? 2 : 1),
@@ -52,6 +55,7 @@ export const ListeningGroupView: React.FC<ListeningGroupViewProps> = ({
     setCountdown(preReadSeconds);
     setActiveTab('questions');
     setTurnIdx(0);
+    setHighlightedTokens({});
   }, [groupId, preReadSeconds]);
 
   useEffect(() => {
@@ -178,6 +182,11 @@ export const ListeningGroupView: React.FC<ListeningGroupViewProps> = ({
               </button>
             )}
           </div>
+          {preReadHighlightMode && !examMode && (
+            <p className="text-[11px] font-bold text-[#7A5200] bg-[#FFF8DC] border border-[#FFC800] rounded-xl px-2.5 py-1.5">
+              Tape sur les mots-clés (Who, Why, What, Next…) pour les surligner avant l’audio.
+            </p>
+          )}
         </div>
       ) : (
         <div className="space-y-2">
@@ -226,7 +235,30 @@ export const ListeningGroupView: React.FC<ListeningGroupViewProps> = ({
               >
                 <div className="text-sm font-black text-[#3C3C3C] dark:text-slate-100 leading-snug">
                   <span className="text-[#1CB0F6] mr-1.5">{qIdx + 1}.</span>
-                  {q.prompt}
+                  {preReadHighlightMode && !examMode && q.prompt ? (
+                    q.prompt.split(/\s+/).map((word, wIdx) => {
+                      const tokenKey = `${q.id}-${wIdx}`;
+                      const isHl = Boolean(highlightedTokens[tokenKey]);
+                      return (
+                        <button
+                          key={tokenKey}
+                          type="button"
+                          onClick={() =>
+                            setHighlightedTokens((prev) => ({ ...prev, [tokenKey]: !prev[tokenKey] }))
+                          }
+                          className={`mr-1 inline rounded px-0.5 text-left transition-colors ${
+                            isHl
+                              ? 'bg-[#FFE066] text-[#4A3200]'
+                              : 'hover:bg-[#FFF8DC] dark:hover:bg-amber-900/40'
+                          }`}
+                        >
+                          {word}
+                        </button>
+                      );
+                    })
+                  ) : (
+                    q.prompt
+                  )}
                 </div>
                 <div className="grid grid-cols-1 gap-2">
                   {q.choices.map((choiceText, idx) => {

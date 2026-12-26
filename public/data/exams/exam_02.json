@@ -167,17 +167,17 @@
       {
         "id": "ex2-p2-q1",
         "part": 2,
-        "theme": "entertainment",
+        "theme": "purchasing",
         "prompt": "Where did you put the revised budget report?",
         "choices": [
-          "I reported it around nine o'clock.",
-          "It's on the top shelf in the supply closet.",
-          "No, the budget was approved yesterday."
+          "They're already sitting beside the loading dock.",
+          "No, the shipment was delayed yesterday.",
+          "I labeled three boxes before lunch."
         ],
-        "correctIndex": 1,
-        "explanationFr": "Question « Where » → lieu précis. (B) est un piège oui/non et (C) répète le mot « report ».",
+        "correctIndex": 0,
+        "explanationFr": "Réponse indirecte : indiquer qu'elles sont déjà arrivées répond à « When ». (B) est oui/non, (C) répète « label ».",
         "audio": {
-          "transcript": "Where did you put the revised budget report?\n(A) It's on the top shelf in the supply closet.\n(B) No, the budget was approved yesterday.\n(C) I reported it around nine o'clock.",
+          "transcript": "When will the updated shipping labels arrive?\n(A) They're already sitting beside the loading dock.\n(B) No, the shipment was delayed yesterday.\n(C) I labeled three boxes before lunch.",
           "speakers": [
             {
               "name": "Speaker 1",
@@ -197,17 +197,17 @@
       {
         "id": "ex2-p2-q2",
         "part": 2,
-        "theme": "general-business",
+        "theme": "technical-areas",
         "prompt": "When is the flight from Tokyo scheduled to land?",
         "choices": [
-          "At Gate fourteen, terminal two.",
-          "At three fifteen this afternoon.",
-          "Yes, the flight was quite comfortable."
+          "Yes, she drives to work every morning.",
+          "On the top shelf in the IT cabinet.",
+          "I heard the store closes at six."
         ],
         "correctIndex": 1,
-        "explanationFr": "Question « When » → horaire d'atterrissage. (A) répond à « Where » et (C) répète « flight ».",
+        "explanationFr": "Réponse directe de lieu. Piège homonyme « drives/drive » (B) et « store » (C).",
         "audio": {
-          "transcript": "When is the flight from Tokyo scheduled to land?\n(A) At Gate fourteen, terminal two.\n(B) At three fifteen this afternoon.\n(C) Yes, the flight was quite comfortable.",
+          "transcript": "Where did Elena store the backup hard drives?\n(A) Yes, she drives to work every morning.\n(B) On the top shelf in the IT cabinet.\n(C) I heard the store closes at six.",
           "speakers": [
             {
               "name": "Speaker 1",
@@ -227,17 +227,17 @@
       {
         "id": "ex2-p2-q3",
         "part": 2,
-        "theme": "offices",
+        "theme": "personnel",
         "prompt": "Who is leading tomorrow's onboarding session?",
         "choices": [
-          "I joined the company last spring.",
-          "Probably Ms. Takahashi from Human Resources.",
-          "At ten o'clock in Room B."
+          "The request form is blue.",
+          "Around four thirty this afternoon.",
+          "Probably Mr. Henderson in Operations."
         ],
-        "correctIndex": 1,
-        "explanationFr": "Question « Who » → nom de personne. (B) indique un lieu/heure et (C) est hors sujet.",
+        "correctIndex": 2,
+        "explanationFr": "« Who » attend une personne : Mr. Henderson. (A) répète « request », (C) répond à « When ».",
         "audio": {
-          "transcript": "Who is leading tomorrow's onboarding session?\n(A) At ten o'clock in Room B.\n(B) I joined the company last spring.\n(C) Probably Ms. Takahashi from Human Resources.",
+          "transcript": "Who approved the overtime request for Friday?\n(A) The request form is blue.\n(B) Around four thirty this afternoon.\n(C) Probably Mr. Henderson in Operations.",
           "speakers": [
             {
               "name": "Speaker 1",
@@ -257,17 +257,17 @@
       {
         "id": "ex2-p2-q4",
         "part": 2,
-        "theme": "personnel",
+        "theme": "offices",
         "prompt": "Could you send the invoice to the accounting team?",
         "choices": [
-          "It arrived in a brown envelope.",
-          "I already forwarded it this morning.",
-          "Yes, the team won the trophy."
+          "We've been waiting for a replacement cable.",
+          "It's booked until three o'clock.",
+          "Yes, the project ended last week."
         ],
-        "correctIndex": 1,
-        "explanationFr": "Demande polie (« Could you... ») → réponse indirecte naturelle indiquant que c'est déjà fait.",
+        "correctIndex": 0,
+        "explanationFr": "Réponse indirecte expliquant la cause (câble à remplacer). Piège quasi-homophone « projector/project » en (C).",
         "audio": {
-          "transcript": "Could you send the invoice to the accounting team?\n(A) I already forwarded it this morning.\n(B) Yes, the team won the trophy.\n(C) It arrived in a brown envelope.",
+          "transcript": "Why is the conference room projector flickering?\n(A) We've been waiting for a replacement cable.\n(B) It's booked until three o'clock.\n(C) Yes, the project ended last week.",
           "speakers": [
             {
               "name": "Speaker 1",
@@ -287,17 +287,17 @@
       {
         "id": "ex2-p2-q5",
         "part": 2,
-        "theme": "purchasing",
+        "theme": "finance-budgeting",
         "prompt": "Would you like to book a table for six or eight?",
         "choices": [
-          "No, I don't like reading books.",
-          "Let's reserve one for eight, just in case.",
-          "The restaurant closes at eleven."
+          "Yes, I deposited the cheque yesterday.",
+          "Sure, I'll review them right after this call.",
+          "At the main reception counter."
         ],
         "correctIndex": 1,
-        "explanationFr": "Question alternative (« six or eight ») → choix entre les deux options. (B) piège homonyme « book ».",
+        "explanationFr": "Demande polie acceptée. Piège homophone « check/cheque » en (B).",
         "audio": {
-          "transcript": "Would you like to book a table for six or eight?\n(A) No, I don't like reading books.\n(B) Let's reserve one for eight, just in case.\n(C) The restaurant closes at eleven.",
+          "transcript": "Could you check the totals on invoice 409?\n(A) Yes, I deposited the cheque yesterday.\n(B) Sure, I'll review them right after this call.\n(C) At the main reception counter.",
           "speakers": [
             {
               "name": "Speaker 1",
@@ -320,14 +320,14 @@
         "theme": "travel",
         "prompt": "Why hasn't the software update been installed yet?",
         "choices": [
-          "About thirty megabytes.",
-          "Because the server is still undergoing maintenance.",
-          "Yes, it's updated every Friday."
+          "At platform seven near the exit.",
+          "No, the training starts on Monday.",
+          "My flight leaves at noon instead."
         ],
-        "correctIndex": 1,
-        "explanationFr": "Question « Why » → explication causale avec « Because ». (B) répète « updated ».",
+        "correctIndex": 2,
+        "explanationFr": "Réponse indirecte (changement de moyen de transport). Piège « train/training » en (B).",
         "audio": {
-          "transcript": "Why hasn't the software update been installed yet?\n(A) Yes, it's updated every Friday.\n(B) About thirty megabytes.\n(C) Because the server is still undergoing maintenance.",
+          "transcript": "Aren't you taking the morning train to Bristol?\n(A) At platform seven near the exit.\n(B) No, the training starts on Monday.\n(C) My flight leaves at noon instead.",
           "speakers": [
             {
               "name": "Speaker 1",
@@ -347,17 +347,17 @@
       {
         "id": "ex2-p2-q7",
         "part": 2,
-        "theme": "dining-out",
+        "theme": "technical-areas",
         "prompt": "Do we have enough funds for the marketing campaign?",
         "choices": [
-          "I prefer digital advertising.",
-          "We're waiting for final approval from the director.",
-          "Yes, the campaign lasted two weeks."
+          "Ask Priya—she sent the downtime schedule.",
+          "Just two servers in Room 3B.",
+          "Yes, I'll maintain it tomorrow."
         ],
-        "correctIndex": 1,
-        "explanationFr": "Réponse indirecte typique ETS : au lieu de yes/no, on explique que la validation est en attente.",
+        "correctIndex": 0,
+        "explanationFr": "Réponse indirecte renvoyant vers Priya. (A) répète « server », (C) répète « maintain ».",
         "audio": {
-          "transcript": "Do we have enough funds for the marketing campaign?\n(A) We're waiting for final approval from the director.\n(B) Yes, the campaign lasted two weeks.\n(C) I prefer digital advertising.",
+          "transcript": "How long will the server maintenance take?\n(A) Ask Priya—she sent the downtime schedule.\n(B) Just two servers in Room 3B.\n(C) Yes, I'll maintain it tomorrow.",
           "speakers": [
             {
               "name": "Speaker 1",
@@ -377,17 +377,17 @@
       {
         "id": "ex2-p2-q8",
         "part": 2,
-        "theme": "finance-budgeting",
+        "theme": "travel",
         "prompt": "How long will the client presentation take?",
         "choices": [
-          "In the main auditorium.",
-          "About forty-five minutes including questions.",
-          "Yes, it was very informative."
+          "The flight was very smooth.",
+          "Either one works fine for me.",
+          "No, I didn't see the window."
         ],
         "correctIndex": 1,
-        "explanationFr": "Question « How long » → durée (« About forty-five minutes »).",
+        "explanationFr": "« Either one » répond naturellement à un choix. Piège homophone « seat/see » en (C).",
         "audio": {
-          "transcript": "How long will the client presentation take?\n(A) In the main auditorium.\n(B) About forty-five minutes including questions.\n(C) Yes, it was very informative.",
+          "transcript": "Would you prefer a window seat or an aisle seat?\n(A) The flight was very smooth.\n(B) Either one works fine for me.\n(C) No, I didn't see the window.",
           "speakers": [
             {
               "name": "Speaker 1",
@@ -407,17 +407,17 @@
       {
         "id": "ex2-p2-q9",
         "part": 2,
-        "theme": "corporate-dev",
+        "theme": "purchasing",
         "prompt": "The shipment of steel rods arrived damaged, didn't it?",
         "choices": [
-          "It weighs two hundred kilograms.",
-          "Yes, we've already filed a claim with the carrier.",
-          "No, I didn't ship any emails."
+          "They quoted a famous author.",
+          "By express courier to Munich.",
+          "Not yet, I'm following up this afternoon."
         ],
-        "correctIndex": 1,
-        "explanationFr": "Question tag négative (« didn't it? ») → confirmation logique de l'incident et de l'action corrective.",
+        "correctIndex": 2,
+        "explanationFr": "Réponse directe négative suivie d'une action. (A) détourne le sens de « quote ».",
         "audio": {
-          "transcript": "The shipment of steel rods arrived damaged, didn't it?\n(A) No, I didn't ship any emails.\n(B) It weighs two hundred kilograms.\n(C) Yes, we've already filed a claim with the carrier.",
+          "transcript": "Did the supplier send a revised price quote?\n(A) They quoted a famous author.\n(B) By express courier to Munich.\n(C) Not yet, I'm following up this afternoon.",
           "speakers": [
             {
               "name": "Speaker 1",
@@ -437,17 +437,17 @@
       {
         "id": "ex2-p2-q10",
         "part": 2,
-        "theme": "manufacturing",
+        "theme": "personnel",
         "prompt": "Should I reschedule my dental checkup for Friday?",
         "choices": [
-          "I checked the inventory list.",
-          "That would be better since the afternoon is free.",
-          "He's a very experienced doctor."
+          "Let's review the interview notes together.",
+          "In the third-floor boardroom.",
+          "Yes, the panel runs for an hour."
         ],
-        "correctIndex": 1,
-        "explanationFr": "Proposition d'action → approbation naturelle avec justification. (C) piège lexical sur « check/checkup ».",
+        "correctIndex": 0,
+        "explanationFr": "Réponse indirecte invitant à relire les notes. (B) est un lieu, (C) est oui/non.",
         "audio": {
-          "transcript": "Should I reschedule my dental checkup for Friday?\n(A) That would be better since the afternoon is free.\n(B) He's a very experienced doctor.\n(C) I checked the inventory list.",
+          "transcript": "Which candidate impressed the panel most?\n(A) Let's review the interview notes together.\n(B) In the third-floor boardroom.\n(C) Yes, the panel runs for an hour.",
           "speakers": [
             {
               "name": "Speaker 1",
@@ -467,17 +467,17 @@
       {
         "id": "ex2-p2-q11",
         "part": 2,
-        "theme": "technical-areas",
+        "theme": "general-business",
         "prompt": "What did you think of the keynote speaker?",
         "choices": [
-          "At the convention center downtown.",
-          "Her insights on renewable energy were impressive.",
-          "I spoke to him last Tuesday."
+          "A male courier arrived at noon.",
+          "Please email a PDF first and wait for confirmation.",
+          "I contracted a cold last winter."
         ],
         "correctIndex": 1,
-        "explanationFr": "Question d'opinion (« What did you think ») → évaluation qualitative. (C) répète « speak/spoke ».",
+        "explanationFr": "Instruction claire. Piège homophone « mail/male » en (A) et faux sens de « contract » en (C).",
         "audio": {
-          "transcript": "What did you think of the keynote speaker?\n(A) At the convention center downtown.\n(B) Her insights on renewable energy were impressive.\n(C) I spoke to him last Tuesday.",
+          "transcript": "Should I mail the signed contract today?\n(A) A male courier arrived at noon.\n(B) Please email a PDF first and wait for confirmation.\n(C) I contracted a cold last winter.",
           "speakers": [
             {
               "name": "Speaker 1",
@@ -497,17 +497,17 @@
       {
         "id": "ex2-p2-q12",
         "part": 2,
-        "theme": "housing-property",
+        "theme": "dining-out",
         "prompt": "Where can visitors park their cars today?",
         "choices": [
-          "Parking passes cost five dollars.",
-          "The garage on Oak Street is open to the public.",
-          "Yes, the park is very scenic."
+          "In the lobby café.",
+          "Yes, I ate lunch at my desk.",
+          "It was pushed back half an hour."
         ],
-        "correctIndex": 1,
-        "explanationFr": "Question « Where » → localisation du parking. (B) piège homonyme « park ».",
+        "correctIndex": 2,
+        "explanationFr": "Réponse indirecte indiquant le décalage horaire. (B) répète « lunch » hors sujet.",
         "audio": {
-          "transcript": "Where can visitors park their cars today?\n(A) Yes, the park is very scenic.\n(B) Parking passes cost five dollars.\n(C) The garage on Oak Street is open to the public.",
+          "transcript": "Is the client lunch still scheduled for twelve thirty?\n(A) In the lobby café.\n(B) Yes, I ate lunch at my desk.\n(C) It was pushed back half an hour.",
           "speakers": [
             {
               "name": "Speaker 1",
@@ -527,17 +527,17 @@
       {
         "id": "ex2-p2-q13",
         "part": 2,
-        "theme": "health",
+        "theme": "manufacturing",
         "prompt": "Have you seen the new printer manual?",
         "choices": [
-          "It's a laser model.",
-          "Try checking the bottom drawer by the copier.",
-          "I printed twenty copies already."
+          "Try the binder next to the break room door.",
+          "No, I don't think the fare is fair.",
+          "It started inspecting yesterday."
         ],
-        "correctIndex": 1,
-        "explanationFr": "Réponse indirecte à « Have you seen... » en orientant vers l'endroit probable du manuel.",
+        "correctIndex": 0,
+        "explanationFr": "Réponse utile de lieu. Piège grammatical (C) et phrase hors sujet (A).",
         "audio": {
-          "transcript": "Have you seen the new printer manual?\n(A) Try checking the bottom drawer by the copier.\n(B) I printed twenty copies already.\n(C) It's a laser model.",
+          "transcript": "Have you seen the safety inspection checklist?\n(A) Try the binder next to the break room door.\n(B) No, I don't think the fare is fair.\n(C) It started inspecting yesterday.",
           "speakers": [
             {
               "name": "Speaker 1",
@@ -557,17 +557,17 @@
       {
         "id": "ex2-p2-q14",
         "part": 2,
-        "theme": "entertainment",
+        "theme": "personnel",
         "prompt": "Is the merger announcement scheduled for Monday or Tuesday?",
         "choices": [
-          "Yes, they merged two years ago.",
-          "Actually, it's been postponed until next month.",
-          "In the boardroom on the fifth floor."
+          "The cover page looks great.",
+          "I'll be on vacation all week.",
+          "Around two hundred copies."
         ],
         "correctIndex": 1,
-        "explanationFr": "Réponse indirecte typique à une question alternative : aucune des deux dates car c'est reporté.",
+        "explanationFr": "Réponse indirecte signifiant « pas moi ». (B) détourne « cover ».",
         "audio": {
-          "transcript": "Is the merger announcement scheduled for Monday or Tuesday?\n(A) Yes, they merged two years ago.\n(B) Actually, it's been postponed until next month.\n(C) In the boardroom on the fifth floor.",
+          "transcript": "Who's going to cover Marco's shift on Thursday?\n(A) The cover page looks great.\n(B) I'll be on vacation all week.\n(C) Around two hundred copies.",
           "speakers": [
             {
               "name": "Speaker 1",
@@ -587,17 +587,17 @@
       {
         "id": "ex2-p2-q15",
         "part": 2,
-        "theme": "general-business",
+        "theme": "finance-budgeting",
         "prompt": "How much did the catering order cost in total?",
         "choices": [
-          "It was delivered right on time.",
-          "Let me pull up the receipt from my email.",
-          "Only twelve guests confirmed."
+          "Wait by the gate until boarded.",
+          "Yes, I shipped it to Berlin.",
+          "That requires approval from the finance manager."
         ],
-        "correctIndex": 1,
-        "explanationFr": "Réponse indirecte naturelle : je vais vérifier le reçu pour vous donner le montant exact.",
+        "correctIndex": 2,
+        "explanationFr": "Réponse indirecte de procédure. Piège phonétique « waive/wait » en (A).",
         "audio": {
-          "transcript": "How much did the catering order cost in total?\n(A) Only twelve guests confirmed.\n(B) It was delivered right on time.\n(C) Let me pull up the receipt from my email.",
+          "transcript": "Can we waive the expedited shipping fee?\n(A) Wait by the gate until boarded.\n(B) Yes, I shipped it to Berlin.\n(C) That requires approval from the finance manager.",
           "speakers": [
             {
               "name": "Speaker 1",
@@ -620,14 +620,14 @@
         "theme": "offices",
         "prompt": "Would you mind sharing a taxi to the airport?",
         "choices": [
-          "Yes, I booked a rental car yesterday.",
-          "Not at all, I'll meet you in the lobby at six.",
-          "The flight leaves from gate eight."
+          "Check the updated headcount email.",
+          "At the security desk downstairs.",
+          "Yes, they wear blue badges."
         ],
-        "correctIndex": 1,
-        "explanationFr": "« Would you mind...? » : « Not at all » signifie j'accepte volontiers (piège classique TOEIC).",
+        "correctIndex": 0,
+        "explanationFr": "Réponse indirecte renvoyant à un e-mail. (B) lieu, (C) oui/non.",
         "audio": {
-          "transcript": "Would you mind sharing a taxi to the airport?\n(A) Not at all, I'll meet you in the lobby at six.\n(B) The flight leaves from gate eight.\n(C) Yes, I booked a rental car yesterday.",
+          "transcript": "How many badges do we need for the interns?\n(A) Check the updated headcount email.\n(B) At the security desk downstairs.\n(C) Yes, they wear blue badges.",
           "speakers": [
             {
               "name": "Speaker 1",
@@ -647,17 +647,17 @@
       {
         "id": "ex2-p2-q17",
         "part": 2,
-        "theme": "personnel",
+        "theme": "travel",
         "prompt": "Didn't you submit your vacation request already?",
         "choices": [
-          "The resort is near the beach.",
-          "I sent it in last Wednesday, haven't you seen it?",
-          "No, I work in the legal department."
+          "Yes, it takes two hours.",
+          "Every twenty minutes starting at six.",
+          "The luggage is already checked."
         ],
         "correctIndex": 1,
-        "explanationFr": "Question interro-négative → réponse confirmant la date d'envoi.",
+        "explanationFr": "Fréquence répondant directement à « What time ». (B) oui/non hors sujet.",
         "audio": {
-          "transcript": "Didn't you submit your vacation request already?\n(A) The resort is near the beach.\n(B) I sent it in last Wednesday, haven't you seen it?\n(C) No, I work in the legal department.",
+          "transcript": "What time does the shuttle leave for Terminal 2?\n(A) Yes, it takes two hours.\n(B) Every twenty minutes starting at six.\n(C) The luggage is already checked.",
           "speakers": [
             {
               "name": "Speaker 1",
@@ -677,17 +677,17 @@
       {
         "id": "ex2-p2-q18",
         "part": 2,
-        "theme": "purchasing",
+        "theme": "housing-property",
         "prompt": "Who should I contact about resetting my password?",
         "choices": [
-          "I contacted the vendor this morning.",
-          "Submit a ticket through the IT help desk portal.",
-          "It expires every ninety days."
+          "No, the hall is on the second floor.",
+          "Yes, it was a warm welcome.",
+          "I'll notify facilities right away."
         ],
-        "correctIndex": 1,
-        "explanationFr": "Réponse indirecte à « Who » : plutôt qu'un nom, on indique la procédure (le portail IT).",
+        "correctIndex": 2,
+        "explanationFr": "Réponse adaptée à un constat. (B) répète « warm » dans un autre sens.",
         "audio": {
-          "transcript": "Who should I contact about resetting my password?\n(A) It expires every ninety days.\n(B) I contacted the vendor this morning.\n(C) Submit a ticket through the IT help desk portal.",
+          "transcript": "The air conditioning in Hall B feels too warm.\n(A) No, the hall is on the second floor.\n(B) Yes, it was a warm welcome.\n(C) I'll notify facilities right away.",
           "speakers": [
             {
               "name": "Speaker 1",
@@ -707,17 +707,17 @@
       {
         "id": "ex2-p2-q19",
         "part": 2,
-        "theme": "travel",
+        "theme": "dining-out",
         "prompt": "I'd recommend trying the grilled salmon special.",
         "choices": [
-          "Yes, I grilled it last weekend.",
-          "That sounds delicious, I'll order that.",
-          "The restaurant is on Fifth Avenue."
+          "Yes, we confirmed the menu yesterday.",
+          "The seminar hall holds ninety people.",
+          "A book about catering arrived."
         ],
-        "correctIndex": 1,
-        "explanationFr": "Recommandation (statement) → réaction polie et pertinente. (C) répète le mot « grilled ».",
+        "correctIndex": 0,
+        "explanationFr": "Réponse directe à une question interro-négative. Piège « book » nom/verbe en (C).",
         "audio": {
-          "transcript": "I'd recommend trying the grilled salmon special.\n(A) That sounds delicious, I'll order that.\n(B) The restaurant is on Fifth Avenue.\n(C) Yes, I grilled it last weekend.",
+          "transcript": "Didn't you book the caterer for the seminar?\n(A) Yes, we confirmed the menu yesterday.\n(B) The seminar hall holds ninety people.\n(C) A book about catering arrived.",
           "speakers": [
             {
               "name": "Speaker 1",
@@ -737,17 +737,17 @@
       {
         "id": "ex2-p2-q20",
         "part": 2,
-        "theme": "dining-out",
+        "theme": "personnel",
         "prompt": "Are you attending the quarterly earnings call?",
         "choices": [
-          "It's in the third quarter.",
-          "Only the first half, since I have a client meeting.",
-          "Yes, I earned a bonus last year."
+          "Probably in your desk drawer.",
+          "You can download it from the HR portal.",
+          "Yes, I work with the staff."
         ],
         "correctIndex": 1,
-        "explanationFr": "Réponse précise et naturelle indiquant une participation partielle. (C) piège « earnings/earned ».",
+        "explanationFr": "Réponse directe précise. (A) peu plausible pour un livret numérique mis à jour, (B) oui/non.",
         "audio": {
-          "transcript": "Are you attending the quarterly earnings call?\n(A) It's in the third quarter.\n(B) Only the first half, since I have a client meeting.\n(C) Yes, I earned a bonus last year.",
+          "transcript": "Where can I find the updated employee handbook?\n(A) Probably in your desk drawer.\n(B) You can download it from the HR portal.\n(C) Yes, I work with the staff.",
           "speakers": [
             {
               "name": "Speaker 1",
@@ -767,17 +767,17 @@
       {
         "id": "ex2-p2-q21",
         "part": 2,
-        "theme": "finance-budgeting",
+        "theme": "offices",
         "prompt": "Why is the assembly line running slower today?",
         "choices": [
-          "Yes, we assembled it yesterday.",
-          "One of the conveyor sensors is being calibrated.",
-          "At eight hundred units per hour."
+          "Near the main stairwell.",
+          "Sure, I printed two copies.",
+          "It's out of paper in tray two."
         ],
-        "correctIndex": 1,
-        "explanationFr": "Question « Why » → cause technique (calibrage du capteur).",
+        "correctIndex": 2,
+        "explanationFr": "Cause directe de la panne. (B) répète « print », (C) lieu.",
         "audio": {
-          "transcript": "Why is the assembly line running slower today?\n(A) At eight hundred units per hour.\n(B) Yes, we assembled it yesterday.\n(C) One of the conveyor sensors is being calibrated.",
+          "transcript": "Why didn't the printer respond to my job?\n(A) Near the main stairwell.\n(B) Sure, I printed two copies.\n(C) It's out of paper in tray two.",
           "speakers": [
             {
               "name": "Speaker 1",
@@ -797,17 +797,17 @@
       {
         "id": "ex2-p2-q22",
         "part": 2,
-        "theme": "corporate-dev",
+        "theme": "general-business",
         "prompt": "Let's finalize the contract terms before noon.",
         "choices": [
-          "No, the term expires in December.",
-          "Agreed, I'll bring the signed draft to your office.",
-          "It lasted about two hours."
+          "Not at all, send it over.",
+          "Yes, I released it next week.",
+          "The press conference was crowded."
         ],
-        "correctIndex": 1,
-        "explanationFr": "Suggestion (« Let's... ») → accord concret. (C) piège homonyme « terms/term ».",
+        "correctIndex": 0,
+        "explanationFr": "« Not at all » est la réponse attendue à « Would you mind ». (B) temps incohérent.",
         "audio": {
-          "transcript": "Let's finalize the contract terms before noon.\n(A) Agreed, I'll bring the signed draft to your office.\n(B) It lasted about two hours.\n(C) No, the term expires in December.",
+          "transcript": "Would you mind proofreading this press release?\n(A) Not at all, send it over.\n(B) Yes, I released it next week.\n(C) The press conference was crowded.",
           "speakers": [
             {
               "name": "Speaker 1",
@@ -830,14 +830,14 @@
         "theme": "manufacturing",
         "prompt": "When does the museum exhibition close?",
         "choices": [
-          "Admission is free on Sundays.",
-          "It runs through the end of October.",
-          "In the east wing of the building."
+          "No, the stock market closed higher.",
+          "We expect a delivery before noon.",
+          "On the fourth floor lobby."
         ],
         "correctIndex": 1,
-        "explanationFr": "Question « When » → date de fin d'exposition (« runs through the end of October »).",
+        "explanationFr": "Réponse indirecte (non, livraison attendue). Piège polysémique « stock » en (B).",
         "audio": {
-          "transcript": "When does the museum exhibition close?\n(A) Admission is free on Sundays.\n(B) It runs through the end of October.\n(C) In the east wing of the building.",
+          "transcript": "Are the replacement filters already in stock?\n(A) No, the stock market closed higher.\n(B) We expect a delivery before noon.\n(C) On the fourth floor lobby.",
           "speakers": [
             {
               "name": "Speaker 1",
@@ -857,17 +857,17 @@
       {
         "id": "ex2-p2-q24",
         "part": 2,
-        "theme": "technical-areas",
+        "theme": "finance-budgeting",
         "prompt": "Do you know where the first-aid kit is kept?",
         "choices": [
-          "It was ordered last Monday.",
-          "In the cabinet next to the breakroom sink.",
-          "Yes, I feel much better now."
+          "At the finance office downtown.",
+          "Yes, I reviewed the hotel.",
+          "Wednesday works better for me too."
         ],
-        "correctIndex": 1,
-        "explanationFr": "Question indirecte de lieu (« Do you know where... ») → localisation précise.",
+        "correctIndex": 2,
+        "explanationFr": "Validation naturelle d'une proposition. (B) et (C) hors contexte.",
         "audio": {
-          "transcript": "Do you know where the first-aid kit is kept?\n(A) Yes, I feel much better now.\n(B) It was ordered last Monday.\n(C) In the cabinet next to the breakroom sink.",
+          "transcript": "Let's reschedule the budget review to Wednesday.\n(A) At the finance office downtown.\n(B) Yes, I reviewed the hotel.\n(C) Wednesday works better for me too.",
           "speakers": [
             {
               "name": "Speaker 1",
@@ -890,14 +890,14 @@
         "theme": "housing-property",
         "prompt": "Whose signature is needed on the lease renewal?",
         "choices": [
-          "The office space is on the second floor.",
-          "Both the tenant and the property manager must sign.",
-          "We renewed it for three years."
+          "The landlord just signed a two-year extension.",
+          "Yes, the suite is spacious.",
+          "At the end of Oak Street."
         ],
-        "correctIndex": 1,
-        "explanationFr": "Question « Whose » → identification des personnes qui doivent signer.",
+        "correctIndex": 0,
+        "explanationFr": "Réponse indirecte/directe pertinente indiquant le renouvellement du bail.",
         "audio": {
-          "transcript": "Whose signature is needed on the lease renewal?\n(A) Both the tenant and the property manager must sign.\n(B) We renewed it for three years.\n(C) The office space is on the second floor.",
+          "transcript": "When does your lease on Suite 500 expire?\n(A) The landlord just signed a two-year extension.\n(B) Yes, the suite is spacious.\n(C) At the end of Oak Street.",
           "speakers": [
             {
               "name": "Speaker 1",
@@ -2487,452 +2487,452 @@
       {
         "id": "ex2-p5-q1",
         "part": 5,
-        "theme": "personnel",
+        "theme": "purchasing",
         "grammarTag": "word-form",
-        "prompt": "The marketing team reviewed the campaign results very ______ before the board meeting.",
+        "prompt": "The customs broker processed the shipment ______ so it cleared the port before noon.",
         "choices": [
-          "thoroughness",
-          "more thorough",
-          "thoroughly",
-          "thorough"
+          "promptly",
+          "prompt",
+          "promptness",
+          "more prompt"
         ],
-        "correctIndex": 2,
-        "explanationFr": "Un adverbe (« thoroughly ») est requis pour modifier le verbe « reviewed »."
+        "correctIndex": 0,
+        "explanationFr": "Un adverbe (« promptly ») est requis pour modifier le verbe « processed »."
       },
       {
         "id": "ex2-p5-q2",
         "part": 5,
-        "theme": "purchasing",
-        "grammarTag": "tense",
-        "prompt": "By the time the director arrives, the assistants ______ all the folders for the workshop.",
+        "theme": "finance-budgeting",
+        "grammarTag": "passive",
+        "prompt": "All reimbursement claims must ______ with itemized receipts before the tenth.",
         "choices": [
-          "prepares",
-          "prepared",
-          "will have prepared",
-          "are preparing"
+          "submit",
+          "be submitted",
+          "submitted",
+          "submitting"
         ],
-        "correctIndex": 2,
-        "explanationFr": "« By the time + présent » déclenche le futur antérieur (« will have prepared »)."
+        "correctIndex": 1,
+        "explanationFr": "Sens passif après le modal « must » : « must be submitted »."
       },
       {
         "id": "ex2-p5-q3",
         "part": 5,
-        "theme": "travel",
-        "grammarTag": "agreement",
-        "prompt": "Each of the newly hired engineers ______ required to complete a safety orientation.",
+        "theme": "purchasing",
+        "grammarTag": "preposition",
+        "prompt": "The logistics hub remained open ______ the severe winter storm.",
         "choices": [
-          "are",
-          "were",
-          "is",
-          "have been"
+          "since",
+          "while",
+          "during",
+          "because"
         ],
         "correctIndex": 2,
-        "explanationFr": "Le sujet grammatical est « Each » (singulier), donc verbe au singulier (« is »)."
+        "explanationFr": "« during » précède un groupe nominal (« the severe winter storm »)."
       },
       {
         "id": "ex2-p5-q4",
         "part": 5,
-        "theme": "dining-out",
-        "grammarTag": "passive",
-        "prompt": "All defective components must ______ to the supplier within fourteen business days.",
+        "theme": "technical-areas",
+        "grammarTag": "tense",
+        "prompt": "By Friday evening, engineers ______ the authentication patch across all nodes.",
         "choices": [
-          "returning",
-          "returned",
-          "be returned",
-          "return"
+          "deploy",
+          "deployed",
+          "are deploying",
+          "will have deployed"
         ],
-        "correctIndex": 2,
-        "explanationFr": "Sens passif après modal « must » : « must be returned »."
+        "correctIndex": 3,
+        "explanationFr": "« By + échéance future » appelle le futur antérieur (« will have deployed »)."
       },
       {
         "id": "ex2-p5-q5",
         "part": 5,
-        "theme": "finance-budgeting",
-        "grammarTag": "preposition",
-        "prompt": "Passengers are advised to arrive at the terminal ______ least two hours before departure.",
+        "theme": "personnel",
+        "grammarTag": "agreement",
+        "prompt": "Neither the regional manager nor the assistants ______ notified about the delay.",
         "choices": [
-          "on",
-          "for",
-          "at",
-          "in"
+          "were",
+          "was",
+          "is",
+          "has been"
         ],
-        "correctIndex": 2,
-        "explanationFr": "Expression figée : « at least » (au moins)."
+        "correctIndex": 0,
+        "explanationFr": "Avec « neither ... nor », le verbe s'accorde avec le sujet le plus proche (« assistants » → « were »)."
       },
       {
         "id": "ex2-p5-q6",
         "part": 5,
-        "theme": "corporate-dev",
+        "theme": "general-business",
         "grammarTag": "connector",
-        "prompt": "______ the tight budget, the firm managed to expand its research department this year.",
+        "prompt": "______ the high shipping fees, several overseas clients renewed their contracts.",
         "choices": [
-          "Even though",
           "Although",
           "Despite",
-          "Because"
+          "Because",
+          "However"
         ],
-        "correctIndex": 2,
-        "explanationFr": "Devant un groupe nominal (« the tight budget »), on utilise la préposition « Despite »."
+        "correctIndex": 1,
+        "explanationFr": "« Despite » introduit un groupe nominal de concession (« the high shipping fees »)."
       },
       {
         "id": "ex2-p5-q7",
         "part": 5,
         "theme": "manufacturing",
         "grammarTag": "gerund-infinitive",
-        "prompt": "Management decided ______ the software rollout until next quarter.",
+        "prompt": "IT recommends ______ two-factor authentication on every company phone.",
         "choices": [
-          "postpone",
-          "postponing",
-          "to postpone",
-          "postponed"
+          "enable",
+          "to enabling",
+          "enabling",
+          "enabled"
         ],
         "correctIndex": 2,
-        "explanationFr": "Le verbe « decide » est toujours suivi de l'infinitif complet (« to + BV »)."
+        "explanationFr": "Le verbe « recommend » est suivi du gérondif en -ing (« enabling »)."
       },
       {
         "id": "ex2-p5-q8",
         "part": 5,
         "theme": "technical-areas",
         "grammarTag": "pronoun",
-        "prompt": "The technician calibrated the assembly sensor ______ to guarantee zero defects.",
+        "prompt": "Please review the itinerary and share ______ feedback with the travel desk.",
         "choices": [
-          "his",
-          "him",
-          "himself",
-          "he"
+          "you",
+          "yourself",
+          "yours",
+          "your"
         ],
-        "correctIndex": 2,
-        "explanationFr": "Pronom réfléchi d'emphase (« himself ») renforçant « The technician »."
+        "correctIndex": 3,
+        "explanationFr": "Un déterminant possessif (« your ») précède le nom « feedback »."
       },
       {
         "id": "ex2-p5-q9",
         "part": 5,
         "theme": "housing-property",
         "grammarTag": "relative-clause",
-        "prompt": "The engineer ______ code fixed the outage received a commendation from the CTO.",
+        "prompt": "The technician ______ installed the router also updated the firewall rules.",
         "choices": [
-          "whom",
+          "who",
           "which",
           "whose",
-          "who"
+          "where"
         ],
-        "correctIndex": 2,
-        "explanationFr": "Possession devant le nom « code » → pronom relatif possessif « whose »."
+        "correctIndex": 0,
+        "explanationFr": "« who » reprend une personne (« The technician ») en fonction sujet."
       },
       {
         "id": "ex2-p5-q10",
         "part": 5,
         "theme": "health",
         "grammarTag": "adjective-ed-ing",
-        "prompt": "Customers were very ______ with the prompt service during Friday's banquet.",
+        "prompt": "Customers found the new checkout screen surprisingly ______ to navigate.",
         "choices": [
-          "satisfaction",
-          "satisfying",
-          "satisfied",
-          "satisfy"
+          "confuse",
+          "confusing",
+          "confused",
+          "confusion"
         ],
-        "correctIndex": 2,
-        "explanationFr": "Ressenti d'une personne → adjectif en -ed (« satisfied »)."
+        "correctIndex": 1,
+        "explanationFr": "L'adjectif en -ing (« confusing ») décrit la cause de l'émotion (l'écran)."
       },
       {
         "id": "ex2-p5-q11",
         "part": 5,
         "theme": "entertainment",
-        "grammarTag": "collocation",
-        "prompt": "Tenants must give thirty days' written ______ before vacating the leased space.",
+        "grammarTag": "word-form",
+        "prompt": "Ms. Ortiz took full ______ for resolving the billing discrepancy promptly.",
         "choices": [
-          "attention",
-          "announcement",
-          "notice",
-          "warning"
+          "responsibly",
+          "responsible",
+          "responsibility",
+          "responsiveness"
         ],
         "correctIndex": 2,
-        "explanationFr": "Collocation professionnelle fixe : « written notice » (préavis écrit)."
+        "explanationFr": "Collocation « take responsibility for ». Le nom est requis après « full »."
       },
       {
         "id": "ex2-p5-q12",
         "part": 5,
         "theme": "general-business",
         "grammarTag": "inversion-subjunctive",
-        "prompt": "______ you experience any technical issues with the portal, please contact IT support.",
+        "prompt": "Had the vendor informed us earlier, we ______ an alternate carrier.",
         "choices": [
-          "Unless",
-          "Despite",
-          "Should",
-          "If only"
+          "book",
+          "booked",
+          "will book",
+          "would have booked"
         ],
-        "correctIndex": 2,
-        "explanationFr": "Inversion conditionnelle formelle : « Should + sujet + BV » = « If you should... »."
+        "correctIndex": 3,
+        "explanationFr": "Inversion conditionnelle de type 3 : « Had + S + PP, S + would have + PP »."
       },
       {
         "id": "ex2-p5-q13",
         "part": 5,
         "theme": "offices",
-        "grammarTag": "word-form",
-        "prompt": "The keynote speaker gave an ______ presentation on sustainable urban design.",
+        "grammarTag": "preposition",
+        "prompt": "The updated onboarding guide is available ______ the intranet starting today.",
         "choices": [
-          "impression",
-          "impressively",
-          "impressive",
-          "impress"
+          "on",
+          "in",
+          "at",
+          "by"
         ],
-        "correctIndex": 2,
-        "explanationFr": "Un adjectif (« impressive ») qualifie le nom « presentation »."
+        "correctIndex": 0,
+        "explanationFr": "On utilise « on » pour un site, portail ou intranet (« on the intranet »)."
       },
       {
         "id": "ex2-p5-q14",
         "part": 5,
         "theme": "personnel",
-        "grammarTag": "tense",
-        "prompt": "Since launching the new platform in January, user engagement ______ by thirty percent.",
+        "grammarTag": "inversion-subjunctive",
+        "prompt": "The CFO insisted that every department ______ its Q4 budget by Thursday.",
         "choices": [
-          "will grow",
-          "grows",
-          "has grown",
-          "grew"
+          "submits",
+          "submit",
+          "submitted",
+          "will submit"
         ],
-        "correctIndex": 2,
-        "explanationFr": "« Since + date passée » impose le present perfect (« has grown »)."
+        "correctIndex": 1,
+        "explanationFr": "Subjonctif présent après « insisted that » : base verbale invariable (« submit »)."
       },
       {
         "id": "ex2-p5-q15",
         "part": 5,
         "theme": "purchasing",
-        "grammarTag": "agreement",
-        "prompt": "Neither the manager nor the team leads ______ received the updated floor plan yet.",
+        "grammarTag": "word-form",
+        "prompt": "Our plant achieved a ______ reduction in scrap material this semester.",
         "choices": [
-          "has",
-          "is",
-          "have",
-          "was"
+          "notice",
+          "noticeably",
+          "noticeable",
+          "noticing"
         ],
         "correctIndex": 2,
-        "explanationFr": "Avec « neither... nor », le verbe s'accorde avec le sujet le plus proche (« team leads » → pluriel)."
+        "explanationFr": "Un adjectif (« noticeable ») qualifie le nom « reduction »."
       },
       {
         "id": "ex2-p5-q16",
         "part": 5,
         "theme": "travel",
-        "grammarTag": "passive",
-        "prompt": "Applications submitted after the Friday deadline will not ______.",
+        "grammarTag": "relative-clause",
+        "prompt": "Employees ______ submit their timesheets late may receive delayed payment.",
         "choices": [
-          "considering",
-          "considered",
-          "be considered",
-          "consider"
+          "which",
+          "whom",
+          "whose",
+          "who"
         ],
-        "correctIndex": 2,
-        "explanationFr": "Sens passif au futur : « will not be considered »."
+        "correctIndex": 3,
+        "explanationFr": "« who » sert de sujet au verbe « submit »."
       },
       {
         "id": "ex2-p5-q17",
         "part": 5,
         "theme": "dining-out",
-        "grammarTag": "preposition",
-        "prompt": "Payment is due ______ receipt of the finalized monthly invoice.",
+        "grammarTag": "connector",
+        "prompt": "Sales climbed steadily ______ our competitors lowered their prices.",
         "choices": [
-          "among",
-          "along",
-          "upon",
+          "even though",
+          "despite",
+          "because of",
           "during"
         ],
-        "correctIndex": 2,
-        "explanationFr": "Formule commerciale standard : « upon receipt » (dès réception)."
+        "correctIndex": 0,
+        "explanationFr": "« even though » introduit une proposition complète (sujet + verbe)."
       },
       {
         "id": "ex2-p5-q18",
         "part": 5,
         "theme": "finance-budgeting",
-        "grammarTag": "connector",
-        "prompt": "The train arrived late ______ heavy snowfall forced operators to reduce speeds.",
+        "grammarTag": "gerund-infinitive",
+        "prompt": "The delivery van requires ______ before next week's regional tour.",
         "choices": [
-          "whereas",
-          "because of",
-          "because",
-          "despite"
+          "inspect",
+          "inspecting",
+          "to inspect",
+          "inspected"
         ],
-        "correctIndex": 2,
-        "explanationFr": "Devant une proposition complète (sujet + verbe), on emploie « because »."
+        "correctIndex": 1,
+        "explanationFr": "Après « require » (sens passif), on emploie le gérondif (« requires inspecting »)."
       },
       {
         "id": "ex2-p5-q19",
         "part": 5,
         "theme": "corporate-dev",
-        "grammarTag": "gerund-infinitive",
-        "prompt": "The auditors suggested ______ the travel reimbursement policy immediately.",
+        "grammarTag": "passive",
+        "prompt": "The warranty applies only to units ______ directly from authorized dealers.",
         "choices": [
-          "revise",
-          "to revise",
-          "revising",
-          "revised"
+          "purchase",
+          "purchasing",
+          "purchased",
+          "purchases"
         ],
         "correctIndex": 2,
-        "explanationFr": "Le verbe « suggest » est suivi du gérondif (-ing) en anglais professionnel."
+        "explanationFr": "Participe passé passif réduit (« [which are] purchased »)."
       },
       {
         "id": "ex2-p5-q20",
         "part": 5,
         "theme": "manufacturing",
         "grammarTag": "pronoun",
-        "prompt": "All employees should keep ______ security badges visible while inside the building.",
+        "prompt": "Visitors should return ______ temporary badges to security before leaving.",
         "choices": [
-          "them",
           "they",
-          "their",
-          "theirs"
+          "them",
+          "theirs",
+          "their"
         ],
-        "correctIndex": 2,
-        "explanationFr": "Déterminant possessif pluriel devant le nom « security badges » → « their »."
+        "correctIndex": 3,
+        "explanationFr": "Déterminant possessif devant « temporary badges »."
       },
       {
         "id": "ex2-p5-q21",
         "part": 5,
         "theme": "technical-areas",
-        "grammarTag": "relative-clause",
-        "prompt": "The warehouse ______ the spare parts are stored is located near the harbor.",
+        "grammarTag": "agreement",
+        "prompt": "Each of the conference rooms ______ equipped with a smart whiteboard.",
         "choices": [
-          "who",
-          "whose",
-          "where",
-          "which"
+          "is",
+          "were",
+          "are",
+          "have been"
         ],
-        "correctIndex": 2,
-        "explanationFr": "Antécédent de lieu (« warehouse ») + proposition complète → « where »."
+        "correctIndex": 0,
+        "explanationFr": "« Each of + pluriel » commande toujours un verbe singulier (« is »)."
       },
       {
         "id": "ex2-p5-q22",
         "part": 5,
         "theme": "housing-property",
         "grammarTag": "adjective-ed-ing",
-        "prompt": "The quarterly cybersecurity report contained several ______ findings about phishing.",
+        "prompt": "Passengers seemed ______ by the sudden gate change announced at dusk.",
         "choices": [
-          "concerns",
-          "concerned",
-          "concerning",
-          "concern"
+          "frustrate",
+          "frustrated",
+          "frustrating",
+          "frustration"
         ],
-        "correctIndex": 2,
-        "explanationFr": "Cause qui suscite de l'inquiétude → adjectif en -ing (« concerning »)."
+        "correctIndex": 1,
+        "explanationFr": "Le participe en -ed (« frustrated ») décrit le ressenti des passagers."
       },
       {
         "id": "ex2-p5-q23",
         "part": 5,
         "theme": "health",
-        "grammarTag": "collocation",
-        "prompt": "We would like to ______ a reservation for eight guests at seven thirty.",
+        "grammarTag": "connector",
+        "prompt": "Please keep your receipt ______ you need to exchange the item later.",
         "choices": [
-          "do",
-          "take",
-          "make",
-          "build"
+          "whereas",
+          "unless",
+          "in case",
+          "despite"
         ],
         "correctIndex": 2,
-        "explanationFr": "Collocation fixe : « make a reservation » (et jamais « do »)."
+        "explanationFr": "« in case » exprime la précaution (« au cas où »)."
       },
       {
         "id": "ex2-p5-q24",
         "part": 5,
         "theme": "entertainment",
-        "grammarTag": "inversion-subjunctive",
-        "prompt": "The lease agreement requires that every tenant ______ renter's insurance.",
+        "grammarTag": "tense",
+        "prompt": "The maintenance crew ______ on the lobby elevator since eight this morning.",
         "choices": [
-          "maintained",
-          "maintaining",
-          "maintain",
-          "maintains"
+          "works",
+          "worked",
+          "will work",
+          "has been working"
         ],
-        "correctIndex": 2,
-        "explanationFr": "Subjonctif mandatif après « requires that » : base verbale (« maintain »)."
+        "correctIndex": 3,
+        "explanationFr": "« since + point de départ » appelle le present perfect continu (« has been working »)."
       },
       {
         "id": "ex2-p5-q25",
         "part": 5,
         "theme": "general-business",
         "grammarTag": "word-form",
-        "prompt": "Regular ergonomic adjustments can lead to a noticeable ______ in worker comfort.",
+        "prompt": "The supplier offered a ______ discount for orders exceeding fifty units.",
         "choices": [
-          "improved",
-          "improving",
-          "improvement",
-          "improve"
+          "generous",
+          "generously",
+          "generosity",
+          "more generously"
         ],
-        "correctIndex": 2,
-        "explanationFr": "Après l'article + adjectif (« a noticeable »), un nom est requis (« improvement »)."
+        "correctIndex": 0,
+        "explanationFr": "Un adjectif (« generous ») modifie le nom « discount »."
       },
       {
         "id": "ex2-p5-q26",
         "part": 5,
         "theme": "offices",
-        "grammarTag": "tense",
-        "prompt": "While the crew ______ the stage lighting, the musicians rehearsed backstage.",
+        "grammarTag": "collocation",
+        "prompt": "All staff members must comply ______ the updated data-retention policy.",
         "choices": [
-          "will install",
-          "installed",
-          "was installing",
-          "installs"
+          "to",
+          "with",
+          "for",
+          "at"
         ],
-        "correctIndex": 2,
-        "explanationFr": "Action en cours interrompue/simultanée dans le passé → past continuous (« was installing »)."
+        "correctIndex": 1,
+        "explanationFr": "Collocation obligatoire : « comply with » (se conformer à)."
       },
       {
         "id": "ex2-p5-q27",
         "part": 5,
         "theme": "personnel",
-        "grammarTag": "preposition",
-        "prompt": "Our Paris branch is responsible ______ coordinating all European distributor orders.",
+        "grammarTag": "connector",
+        "prompt": "We postponed the product demo ______ the keynote speaker's flight was canceled.",
         "choices": [
-          "of",
-          "to",
-          "for",
-          "at"
+          "because of",
+          "due to",
+          "because",
+          "despite"
         ],
         "correctIndex": 2,
-        "explanationFr": "Préposition obligatoire : « responsible for + V-ing »."
+        "explanationFr": "« because » introduit une proposition conjuguée (sujet + verbe)."
       },
       {
         "id": "ex2-p5-q28",
         "part": 5,
         "theme": "purchasing",
-        "grammarTag": "connector",
-        "prompt": "Ms. Patel will lead the briefing; ______, Mr. Kim will take detailed minutes.",
+        "grammarTag": "word-form",
+        "prompt": "Every package should be weighed ______ before being placed on the belt.",
         "choices": [
-          "therefore",
-          "although",
-          "meanwhile",
-          "however"
+          "care",
+          "careful",
+          "carefulness",
+          "carefully"
         ],
-        "correctIndex": 2,
-        "explanationFr": "Adverbe de simultanéité entre deux phrases indépendantes (« meanwhile »)."
+        "correctIndex": 3,
+        "explanationFr": "Un adverbe (« carefully ») modifie le verbe « be weighed »."
       },
       {
         "id": "ex2-p5-q29",
         "part": 5,
         "theme": "travel",
         "grammarTag": "collocation",
-        "prompt": "Candidates must ______ strict confidentiality regarding client financial data.",
+        "prompt": "Please notify HR in ______ if you plan to take extended leave.",
         "choices": [
-          "spend",
-          "arrive",
-          "maintain",
-          "attend"
+          "advance",
+          "ahead",
+          "prior",
+          "before"
         ],
-        "correctIndex": 2,
-        "explanationFr": "Collocation professionnelle : « maintain strict confidentiality »."
+        "correctIndex": 0,
+        "explanationFr": "Expression figée : « in advance » (à l'avance)."
       },
       {
         "id": "ex2-p5-q30",
         "part": 5,
         "theme": "dining-out",
-        "grammarTag": "gerund-infinitive",
-        "prompt": "We look forward to ______ with your logistics team on the upcoming rollout.",
+        "grammarTag": "collocation",
+        "prompt": "The hotel room rate is ______ of breakfast and high-speed Wi-Fi.",
         "choices": [
-          "works",
-          "work",
-          "working",
-          "worked"
+          "include",
+          "inclusive",
+          "including",
+          "inclusion"
         ],
-        "correctIndex": 2,
-        "explanationFr": "Dans « look forward to », « to » est une préposition → gérondif (« working »)."
+        "correctIndex": 1,
+        "explanationFr": "Expression idiomatique TOEIC : « be inclusive of » (inclure)."
       }
     ],
     "groups": [
@@ -2945,7 +2945,8 @@
             "id": "ex2-p6-g1-doc1",
             "title": "Memo: Conference Room Renovation",
             "type": "memo",
-            "content": "To: All Staff\nFrom: Facilities Management\n\nPlease be informed that Conference Room C will be closed for renovations next week. During this period, all [1] should be moved to Room A or conducted virtually. Contractors will install soundproof panels and upgraded video equipment. [2] We expect the space to reopen fully by Monday, June 12. Thank you for your [3] while we improve our shared workspace. Please contact Facilities [4] you have any scheduling conflicts."
+            "content": "To: All Staff\nFrom: Facilities Management\n\nPlease be informed that Conference Room C will be closed for renovations next week. During this period, all [1] should be moved to Room A or conducted virtually. Contractors will install soundproof panels and upgraded video equipment. [2] We expect the space to reopen fully by Monday, June 12. Thank you for your [3] while we improve our shared workspace. Please contact Facilities [4] you have any scheduling conflicts.",
+            "docType": "job-notice"
           }
         ],
         "questions": [
@@ -3020,7 +3021,8 @@
             "id": "ex2-p6-g2-doc1",
             "title": "Email: Revised Order Confirmation",
             "type": "email",
-            "content": "Dear Ms. Laurent,\n\nThank you for your recent purchase of thirty standing desks. Your order [1] from our Lyon warehouse yesterday afternoon. Please note that the matching monitor arms are temporarily out of stock and will ship separately. [2] We apologize for any inconvenience caused by this [3] delay. You can track both parcels [4] the customer portal using order code #LX-904."
+            "content": "Dear Ms. Laurent,\n\nThank you for your recent purchase of thirty standing desks. Your order [1] from our Lyon warehouse yesterday afternoon. Please note that the matching monitor arms are temporarily out of stock and will ship separately. [2] We apologize for any inconvenience caused by this [3] delay. You can track both parcels [4] the customer portal using order code #LX-904.",
+            "docType": "email"
           }
         ],
         "questions": [
@@ -3095,7 +3097,8 @@
             "id": "ex2-p6-g3-doc1",
             "title": "Notice: Internal Mobility Program",
             "type": "notice",
-            "content": "We are pleased to announce the launch of our Internal Mobility Program. Employees who have worked with the company for at least two years are [1] to apply for open roles across other departments. [2] Interested staff should discuss their goals with their direct supervisor before [3] an application. Full guidelines and workshop dates [4] on the HR intranet page."
+            "content": "We are sharing an update that the launch of our Internal Mobility Program. Employees who have worked with the company for at least two years are [1] to apply for open roles across other departments. [2] Interested staff should discuss their goals with their direct supervisor before [3] an application. Full guidelines and workshop dates [4] on the HR intranet page.",
+            "docType": "job-notice"
           }
         ],
         "questions": [
@@ -3170,7 +3173,8 @@
             "id": "ex2-p6-g4-doc1",
             "title": "Notice: Scheduled Cloud Maintenance",
             "type": "notice",
-            "content": "Our engineering team will perform routine database upgrades this Saturday from 01:00 to 04:00 UTC. During this maintenance window, the analytics dashboard will be temporarily [1]. [2] All automated data backups will continue to run normally in the background. Users are advised [3] their active reports before midnight on Friday. We appreciate your patience as we work to [4] system reliability."
+            "content": "Our engineering team will perform routine database upgrades this Saturday from 01:00 to 04:00 UTC. During this maintenance window, the analytics dashboard will be temporarily [1]. [2] All automated data backups will continue to run normally in the background. Users are advised [3] their active reports before midnight on Friday. We appreciate your patience as we work to [4] system reliability.",
+            "docType": "job-notice"
           }
         ],
         "questions": [
@@ -3245,7 +3249,8 @@
             "id": "ex2-p7-s1-d1",
             "title": "Email: Updated Parking Permits",
             "type": "email",
-            "content": "From: Security Office\nTo: All Employees\nSubject: 2027 Parking Permits\n\nStarting November 1, current parking decals will expire. Employees who drive to headquarters must submit a renewal form online by October 20 to avoid delays. New hangtags can be picked up at the front desk between 8:30 A.M. and 4:30 P.M. Please note that visitors should continue using the metered lot on Pine Street."
+            "content": "From: Security Office\nTo: All Employees\nSubject: 2027 Parking Permits\n\nStarting November 1, current parking decals will expire. Employees who drive to headquarters must submit a renewal form online by October 20 to avoid delays. New hangtags can be picked up at the front desk between 8:30 A.M. and 4:30 P.M. Please note that visitors should continue using the metered lot on Pine Street.",
+            "docType": "email"
           }
         ],
         "questions": [
@@ -3302,7 +3307,8 @@
             "id": "ex2-p7-s2-d1",
             "title": "Notice: Express Shuttle Timetable",
             "type": "notice",
-            "content": "Riverview Airport Express Shuttle\n\nShuttles depart Central Station every 30 minutes from 5:00 A.M. to 11:00 P.M. Travel time to Terminal A is approximately 35 minutes under normal traffic conditions. One-way tickets cost $14 when purchased online and $18 onboard. Riders carrying oversized luggage must inform the driver prior to boarding."
+            "content": "Riverview Airport Express Shuttle\n\nShuttles depart Central Station every 30 minutes from 5:00 A.M. to 11:00 P.M. Travel time to Terminal A is approximately 35 minutes under normal traffic conditions. One-way tickets cost $14 when purchased online and $18 onboard. Riders carrying oversized luggage must inform the driver prior to boarding.",
+            "docType": "boarding-pass"
           }
         ],
         "questions": [
@@ -3359,7 +3365,8 @@
             "id": "ex2-p7-s3-d1",
             "title": "Notice: Harbor Bistro Catering",
             "type": "notice",
-            "content": "Harbor Bistro offers corporate lunch catering for groups of 10 to 150 people. Orders must be placed at least 48 hours before the event. All platters include recyclable serving utensils and clearly labeled allergen cards. A 15% discount applies to nonprofit organizations booking on weekdays."
+            "content": "Harbor Bistro offers corporate lunch catering for groups of 10 to 150 people. Orders must be placed at least 48 hours before the event. All platters include recyclable serving utensils and clearly labeled allergen cards. A 15% discount applies to nonprofit organizations booking on weekdays.",
+            "docType": "job-notice"
           }
         ],
         "questions": [
@@ -3416,7 +3423,8 @@
             "id": "ex2-p7-s4-d1",
             "title": "Memo: Remote Work Stipend",
             "type": "memo",
-            "content": "To: Full-Time Staff\nSubject: Home Office Allowance\n\nEligible employees working remotely at least three days a week may claim up to $400 annually for ergonomic equipment, including office chairs, keyboards, and monitor stands. Receipts must be uploaded to the expense portal within 30 days of purchase. Software subscriptions are not covered by this program."
+            "content": "To: Full-Time Staff\nSubject: Home Office Allowance\n\nEligible employees working remotely at least three days a week may claim up to $400 annually for ergonomic equipment, including office chairs, keyboards, and monitor stands. Receipts must be uploaded to the expense portal within 30 days of purchase. Software subscriptions are not covered by this program.",
+            "docType": "job-notice"
           }
         ],
         "questions": [
@@ -3473,7 +3481,8 @@
             "id": "ex2-p7-s5-d1",
             "title": "Article: Solar-Powered Assembly Plant",
             "type": "article",
-            "content": "Nordic Precision Motors announced Tuesday that its Gothenburg assembly plant now generates 65% of its daytime electricity from newly installed rooftop solar panels. The company invested €4.2 million in the upgrade and expects to recover the cost within five years through lower utility bills. Local officials praised the move as a model for regional industry."
+            "content": "Nordic Precision Motors announced Tuesday that its Gothenburg assembly plant now generates 65% of its daytime electricity from newly installed rooftop solar panels. The company invested €4.2 million in the upgrade and expects to recover the cost within five years through lower utility bills. Local officials praised the move as a model for regional industry.",
+            "docType": "job-notice"
           }
         ],
         "questions": [
@@ -3530,7 +3539,8 @@
             "id": "ex2-p7-s6-d1",
             "title": "Chat: App Deployment Issue",
             "type": "chat",
-            "content": "Alex (09:14): Did the Android build pass automated tests?\nMaya (09:16): Yes, all 420 tests are green. However, iOS push notifications are failing on staging.\nAlex (09:17): Let's hold the public release until we verify the iOS certificate.\nMaya (09:19): Agreed. I'll regenerate the certificate and ping you in twenty minutes."
+            "content": "Alex (09:14): Did the Android build pass automated tests?\nMaya (09:16): Yes, all 420 tests are green. However, iOS push notifications are failing on staging.\nAlex (09:17): Let's hold the public release until we verify the iOS certificate.\nMaya (09:19): Agreed. I'll regenerate the certificate and ping you in twenty minutes.",
+            "docType": "slack"
           }
         ],
         "questions": [
@@ -3587,7 +3597,8 @@
             "id": "ex2-p7-s7-d1",
             "title": "Article: Small Business Lending Trends",
             "type": "article",
-            "content": "A recent survey by Meridian Economics reveals that 58% of small manufacturers plan to increase equipment spending next year despite higher borrowing rates. Most respondents cited labor shortages as their primary motivation for investing in automation. Analysts predict steady demand for industrial robotics through 2028."
+            "content": "A recent survey by Meridian Economics reveals that 58% of small manufacturers plan to increase equipment spending next year despite higher borrowing rates. Most respondents cited labor shortages as their primary motivation for investing in automation. Analysts predict steady demand for industrial robotics through 2028.",
+            "docType": "job-notice"
           }
         ],
         "questions": [
@@ -3644,7 +3655,8 @@
             "id": "ex2-p7-s8-d1",
             "title": "Notice: Dental Clinic Extended Hours",
             "type": "notice",
-            "content": "Oakwood Dental Associates is pleased to announce extended evening hours starting October 1. Patients may now book routine cleanings until 7:30 P.M. on Tuesdays and Thursdays. Emergency appointments remain available Monday through Saturday. Online booking requires at least 12 hours' advance notice."
+            "content": "Oakwood Dental Associates is pleased to announce extended evening hours starting October 1. Patients may now book routine cleanings until 7:30 P.M. on Tuesdays and Thursdays. Emergency appointments remain available Monday through Saturday. Online booking requires at least 12 hours' advance notice.",
+            "docType": "job-notice"
           }
         ],
         "questions": [
@@ -3701,7 +3713,8 @@
             "id": "ex2-p7-s9-d1",
             "title": "Article: GreenGrid Expansion Report",
             "type": "article",
-            "content": "GreenGrid Energy reported a 22% jump in annual revenue following its expansion into southern France and northern Spain. The firm now operates 14 commercial battery stations that stabilize local power grids during peak demand. CEO Henri Delacroix attributed the growth to faster municipal permitting and rising corporate demand for clean energy backups.\n\nLooking ahead, GreenGrid intends to hire 45 electrical engineers across its Marseille and Barcelona offices over the next twelve months. A pilot program integrating AI forecasting software will also begin in November to reduce energy waste by an estimated 15%."
+            "content": "GreenGrid Energy reported a 22% jump in annual revenue following its expansion into southern France and northern Spain. The firm now operates 14 commercial battery stations that stabilize local power grids during peak demand. CEO Henri Delacroix attributed the growth to faster municipal permitting and rising corporate demand for clean energy backups.\n\nLooking ahead, GreenGrid intends to hire 45 electrical engineers across its Marseille and Barcelona offices over the next twelve months. A pilot program integrating AI forecasting software will also begin in November to reduce energy waste by an estimated 15%.",
+            "docType": "job-notice"
           }
         ],
         "questions": [
@@ -3786,13 +3799,15 @@
             "id": "ex2-p7-m1-d1",
             "title": "Invoice #INV-4082",
             "type": "invoice",
-            "content": "Vendor: Meridian Printing Co.\nInvoice #: INV-4082\nDate: May 5\nItems:\n- 500 Color Brochures: $300\n- 200 Event Badges: $150\n- Express Delivery: $45\nTotal Due: $495\nPayment Terms: Net 30 days"
+            "content": "Vendor: Meridian Printing Co.\nInvoice #: INV-4082\nDate: May 5\nItems:\n- 500 Color Brochures: $300\n- 200 Event Badges: $150\n- Express Delivery: $45\nTotal Due: $495\nPayment Terms: Net 30 days",
+            "docType": "invoice"
           },
           {
             "id": "ex2-p7-m1-d2",
             "title": "Email: Billing Adjustment",
             "type": "email",
-            "content": "From: Clara Gomez <billing@summitprint.com>\nTo: Marc Duval\nSubject: INV-4082 Adjustment\n\nHi Marc, since your event badges arrived one day late, we have waived the $45 express delivery fee. Your updated balance is $450. Please reference INV-4082 when submitting payment by June 4."
+            "content": "From: Clara Gomez <billing@summitprint.com>\nTo: Marc Duval\nSubject: INV-4082 Adjustment\n\nHi Marc, since your event badges arrived one day late, we have waived the $45 express delivery fee. Your updated balance is $450. Please reference INV-4082 when submitting payment by June 4.",
+            "docType": "email"
           }
         ],
         "questions": [
@@ -3877,13 +3892,15 @@
             "id": "ex2-p7-m2-d1",
             "title": "Flight Itinerary",
             "type": "schedule",
-            "content": "Passenger: Elena Rostova\nOutbound: Flight BA-214 | Dublin (LHR) -> New York (JFK)\nDate: September 14 | Departs: 10:15 A.M. | Arrives: 1:05 P.M.\nReturn: Flight BA-215 | Departs: September 18, 7:30 P.M."
+            "content": "Passenger: Elena Rostova\nOutbound: Flight BA-214 | Dublin (LHR) -> New York (JFK)\nDate: September 14 | Departs: 10:15 A.M. | Arrives: 1:05 P.M.\nReturn: Flight BA-215 | Departs: September 18, 7:30 P.M.",
+            "docType": "boarding-pass"
           },
           {
             "id": "ex2-p7-m2-d2",
             "title": "Hotel Confirmation: Midtown Suites",
             "type": "email",
-            "content": "Guest: Elena Rostova\nCheck-in: September 14 (from 3:00 P.M.)\nCheck-out: September 18 (by 11:00 A.M.)\nNote: Complimentary luggage storage is available at reception for guests departing on evening flights."
+            "content": "Guest: Elena Rostova\nCheck-in: September 14 (from 3:00 P.M.)\nCheck-out: September 18 (by 11:00 A.M.)\nNote: Complimentary luggage storage is available at reception for guests departing on evening flights.",
+            "docType": "email"
           }
         ],
         "questions": [
@@ -3968,13 +3985,15 @@
             "id": "ex2-p7-m3-d1",
             "title": "Workshop Schedule",
             "type": "schedule",
-            "content": "Design Thinking Forum — Saturday\n09:30 - 11:00: User Research Basics (Room 101)\n11:15 - 12:45: Prototyping Lab (Room 204)\n13:00 - 14:00: Networking Lunch (Main Atrium)\n14:15 - 15:45: Accessibility Testing (Room 101)"
+            "content": "Design Thinking Forum — Saturday\n09:30 - 11:00: User Research Basics (Room 101)\n11:15 - 12:45: Prototyping Lab (Room 204)\n13:00 - 14:00: Networking Lunch (Main Atrium)\n14:15 - 15:45: Accessibility Testing (Room 101)",
+            "docType": "boarding-pass"
           },
           {
             "id": "ex2-p7-m3-d2",
             "title": "Email: Session Room Change",
             "type": "email",
-            "content": "From: Forum Organizers\nSubject: Room Update for Prototyping Lab\n\nDue to higher-than-expected registration, the Prototyping Lab has moved from Room 204 to the Grand Hall. All other sessions remain in their originally assigned rooms."
+            "content": "From: Forum Organizers\nSubject: Room Update for Prototyping Lab\n\nDue to higher-than-expected registration, the Prototyping Lab has moved from Room 204 to the Grand Hall. All other sessions remain in their originally assigned rooms.",
+            "docType": "email"
           }
         ],
         "questions": [
@@ -4059,19 +4078,22 @@
             "id": "ex2-p7-m4-d1",
             "title": "Internal Policy: Software Requests",
             "type": "notice",
-            "content": "All requests for software licenses over $200/year require manager approval and an IT security review. Standard licenses under $200 can be approved directly by department leads."
+            "content": "All requests for software licenses over $200/year require manager approval and an IT security review. Standard licenses under $200 can be approved directly by department leads.",
+            "docType": "job-notice"
           },
           {
             "id": "ex2-p7-m4-d2",
             "title": "Email: Design Tool Request",
             "type": "email",
-            "content": "From: Julia Park (Product)\nTo: IT Procurement\nSubject: License Request\n\nI'd like to request an annual license for VectorPro Studio ($260/year) for our upcoming mobile app redesign. My manager, David Chen, has already approved this request."
+            "content": "From: Julia Park (Product)\nTo: IT Procurement\nSubject: License Request\n\nI'd like to request an annual license for VectorPro Studio ($260/year) for our upcoming mobile app redesign. My manager, David Chen, has already approved this request.",
+            "docType": "email"
           },
           {
             "id": "ex2-p7-m4-d3",
             "title": "Ticket Reply: IT Security",
             "type": "email",
-            "content": "Ticket #SEC-882: VectorPro Studio passed our encryption and privacy checks on Tuesday. Procurement may now issue the license key to Julia Park."
+            "content": "Ticket #SEC-882: VectorPro Studio passed our encryption and privacy checks on Tuesday. Procurement may now issue the license key to Julia Park.",
+            "docType": "email"
           }
         ],
         "questions": [
@@ -4156,19 +4178,22 @@
             "id": "ex2-p7-m5-d1",
             "title": "Advertisement: Oakridge Office Park",
             "type": "notice",
-            "content": "Oakridge Office Park — Suite 300 available!\nSize: 2,400 sq ft | Monthly Rent: $4,800\nIncludes 10 reserved parking spaces and fiber internet. Optional conference room access available for $200/month."
+            "content": "Oakridge Office Park — Suite 300 available!\nSize: 2,400 sq ft | Monthly Rent: $4,800\nIncludes 10 reserved parking spaces and fiber internet. Optional conference room access available for $200/month.",
+            "docType": "job-notice"
           },
           {
             "id": "ex2-p7-m5-d2",
             "title": "Email: Inquiry from Nova Analytics",
             "type": "email",
-            "content": "From: Omar Haddad <omar@nova-analytics.io>\nTo: Oakridge Leasing\n\nWe are interested in Suite 300 with the optional conference room package. Could we schedule a walkthrough next Wednesday at 10:00 A.M.?"
+            "content": "From: Omar Haddad <omar@nova-analytics.io>\nTo: Oakridge Leasing\n\nWe are interested in Suite 300 with the optional conference room package. Could we schedule a walkthrough next Wednesday at 10:00 A.M.?",
+            "docType": "email"
           },
           {
             "id": "ex2-p7-m5-d3",
             "title": "Reply: Oakridge Leasing",
             "type": "email",
-            "content": "From: Lisa Bennett\nTo: Omar Haddad\n\nThank you for reaching out! Next Wednesday at 10:00 A.M. works great. Please meet me in the main lobby. Note that your total monthly lease with the conference room add-on would be $5,000."
+            "content": "From: Lisa Bennett\nTo: Omar Haddad\n\nThank you for reaching out! Next Wednesday at 10:00 A.M. works great. Please meet me in the main lobby. Note that your total monthly lease with the conference room add-on would be $5,000.",
+            "docType": "email"
           }
         ],
         "questions": [
