@@ -1,0 +1,394 @@
+{
+  "unitId": "unit-personnel",
+  "theme": "personnel",
+  "title": "Personnel & Human Resources",
+  "titleFr": "Ressources humaines et recrutement",
+  "questions": [
+    {
+      "id": "u-personnel-p2-q1",
+      "part": 2,
+      "theme": "personnel",
+      "prompt": "Who is conducting the final interview for the data analyst role?",
+      "choices": [
+        "The director of Business Intelligence.",
+        "In the second-floor boardroom.",
+        "Yes, we analyzed the survey results."
+      ],
+      "correctIndex": 0,
+      "explanationFr": "Question « Who » → personne ou fonction responsable. (B) est un lieu et (C) répète le radical « analyz- ».",
+      "audio": {
+        "transcript": "Who is conducting the final interview for the data analyst role?\n(A) The director of Business Intelligence.\n(B) In the second-floor boardroom.\n(C) Yes, we analyzed the survey results.",
+        "speakers": [
+          {
+            "name": "Speaker 1",
+            "accent": "UK",
+            "text": "Who is conducting the final interview for the data analyst role?"
+          },
+          {
+            "name": "Speaker 2",
+            "accent": "US",
+            "text": "(A) The director of Business Intelligence. (B) In the second-floor boardroom. (C) Yes, we analyzed the survey results."
+          }
+        ],
+        "audioUrl": "/audio/u-personnel-p2-q1.mp3",
+        "mp3Url": "/audio/u-personnel-p2-q1.mp3"
+      }
+    },
+    {
+      "id": "u-personnel-p2-q2",
+      "part": 2,
+      "theme": "personnel",
+      "prompt": "Have the new interns received their payroll forms yet?",
+      "choices": [
+        "They interned at a bank last summer.",
+        "HR is emailing them out this afternoon.",
+        "On the third floor near Accounting."
+      ],
+      "correctIndex": 1,
+      "explanationFr": "Question fermée → réponse indirecte naturelle (« ils vont être envoyés cet après-midi »). (A) répète « intern ».",
+      "audio": {
+        "transcript": "Have the new interns received their payroll forms yet?\n(A) They interned at a bank last summer.\n(B) HR is emailing them out this afternoon.\n(C) On the third floor near Accounting.",
+        "speakers": [
+          {
+            "name": "Speaker 1",
+            "accent": "AU",
+            "text": "Have the new interns received their payroll forms yet?"
+          },
+          {
+            "name": "Speaker 2",
+            "accent": "CA",
+            "text": "(A) They interned at a bank last summer. (B) HR is emailing them out this afternoon. (C) On the third floor near Accounting."
+          }
+        ],
+        "audioUrl": "/audio/u-personnel-p2-q2.mp3",
+        "mp3Url": "/audio/u-personnel-p2-q2.mp3"
+      }
+    },
+    {
+      "id": "u-personnel-p2-q3",
+      "part": 2,
+      "theme": "personnel",
+      "prompt": "When does the leadership training workshop begin?",
+      "choices": [
+        "Ms. Patel leads that department.",
+        "It costs two hundred dollars per attendee.",
+        "Right after the Monday morning briefing."
+      ],
+      "correctIndex": 2,
+      "explanationFr": "Question « When » → repère temporel indirect (« juste après le briefing du lundi matin »).",
+      "audio": {
+        "transcript": "When does the leadership training workshop begin?\n(A) Ms. Patel leads that department.\n(B) It costs two hundred dollars per attendee.\n(C) Right after the Monday morning briefing.",
+        "speakers": [
+          {
+            "name": "Speaker 1",
+            "accent": "US",
+            "text": "When does the leadership training workshop begin?"
+          },
+          {
+            "name": "Speaker 2",
+            "accent": "UK",
+            "text": "(A) Ms. Patel leads that department. (B) It costs two hundred dollars per attendee. (C) Right after the Monday morning briefing."
+          }
+        ],
+        "audioUrl": "/audio/u-personnel-p2-q3.mp3",
+        "mp3Url": "/audio/u-personnel-p2-q3.mp3"
+      }
+    },
+    {
+      "id": "u-personnel-p5-q1",
+      "part": 5,
+      "theme": "personnel",
+      "grammarTag": "relative-clause",
+      "prompt": "Applicants ______ portfolios include cloud architecture projects will be prioritized.",
+      "choices": [
+        "whose",
+        "who",
+        "whom",
+        "which"
+      ],
+      "correctIndex": 0,
+      "explanationFr": "Pronom relatif possessif devant le nom « portfolios » → « whose »."
+    },
+    {
+      "id": "u-personnel-p5-q2",
+      "part": 5,
+      "theme": "personnel",
+      "grammarTag": "adjective-ed-ing",
+      "prompt": "Several candidates expressed how ______ they were about the flexible benefits package.",
+      "choices": [
+        "encouraging",
+        "encouraged",
+        "encourage",
+        "encouragement"
+      ],
+      "correctIndex": 1,
+      "explanationFr": "Ressenti d'une personne (« candidates ») → adjectif en -ed (« encouraged »)."
+    },
+    {
+      "id": "u-personnel-p5-q3",
+      "part": 5,
+      "theme": "personnel",
+      "grammarTag": "gerund-infinitive",
+      "prompt": "Human Resources strongly recommends ______ references before extending a formal offer.",
+      "choices": [
+        "verify",
+        "to verify",
+        "verifying",
+        "verified"
+      ],
+      "correctIndex": 2,
+      "explanationFr": "Le verbe « recommend » sans complément de personne direct est suivi du gérondif (« verifying »)."
+    },
+    {
+      "id": "u-personnel-p5-q4",
+      "part": 5,
+      "theme": "personnel",
+      "grammarTag": "inversion-subjunctive",
+      "prompt": "The committee requested that every department head ______ an updated staffing plan.",
+      "choices": [
+        "submits",
+        "submitted",
+        "submitting",
+        "submit"
+      ],
+      "correctIndex": 3,
+      "explanationFr": "Subjonctif anglais après « request that » → base verbale invariable (« submit »)."
+    },
+    {
+      "id": "u-personnel-p5-q5",
+      "part": 5,
+      "theme": "personnel",
+      "grammarTag": "pronoun",
+      "prompt": "New hires may choose between attending the orientation online or completing it by ______.",
+      "choices": [
+        "themselves",
+        "their",
+        "them",
+        "they"
+      ],
+      "correctIndex": 0,
+      "explanationFr": "Locution figée « by themselves » (par eux-mêmes / en autonomie)."
+    },
+    {
+      "id": "u-personnel-p5-q6",
+      "part": 5,
+      "theme": "personnel",
+      "grammarTag": "connector",
+      "prompt": "______ Ms. Novak has only led the team for six months, retention rates have already improved.",
+      "choices": [
+        "Despite",
+        "Although",
+        "Because of",
+        "During"
+      ],
+      "correctIndex": 1,
+      "explanationFr": "Devant une proposition conjuguée (« Ms. Novak has led... »), il faut une conjonction de concession (« Although »)."
+    }
+  ],
+  "groups": [
+    {
+      "groupId": "u-personnel-p3-g1",
+      "part": 3,
+      "theme": "personnel",
+      "preReadSeconds": 15,
+      "audio": {
+        "transcript": "Owen: We received forty applications for the senior project manager opening.\nMei: That's impressive. Have you shortlisted anyone for first-round interviews yet?\nOwen: Yes, five candidates stand out. I'll share their résumés with you before lunch so we can lock in times for next week.",
+        "speakers": [
+          {
+            "name": "Owen",
+            "accent": "CA",
+            "text": "We received forty applications for the senior project manager opening."
+          },
+          {
+            "name": "Mei",
+            "accent": "US",
+            "text": "That's impressive. Have you shortlisted anyone for first-round interviews yet?"
+          },
+          {
+            "name": "Owen",
+            "accent": "CA",
+            "text": "Yes, five candidates stand out. I'll share their résumés with you before lunch so we can lock in times for next week."
+          }
+        ],
+        "audioUrl": "/audio/u-personnel-p3-g1.mp3",
+        "mp3Url": "/audio/u-personnel-p3-g1.mp3"
+      },
+      "questions": [
+        {
+          "id": "u-personnel-p3-g1-q1",
+          "part": 3,
+          "theme": "personnel",
+          "prompt": "What position are the speakers hiring for?",
+          "choices": [
+            "Financial auditor",
+            "Graphic designer",
+            "Senior project manager",
+            "Logistics coordinator"
+          ],
+          "correctIndex": 2,
+          "explanationFr": "Owen mentionne le poste de « senior project manager »."
+        },
+        {
+          "id": "u-personnel-p3-g1-q2",
+          "part": 3,
+          "theme": "personnel",
+          "prompt": "How many candidates have been shortlisted?",
+          "choices": [
+            "Three",
+            "Four",
+            "Forty",
+            "Five"
+          ],
+          "correctIndex": 3,
+          "explanationFr": "Quarante candidatures ont été reçues, mais cinq candidats (« five candidates ») ont été présélectionnés."
+        },
+        {
+          "id": "u-personnel-p3-g1-q3",
+          "part": 3,
+          "theme": "personnel",
+          "prompt": "What will Owen do before lunch?",
+          "choices": [
+            "Send the shortlisted résumés to Mei.",
+            "Repost the job advertisement online.",
+            "Cancel next week's interviews.",
+            "Call all forty applicants personally."
+          ],
+          "correctIndex": 0,
+          "explanationFr": "Owen dit : « I'll share their résumés with you before lunch »."
+        }
+      ]
+    },
+    {
+      "groupId": "u-personnel-p6-g1",
+      "part": 6,
+      "theme": "personnel",
+      "documents": [
+        {
+          "id": "u-personnel-p6-g1-doc1",
+          "title": "Internal Memo: Annual Tuition Reimbursement",
+          "type": "memo",
+          "content": "To: Full-Time Employees\nFrom: Human Resources\n\nWe are pleased to announce an expansion of our professional development program. Employees who have completed at least one year of service are now [1] for up to $3,000 in annual tuition reimbursement. [2] Courses must be directly related to your current role or a planned career path within the company. To apply, please submit an enrollment form along [3] your manager's written approval before classes start. Approved reimbursements are [4] within thirty days of receiving final grades."
+        }
+      ],
+      "questions": [
+        {
+          "id": "u-personnel-p6-g1-q1",
+          "part": 6,
+          "theme": "personnel",
+          "grammarTag": "collocation",
+          "prompt": "Choose the best option for blank [1].",
+          "choices": [
+            "available",
+            "eligible",
+            "capable",
+            "reliable"
+          ],
+          "correctIndex": 1,
+          "explanationFr": "Collocation officielle : « eligible for » (éligible à un avantage)."
+        },
+        {
+          "id": "u-personnel-p6-g1-q2",
+          "part": 6,
+          "theme": "personnel",
+          "grammarTag": "connector",
+          "prompt": "Choose the sentence that best fits blank [2].",
+          "choices": [
+            "The office gym opens at six in the morning.",
+            "Parking permits must be renewed annually.",
+            "This covers accredited university classes, certifications, and industry bootcamps.",
+            "Cafeteria vouchers expire at the end of June."
+          ],
+          "correctIndex": 2,
+          "explanationFr": "La phrase précise exactement ce que couvre le remboursement de formation mentionné juste avant."
+        },
+        {
+          "id": "u-personnel-p6-g1-q3",
+          "part": 6,
+          "theme": "personnel",
+          "grammarTag": "preposition",
+          "prompt": "Choose the best option for blank [3].",
+          "choices": [
+            "by",
+            "to",
+            "for",
+            "with"
+          ],
+          "correctIndex": 3,
+          "explanationFr": "Locution prépositionnelle fixe : « along with » (ainsi que / accompagné de)."
+        },
+        {
+          "id": "u-personnel-p6-g1-q4",
+          "part": 6,
+          "theme": "personnel",
+          "grammarTag": "passive",
+          "prompt": "Choose the best option for blank [4].",
+          "choices": [
+            "issued",
+            "issuing",
+            "issue",
+            "issues"
+          ],
+          "correctIndex": 0,
+          "explanationFr": "Voix passive au présent simple : « are issued » (sont versés)."
+        }
+      ]
+    },
+    {
+      "groupId": "u-personnel-p7-g1",
+      "part": 7,
+      "theme": "personnel",
+      "documents": [
+        {
+          "id": "u-personnel-p7-g1-doc1",
+          "title": "Job Posting: UX Research Lead",
+          "type": "article",
+          "content": "Northstar Software is seeking a UX Research Lead to join our Dublin office. The ideal candidate brings five or more years of experience designing usability studies for enterprise software and holds strong facilitation skills. This hybrid position requires two days on-site per week and includes quarterly travel to our London hub. Applicants should send a portfolio highlighting two completed case studies to careers@northstar-soft.example no later than June 15."
+        }
+      ],
+      "questions": [
+        {
+          "id": "u-personnel-p7-g1-q1",
+          "part": 7,
+          "theme": "personnel",
+          "prompt": "What is required of the UX Research Lead position?",
+          "choices": [
+            "Relocating permanently to London",
+            "Working from the Dublin office twice a week",
+            "Managing a team of fifteen engineers",
+            "Submitting references before June 1"
+          ],
+          "correctIndex": 1,
+          "explanationFr": "Reformulation de « two days on-site per week » au bureau de Dublin."
+        },
+        {
+          "id": "u-personnel-p7-g1-q2",
+          "part": 7,
+          "theme": "personnel",
+          "prompt": "What must candidates include in their application?",
+          "choices": [
+            "A five-year salary history",
+            "A recorded video presentation",
+            "Examples of two finished research projects",
+            "A recommendation from a London manager"
+          ],
+          "correctIndex": 2,
+          "explanationFr": "« two completed case studies » est paraphrasé par « two finished research projects »."
+        },
+        {
+          "id": "u-personnel-p7-g1-q3",
+          "part": 7,
+          "theme": "personnel",
+          "prompt": "When is the application deadline?",
+          "choices": [
+            "May 15",
+            "June 1",
+            "June 30",
+            "June 15"
+          ],
+          "correctIndex": 3,
+          "explanationFr": "Date limite explicite : « no later than June 15 »."
+        }
+      ]
+    }
+  ]
+}

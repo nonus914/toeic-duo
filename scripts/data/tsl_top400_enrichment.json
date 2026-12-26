@@ -1,0 +1,3202 @@
+{
+  "mister": {
+    "partOfSpeech": "n.",
+    "translationFr": "monsieur",
+    "unitId": "general-business",
+    "exampleEn": "Mister Sato will chair the board meeting tomorrow.",
+    "exampleFr": "Monsieur Sato présidera la réunion du conseil demain.",
+    "tipFr": "Mot TSL haute fréquence (general-business). Repère son usage dans l'exemple."
+  },
+  "vacation": {
+    "partOfSpeech": "n.",
+    "translationFr": "vacances / congés",
+    "unitId": "travel",
+    "exampleEn": "She requested a two-week vacation in August.",
+    "exampleFr": "Elle a demandé deux semaines de vacances en août.",
+    "tipFr": "Mot TSL haute fréquence (travel). Repère son usage dans l'exemple."
+  },
+  "client": {
+    "partOfSpeech": "n.",
+    "translationFr": "client",
+    "unitId": "general-business",
+    "exampleEn": "Our biggest client renewed the annual contract.",
+    "exampleFr": "Notre plus grand client a renouvelé le contrat annuel.",
+    "tipFr": "Mot TSL haute fréquence (general-business). Repère son usage dans l'exemple."
+  },
+  "e-book": {
+    "partOfSpeech": "n.",
+    "translationFr": "livre numérique",
+    "unitId": "technical-areas",
+    "exampleEn": "The training manual is available as an e-book.",
+    "exampleFr": "Le manuel de formation est disponible en livre numérique.",
+    "tipFr": "Mot TSL haute fréquence (technical-areas). Repère son usage dans l'exemple."
+  },
+  "airport": {
+    "partOfSpeech": "n.",
+    "translationFr": "aéroport",
+    "unitId": "travel",
+    "exampleEn": "The shuttle leaves for the airport every thirty minutes.",
+    "exampleFr": "La navette part pour l'aéroport toutes les trente minutes.",
+    "tipFr": "Mot TSL haute fréquence (travel). Repère son usage dans l'exemple."
+  },
+  "memo": {
+    "partOfSpeech": "n.",
+    "translationFr": "note interne / mémo",
+    "unitId": "offices",
+    "exampleEn": "Please read the memo about the new security badges.",
+    "exampleFr": "Veuillez lire le mémo concernant les nouveaux badges de sécurité.",
+    "tipFr": "Mot TSL haute fréquence (offices). Repère son usage dans l'exemple."
+  },
+  "reservation": {
+    "partOfSpeech": "n.",
+    "translationFr": "réservation",
+    "unitId": "travel",
+    "exampleEn": "We confirmed a reservation for six guests at noon.",
+    "exampleFr": "Nous avons confirmé une réservation pour six personnes à midi.",
+    "tipFr": "Mot TSL haute fréquence (travel). Repère son usage dans l'exemple."
+  },
+  "logical": {
+    "partOfSpeech": "adj.",
+    "translationFr": "logique",
+    "unitId": "general-business",
+    "exampleEn": "Moving the deadline forward is the most logical option.",
+    "exampleFr": "Avancer l'échéance est l'option la plus logique.",
+    "tipFr": "Mot TSL haute fréquence (general-business). Repère son usage dans l'exemple."
+  },
+  "fax": {
+    "partOfSpeech": "n.",
+    "translationFr": "fax / télécopie",
+    "unitId": "offices",
+    "exampleEn": "Send the signed form by fax or email today.",
+    "exampleFr": "Envoyez le formulaire signé par fax ou e-mail aujourd'hui.",
+    "tipFr": "Mot TSL haute fréquence (offices). Repère son usage dans l'exemple."
+  },
+  "o'clock": {
+    "partOfSpeech": "adv.",
+    "translationFr": "heure pile",
+    "unitId": "offices",
+    "exampleEn": "The presentation begins promptly at nine o'clock.",
+    "exampleFr": "La présentation commence exactement à neuf heures.",
+    "tipFr": "Mot TSL haute fréquence (offices). Repère son usage dans l'exemple."
+  },
+  "sincerely": {
+    "partOfSpeech": "adv.",
+    "translationFr": "cordialement",
+    "unitId": "offices",
+    "exampleEn": "Sincerely, Elena Rostova, Operations Manager.",
+    "exampleFr": "Cordialement, Elena Rostova, responsable des opérations.",
+    "tipFr": "Mot TSL haute fréquence (offices). Repère son usage dans l'exemple."
+  },
+  "sometime": {
+    "partOfSpeech": "adv.",
+    "translationFr": "un jour / prochainement",
+    "unitId": "general-business",
+    "exampleEn": "Let's meet sometime next week to review the figures.",
+    "exampleFr": "Retrouvons-nous la semaine prochaine pour revoir les chiffres.",
+    "tipFr": "Mot TSL haute fréquence (general-business). Repère son usage dans l'exemple."
+  },
+  "supervisor": {
+    "partOfSpeech": "n.",
+    "translationFr": "superviseur",
+    "unitId": "personnel",
+    "exampleEn": "Ask your supervisor to approve overtime hours.",
+    "exampleFr": "Demandez à votre superviseur d'approuver les heures supplémentaires.",
+    "tipFr": "Mot TSL haute fréquence (personnel). Repère son usage dans l'exemple."
+  },
+  "refund": {
+    "partOfSpeech": "n.",
+    "translationFr": "remboursement",
+    "unitId": "purchasing",
+    "exampleEn": "Customers may request a full refund within 30 days.",
+    "exampleFr": "Les clients peuvent demander un remboursement intégral sous 30 jours.",
+    "tipFr": "Mot TSL haute fréquence (purchasing). Repère son usage dans l'exemple."
+  },
+  "goods": {
+    "partOfSpeech": "n.",
+    "translationFr": "marchandises",
+    "unitId": "purchasing",
+    "exampleEn": "All damaged goods should be returned to the warehouse.",
+    "exampleFr": "Toutes les marchandises endommagées doivent être renvoyées à l'entrepôt.",
+    "tipFr": "Mot TSL haute fréquence (purchasing). Repère son usage dans l'exemple."
+  },
+  "workshop": {
+    "partOfSpeech": "n.",
+    "translationFr": "atelier / séminaire",
+    "unitId": "personnel",
+    "exampleEn": "The leadership workshop starts on Tuesday morning.",
+    "exampleFr": "L'atelier de leadership commence mardi matin.",
+    "tipFr": "Mot TSL haute fréquence (personnel). Repère son usage dans l'exemple."
+  },
+  "downtown": {
+    "partOfSpeech": "adv.",
+    "translationFr": "en centre-ville",
+    "unitId": "travel",
+    "exampleEn": "Our new headquarters is located downtown.",
+    "exampleFr": "Notre nouveau siège social se trouve en centre-ville.",
+    "tipFr": "Mot TSL haute fréquence (travel). Repère son usage dans l'exemple."
+  },
+  "deadline": {
+    "partOfSpeech": "n.",
+    "translationFr": "échéance / date limite",
+    "unitId": "general-business",
+    "exampleEn": "We must meet the Friday deadline for the proposal.",
+    "exampleFr": "Nous devons respecter l'échéance de vendredi pour la proposition.",
+    "tipFr": "Mot TSL haute fréquence (general-business). Repère son usage dans l'exemple."
+  },
+  "invoice": {
+    "partOfSpeech": "n.",
+    "translationFr": "facture",
+    "unitId": "finance-budgeting",
+    "exampleEn": "Invoice #4082 is due within thirty days.",
+    "exampleFr": "La facture n° 4082 est payable sous trente jours.",
+    "tipFr": "Mot TSL haute fréquence (finance-budgeting). Repère son usage dans l'exemple."
+  },
+  "brochure": {
+    "partOfSpeech": "n.",
+    "translationFr": "brochure",
+    "unitId": "general-business",
+    "exampleEn": "Pick up a free brochure at the reception desk.",
+    "exampleFr": "Prenez une brochure gratuite à l'accueil.",
+    "tipFr": "Mot TSL haute fréquence (general-business). Repère son usage dans l'exemple."
+  },
+  "noon": {
+    "partOfSpeech": "n.",
+    "translationFr": "midi",
+    "unitId": "offices",
+    "exampleEn": "All expense reports must be submitted by noon.",
+    "exampleFr": "Toutes les notes de frais doivent être soumises avant midi.",
+    "tipFr": "Mot TSL haute fréquence (offices). Repère son usage dans l'exemple."
+  },
+  "accountant": {
+    "partOfSpeech": "n.",
+    "translationFr": "comptable",
+    "unitId": "finance-budgeting",
+    "exampleEn": "Our accountant reviewed the quarterly tax filing.",
+    "exampleFr": "Notre comptable a vérifié la déclaration fiscale trimestrielle.",
+    "tipFr": "Mot TSL haute fréquence (finance-budgeting). Repère son usage dans l'exemple."
+  },
+  "clerk": {
+    "partOfSpeech": "n.",
+    "translationFr": "employé de bureau / accueil",
+    "unitId": "offices",
+    "exampleEn": "The front-desk clerk issued a visitor pass.",
+    "exampleFr": "L'employé d'accueil a délivré un badge visiteur.",
+    "tipFr": "Mot TSL haute fréquence (offices). Repère son usage dans l'exemple."
+  },
+  "lobby": {
+    "partOfSpeech": "n.",
+    "translationFr": "hall d'entrée",
+    "unitId": "offices",
+    "exampleEn": "Visitors should wait in the main lobby.",
+    "exampleFr": "Les visiteurs doivent patienter dans le hall principal.",
+    "tipFr": "Mot TSL haute fréquence (offices). Repère son usage dans l'exemple."
+  },
+  "publish": {
+    "partOfSpeech": "v.",
+    "translationFr": "publier",
+    "unitId": "general-business",
+    "exampleEn": "The company will publish its annual report in March.",
+    "exampleFr": "L'entreprise publiera son rapport annuel en mars.",
+    "tipFr": "Mot TSL haute fréquence (general-business). Repère son usage dans l'exemple."
+  },
+  "résumé": {
+    "partOfSpeech": "n.",
+    "translationFr": "CV",
+    "unitId": "personnel",
+    "exampleEn": "Please attach your updated résumé and cover letter.",
+    "exampleFr": "Veuillez joindre votre CV à jour et votre lettre de motivation.",
+    "tipFr": "Mot TSL haute fréquence (personnel). Repère son usage dans l'exemple."
+  },
+  "enclose": {
+    "partOfSpeech": "v.",
+    "translationFr": "joindre (dans un courrier)",
+    "unitId": "offices",
+    "exampleEn": "I have enclosed the signed agreement for your records.",
+    "exampleFr": "J'ai joint le contrat signé pour vos archives.",
+    "tipFr": "Mot TSL haute fréquence (offices). Repère son usage dans l'exemple."
+  },
+  "applicant": {
+    "partOfSpeech": "n.",
+    "translationFr": "candidat",
+    "unitId": "personnel",
+    "exampleEn": "Each applicant must complete a technical assessment.",
+    "exampleFr": "Chaque candidat doit passer une évaluation technique.",
+    "tipFr": "Mot TSL haute fréquence (personnel). Repère son usage dans l'exemple."
+  },
+  "seminar": {
+    "partOfSpeech": "n.",
+    "translationFr": "séminaire",
+    "unitId": "personnel",
+    "exampleEn": "More than 120 engineers attended the safety seminar.",
+    "exampleFr": "Plus de 120 ingénieurs ont assisté au séminaire de sécurité.",
+    "tipFr": "Mot TSL haute fréquence (personnel). Repère son usage dans l'exemple."
+  },
+  "technician": {
+    "partOfSpeech": "n.",
+    "translationFr": "technicien",
+    "unitId": "technical-areas",
+    "exampleEn": "A technician will repair the network printer shortly.",
+    "exampleFr": "Un technicien va réparer l'imprimante réseau sous peu.",
+    "tipFr": "Mot TSL haute fréquence (technical-areas). Repère son usage dans l'exemple."
+  },
+  "cloth": {
+    "partOfSpeech": "n.",
+    "translationFr": "chiffon / tissu",
+    "unitId": "manufacturing",
+    "exampleEn": "Wipe the display screen with a soft dry cloth.",
+    "exampleFr": "Essuyez l'écran avec un chiffon doux et sec.",
+    "tipFr": "Mot TSL haute fréquence (manufacturing). Repère son usage dans l'exemple."
+  },
+  "fare": {
+    "partOfSpeech": "n.",
+    "translationFr": "tarif / prix du billet",
+    "unitId": "travel",
+    "exampleEn": "Round-trip airfare is included in the package.",
+    "exampleFr": "Le billet d'avion aller-retour est inclus dans le forfait.",
+    "tipFr": "Mot TSL haute fréquence (travel). Repère son usage dans l'exemple."
+  },
+  "receipt": {
+    "partOfSpeech": "n.",
+    "translationFr": "reçu / ticket",
+    "unitId": "finance-budgeting",
+    "exampleEn": "Keep the original receipt to claim reimbursement.",
+    "exampleFr": "Conservez le reçu original pour demander un remboursement.",
+    "tipFr": "Mot TSL haute fréquence (finance-budgeting). Repère son usage dans l'exemple."
+  },
+  "traveler": {
+    "partOfSpeech": "n.",
+    "translationFr": "voyageur",
+    "unitId": "travel",
+    "exampleEn": "Every international traveler needs a valid passport.",
+    "exampleFr": "Chaque voyageur international doit avoir un passeport valide.",
+    "tipFr": "Mot TSL haute fréquence (travel). Repère son usage dans l'exemple."
+  },
+  "caller": {
+    "partOfSpeech": "n.",
+    "translationFr": "appelant",
+    "unitId": "offices",
+    "exampleEn": "The caller left a voicemail requesting a callback.",
+    "exampleFr": "L'appelant a laissé un message vocal demandant à être rappelé.",
+    "tipFr": "Mot TSL haute fréquence (offices). Repère son usage dans l'exemple."
+  },
+  "subway": {
+    "partOfSpeech": "n.",
+    "translationFr": "métro",
+    "unitId": "travel",
+    "exampleEn": "Take the subway to Central Station to avoid traffic.",
+    "exampleFr": "Prenez le métro jusqu'à Central Station pour éviter les bouchons.",
+    "tipFr": "Mot TSL haute fréquence (travel). Repère son usage dans l'exemple."
+  },
+  "luggage": {
+    "partOfSpeech": "n.",
+    "translationFr": "bagages",
+    "unitId": "travel",
+    "exampleEn": "Passengers may bring one piece of carry-on luggage.",
+    "exampleFr": "Les passagers peuvent emporter un bagage cabine.",
+    "tipFr": "Mot TSL haute fréquence (travel). Repère son usage dans l'exemple."
+  },
+  "shipment": {
+    "partOfSpeech": "n.",
+    "translationFr": "expédition / livraison",
+    "unitId": "purchasing",
+    "exampleEn": "Your shipment is scheduled to arrive on Thursday.",
+    "exampleFr": "Votre livraison est prévue pour jeudi.",
+    "tipFr": "Mot TSL haute fréquence (purchasing). Repère son usage dans l'exemple."
+  },
+  "infer": {
+    "partOfSpeech": "v.",
+    "translationFr": "déduire / inférer",
+    "unitId": "general-business",
+    "exampleEn": "What can be inferred from the manager's email?",
+    "exampleFr": "Que peut-on déduire de l'e-mail du manager ?",
+    "tipFr": "Mot TSL haute fréquence (general-business). Repère son usage dans l'exemple."
+  },
+  "waiter": {
+    "partOfSpeech": "n.",
+    "translationFr": "serveur",
+    "unitId": "dining-out",
+    "exampleEn": "The waiter brought the menus and sparkling water.",
+    "exampleFr": "Le serveur a apporté les menus et l'eau pétillante.",
+    "tipFr": "Mot TSL haute fréquence (dining-out). Repère son usage dans l'exemple."
+  },
+  "rental": {
+    "partOfSpeech": "n.",
+    "translationFr": "location",
+    "unitId": "travel",
+    "exampleEn": "Please return the rental car with a full tank.",
+    "exampleFr": "Veuillez rendre la voiture de location avec le plein.",
+    "tipFr": "Mot TSL haute fréquence (travel). Repère son usage dans l'exemple."
+  },
+  "warranty": {
+    "partOfSpeech": "n.",
+    "translationFr": "garantie",
+    "unitId": "purchasing",
+    "exampleEn": "The laptop comes with a two-year manufacturer warranty.",
+    "exampleFr": "L'ordinateur portable bénéficie d'une garantie constructeur de deux ans.",
+    "tipFr": "Mot TSL haute fréquence (purchasing). Repère son usage dans l'exemple."
+  },
+  "cafeteria": {
+    "partOfSpeech": "n.",
+    "translationFr": "cantine / cafétéria",
+    "unitId": "dining-out",
+    "exampleEn": "The staff cafeteria serves lunch from 11:30 to 2:00.",
+    "exampleFr": "La cantine du personnel sert le déjeuner de 11 h 30 à 14 h.",
+    "tipFr": "Mot TSL haute fréquence (dining-out). Repère son usage dans l'exemple."
+  },
+  "chef": {
+    "partOfSpeech": "n.",
+    "translationFr": "chef cuisinier",
+    "unitId": "dining-out",
+    "exampleEn": "The head chef prepared a seasonal banquet menu.",
+    "exampleFr": "Le chef cuisinier a préparé un menu de banquet de saison.",
+    "tipFr": "Mot TSL haute fréquence (dining-out). Repère son usage dans l'exemple."
+  },
+  "elevator": {
+    "partOfSpeech": "n.",
+    "translationFr": "ascenseur",
+    "unitId": "housing-property",
+    "exampleEn": "Take the elevator to the fourth floor.",
+    "exampleFr": "Prenez l'ascenseur jusqu'au quatrième étage.",
+    "tipFr": "Mot TSL haute fréquence (housing-property). Repère son usage dans l'exemple."
+  },
+  "reception": {
+    "partOfSpeech": "n.",
+    "translationFr": "accueil / réception",
+    "unitId": "offices",
+    "exampleEn": "Sign in at reception before entering the lab.",
+    "exampleFr": "Inscrivez-vous à l'accueil avant d'entrer dans le laboratoire.",
+    "tipFr": "Mot TSL haute fréquence (offices). Repère son usage dans l'exemple."
+  },
+  "correctly": {
+    "partOfSpeech": "adv.",
+    "translationFr": "correctement",
+    "unitId": "offices",
+    "exampleEn": "Make sure the postal code is entered correctly.",
+    "exampleFr": "Assurez-vous que le code postal est saisi correctement.",
+    "tipFr": "Mot TSL haute fréquence (offices). Repère son usage dans l'exemple."
+  },
+  "lease": {
+    "partOfSpeech": "n.",
+    "translationFr": "bail",
+    "unitId": "housing-property",
+    "exampleEn": "Our office lease expires at the end of December.",
+    "exampleFr": "Le bail de nos bureaux expire fin décembre.",
+    "tipFr": "Mot TSL haute fréquence (housing-property). Repère son usage dans l'exemple."
+  },
+  "bicycle": {
+    "partOfSpeech": "n.",
+    "translationFr": "vélo",
+    "unitId": "travel",
+    "exampleEn": "Employees may park their bicycles in the basement.",
+    "exampleFr": "Les employés peuvent garer leurs vélos au sous-sol.",
+    "tipFr": "Mot TSL haute fréquence (travel). Repère son usage dans l'exemple."
+  },
+  "notify": {
+    "partOfSpeech": "v.",
+    "translationFr": "informer / notifier",
+    "unitId": "offices",
+    "exampleEn": "Please notify HR of any address change.",
+    "exampleFr": "Veuillez informer les RH de tout changement d'adresse.",
+    "tipFr": "Mot TSL haute fréquence (offices). Repère son usage dans l'exemple."
+  },
+  "preview": {
+    "partOfSpeech": "v.",
+    "translationFr": "aperçu / avant-première",
+    "unitId": "entertainment",
+    "exampleEn": "Members can preview the exhibition on Friday evening.",
+    "exampleFr": "Les membres peuvent visiter l'exposition en avant-première vendredi soir.",
+    "tipFr": "Mot TSL haute fréquence (entertainment). Repère son usage dans l'exemple."
+  },
+  "attendant": {
+    "partOfSpeech": "n.",
+    "translationFr": "agent / hôtesse",
+    "unitId": "travel",
+    "exampleEn": "The flight attendant demonstrated the safety procedure.",
+    "exampleFr": "L'hôtesse de l'air a présenté la procédure de sécurité.",
+    "tipFr": "Mot TSL haute fréquence (travel). Repère son usage dans l'exemple."
+  },
+  "subscription": {
+    "partOfSpeech": "n.",
+    "translationFr": "abonnement",
+    "unitId": "purchasing",
+    "exampleEn": "Your annual magazine subscription will renew automatically.",
+    "exampleFr": "Votre abonnement annuel au magazine se renouvellera automatiquement.",
+    "tipFr": "Mot TSL haute fréquence (purchasing). Repère son usage dans l'exemple."
+  },
+  "convenient": {
+    "partOfSpeech": "adj.",
+    "translationFr": "pratique / commode",
+    "unitId": "offices",
+    "exampleEn": "Choose a time that is most convenient for your team.",
+    "exampleFr": "Choisissez un horaire qui convient le mieux à votre équipe.",
+    "tipFr": "Mot TSL haute fréquence (offices). Repère son usage dans l'exemple."
+  },
+  "manual": {
+    "partOfSpeech": "n.",
+    "translationFr": "manuel / guide",
+    "unitId": "technical-areas",
+    "exampleEn": "Consult the user manual before installing the software.",
+    "exampleFr": "Consultez le manuel d'utilisation avant d'installer le logiciel.",
+    "tipFr": "Mot TSL haute fréquence (technical-areas). Repère son usage dans l'exemple."
+  },
+  "clue": {
+    "partOfSpeech": "n.",
+    "translationFr": "indice",
+    "unitId": "general-business",
+    "exampleEn": "The timestamp provides a helpful clue about the delay.",
+    "exampleFr": "L'horodatage donne un indice utile sur le retard.",
+    "tipFr": "Mot TSL haute fréquence (general-business). Repère son usage dans l'exemple."
+  },
+  "garage": {
+    "partOfSpeech": "n.",
+    "translationFr": "garage / parking",
+    "unitId": "housing-property",
+    "exampleEn": "Monthly parking passes are valid in the north garage.",
+    "exampleFr": "Les abonnements mensuels sont valables dans le parking nord.",
+    "tipFr": "Mot TSL haute fréquence (housing-property). Repère son usage dans l'exemple."
+  },
+  "obtain": {
+    "partOfSpeech": "v.",
+    "translationFr": "obtenir",
+    "unitId": "purchasing",
+    "exampleEn": "You must obtain approval before ordering new equipment.",
+    "exampleFr": "Vous devez obtenir une autorisation avant de commander du matériel.",
+    "tipFr": "Mot TSL haute fréquence (purchasing). Repère son usage dans l'exemple."
+  },
+  "oval": {
+    "partOfSpeech": "adj.",
+    "translationFr": "ovale",
+    "unitId": "offices",
+    "exampleEn": "The boardroom features a large oval conference table.",
+    "exampleFr": "La salle du conseil dispose d'une grande table ovale.",
+    "tipFr": "Mot TSL haute fréquence (offices). Repère son usage dans l'exemple."
+  },
+  "inventory": {
+    "partOfSpeech": "n.",
+    "translationFr": "inventaire / stock",
+    "unitId": "manufacturing",
+    "exampleEn": "We conduct a full inventory check every quarter.",
+    "exampleFr": "Nous effectuons un inventaire complet chaque trimestre.",
+    "tipFr": "Mot TSL haute fréquence (manufacturing). Repère son usage dans l'exemple."
+  },
+  "outdoor": {
+    "partOfSpeech": "adj.",
+    "translationFr": "en extérieur",
+    "unitId": "dining-out",
+    "exampleEn": "The outdoor terrace is open during the summer.",
+    "exampleFr": "La terrasse extérieure est ouverte pendant l'été.",
+    "tipFr": "Mot TSL haute fréquence (dining-out). Repère son usage dans l'exemple."
+  },
+  "suitcase": {
+    "partOfSpeech": "n.",
+    "translationFr": "valise",
+    "unitId": "travel",
+    "exampleEn": "Place your suitcase on the scale for check-in.",
+    "exampleFr": "Posez votre valise sur la balance pour l'enregistrement.",
+    "tipFr": "Mot TSL haute fréquence (travel). Repère son usage dans l'exemple."
+  },
+  "destination": {
+    "partOfSpeech": "n.",
+    "translationFr": "destination",
+    "unitId": "travel",
+    "exampleEn": "Tokyo is our fastest-growing business destination.",
+    "exampleFr": "Tokyo est notre destination d'affaires à plus forte croissance.",
+    "tipFr": "Mot TSL haute fréquence (travel). Repère son usage dans l'exemple."
+  },
+  "occupation": {
+    "partOfSpeech": "n.",
+    "translationFr": "profession / métier",
+    "unitId": "personnel",
+    "exampleEn": "Please write your current occupation on the form.",
+    "exampleFr": "Veuillez indiquer votre profession actuelle sur le formulaire.",
+    "tipFr": "Mot TSL haute fréquence (personnel). Repère son usage dans l'exemple."
+  },
+  "postpone": {
+    "partOfSpeech": "v.",
+    "translationFr": "reporter",
+    "unitId": "general-business",
+    "exampleEn": "They decided to postpone the launch until July.",
+    "exampleFr": "Ils ont décidé de reporter le lancement à juillet.",
+    "tipFr": "Mot TSL haute fréquence (general-business). Repère son usage dans l'exemple."
+  },
+  "contradict": {
+    "partOfSpeech": "v.",
+    "translationFr": "contredire",
+    "unitId": "general-business",
+    "exampleEn": "The new figures contradict last week's forecast.",
+    "exampleFr": "Les nouveaux chiffres contredisent la prévision de la semaine dernière.",
+    "tipFr": "Mot TSL haute fréquence (general-business). Repère son usage dans l'exemple."
+  },
+  "umbrella": {
+    "partOfSpeech": "n.",
+    "translationFr": "parapluie",
+    "unitId": "travel",
+    "exampleEn": "Bring an umbrella since rain is expected all afternoon.",
+    "exampleFr": "Prenez un parapluie car la pluie est prévue tout l'après-midi.",
+    "tipFr": "Mot TSL haute fréquence (travel). Repère son usage dans l'exemple."
+  },
+  "inference": {
+    "partOfSpeech": "n.",
+    "translationFr": "déduction / inférence",
+    "unitId": "general-business",
+    "exampleEn": "Part 7 often includes at least one inference question.",
+    "exampleFr": "La Part 7 contient souvent au moins une question d'inférence.",
+    "tipFr": "Mot TSL haute fréquence (general-business). Repère son usage dans l'exemple."
+  },
+  "cellphone": {
+    "partOfSpeech": "n.",
+    "translationFr": "téléphone portable",
+    "unitId": "technical-areas",
+    "exampleEn": "Please silence your cellphone during the keynote.",
+    "exampleFr": "Veuillez mettre votre téléphone portable en silencieux pendant la conférence.",
+    "tipFr": "Mot TSL haute fréquence (technical-areas). Repère son usage dans l'exemple."
+  },
+  "compact": {
+    "partOfSpeech": "adj.",
+    "translationFr": "compact",
+    "unitId": "manufacturing",
+    "exampleEn": "The compact printer fits easily on a small desk.",
+    "exampleFr": "L'imprimante compacte tient facilement sur un petit bureau.",
+    "tipFr": "Mot TSL haute fréquence (manufacturing). Repère son usage dans l'exemple."
+  },
+  "merchandise": {
+    "partOfSpeech": "n.",
+    "translationFr": "marchandise",
+    "unitId": "purchasing",
+    "exampleEn": "New seasonal merchandise will arrive on Monday.",
+    "exampleFr": "La nouvelle marchandise de saison arrivera lundi.",
+    "tipFr": "Mot TSL haute fréquence (purchasing). Repère son usage dans l'exemple."
+  },
+  "receptionist": {
+    "partOfSpeech": "n.",
+    "translationFr": "réceptionniste",
+    "unitId": "offices",
+    "exampleEn": "The receptionist scheduled an appointment for 3 P.M.",
+    "exampleFr": "La réceptionniste a fixé un rendez-vous à 15 h.",
+    "tipFr": "Mot TSL haute fréquence (offices). Repère son usage dans l'exemple."
+  },
+  "dentist": {
+    "partOfSpeech": "n.",
+    "translationFr": "dentiste",
+    "unitId": "health",
+    "exampleEn": "He left early for a dentist appointment.",
+    "exampleFr": "Il est parti tôt pour un rendez-vous chez le dentiste.",
+    "tipFr": "Mot TSL haute fréquence (health). Repère son usage dans l'exemple."
+  },
+  "identification": {
+    "partOfSpeech": "n.",
+    "translationFr": "pièce d'identité",
+    "unitId": "travel",
+    "exampleEn": "Bring valid photo identification to enter the venue.",
+    "exampleFr": "Apportez une pièce d'identité avec photo pour entrer.",
+    "tipFr": "Mot TSL haute fréquence (travel). Repère son usage dans l'exemple."
+  },
+  "coupon": {
+    "partOfSpeech": "n.",
+    "translationFr": "bon de réduction",
+    "unitId": "purchasing",
+    "exampleEn": "Use this coupon to save twenty percent online.",
+    "exampleFr": "Utilisez ce coupon pour économiser vingt pour cent en ligne.",
+    "tipFr": "Mot TSL haute fréquence (purchasing). Repère son usage dans l'exemple."
+  },
+  "depart": {
+    "partOfSpeech": "v.",
+    "translationFr": "partir",
+    "unitId": "travel",
+    "exampleEn": "Flight BA-214 will depart from Gate 12.",
+    "exampleFr": "Le vol BA-214 partira de la porte 12.",
+    "tipFr": "Mot TSL haute fréquence (travel). Repère son usage dans l'exemple."
+  },
+  "reschedule": {
+    "partOfSpeech": "v.",
+    "translationFr": "reprogrammer",
+    "unitId": "offices",
+    "exampleEn": "Can we reschedule the call to Thursday morning?",
+    "exampleFr": "Pouvons-nous reprogrammer l'appel à jeudi matin ?",
+    "tipFr": "Mot TSL haute fréquence (offices). Repère son usage dans l'exemple."
+  },
+  "tactic": {
+    "partOfSpeech": "n.",
+    "translationFr": "tactique / stratégie",
+    "unitId": "corporate-dev",
+    "exampleEn": "The marketing team adopted a bold digital tactic.",
+    "exampleFr": "L'équipe marketing a adopté une tactique numérique audacieuse.",
+    "tipFr": "Mot TSL haute fréquence (corporate-dev). Repère son usage dans l'exemple."
+  },
+  "renovation": {
+    "partOfSpeech": "n.",
+    "translationFr": "rénovation",
+    "unitId": "housing-property",
+    "exampleEn": "The lobby will close briefly for renovation.",
+    "exampleFr": "Le hall fermera brièvement pour rénovation.",
+    "tipFr": "Mot TSL haute fréquence (housing-property). Repère son usage dans l'exemple."
+  },
+  "upgrade": {
+    "partOfSpeech": "v.",
+    "translationFr": "mettre à niveau / surclasser",
+    "unitId": "technical-areas",
+    "exampleEn": "We plan to upgrade all servers this weekend.",
+    "exampleFr": "Nous prévoyons de mettre à niveau tous les serveurs ce week-end.",
+    "tipFr": "Mot TSL haute fréquence (technical-areas). Repère son usage dans l'exemple."
+  },
+  "precede": {
+    "partOfSpeech": "v.",
+    "translationFr": "précéder",
+    "unitId": "general-business",
+    "exampleEn": "A brief welcome will precede the keynote speech.",
+    "exampleFr": "Un bref mot de bienvenue précédera le discours d'ouverture.",
+    "tipFr": "Mot TSL haute fréquence (general-business). Repère son usage dans l'exemple."
+  },
+  "replacement": {
+    "partOfSpeech": "n.",
+    "translationFr": "remplacement / rechange",
+    "unitId": "purchasing",
+    "exampleEn": "We shipped a free replacement for the faulty part.",
+    "exampleFr": "Nous avons envoyé une pièce de rechange gratuite.",
+    "tipFr": "Mot TSL haute fréquence (purchasing). Repère son usage dans l'exemple."
+  },
+  "dine": {
+    "partOfSpeech": "v.",
+    "translationFr": "dîner",
+    "unitId": "dining-out",
+    "exampleEn": "Our executives often dine with overseas partners.",
+    "exampleFr": "Nos dirigeants dînent souvent avec des partenaires étrangers.",
+    "tipFr": "Mot TSL haute fréquence (dining-out). Repère son usage dans l'exemple."
+  },
+  "passport": {
+    "partOfSpeech": "n.",
+    "translationFr": "passeport",
+    "unitId": "travel",
+    "exampleEn": "Renew your passport six months before traveling.",
+    "exampleFr": "Renouvelez votre passeport six mois avant de voyager.",
+    "tipFr": "Mot TSL haute fréquence (travel). Repère son usage dans l'exemple."
+  },
+  "coworker": {
+    "partOfSpeech": "n.",
+    "translationFr": "collègue",
+    "unitId": "offices",
+    "exampleEn": "Ask a coworker to cover your desk during lunch.",
+    "exampleFr": "Demandez à un collègue d'assurer votre poste pendant le déjeuner.",
+    "tipFr": "Mot TSL haute fréquence (offices). Repère son usage dans l'exemple."
+  },
+  "upcoming": {
+    "partOfSpeech": "adj.",
+    "translationFr": "à venir / prochain",
+    "unitId": "general-business",
+    "exampleEn": "Prepare slides for the upcoming quarterly review.",
+    "exampleFr": "Préparez les diapositives pour la prochaine revue trimestrielle.",
+    "tipFr": "Mot TSL haute fréquence (general-business). Repère son usage dans l'exemple."
+  },
+  "cabinet": {
+    "partOfSpeech": "n.",
+    "translationFr": "armoire / placard",
+    "unitId": "offices",
+    "exampleEn": "Store confidential contracts in the locked cabinet.",
+    "exampleFr": "Rangez les contrats confidentiels dans l'armoire fermée à clé.",
+    "tipFr": "Mot TSL haute fréquence (offices). Repère son usage dans l'exemple."
+  },
+  "appliance": {
+    "partOfSpeech": "n.",
+    "translationFr": "appareil ménager",
+    "unitId": "housing-property",
+    "exampleEn": "Energy-efficient appliances reduce utility costs.",
+    "exampleFr": "Les appareils économes en énergie réduisent les factures.",
+    "tipFr": "Mot TSL haute fréquence (housing-property). Repère son usage dans l'exemple."
+  },
+  "explanatory": {
+    "partOfSpeech": "adj.",
+    "translationFr": "explicatif",
+    "unitId": "general-business",
+    "exampleEn": "Read the explanatory note attached to the invoice.",
+    "exampleFr": "Lisez la note explicative jointe à la facture.",
+    "tipFr": "Mot TSL haute fréquence (general-business). Repère son usage dans l'exemple."
+  },
+  "instructor": {
+    "partOfSpeech": "n.",
+    "translationFr": "formateur / instructeur",
+    "unitId": "personnel",
+    "exampleEn": "The instructor answered questions after the session.",
+    "exampleFr": "Le formateur a répondu aux questions après la séance.",
+    "tipFr": "Mot TSL haute fréquence (personnel). Repère son usage dans l'exemple."
+  },
+  "keyboard": {
+    "partOfSpeech": "n.",
+    "translationFr": "clavier",
+    "unitId": "technical-areas",
+    "exampleEn": "Ergonomic keyboards help prevent wrist strain.",
+    "exampleFr": "Les claviers ergonomiques préviennent les douleurs au poignet.",
+    "tipFr": "Mot TSL haute fréquence (technical-areas). Repère son usage dans l'exemple."
+  },
+  "media": {
+    "partOfSpeech": "n.",
+    "translationFr": "médias",
+    "unitId": "entertainment",
+    "exampleEn": "Local media covered the opening ceremony.",
+    "exampleFr": "Les médias locaux ont couvert la cérémonie d'ouverture.",
+    "tipFr": "Mot TSL haute fréquence (entertainment). Repère son usage dans l'exemple."
+  },
+  "supermarket": {
+    "partOfSpeech": "n.",
+    "translationFr": "supermarché",
+    "unitId": "purchasing",
+    "exampleEn": "The supermarket extended its weekend hours.",
+    "exampleFr": "Le supermarché a prolongé ses horaires le week-end.",
+    "tipFr": "Mot TSL haute fréquence (purchasing). Repère son usage dans l'exemple."
+  },
+  "valid": {
+    "partOfSpeech": "adj.",
+    "translationFr": "valide / valable",
+    "unitId": "travel",
+    "exampleEn": "Your badge is valid for the entire conference.",
+    "exampleFr": "Votre badge est valable pour toute la conférence.",
+    "tipFr": "Mot TSL haute fréquence (travel). Repère son usage dans l'exemple."
+  },
+  "admission": {
+    "partOfSpeech": "n.",
+    "translationFr": "entrée / admission",
+    "unitId": "entertainment",
+    "exampleEn": "Admission is free for registered students.",
+    "exampleFr": "L'entrée est gratuite pour les étudiants inscrits.",
+    "tipFr": "Mot TSL haute fréquence (entertainment). Repère son usage dans l'exemple."
+  },
+  "laptop": {
+    "partOfSpeech": "n.",
+    "translationFr": "ordinateur portable",
+    "unitId": "technical-areas",
+    "exampleEn": "Please bring your laptop to the software workshop.",
+    "exampleFr": "Veuillez apporter votre ordinateur portable à l'atelier logiciel.",
+    "tipFr": "Mot TSL haute fréquence (technical-areas). Repère son usage dans l'exemple."
+  },
+  "underline": {
+    "partOfSpeech": "v.",
+    "translationFr": "souligner",
+    "unitId": "general-business",
+    "exampleEn": "Underline the key dates in the contract.",
+    "exampleFr": "Soulignez les dates clés dans le contrat.",
+    "tipFr": "Mot TSL haute fréquence (general-business). Repère son usage dans l'exemple."
+  },
+  "electrical": {
+    "partOfSpeech": "adj.",
+    "translationFr": "électrique",
+    "unitId": "manufacturing",
+    "exampleEn": "The electrical system passed safety inspection.",
+    "exampleFr": "Le système électrique a réussi l'inspection de sécurité.",
+    "tipFr": "Mot TSL haute fréquence (manufacturing). Repère son usage dans l'exemple."
+  },
+  "airplane": {
+    "partOfSpeech": "n.",
+    "translationFr": "avion",
+    "unitId": "travel",
+    "exampleEn": "The airplane landed fifteen minutes ahead of schedule.",
+    "exampleFr": "L'avion a atterri quinze minutes en avance.",
+    "tipFr": "Mot TSL haute fréquence (travel). Repère son usage dans l'exemple."
+  },
+  "assignment": {
+    "partOfSpeech": "n.",
+    "translationFr": "mission / tâche",
+    "unitId": "personnel",
+    "exampleEn": "Ms. Patel accepted a temporary assignment in Berlin.",
+    "exampleFr": "Mme Patel a accepté une mission temporaire à Berlin.",
+    "tipFr": "Mot TSL haute fréquence (personnel). Repère son usage dans l'exemple."
+  },
+  "exit": {
+    "partOfSpeech": "n.",
+    "translationFr": "sortie",
+    "unitId": "housing-property",
+    "exampleEn": "Keep the emergency exit clear at all times.",
+    "exampleFr": "Gardez la sortie de secours dégagée en permanence.",
+    "tipFr": "Mot TSL haute fréquence (housing-property). Repère son usage dans l'exemple."
+  },
+  "attendee": {
+    "partOfSpeech": "n.",
+    "translationFr": "participant",
+    "unitId": "entertainment",
+    "exampleEn": "Each attendee will receive a printed schedule.",
+    "exampleFr": "Chaque participant recevra un programme imprimé.",
+    "tipFr": "Mot TSL haute fréquence (entertainment). Repère son usage dans l'exemple."
+  },
+  "cruise": {
+    "partOfSpeech": "n.",
+    "translationFr": "croisière",
+    "unitId": "travel",
+    "exampleEn": "The company booked a harbor cruise for the team.",
+    "exampleFr": "L'entreprise a réservé une croisière dans le port pour l'équipe.",
+    "tipFr": "Mot TSL haute fréquence (travel). Repère son usage dans l'exemple."
+  },
+  "birthday": {
+    "partOfSpeech": "n.",
+    "translationFr": "anniversaire",
+    "unitId": "personnel",
+    "exampleEn": "The team celebrated Mark's birthday in the break room.",
+    "exampleFr": "L'équipe a fêté l'anniversaire de Mark en salle de pause.",
+    "tipFr": "Mot TSL haute fréquence (personnel). Repère son usage dans l'exemple."
+  },
+  "café": {
+    "partOfSpeech": "n.",
+    "translationFr": "café",
+    "unitId": "dining-out",
+    "exampleEn": "There is a quiet café across from the station.",
+    "exampleFr": "Il y a un café calme en face de la gare.",
+    "tipFr": "Mot TSL haute fréquence (dining-out). Repère son usage dans l'exemple."
+  },
+  "comprehension": {
+    "partOfSpeech": "n.",
+    "translationFr": "compréhension",
+    "unitId": "personnel",
+    "exampleEn": "The quiz tests reading comprehension in business English.",
+    "exampleFr": "Le quiz évalue la compréhension écrite en anglais professionnel.",
+    "tipFr": "Mot TSL haute fréquence (personnel). Repère son usage dans l'exemple."
+  },
+  "mall": {
+    "partOfSpeech": "n.",
+    "translationFr": "centre commercial",
+    "unitId": "purchasing",
+    "exampleEn": "The new flagship store opens inside the mall.",
+    "exampleFr": "Le nouveau magasin phare ouvre dans le centre commercial.",
+    "tipFr": "Mot TSL haute fréquence (purchasing). Repère son usage dans l'exemple."
+  },
+  "medication": {
+    "partOfSpeech": "n.",
+    "translationFr": "médicament",
+    "unitId": "health",
+    "exampleEn": "Take this medication twice a day with water.",
+    "exampleFr": "Prenez ce médicament deux fois par jour avec de l'eau.",
+    "tipFr": "Mot TSL haute fréquence (health). Repère son usage dans l'exemple."
+  },
+  "recycle": {
+    "partOfSpeech": "v.",
+    "translationFr": "recycler",
+    "unitId": "offices",
+    "exampleEn": "Please recycle used paper and printer cartridges.",
+    "exampleFr": "Veuillez recycler le papier usagé et les cartouches d'encre.",
+    "tipFr": "Mot TSL haute fréquence (offices). Repère son usage dans l'exemple."
+  },
+  "renew": {
+    "partOfSpeech": "v.",
+    "translationFr": "renouveler",
+    "unitId": "general-business",
+    "exampleEn": "We decided to renew the software license for two years.",
+    "exampleFr": "Nous avons décidé de renouveler la licence logicielle pour deux ans.",
+    "tipFr": "Mot TSL haute fréquence (general-business). Repère son usage dans l'exemple."
+  },
+  "tenant": {
+    "partOfSpeech": "n.",
+    "translationFr": "locataire",
+    "unitId": "housing-property",
+    "exampleEn": "The tenant reported a leak in the break room.",
+    "exampleFr": "Le locataire a signalé une fuite dans la salle de pause.",
+    "tipFr": "Mot TSL haute fréquence (housing-property). Repère son usage dans l'exemple."
+  },
+  "sandwich": {
+    "partOfSpeech": "n.",
+    "translationFr": "sandwich",
+    "unitId": "dining-out",
+    "exampleEn": "Boxed lunches include a sandwich and fresh fruit.",
+    "exampleFr": "Les plateaux-repas incluent un sandwich et un fruit frais.",
+    "tipFr": "Mot TSL haute fréquence (dining-out). Repère son usage dans l'exemple."
+  },
+  "departure": {
+    "partOfSpeech": "n.",
+    "translationFr": "départ",
+    "unitId": "travel",
+    "exampleEn": "Check the departure board for gate updates.",
+    "exampleFr": "Consultez le panneau des départs pour les changements de porte.",
+    "tipFr": "Mot TSL haute fréquence (travel). Repère son usage dans l'exemple."
+  },
+  "mini": {
+    "partOfSpeech": "adj.",
+    "translationFr": "mini / petit",
+    "unitId": "offices",
+    "exampleEn": "A mini fridge was installed in the lounge.",
+    "exampleFr": "Un mini-réfrigérateur a été installé dans le salon.",
+    "tipFr": "Mot TSL haute fréquence (offices). Repère son usage dans l'exemple."
+  },
+  "fitness": {
+    "partOfSpeech": "n.",
+    "translationFr": "forme physique / sport",
+    "unitId": "health",
+    "exampleEn": "The office offers a discounted fitness membership.",
+    "exampleFr": "Le bureau propose un abonnement réduit à une salle de sport.",
+    "tipFr": "Mot TSL haute fréquence (health). Repère son usage dans l'exemple."
+  },
+  "inconvenience": {
+    "partOfSpeech": "n.",
+    "translationFr": "désagrément / gêne",
+    "unitId": "general-business",
+    "exampleEn": "We apologize for any inconvenience caused by the delay.",
+    "exampleFr": "Nous nous excusons pour tout désagrément causé par le retard.",
+    "tipFr": "Mot TSL haute fréquence (general-business). Repère son usage dans l'exemple."
+  },
+  "banquet": {
+    "partOfSpeech": "n.",
+    "translationFr": "banquet",
+    "unitId": "dining-out",
+    "exampleEn": "The annual awards banquet begins at 7 P.M.",
+    "exampleFr": "Le banquet annuel de remise des prix commence à 19 h.",
+    "tipFr": "Mot TSL haute fréquence (dining-out). Repère son usage dans l'exemple."
+  },
+  "closet": {
+    "partOfSpeech": "n.",
+    "translationFr": "placard",
+    "unitId": "offices",
+    "exampleEn": "Extra stationery is stored in the supply closet.",
+    "exampleFr": "La papeterie supplémentaire est rangée dans le placard à fournitures.",
+    "tipFr": "Mot TSL haute fréquence (offices). Repère son usage dans l'exemple."
+  },
+  "unreal": {
+    "partOfSpeech": "adj.",
+    "translationFr": "irréel",
+    "unitId": "general-business",
+    "exampleEn": "The sales growth this quarter seemed almost unreal.",
+    "exampleFr": "La croissance des ventes ce trimestre semblait presque irréelle.",
+    "tipFr": "Mot TSL haute fréquence (general-business). Repère son usage dans l'exemple."
+  },
+  "distractor": {
+    "partOfSpeech": "n.",
+    "translationFr": "distracteur / piège",
+    "unitId": "general-business",
+    "exampleEn": "Sound-alike words are classic TOEIC Part 2 distractors.",
+    "exampleFr": "Les mots à sonorité proche sont des distracteurs classiques de la Part 2.",
+    "tipFr": "Mot TSL haute fréquence (general-business). Repère son usage dans l'exemple."
+  },
+  "expire": {
+    "partOfSpeech": "v.",
+    "translationFr": "expirer",
+    "unitId": "purchasing",
+    "exampleEn": "The promotional offer will expire on June 30.",
+    "exampleFr": "L'offre promotionnelle expirera le 30 juin.",
+    "tipFr": "Mot TSL haute fréquence (purchasing). Repère son usage dans l'exemple."
+  },
+  "folder": {
+    "partOfSpeech": "n.",
+    "translationFr": "dossier",
+    "unitId": "offices",
+    "exampleEn": "Save the quarterly spreadsheets in the shared folder.",
+    "exampleFr": "Enregistrez les tableurs trimestriels dans le dossier partagé.",
+    "tipFr": "Mot TSL haute fréquence (offices). Repère son usage dans l'exemple."
+  },
+  "photocopy": {
+    "partOfSpeech": "v.",
+    "translationFr": "photocopier",
+    "unitId": "offices",
+    "exampleEn": "Could you photocopy twenty sets of the agenda?",
+    "exampleFr": "Pourriez-vous photocopier vingt exemplaires de l'ordre du jour ?",
+    "tipFr": "Mot TSL haute fréquence (offices). Repère son usage dans l'exemple."
+  },
+  "renovate": {
+    "partOfSpeech": "v.",
+    "translationFr": "rénover",
+    "unitId": "housing-property",
+    "exampleEn": "They plan to renovate the conference wing this fall.",
+    "exampleFr": "Ils prévoient de rénover l'aile des conférences cet automne.",
+    "tipFr": "Mot TSL haute fréquence (housing-property). Repère son usage dans l'exemple."
+  },
+  "sunny": {
+    "partOfSpeech": "adj.",
+    "translationFr": "ensoleillé",
+    "unitId": "travel",
+    "exampleEn": "Expect sunny skies throughout the outdoor event.",
+    "exampleFr": "Attendez-vous à un ciel ensoleillé pendant tout l'événement.",
+    "tipFr": "Mot TSL haute fréquence (travel). Repère son usage dans l'exemple."
+  },
+  "calendar": {
+    "partOfSpeech": "n.",
+    "translationFr": "calendrier",
+    "unitId": "offices",
+    "exampleEn": "Add the project kickoff to the team calendar.",
+    "exampleFr": "Ajoutez le lancement du projet au calendrier d'équipe.",
+    "tipFr": "Mot TSL haute fréquence (offices). Repère son usage dans l'exemple."
+  },
+  "donation": {
+    "partOfSpeech": "n.",
+    "translationFr": "don",
+    "unitId": "corporate-dev",
+    "exampleEn": "The firm made a generous donation to local schools.",
+    "exampleFr": "L'entreprise a fait un don généreux aux écoles locales.",
+    "tipFr": "Mot TSL haute fréquence (corporate-dev). Repère son usage dans l'exemple."
+  },
+  "feedback": {
+    "partOfSpeech": "n.",
+    "translationFr": "retour / avis",
+    "unitId": "personnel",
+    "exampleEn": "Managers provide constructive feedback every quarter.",
+    "exampleFr": "Les managers donnent un retour constructif chaque trimestre.",
+    "tipFr": "Mot TSL haute fréquence (personnel). Repère son usage dans l'exemple."
+  },
+  "shortly": {
+    "partOfSpeech": "adv.",
+    "translationFr": "bientôt / sous peu",
+    "unitId": "offices",
+    "exampleEn": "The director will join the meeting shortly.",
+    "exampleFr": "La directrice rejoindra la réunion très prochainement.",
+    "tipFr": "Mot TSL haute fréquence (offices). Repère son usage dans l'exemple."
+  },
+  "snack": {
+    "partOfSpeech": "n.",
+    "translationFr": "collation / encas",
+    "unitId": "dining-out",
+    "exampleEn": "Light snacks and coffee are available during breaks.",
+    "exampleFr": "Des collations légères et du café sont disponibles pendant les pauses.",
+    "tipFr": "Mot TSL haute fréquence (dining-out). Repère son usage dans l'exemple."
+  },
+  "warehouse": {
+    "partOfSpeech": "n.",
+    "translationFr": "entrepôt",
+    "unitId": "manufacturing",
+    "exampleEn": "The new warehouse doubles our storage capacity.",
+    "exampleFr": "Le nouvel entrepôt double notre capacité de stockage.",
+    "tipFr": "Mot TSL haute fréquence (manufacturing). Repère son usage dans l'exemple."
+  },
+  "copier": {
+    "partOfSpeech": "n.",
+    "translationFr": "photocopieur",
+    "unitId": "offices",
+    "exampleEn": "The copier on the second floor is out of paper.",
+    "exampleFr": "Le photocopieur du deuxième étage n'a plus de papier.",
+    "tipFr": "Mot TSL haute fréquence (offices). Repère son usage dans l'exemple."
+  },
+  "provider": {
+    "partOfSpeech": "n.",
+    "translationFr": "fournisseur / prestataire",
+    "unitId": "purchasing",
+    "exampleEn": "We switched to a faster internet service provider.",
+    "exampleFr": "Nous avons changé pour un fournisseur d'accès internet plus rapide.",
+    "tipFr": "Mot TSL haute fréquence (purchasing). Repère son usage dans l'exemple."
+  },
+  "beverage": {
+    "partOfSpeech": "n.",
+    "translationFr": "boisson",
+    "unitId": "dining-out",
+    "exampleEn": "Complimentary beverages are served in the lounge.",
+    "exampleFr": "Des boissons gratuites sont servies dans le salon.",
+    "tipFr": "Mot TSL haute fréquence (dining-out). Repère son usage dans l'exemple."
+  },
+  "hungry": {
+    "partOfSpeech": "adj.",
+    "translationFr": "affamé",
+    "unitId": "dining-out",
+    "exampleEn": "Hungry guests lined up at the buffet table.",
+    "exampleFr": "Les invités affamés se sont alignés devant le buffet.",
+    "tipFr": "Mot TSL haute fréquence (dining-out). Repère son usage dans l'exemple."
+  },
+  "inspection": {
+    "partOfSpeech": "n.",
+    "translationFr": "inspection / contrôle",
+    "unitId": "manufacturing",
+    "exampleEn": "Every batch undergoes a strict quality inspection.",
+    "exampleFr": "Chaque lot subit un contrôle qualité strict.",
+    "tipFr": "Mot TSL haute fréquence (manufacturing). Repère son usage dans l'exemple."
+  },
+  "recipient": {
+    "partOfSpeech": "n.",
+    "translationFr": "destinataire",
+    "unitId": "offices",
+    "exampleEn": "Double-check the recipient's email address before sending.",
+    "exampleFr": "Vérifiez l'adresse e-mail du destinataire avant d'envoyer.",
+    "tipFr": "Mot TSL haute fréquence (offices). Repère son usage dans l'exemple."
+  },
+  "aisle": {
+    "partOfSpeech": "n.",
+    "translationFr": "allée / couloir",
+    "unitId": "travel",
+    "exampleEn": "I prefer an aisle seat on long-haul flights.",
+    "exampleFr": "Je préfère un siège côté couloir sur les vols long-courriers.",
+    "tipFr": "Mot TSL haute fréquence (travel). Repère son usage dans l'exemple."
+  },
+  "inspect": {
+    "partOfSpeech": "v.",
+    "translationFr": "inspecter",
+    "unitId": "manufacturing",
+    "exampleEn": "Engineers inspect the machinery before each shift.",
+    "exampleFr": "Les ingénieurs inspectent les machines avant chaque équipe.",
+    "tipFr": "Mot TSL haute fréquence (manufacturing). Repère son usage dans l'exemple."
+  },
+  "mechanic": {
+    "partOfSpeech": "n.",
+    "translationFr": "mécanicien",
+    "unitId": "manufacturing",
+    "exampleEn": "The mechanic replaced the worn-out conveyor belt.",
+    "exampleFr": "Le mécanicien a remplacé la bande transporteuse usée.",
+    "tipFr": "Mot TSL haute fréquence (manufacturing). Repère son usage dans l'exemple."
+  },
+  "merger": {
+    "partOfSpeech": "n.",
+    "translationFr": "fusion (d'entreprises)",
+    "unitId": "corporate-dev",
+    "exampleEn": "The merger will create the region's largest distributor.",
+    "exampleFr": "La fusion créera le plus grand distributeur de la région.",
+    "tipFr": "Mot TSL haute fréquence (corporate-dev). Repère son usage dans l'exemple."
+  },
+  "soccer": {
+    "partOfSpeech": "n.",
+    "translationFr": "football",
+    "unitId": "entertainment",
+    "exampleEn": "The company sponsors a local youth soccer league.",
+    "exampleFr": "L'entreprise sponsorise une ligue locale de football.",
+    "tipFr": "Mot TSL haute fréquence (entertainment). Repère son usage dans l'exemple."
+  },
+  "sweater": {
+    "partOfSpeech": "n.",
+    "translationFr": "pull",
+    "unitId": "purchasing",
+    "exampleEn": "The wool sweater is available in three colors.",
+    "exampleFr": "Le pull en laine est disponible en trois couleurs.",
+    "tipFr": "Mot TSL haute fréquence (purchasing). Repère son usage dans l'exemple."
+  },
+  "ingredient": {
+    "partOfSpeech": "n.",
+    "translationFr": "ingrédient",
+    "unitId": "dining-out",
+    "exampleEn": "Our bakery sources every ingredient locally.",
+    "exampleFr": "Notre boulangerie achète chaque ingrédient localement.",
+    "tipFr": "Mot TSL haute fréquence (dining-out). Repère son usage dans l'exemple."
+  },
+  "rewrite": {
+    "partOfSpeech": "v.",
+    "translationFr": "réécrire",
+    "unitId": "offices",
+    "exampleEn": "Please rewrite the summary in clearer terms.",
+    "exampleFr": "Veuillez réécrire le résumé en termes plus clairs.",
+    "tipFr": "Mot TSL haute fréquence (offices). Repère son usage dans l'exemple."
+  },
+  "itinerary": {
+    "partOfSpeech": "n.",
+    "translationFr": "itinéraire",
+    "unitId": "travel",
+    "exampleEn": "I emailed your updated flight itinerary.",
+    "exampleFr": "Je vous ai envoyé votre itinéraire de vol mis à jour.",
+    "tipFr": "Mot TSL haute fréquence (travel). Repère son usage dans l'exemple."
+  },
+  "workplace": {
+    "partOfSpeech": "n.",
+    "translationFr": "lieu de travail",
+    "unitId": "personnel",
+    "exampleEn": "Safety is our top priority in the workplace.",
+    "exampleFr": "La sécurité est notre priorité absolue sur le lieu de travail.",
+    "tipFr": "Mot TSL haute fréquence (personnel). Repère son usage dans l'exemple."
+  },
+  "architect": {
+    "partOfSpeech": "n.",
+    "translationFr": "architecte",
+    "unitId": "housing-property",
+    "exampleEn": "The architect presented blueprints for the atrium.",
+    "exampleFr": "L'architecte a présenté les plans de l'atrium.",
+    "tipFr": "Mot TSL haute fréquence (housing-property). Repère son usage dans l'exemple."
+  },
+  "convenience": {
+    "partOfSpeech": "n.",
+    "translationFr": "commodité / praticité",
+    "unitId": "general-business",
+    "exampleEn": "For your convenience, payments are accepted online.",
+    "exampleFr": "Pour votre commodité, les paiements sont acceptés en ligne.",
+    "tipFr": "Mot TSL haute fréquence (general-business). Repère son usage dans l'exemple."
+  },
+  "eligible": {
+    "partOfSpeech": "adj.",
+    "translationFr": "éligible",
+    "unitId": "personnel",
+    "exampleEn": "Full-time staff are eligible for health benefits.",
+    "exampleFr": "Le personnel à temps plein est éligible à la mutuelle.",
+    "tipFr": "Mot TSL haute fréquence (personnel). Repère son usage dans l'exemple."
+  },
+  "indoor": {
+    "partOfSpeech": "adj.",
+    "translationFr": "en intérieur",
+    "unitId": "entertainment",
+    "exampleEn": "The concert moved to an indoor auditorium.",
+    "exampleFr": "Le concert a été déplacé dans un auditorium intérieur.",
+    "tipFr": "Mot TSL haute fréquence (entertainment). Repère son usage dans l'exemple."
+  },
+  "baggage": {
+    "partOfSpeech": "n.",
+    "translationFr": "bagages",
+    "unitId": "travel",
+    "exampleEn": "Collect checked baggage at carousel four.",
+    "exampleFr": "Récupérez les bagages en soute au tapis quatre.",
+    "tipFr": "Mot TSL haute fréquence (travel). Repère son usage dans l'exemple."
+  },
+  "dial": {
+    "partOfSpeech": "v.",
+    "translationFr": "composer (un numéro)",
+    "unitId": "offices",
+    "exampleEn": "Dial extension 204 to reach technical support.",
+    "exampleFr": "Composez le poste 204 pour joindre le support technique.",
+    "tipFr": "Mot TSL haute fréquence (offices). Repère son usage dans l'exemple."
+  },
+  "container": {
+    "partOfSpeech": "n.",
+    "translationFr": "conteneur / récipient",
+    "unitId": "manufacturing",
+    "exampleEn": "Seal each liquid container before shipping.",
+    "exampleFr": "Scellez chaque récipient de liquide avant l'expédition.",
+    "tipFr": "Mot TSL haute fréquence (manufacturing). Repère son usage dans l'exemple."
+  },
+  "drawer": {
+    "partOfSpeech": "n.",
+    "translationFr": "tiroir",
+    "unitId": "offices",
+    "exampleEn": "The spare keys are in the top desk drawer.",
+    "exampleFr": "Les clés de rechange sont dans le tiroir supérieur du bureau.",
+    "tipFr": "Mot TSL haute fréquence (offices). Repère son usage dans l'exemple."
+  },
+  "lab": {
+    "partOfSpeech": "n.",
+    "translationFr": "laboratoire",
+    "unitId": "technical-areas",
+    "exampleEn": "Researchers tested the prototype in the lab.",
+    "exampleFr": "Les chercheurs ont testé le prototype au laboratoire.",
+    "tipFr": "Mot TSL haute fréquence (technical-areas). Repère son usage dans l'exemple."
+  },
+  "submission": {
+    "partOfSpeech": "n.",
+    "translationFr": "soumission / dépôt",
+    "unitId": "general-business",
+    "exampleEn": "Late submissions will not be accepted after Friday.",
+    "exampleFr": "Les dossiers remis en retard ne seront pas acceptés après vendredi.",
+    "tipFr": "Mot TSL haute fréquence (general-business). Repère son usage dans l'exemple."
+  },
+  "bulletin": {
+    "partOfSpeech": "n.",
+    "translationFr": "bulletin / tableau d'affichage",
+    "unitId": "offices",
+    "exampleEn": "Check the bulletin board for shift changes.",
+    "exampleFr": "Consultez le tableau d'affichage pour les changements d'horaires.",
+    "tipFr": "Mot TSL haute fréquence (offices). Repère son usage dans l'exemple."
+  },
+  "certificate": {
+    "partOfSpeech": "n.",
+    "translationFr": "certificat",
+    "unitId": "personnel",
+    "exampleEn": "Participants earn a completion certificate.",
+    "exampleFr": "Les participants obtiennent un certificat de réussite.",
+    "tipFr": "Mot TSL haute fréquence (personnel). Repère son usage dans l'exemple."
+  },
+  "gym": {
+    "partOfSpeech": "n.",
+    "translationFr": "salle de sport",
+    "unitId": "health",
+    "exampleEn": "The building gym opens at 6:30 A.M. daily.",
+    "exampleFr": "La salle de sport de l'immeuble ouvre à 6 h 30 chaque jour.",
+    "tipFr": "Mot TSL haute fréquence (health). Repère son usage dans l'exemple."
+  },
+  "highway": {
+    "partOfSpeech": "n.",
+    "translationFr": "autoroute",
+    "unitId": "travel",
+    "exampleEn": "Take the coastal highway to reach the plant.",
+    "exampleFr": "Prenez l'autoroute côtière pour rejoindre l'usine.",
+    "tipFr": "Mot TSL haute fréquence (travel). Repère son usage dans l'exemple."
+  },
+  "respondent": {
+    "partOfSpeech": "n.",
+    "translationFr": "répondant",
+    "unitId": "general-business",
+    "exampleEn": "Each survey respondent received a gift voucher.",
+    "exampleFr": "Chaque répondant à l'enquête a reçu un bon cadeau.",
+    "tipFr": "Mot TSL haute fréquence (general-business). Repère son usage dans l'exemple."
+  },
+  "jewelry": {
+    "partOfSpeech": "n.",
+    "translationFr": "bijoux",
+    "unitId": "purchasing",
+    "exampleEn": "The boutique specializes in handmade jewelry.",
+    "exampleFr": "La boutique est spécialisée dans les bijoux faits main.",
+    "tipFr": "Mot TSL haute fréquence (purchasing). Repère son usage dans l'exemple."
+  },
+  "overtime": {
+    "partOfSpeech": "n.",
+    "translationFr": "heures supplémentaires",
+    "unitId": "personnel",
+    "exampleEn": "Overtime pay applies after forty hours a week.",
+    "exampleFr": "Les heures supplémentaires s'appliquent au-delà de quarante heures par semaine.",
+    "tipFr": "Mot TSL haute fréquence (personnel). Repère son usage dans l'exemple."
+  },
+  "battery": {
+    "partOfSpeech": "n.",
+    "translationFr": "batterie / pile",
+    "unitId": "technical-areas",
+    "exampleEn": "The new battery lasts up to twelve hours.",
+    "exampleFr": "La nouvelle batterie dure jusqu'à douze heures.",
+    "tipFr": "Mot TSL haute fréquence (technical-areas). Repère son usage dans l'exemple."
+  },
+  "donate": {
+    "partOfSpeech": "v.",
+    "translationFr": "donner / faire un don",
+    "unitId": "corporate-dev",
+    "exampleEn": "Employees can donate unused vacation days.",
+    "exampleFr": "Les employés peuvent faire don de jours de congé non utilisés.",
+    "tipFr": "Mot TSL haute fréquence (corporate-dev). Repère son usage dans l'exemple."
+  },
+  "outstanding": {
+    "partOfSpeech": "adj.",
+    "translationFr": "impayé / remarquable",
+    "unitId": "finance-budgeting",
+    "exampleEn": "Please settle your outstanding balance this week.",
+    "exampleFr": "Veuillez régler votre solde impayé cette semaine.",
+    "tipFr": "Mot TSL haute fréquence (finance-budgeting). Repère son usage dans l'exemple."
+  },
+  "skim": {
+    "partOfSpeech": "v.",
+    "translationFr": "parcourir rapidement",
+    "unitId": "general-business",
+    "exampleEn": "Skim the article first to identify the main topic.",
+    "exampleFr": "Parcourez d'abord l'article rapidement pour repérer le sujet principal.",
+    "tipFr": "Mot TSL haute fréquence (general-business). Repère son usage dans l'exemple."
+  },
+  "briefcase": {
+    "partOfSpeech": "n.",
+    "translationFr": "mallette / porte-documents",
+    "unitId": "offices",
+    "exampleEn": "He left his briefcase in Conference Room B.",
+    "exampleFr": "Il a laissé sa mallette dans la salle de conférence B.",
+    "tipFr": "Mot TSL haute fréquence (offices). Repère son usage dans l'exemple."
+  },
+  "dessert": {
+    "partOfSpeech": "n.",
+    "translationFr": "dessert",
+    "unitId": "dining-out",
+    "exampleEn": "Fruit tart is served for dessert today.",
+    "exampleFr": "De la tarte aux fruits est servie en dessert aujourd'hui.",
+    "tipFr": "Mot TSL haute fréquence (dining-out). Repère son usage dans l'exemple."
+  },
+  "impact": {
+    "partOfSpeech": "n.",
+    "translationFr": "impact",
+    "unitId": "corporate-dev",
+    "exampleEn": "Supply delays had a major impact on revenue.",
+    "exampleFr": "Les retards d'approvisionnement ont eu un fort impact sur le chiffre d'affaires.",
+    "tipFr": "Mot TSL haute fréquence (corporate-dev). Repère son usage dans l'exemple."
+  },
+  "innovative": {
+    "partOfSpeech": "adj.",
+    "translationFr": "innovant",
+    "unitId": "technical-areas",
+    "exampleEn": "Our lab develops innovative clean-energy solutions.",
+    "exampleFr": "Notre laboratoire développe des solutions innovantes d'énergie propre.",
+    "tipFr": "Mot TSL haute fréquence (technical-areas). Repère son usage dans l'exemple."
+  },
+  "inquire": {
+    "partOfSpeech": "v.",
+    "translationFr": "se renseigner",
+    "unitId": "general-business",
+    "exampleEn": "Call our office to inquire about group rates.",
+    "exampleFr": "Appelez notre bureau pour vous renseigner sur les tarifs de groupe.",
+    "tipFr": "Mot TSL haute fréquence (general-business). Repère son usage dans l'exemple."
+  },
+  "overnight": {
+    "partOfSpeech": "adv.",
+    "translationFr": "du jour au lendemain / de nuit",
+    "unitId": "purchasing",
+    "exampleEn": "The legal documents were sent via overnight courier.",
+    "exampleFr": "Les documents juridiques ont été envoyés par coursier de nuit.",
+    "tipFr": "Mot TSL haute fréquence (purchasing). Repère son usage dans l'exemple."
+  },
+  "venue": {
+    "partOfSpeech": "n.",
+    "translationFr": "lieu (d'événement)",
+    "unitId": "entertainment",
+    "exampleEn": "The convention center is an ideal venue for the expo.",
+    "exampleFr": "Le palais des congrès est un lieu idéal pour le salon.",
+    "tipFr": "Mot TSL haute fréquence (entertainment). Repère son usage dans l'exemple."
+  },
+  "commuter": {
+    "partOfSpeech": "n.",
+    "translationFr": "navetteur",
+    "unitId": "travel",
+    "exampleEn": "Commuters faced minor delays on Line 2.",
+    "exampleFr": "Les navetteurs ont subi de légers retards sur la ligne 2.",
+    "tipFr": "Mot TSL haute fréquence (travel). Repère son usage dans l'exemple."
+  },
+  "logo": {
+    "partOfSpeech": "n.",
+    "translationFr": "logo",
+    "unitId": "corporate-dev",
+    "exampleEn": "The company unveiled a redesigned logo last month.",
+    "exampleFr": "L'entreprise a dévoilé un logo modernisé le mois dernier.",
+    "tipFr": "Mot TSL haute fréquence (corporate-dev). Repère son usage dans l'exemple."
+  },
+  "newsletter": {
+    "partOfSpeech": "n.",
+    "translationFr": "bulletin d'information",
+    "unitId": "offices",
+    "exampleEn": "Subscribe to our monthly internal newsletter.",
+    "exampleFr": "Abonnez-vous à notre bulletin interne mensuel.",
+    "tipFr": "Mot TSL haute fréquence (offices). Repère son usage dans l'exemple."
+  },
+  "advisor": {
+    "partOfSpeech": "n.",
+    "translationFr": "conseiller",
+    "unitId": "finance-budgeting",
+    "exampleEn": "A financial advisor reviewed our pension plan.",
+    "exampleFr": "Un conseiller financier a examiné notre plan de retraite.",
+    "tipFr": "Mot TSL haute fréquence (finance-budgeting). Repère son usage dans l'exemple."
+  },
+  "cartridge": {
+    "partOfSpeech": "n.",
+    "translationFr": "cartouche",
+    "unitId": "offices",
+    "exampleEn": "Replace the toner cartridge before printing the report.",
+    "exampleFr": "Remplacez la cartouche de toner avant d'imprimer le rapport.",
+    "tipFr": "Mot TSL haute fréquence (offices). Repère son usage dans l'exemple."
+  },
+  "cloudy": {
+    "partOfSpeech": "adj.",
+    "translationFr": "nuageux",
+    "unitId": "travel",
+    "exampleEn": "Morning skies will be cloudy with light breeze.",
+    "exampleFr": "Le ciel matinal sera nuageux avec une légère brise.",
+    "tipFr": "Mot TSL haute fréquence (travel). Repère son usage dans l'exemple."
+  },
+  "photographer": {
+    "partOfSpeech": "n.",
+    "translationFr": "photographe",
+    "unitId": "entertainment",
+    "exampleEn": "A photographer will take staff portraits on Tuesday.",
+    "exampleFr": "Un photographe prendra les portraits du personnel mardi.",
+    "tipFr": "Mot TSL haute fréquence (entertainment). Repère son usage dans l'exemple."
+  },
+  "shopper": {
+    "partOfSpeech": "n.",
+    "translationFr": "acheteur / client",
+    "unitId": "purchasing",
+    "exampleEn": "Online shoppers expect fast and reliable delivery.",
+    "exampleFr": "Les acheteurs en ligne attendent une livraison rapide et fiable.",
+    "tipFr": "Mot TSL haute fréquence (purchasing). Repère son usage dans l'exemple."
+  },
+  "tag": {
+    "partOfSpeech": "n.",
+    "translationFr": "étiquette",
+    "unitId": "purchasing",
+    "exampleEn": "Attach a price tag to every display item.",
+    "exampleFr": "Attachez une étiquette de prix à chaque article exposé.",
+    "tipFr": "Mot TSL haute fréquence (purchasing). Repère son usage dans l'exemple."
+  },
+  "announcer": {
+    "partOfSpeech": "n.",
+    "translationFr": "animateur / présentateur",
+    "unitId": "entertainment",
+    "exampleEn": "The radio announcer introduced the keynote speaker.",
+    "exampleFr": "L'animateur radio a présenté l'orateur principal.",
+    "tipFr": "Mot TSL haute fréquence (entertainment). Repère son usage dans l'exemple."
+  },
+  "aspect": {
+    "partOfSpeech": "n.",
+    "translationFr": "aspect",
+    "unitId": "general-business",
+    "exampleEn": "We evaluated every aspect of the merger.",
+    "exampleFr": "Nous avons évalué chaque aspect de la fusion.",
+    "tipFr": "Mot TSL haute fréquence (general-business). Repère son usage dans l'exemple."
+  },
+  "audit": {
+    "partOfSpeech": "n.",
+    "translationFr": "audit / vérification",
+    "unitId": "finance-budgeting",
+    "exampleEn": "The annual financial audit begins next Monday.",
+    "exampleFr": "L'audit financier annuel commence lundi prochain.",
+    "tipFr": "Mot TSL haute fréquence (finance-budgeting). Repère son usage dans l'exemple."
+  },
+  "contractor": {
+    "partOfSpeech": "n.",
+    "translationFr": "entrepreneur / prestataire",
+    "unitId": "housing-property",
+    "exampleEn": "An independent contractor will repaint the facade.",
+    "exampleFr": "Un entrepreneur indépendant repeindra la façade.",
+    "tipFr": "Mot TSL haute fréquence (housing-property). Repère son usage dans l'exemple."
+  },
+  "download": {
+    "partOfSpeech": "v.",
+    "translationFr": "télécharger",
+    "unitId": "technical-areas",
+    "exampleEn": "Download the updated app from our portal.",
+    "exampleFr": "Téléchargez l'application mise à jour depuis notre portail.",
+    "tipFr": "Mot TSL haute fréquence (technical-areas). Repère son usage dans l'exemple."
+  },
+  "password": {
+    "partOfSpeech": "n.",
+    "translationFr": "mot de passe",
+    "unitId": "technical-areas",
+    "exampleEn": "Change your password every ninety days.",
+    "exampleFr": "Changez votre mot de passe tous les quatre-vingt-dix jours.",
+    "tipFr": "Mot TSL haute fréquence (technical-areas). Repère son usage dans l'exemple."
+  },
+  "prohibit": {
+    "partOfSpeech": "v.",
+    "translationFr": "interdire",
+    "unitId": "offices",
+    "exampleEn": "Company policy prohibits smoking near entrances.",
+    "exampleFr": "La politique de l'entreprise interdit de fumer près des entrées.",
+    "tipFr": "Mot TSL haute fréquence (offices). Repère son usage dans l'exemple."
+  },
+  "stadium": {
+    "partOfSpeech": "n.",
+    "translationFr": "stade",
+    "unitId": "entertainment",
+    "exampleEn": "The charity match takes place at the city stadium.",
+    "exampleFr": "Le match caritatif aura lieu au stade municipal.",
+    "tipFr": "Mot TSL haute fréquence (entertainment). Repère son usage dans l'exemple."
+  },
+  "terminal": {
+    "partOfSpeech": "n.",
+    "translationFr": "terminal",
+    "unitId": "travel",
+    "exampleEn": "International flights depart from Terminal 3.",
+    "exampleFr": "Les vols internationaux partent du terminal 3.",
+    "tipFr": "Mot TSL haute fréquence (travel). Repère son usage dans l'exemple."
+  },
+  "weekday": {
+    "partOfSpeech": "n.",
+    "translationFr": "jour de semaine",
+    "unitId": "offices",
+    "exampleEn": "Customer support operates on weekdays from 8 to 6.",
+    "exampleFr": "Le support client fonctionne en semaine de 8 h à 18 h.",
+    "tipFr": "Mot TSL haute fréquence (offices). Repère son usage dans l'exemple."
+  },
+  "bonus": {
+    "partOfSpeech": "n.",
+    "translationFr": "prime / bonus",
+    "unitId": "personnel",
+    "exampleEn": "All sales reps earned a year-end performance bonus.",
+    "exampleFr": "Tous les commerciaux ont gagné une prime de fin d'année.",
+    "tipFr": "Mot TSL haute fréquence (personnel). Repère son usage dans l'exemple."
+  },
+  "cart": {
+    "partOfSpeech": "n.",
+    "translationFr": "chariot / panier",
+    "unitId": "purchasing",
+    "exampleEn": "Review the items in your online shopping cart.",
+    "exampleFr": "Vérifiez les articles dans votre panier en ligne.",
+    "tipFr": "Mot TSL haute fréquence (purchasing). Repère son usage dans l'exemple."
+  },
+  "delicious": {
+    "partOfSpeech": "adj.",
+    "translationFr": "délicieux",
+    "unitId": "dining-out",
+    "exampleEn": "Clients praised the delicious catered lunch.",
+    "exampleFr": "Les clients ont salué le délicieux déjeuner traiteur.",
+    "tipFr": "Mot TSL haute fréquence (dining-out). Repère son usage dans l'exemple."
+  },
+  "ink": {
+    "partOfSpeech": "n.",
+    "translationFr": "encre",
+    "unitId": "offices",
+    "exampleEn": "The printer is running low on black ink.",
+    "exampleFr": "L'imprimante manque d'encre noire.",
+    "tipFr": "Mot TSL haute fréquence (offices). Repère son usage dans l'exemple."
+  },
+  "supervise": {
+    "partOfSpeech": "v.",
+    "translationFr": "superviser",
+    "unitId": "personnel",
+    "exampleEn": "Ms. Kim will supervise the summer interns.",
+    "exampleFr": "Mme Kim supervisera les stagiaires d'été.",
+    "tipFr": "Mot TSL haute fréquence (personnel). Repère son usage dans l'exemple."
+  },
+  "waitress": {
+    "partOfSpeech": "n.",
+    "translationFr": "serveuse",
+    "unitId": "dining-out",
+    "exampleEn": "The waitress recommended the chef's special.",
+    "exampleFr": "La serveuse a recommandé le plat du chef.",
+    "tipFr": "Mot TSL haute fréquence (dining-out). Repère son usage dans l'exemple."
+  },
+  "cleaner": {
+    "partOfSpeech": "n.",
+    "translationFr": "agent d'entretien",
+    "unitId": "housing-property",
+    "exampleEn": "The evening cleaner empties every recycling bin.",
+    "exampleFr": "L'agent d'entretien vide chaque bac de recyclage le soir.",
+    "tipFr": "Mot TSL haute fréquence (housing-property). Repère son usage dans l'exemple."
+  },
+  "developer": {
+    "partOfSpeech": "n.",
+    "translationFr": "développeur",
+    "unitId": "technical-areas",
+    "exampleEn": "Our software developer fixed the checkout bug.",
+    "exampleFr": "Notre développeur logiciel a corrigé le bug de paiement.",
+    "tipFr": "Mot TSL haute fréquence (technical-areas). Repère son usage dans l'exemple."
+  },
+  "headquarter": {
+    "partOfSpeech": "n.",
+    "translationFr": "siège social",
+    "unitId": "corporate-dev",
+    "exampleEn": "The company will headquarter its European team in Lyon.",
+    "exampleFr": "L'entreprise installera son siège européen à Lyon.",
+    "tipFr": "Mot TSL haute fréquence (corporate-dev). Repère son usage dans l'exemple."
+  },
+  "shuttle": {
+    "partOfSpeech": "n.",
+    "translationFr": "navette",
+    "unitId": "travel",
+    "exampleEn": "A free hotel shuttle runs every twenty minutes.",
+    "exampleFr": "Une navette d'hôtel gratuite passe toutes les vingt minutes.",
+    "tipFr": "Mot TSL haute fréquence (travel). Repère son usage dans l'exemple."
+  },
+  "stationery": {
+    "partOfSpeech": "n.",
+    "translationFr": "papeterie / fournitures",
+    "unitId": "offices",
+    "exampleEn": "Order pens and envelopes from the stationery catalog.",
+    "exampleFr": "Commandez stylos et enveloppes dans le catalogue de papeterie.",
+    "tipFr": "Mot TSL haute fréquence (offices). Repère son usage dans l'exemple."
+  },
+  "subscribe": {
+    "partOfSpeech": "v.",
+    "translationFr": "s'abonner",
+    "unitId": "general-business",
+    "exampleEn": "Subscribe now to receive weekly market alerts.",
+    "exampleFr": "Abonnez-vous dès maintenant pour recevoir les alertes hebdomadaires.",
+    "tipFr": "Mot TSL haute fréquence (general-business). Repère son usage dans l'exemple."
+  },
+  "alike": {
+    "partOfSpeech": "adj.",
+    "translationFr": "semblable / pareil",
+    "unitId": "general-business",
+    "exampleEn": "Both proposals look very much alike in cost.",
+    "exampleFr": "Les deux propositions sont très semblables en coût.",
+    "tipFr": "Mot TSL haute fréquence (general-business). Repère son usage dans l'exemple."
+  },
+  "flavor": {
+    "partOfSpeech": "n.",
+    "translationFr": "parfum / saveur",
+    "unitId": "dining-out",
+    "exampleEn": "The new yogurt line features three fruit flavors.",
+    "exampleFr": "La nouvelle gamme de yaourts propose trois parfums de fruits.",
+    "tipFr": "Mot TSL haute fréquence (dining-out). Repère son usage dans l'exemple."
+  },
+  "picnic": {
+    "partOfSpeech": "n.",
+    "translationFr": "pique-nique",
+    "unitId": "entertainment",
+    "exampleEn": "The annual staff picnic is scheduled for Sunday.",
+    "exampleFr": "Le pique-nique annuel du personnel est prévu dimanche.",
+    "tipFr": "Mot TSL haute fréquence (entertainment). Repère son usage dans l'exemple."
+  },
+  "recipe": {
+    "partOfSpeech": "n.",
+    "translationFr": "recette",
+    "unitId": "dining-out",
+    "exampleEn": "The bakery published its signature bread recipe.",
+    "exampleFr": "La boulangerie a publié sa recette phare de pain.",
+    "tipFr": "Mot TSL haute fréquence (dining-out). Repère son usage dans l'exemple."
+  },
+  "refreshment": {
+    "partOfSpeech": "n.",
+    "translationFr": "rafraîchissement",
+    "unitId": "dining-out",
+    "exampleEn": "Light refreshments will follow the presentation.",
+    "exampleFr": "Des rafraîchissements suivront la présentation.",
+    "tipFr": "Mot TSL haute fréquence (dining-out). Repère son usage dans l'exemple."
+  },
+  "administrative": {
+    "partOfSpeech": "adj.",
+    "translationFr": "administratif",
+    "unitId": "offices",
+    "exampleEn": "She handles administrative tasks for the team.",
+    "exampleFr": "Elle gère les tâches administratives de l'équipe.",
+    "tipFr": "Mot TSL haute fréquence (offices). Repère son usage dans l'exemple."
+  },
+  "authorize": {
+    "partOfSpeech": "v.",
+    "translationFr": "autoriser",
+    "unitId": "finance-budgeting",
+    "exampleEn": "Only directors can authorize expenses over $1,000.",
+    "exampleFr": "Seuls les directeurs peuvent autoriser les dépenses supérieures à 1 000 $.",
+    "tipFr": "Mot TSL haute fréquence (finance-budgeting). Repère son usage dans l'exemple."
+  },
+  "commonly": {
+    "partOfSpeech": "adv.",
+    "translationFr": "couramment",
+    "unitId": "general-business",
+    "exampleEn": "This acronym is commonly used in logistics.",
+    "exampleFr": "Cet acronyme est couramment utilisé en logistique.",
+    "tipFr": "Mot TSL haute fréquence (general-business). Repère son usage dans l'exemple."
+  },
+  "distribution": {
+    "partOfSpeech": "n.",
+    "translationFr": "distribution",
+    "unitId": "manufacturing",
+    "exampleEn": "We opened a new distribution center near Antwerp.",
+    "exampleFr": "Nous avons ouvert un nouveau centre de distribution près d'Anvers.",
+    "tipFr": "Mot TSL haute fréquence (manufacturing). Repère son usage dans l'exemple."
+  },
+  "sofa": {
+    "partOfSpeech": "n.",
+    "translationFr": "canapé",
+    "unitId": "housing-property",
+    "exampleEn": "The reception lounge includes a leather sofa.",
+    "exampleFr": "Le salon d'accueil comprend un canapé en cuir.",
+    "tipFr": "Mot TSL haute fréquence (housing-property). Repère son usage dans l'exemple."
+  },
+  "accommodate": {
+    "partOfSpeech": "v.",
+    "translationFr": "accueillir / loger",
+    "unitId": "travel",
+    "exampleEn": "The hotel can accommodate up to 300 guests.",
+    "exampleFr": "L'hôtel peut accueillir jusqu'à 300 invités.",
+    "tipFr": "Mot TSL haute fréquence (travel). Repère son usage dans l'exemple."
+  },
+  "affordable": {
+    "partOfSpeech": "adj.",
+    "translationFr": "abordable",
+    "unitId": "purchasing",
+    "exampleEn": "We offer affordable plans for small businesses.",
+    "exampleFr": "Nous proposons des formules abordables pour les petites entreprises.",
+    "tipFr": "Mot TSL haute fréquence (purchasing). Repère son usage dans l'exemple."
+  },
+  "annoy": {
+    "partOfSpeech": "v.",
+    "translationFr": "agacer / déranger",
+    "unitId": "general-business",
+    "exampleEn": "Frequent pop-up ads tend to annoy website visitors.",
+    "exampleFr": "Les fenêtres intrusives agacent souvent les visiteurs du site.",
+    "tipFr": "Mot TSL haute fréquence (general-business). Repère son usage dans l'exemple."
+  },
+  "commute": {
+    "partOfSpeech": "v.",
+    "translationFr": "faire le trajet domicile-travail",
+    "unitId": "travel",
+    "exampleEn": "Many engineers commute to the office by train.",
+    "exampleFr": "De nombreux ingénieurs se rendent au bureau en train.",
+    "tipFr": "Mot TSL haute fréquence (travel). Repère son usage dans l'exemple."
+  },
+  "coordinate": {
+    "partOfSpeech": "v.",
+    "translationFr": "coordonner",
+    "unitId": "general-business",
+    "exampleEn": "Please coordinate the catering with the event manager.",
+    "exampleFr": "Veuillez coordonner le traiteur avec le responsable événementiel.",
+    "tipFr": "Mot TSL haute fréquence (general-business). Repère son usage dans l'exemple."
+  },
+  "paperwork": {
+    "partOfSpeech": "n.",
+    "translationFr": "paperasse / démarches",
+    "unitId": "offices",
+    "exampleEn": "Complete the onboarding paperwork before Monday.",
+    "exampleFr": "Complétez les documents d'intégration avant lundi.",
+    "tipFr": "Mot TSL haute fréquence (offices). Repère son usage dans l'exemple."
+  },
+  "quit": {
+    "partOfSpeech": "v.",
+    "translationFr": "démissionner / quitter",
+    "unitId": "personnel",
+    "exampleEn": "He decided to quit his position to study abroad.",
+    "exampleFr": "Il a décidé de quitter son poste pour étudier à l'étranger.",
+    "tipFr": "Mot TSL haute fréquence (personnel). Repère son usage dans l'exemple."
+  },
+  "authority": {
+    "partOfSpeech": "n.",
+    "translationFr": "autorité",
+    "unitId": "general-business",
+    "exampleEn": "Local authorities approved the building permit.",
+    "exampleFr": "Les autorités locales ont approuvé le permis de construire.",
+    "tipFr": "Mot TSL haute fréquence (general-business). Repère son usage dans l'exemple."
+  },
+  "flu": {
+    "partOfSpeech": "n.",
+    "translationFr": "grippe",
+    "unitId": "health",
+    "exampleEn": "Free flu shots are offered in the lobby next week.",
+    "exampleFr": "Des vaccins gratuits contre la grippe sont proposés la semaine prochaine.",
+    "tipFr": "Mot TSL haute fréquence (health). Repère son usage dans l'exemple."
+  },
+  "captain": {
+    "partOfSpeech": "n.",
+    "translationFr": "commandant de bord",
+    "unitId": "travel",
+    "exampleEn": "The captain announced clear weather ahead.",
+    "exampleFr": "Le commandant de bord a annoncé un temps dégagé.",
+    "tipFr": "Mot TSL haute fréquence (travel). Repère son usage dans l'exemple."
+  },
+  "installation": {
+    "partOfSpeech": "n.",
+    "translationFr": "installation",
+    "unitId": "technical-areas",
+    "exampleEn": "Software installation takes roughly ten minutes.",
+    "exampleFr": "L'installation du logiciel prend environ dix minutes.",
+    "tipFr": "Mot TSL haute fréquence (technical-areas). Repère son usage dans l'exemple."
+  },
+  "trainer": {
+    "partOfSpeech": "n.",
+    "translationFr": "formateur",
+    "unitId": "personnel",
+    "exampleEn": "The corporate trainer led an Excel masterclass.",
+    "exampleFr": "Le formateur d'entreprise a animé une session avancée Excel.",
+    "tipFr": "Mot TSL haute fréquence (personnel). Repère son usage dans l'exemple."
+  },
+  "availability": {
+    "partOfSpeech": "n.",
+    "translationFr": "disponibilité",
+    "unitId": "travel",
+    "exampleEn": "Confirm room availability before booking flights.",
+    "exampleFr": "Vérifiez la disponibilité des chambres avant de réserver les vols.",
+    "tipFr": "Mot TSL haute fréquence (travel). Repère son usage dans l'exemple."
+  },
+  "bargain": {
+    "partOfSpeech": "n.",
+    "translationFr": "bonne affaire",
+    "unitId": "purchasing",
+    "exampleEn": "At $99, the office chair is a real bargain.",
+    "exampleFr": "À 99 $, la chaise de bureau est une vraie bonne affaire.",
+    "tipFr": "Mot TSL haute fréquence (purchasing). Repère son usage dans l'exemple."
+  },
+  "complimentary": {
+    "partOfSpeech": "adj.",
+    "translationFr": "offert / gratuit",
+    "unitId": "travel",
+    "exampleEn": "Guests enjoy complimentary breakfast every morning.",
+    "exampleFr": "Les clients bénéficient d'un petit-déjeuner offert chaque matin.",
+    "tipFr": "Mot TSL haute fréquence (travel). Repère son usage dans l'exemple."
+  },
+  "hike": {
+    "partOfSpeech": "n.",
+    "translationFr": "hausse (de prix)",
+    "unitId": "finance-budgeting",
+    "exampleEn": "A small price hike takes effect in January.",
+    "exampleFr": "Une légère hausse des prix entre en vigueur en janvier.",
+    "tipFr": "Mot TSL haute fréquence (finance-budgeting). Repère son usage dans l'exemple."
+  },
+  "midnight": {
+    "partOfSpeech": "n.",
+    "translationFr": "minuit",
+    "unitId": "offices",
+    "exampleEn": "Submit your application before midnight tonight.",
+    "exampleFr": "Envoyez votre candidature avant minuit ce soir.",
+    "tipFr": "Mot TSL haute fréquence (offices). Repère son usage dans l'exemple."
+  },
+  "productivity": {
+    "partOfSpeech": "n.",
+    "translationFr": "productivité",
+    "unitId": "personnel",
+    "exampleEn": "Flexible hours boosted team productivity by 15%.",
+    "exampleFr": "Les horaires flexibles ont augmenté la productivité de 15 %.",
+    "tipFr": "Mot TSL haute fréquence (personnel). Repère son usage dans l'exemple."
+  },
+  "rainy": {
+    "partOfSpeech": "adj.",
+    "translationFr": "pluvieux",
+    "unitId": "travel",
+    "exampleEn": "Keep the umbrellas ready for rainy weather.",
+    "exampleFr": "Gardez les parapluies prêts en cas de pluie.",
+    "tipFr": "Mot TSL haute fréquence (travel). Repère son usage dans l'exemple."
+  },
+  "relocate": {
+    "partOfSpeech": "v.",
+    "translationFr": "déménager / délocaliser",
+    "unitId": "corporate-dev",
+    "exampleEn": "The firm plans to relocate its lab to Zurich.",
+    "exampleFr": "L'entreprise prévoit de relocaliser son laboratoire à Zurich.",
+    "tipFr": "Mot TSL haute fréquence (corporate-dev). Repère son usage dans l'exemple."
+  },
+  "trainee": {
+    "partOfSpeech": "n.",
+    "translationFr": "stagiaire",
+    "unitId": "personnel",
+    "exampleEn": "Every new trainee shadows a senior engineer.",
+    "exampleFr": "Chaque nouveau stagiaire observe un ingénieur senior.",
+    "tipFr": "Mot TSL haute fréquence (personnel). Repère son usage dans l'exemple."
+  },
+  "transaction": {
+    "partOfSpeech": "n.",
+    "translationFr": "transaction",
+    "unitId": "finance-budgeting",
+    "exampleEn": "Keep the reference number for your transaction.",
+    "exampleFr": "Conservez le numéro de référence de votre transaction.",
+    "tipFr": "Mot TSL haute fréquence (finance-budgeting). Repère son usage dans l'exemple."
+  },
+  "unhappy": {
+    "partOfSpeech": "adj.",
+    "translationFr": "mécontent",
+    "unitId": "general-business",
+    "exampleEn": "An unhappy customer requested an immediate refund.",
+    "exampleFr": "Un client mécontent a demandé un remboursement immédiat.",
+    "tipFr": "Mot TSL haute fréquence (general-business). Repère son usage dans l'exemple."
+  },
+  "verify": {
+    "partOfSpeech": "v.",
+    "translationFr": "vérifier",
+    "unitId": "finance-budgeting",
+    "exampleEn": "Please verify your billing address before checkout.",
+    "exampleFr": "Veuillez vérifier votre adresse de facturation avant de payer.",
+    "tipFr": "Mot TSL haute fréquence (finance-budgeting). Repère son usage dans l'exemple."
+  },
+  "automobile": {
+    "partOfSpeech": "n.",
+    "translationFr": "automobile",
+    "unitId": "manufacturing",
+    "exampleEn": "The automobile plant increased weekly output.",
+    "exampleFr": "L'usine automobile a augmenté sa production hebdomadaire.",
+    "tipFr": "Mot TSL haute fréquence (manufacturing). Repère son usage dans l'exemple."
+  },
+  "courier": {
+    "partOfSpeech": "n.",
+    "translationFr": "coursier",
+    "unitId": "purchasing",
+    "exampleEn": "The courier delivered the parcel at 9:10 A.M.",
+    "exampleFr": "Le coursier a livré le colis à 9 h 10.",
+    "tipFr": "Mot TSL haute fréquence (purchasing). Repère son usage dans l'exemple."
+  },
+  "incomplete": {
+    "partOfSpeech": "adj.",
+    "translationFr": "incomplet",
+    "unitId": "offices",
+    "exampleEn": "Incomplete forms will delay your reimbursement.",
+    "exampleFr": "Les formulaires incomplets retarderont votre remboursement.",
+    "tipFr": "Mot TSL haute fréquence (offices). Repère son usage dans l'exemple."
+  },
+  "questionnaire": {
+    "partOfSpeech": "n.",
+    "translationFr": "questionnaire",
+    "unitId": "general-business",
+    "exampleEn": "Fill out the brief post-event questionnaire.",
+    "exampleFr": "Remplissez le court questionnaire après l'événement.",
+    "tipFr": "Mot TSL haute fréquence (general-business). Repère son usage dans l'exemple."
+  },
+  "baseball": {
+    "partOfSpeech": "n.",
+    "translationFr": "baseball",
+    "unitId": "entertainment",
+    "exampleEn": "Company tickets for the baseball game sold out.",
+    "exampleFr": "Les billets de l'entreprise pour le match de baseball sont épuisés.",
+    "tipFr": "Mot TSL haute fréquence (entertainment). Repère son usage dans l'exemple."
+  },
+  "dock": {
+    "partOfSpeech": "n.",
+    "translationFr": "quai de chargement",
+    "unitId": "manufacturing",
+    "exampleEn": "Unload pallets at loading dock number three.",
+    "exampleFr": "Déchargez les palettes au quai de chargement numéro trois.",
+    "tipFr": "Mot TSL haute fréquence (manufacturing). Repère son usage dans l'exemple."
+  },
+  "lamp": {
+    "partOfSpeech": "n.",
+    "translationFr": "lampe",
+    "unitId": "offices",
+    "exampleEn": "An adjustable desk lamp reduces eye fatigue.",
+    "exampleFr": "Une lampe de bureau réglable réduit la fatigue visuelle.",
+    "tipFr": "Mot TSL haute fréquence (offices). Repère son usage dans l'exemple."
+  },
+  "lately": {
+    "partOfSpeech": "adv.",
+    "translationFr": "ces derniers temps",
+    "unitId": "general-business",
+    "exampleEn": "Sales have grown steadily lately.",
+    "exampleFr": "Les ventes progressent régulièrement ces derniers temps.",
+    "tipFr": "Mot TSL haute fréquence (general-business). Repère son usage dans l'exemple."
+  },
+  "machinery": {
+    "partOfSpeech": "n.",
+    "translationFr": "machines / équipement",
+    "unitId": "manufacturing",
+    "exampleEn": "Wear protective goggles near heavy machinery.",
+    "exampleFr": "Portez des lunettes de protection près des machines lourdes.",
+    "tipFr": "Mot TSL haute fréquence (manufacturing). Repère son usage dans l'exemple."
+  },
+  "presenter": {
+    "partOfSpeech": "n.",
+    "translationFr": "présentateur",
+    "unitId": "general-business",
+    "exampleEn": "The presenter shared quarterly growth charts.",
+    "exampleFr": "Le présentateur a partagé les graphiques de croissance trimestrielle.",
+    "tipFr": "Mot TSL haute fréquence (general-business). Repère son usage dans l'exemple."
+  },
+  "seldom": {
+    "partOfSpeech": "adv.",
+    "translationFr": "rarement",
+    "unitId": "general-business",
+    "exampleEn": "Our CEO seldom misses a board briefing.",
+    "exampleFr": "Notre PDG manque rarement un point du conseil.",
+    "tipFr": "Mot TSL haute fréquence (general-business). Repère son usage dans l'exemple."
+  },
+  "signature": {
+    "partOfSpeech": "n.",
+    "translationFr": "signature",
+    "unitId": "offices",
+    "exampleEn": "Your signature is required at the bottom of page two.",
+    "exampleFr": "Votre signature est requise en bas de la page deux.",
+    "tipFr": "Mot TSL haute fréquence (offices). Repère son usage dans l'exemple."
+  },
+  "worldwide": {
+    "partOfSpeech": "adv.",
+    "translationFr": "dans le monde entier",
+    "unitId": "corporate-dev",
+    "exampleEn": "The brand ships products worldwide.",
+    "exampleFr": "La marque expédie ses produits dans le monde entier.",
+    "tipFr": "Mot TSL haute fréquence (corporate-dev). Repère son usage dans l'exemple."
+  },
+  "carrier": {
+    "partOfSpeech": "n.",
+    "translationFr": "transporteur",
+    "unitId": "purchasing",
+    "exampleEn": "Which shipping carrier offers tracking numbers?",
+    "exampleFr": "Quel transporteur propose des numéros de suivi ?",
+    "tipFr": "Mot TSL haute fréquence (purchasing). Repère son usage dans l'exemple."
+  },
+  "designate": {
+    "partOfSpeech": "v.",
+    "translationFr": "désigner",
+    "unitId": "offices",
+    "exampleEn": "We designated Zone B for visitor parking.",
+    "exampleFr": "Nous avons désigné la zone B pour le parking visiteurs.",
+    "tipFr": "Mot TSL haute fréquence (offices). Repère son usage dans l'exemple."
+  },
+  "exclusive": {
+    "partOfSpeech": "adj.",
+    "translationFr": "exclusif",
+    "unitId": "purchasing",
+    "exampleEn": "Members receive exclusive early-bird discounts.",
+    "exampleFr": "Les membres bénéficient de remises exclusives anticipées.",
+    "tipFr": "Mot TSL haute fréquence (purchasing). Repère son usage dans l'exemple."
+  },
+  "grocery": {
+    "partOfSpeech": "n.",
+    "translationFr": "épicerie",
+    "unitId": "purchasing",
+    "exampleEn": "The grocery chain opened three regional stores.",
+    "exampleFr": "La chaîne d'épicerie a ouvert trois magasins régionaux.",
+    "tipFr": "Mot TSL haute fréquence (purchasing). Repère son usage dans l'exemple."
+  },
+  "homework": {
+    "partOfSpeech": "n.",
+    "translationFr": "préparation / recherche",
+    "unitId": "personnel",
+    "exampleEn": "Do your homework before negotiating the lease.",
+    "exampleFr": "Faites vos recherches avant de négocier le bail.",
+    "tipFr": "Mot TSL haute fréquence (personnel). Repère son usage dans l'exemple."
+  },
+  "memorandum": {
+    "partOfSpeech": "n.",
+    "translationFr": "mémorandum",
+    "unitId": "offices",
+    "exampleEn": "A formal memorandum announced the policy update.",
+    "exampleFr": "Un mémorandum officiel a annoncé la mise à jour de la politique.",
+    "tipFr": "Mot TSL haute fréquence (offices). Repère son usage dans l'exemple."
+  },
+  "photocopier": {
+    "partOfSpeech": "n.",
+    "translationFr": "photocopieur",
+    "unitId": "offices",
+    "exampleEn": "The new photocopier prints double-sided automatically.",
+    "exampleFr": "Le nouveau photocopieur imprime en recto verso automatiquement.",
+    "tipFr": "Mot TSL haute fréquence (offices). Repère son usage dans l'exemple."
+  },
+  "suite": {
+    "partOfSpeech": "n.",
+    "translationFr": "suite (d'hôtel)",
+    "unitId": "travel",
+    "exampleEn": "We reserved a corner suite for the keynote speaker.",
+    "exampleFr": "Nous avons réservé une suite d'angle pour l'orateur principal.",
+    "tipFr": "Mot TSL haute fréquence (travel). Repère son usage dans l'exemple."
+  },
+  "thorough": {
+    "partOfSpeech": "adj.",
+    "translationFr": "approfondi / minutieux",
+    "unitId": "general-business",
+    "exampleEn": "The team conducted a thorough market analysis.",
+    "exampleFr": "L'équipe a mené une analyse de marché approfondie.",
+    "tipFr": "Mot TSL haute fréquence (general-business). Repère son usage dans l'exemple."
+  },
+  "bookstore": {
+    "partOfSpeech": "n.",
+    "translationFr": "librairie",
+    "unitId": "entertainment",
+    "exampleEn": "The author will sign copies at the bookstore.",
+    "exampleFr": "L'auteur dédicacera ses livres à la librairie.",
+    "tipFr": "Mot TSL haute fréquence (entertainment). Repère son usage dans l'exemple."
+  },
+  "cater": {
+    "partOfSpeech": "v.",
+    "translationFr": "assurer le traiteur",
+    "unitId": "dining-out",
+    "exampleEn": "Bella Bistro will cater the Friday luncheon.",
+    "exampleFr": "Bella Bistro assurera le service traiteur du déjeuner de vendredi.",
+    "tipFr": "Mot TSL haute fréquence (dining-out). Repère son usage dans l'exemple."
+  },
+  "dental": {
+    "partOfSpeech": "adj.",
+    "translationFr": "dentaire",
+    "unitId": "health",
+    "exampleEn": "Our benefits package includes full dental coverage.",
+    "exampleFr": "Notre mutuelle inclut une couverture dentaire complète.",
+    "tipFr": "Mot TSL haute fréquence (health). Repère son usage dans l'exemple."
+  },
+  "duration": {
+    "partOfSpeech": "n.",
+    "translationFr": "durée",
+    "unitId": "travel",
+    "exampleEn": "Stay seated for the duration of the flight.",
+    "exampleFr": "Restez assis pendant toute la durée du vol.",
+    "tipFr": "Mot TSL haute fréquence (travel). Repère son usage dans l'exemple."
+  },
+  "lounge": {
+    "partOfSpeech": "n.",
+    "translationFr": "salon d'attente",
+    "unitId": "travel",
+    "exampleEn": "Business-class guests may relax in the lounge.",
+    "exampleFr": "Les passagers affaire peuvent se détendre au salon.",
+    "tipFr": "Mot TSL haute fréquence (travel). Repère son usage dans l'exemple."
+  },
+  "painter": {
+    "partOfSpeech": "n.",
+    "translationFr": "peintre",
+    "unitId": "housing-property",
+    "exampleEn": "The painter finished the conference room walls.",
+    "exampleFr": "Le peintre a terminé les murs de la salle de conférence.",
+    "tipFr": "Mot TSL haute fréquence (housing-property). Repère son usage dans l'exemple."
+  },
+  "patron": {
+    "partOfSpeech": "n.",
+    "translationFr": "client / visiteur",
+    "unitId": "entertainment",
+    "exampleEn": "Museum patrons enjoyed the evening tour.",
+    "exampleFr": "Les visiteurs du musée ont apprécié la visite du soir.",
+    "tipFr": "Mot TSL haute fréquence (entertainment). Repère son usage dans l'exemple."
+  },
+  "prescription": {
+    "partOfSpeech": "n.",
+    "translationFr": "ordonnance",
+    "unitId": "health",
+    "exampleEn": "Bring your prescription to the pharmacy counter.",
+    "exampleFr": "Apportez votre ordonnance au comptoir de la pharmacie.",
+    "tipFr": "Mot TSL haute fréquence (health). Repère son usage dans l'exemple."
+  },
+  "productive": {
+    "partOfSpeech": "adj.",
+    "translationFr": "productif",
+    "unitId": "offices",
+    "exampleEn": "We had a very productive planning session.",
+    "exampleFr": "Nous avons eu une séance de planification très productive.",
+    "tipFr": "Mot TSL haute fréquence (offices). Repère son usage dans l'exemple."
+  },
+  "salad": {
+    "partOfSpeech": "n.",
+    "translationFr": "salade",
+    "unitId": "dining-out",
+    "exampleEn": "A fresh garden salad comes with every entrée.",
+    "exampleFr": "Une salade fraîche accompagne chaque plat principal.",
+    "tipFr": "Mot TSL haute fréquence (dining-out). Repère son usage dans l'exemple."
+  },
+  "stack": {
+    "partOfSpeech": "v.",
+    "translationFr": "empiler",
+    "unitId": "manufacturing",
+    "exampleEn": "Please stack the empty crates neatly by the wall.",
+    "exampleFr": "Veuillez empiler les caisses vides contre le mur.",
+    "tipFr": "Mot TSL haute fréquence (manufacturing). Repère son usage dans l'exemple."
+  },
+  "delegate": {
+    "partOfSpeech": "v.",
+    "translationFr": "déléguer",
+    "unitId": "personnel",
+    "exampleEn": "Good managers know how to delegate effectively.",
+    "exampleFr": "Les bons managers savent déléguer efficacement.",
+    "tipFr": "Mot TSL haute fréquence (personnel). Repère son usage dans l'exemple."
+  },
+  "salesperson": {
+    "partOfSpeech": "n.",
+    "translationFr": "vendeur / commercial",
+    "unitId": "purchasing",
+    "exampleEn": "The salesperson demonstrated the tablet features.",
+    "exampleFr": "Le vendeur a présenté les fonctionnalités de la tablette.",
+    "tipFr": "Mot TSL haute fréquence (purchasing). Repère son usage dans l'exemple."
+  },
+  "calculator": {
+    "partOfSpeech": "n.",
+    "translationFr": "calculatrice",
+    "unitId": "finance-budgeting",
+    "exampleEn": "Use a calculator to verify the tax subtotal.",
+    "exampleFr": "Utilisez une calculatrice pour vérifier le sous-total des taxes.",
+    "tipFr": "Mot TSL haute fréquence (finance-budgeting). Repère son usage dans l'exemple."
+  },
+  "completion": {
+    "partOfSpeech": "n.",
+    "translationFr": "achèvement / fin",
+    "unitId": "general-business",
+    "exampleEn": "Notify the client upon completion of the project.",
+    "exampleFr": "Informez le client dès l'achèvement du projet.",
+    "tipFr": "Mot TSL haute fréquence (general-business). Repère son usage dans l'exemple."
+  },
+  "defect": {
+    "partOfSpeech": "n.",
+    "translationFr": "défaut",
+    "unitId": "manufacturing",
+    "exampleEn": "Report any product defect to quality assurance.",
+    "exampleFr": "Signalez tout défaut produit à l'assurance qualité.",
+    "tipFr": "Mot TSL haute fréquence (manufacturing). Repère son usage dans l'exemple."
+  },
+  "garbage": {
+    "partOfSpeech": "n.",
+    "translationFr": "ordures / déchets",
+    "unitId": "housing-property",
+    "exampleEn": "Garbage collection occurs every Tuesday morning.",
+    "exampleFr": "Le ramassage des ordures a lieu chaque mardi matin.",
+    "tipFr": "Mot TSL haute fréquence (housing-property). Repère son usage dans l'exemple."
+  },
+  "omit": {
+    "partOfSpeech": "v.",
+    "translationFr": "omettre",
+    "unitId": "offices",
+    "exampleEn": "Do not omit your employee ID on the form.",
+    "exampleFr": "N'omettez pas votre matricule sur le formulaire.",
+    "tipFr": "Mot TSL haute fréquence (offices). Repère son usage dans l'exemple."
+  },
+  "spite": {
+    "partOfSpeech": "n.",
+    "translationFr": "malgré (in spite of)",
+    "unitId": "general-business",
+    "exampleEn": "In spite of the storm, the summit began on time.",
+    "exampleFr": "Malgré la tempête, le sommet a commencé à l'heure.",
+    "tipFr": "Mot TSL haute fréquence (general-business). Repère son usage dans l'exemple."
+  },
+  "bathroom": {
+    "partOfSpeech": "n.",
+    "translationFr": "toilettes / salle de bain",
+    "unitId": "housing-property",
+    "exampleEn": "The bathroom down the hall is temporarily closed.",
+    "exampleFr": "Les toilettes au bout du couloir sont temporairement fermées.",
+    "tipFr": "Mot TSL haute fréquence (housing-property). Repère son usage dans l'exemple."
+  },
+  "cab": {
+    "partOfSpeech": "n.",
+    "translationFr": "taxi",
+    "unitId": "travel",
+    "exampleEn": "We took a cab directly from the station.",
+    "exampleFr": "Nous avons pris un taxi directement depuis la gare.",
+    "tipFr": "Mot TSL haute fréquence (travel). Repère son usage dans l'exemple."
+  },
+  "correspondence": {
+    "partOfSpeech": "n.",
+    "translationFr": "correspondance",
+    "unitId": "offices",
+    "exampleEn": "Archive all client correspondence in the CRM.",
+    "exampleFr": "Archivez toute la correspondance client dans le CRM.",
+    "tipFr": "Mot TSL haute fréquence (offices). Repère son usage dans l'exemple."
+  },
+  "ladder": {
+    "partOfSpeech": "n.",
+    "translationFr": "échelle",
+    "unitId": "manufacturing",
+    "exampleEn": "Secure the ladder before climbing to the shelf.",
+    "exampleFr": "Fixez l'échelle avant de monter vers l'étagère.",
+    "tipFr": "Mot TSL haute fréquence (manufacturing). Repère son usage dans l'exemple."
+  },
+  "photography": {
+    "partOfSpeech": "n.",
+    "translationFr": "photographie",
+    "unitId": "entertainment",
+    "exampleEn": "Flash photography is forbidden inside the gallery.",
+    "exampleFr": "Les photos au flash sont interdites dans la galerie.",
+    "tipFr": "Mot TSL haute fréquence (entertainment). Repère son usage dans l'exemple."
+  },
+  "sculpture": {
+    "partOfSpeech": "n.",
+    "translationFr": "sculpture",
+    "unitId": "entertainment",
+    "exampleEn": "A bronze sculpture stands in the main atrium.",
+    "exampleFr": "Une sculpture en bronze trône dans l'atrium principal.",
+    "tipFr": "Mot TSL haute fréquence (entertainment). Repère son usage dans l'exemple."
+  },
+  "anniversary": {
+    "partOfSpeech": "n.",
+    "translationFr": "anniversaire (d'entreprise)",
+    "unitId": "corporate-dev",
+    "exampleEn": "The firm celebrates its tenth anniversary in June.",
+    "exampleFr": "L'entreprise fête son dixième anniversaire en juin.",
+    "tipFr": "Mot TSL haute fréquence (corporate-dev). Repère son usage dans l'exemple."
+  },
+  "buffet": {
+    "partOfSpeech": "n.",
+    "translationFr": "buffet",
+    "unitId": "dining-out",
+    "exampleEn": "The breakfast buffet opens at 6:30 A.M.",
+    "exampleFr": "Le buffet du petit-déjeuner ouvre à 6 h 30.",
+    "tipFr": "Mot TSL haute fréquence (dining-out). Repère son usage dans l'exemple."
+  },
+  "defective": {
+    "partOfSpeech": "adj.",
+    "translationFr": "défectueux",
+    "unitId": "purchasing",
+    "exampleEn": "Return any defective unit for an exchange.",
+    "exampleFr": "Renvoyez tout appareil défectueux pour un échange.",
+    "tipFr": "Mot TSL haute fréquence (purchasing). Repère son usage dans l'exemple."
+  },
+  "ice cream": {
+    "partOfSpeech": "n.",
+    "translationFr": "glace",
+    "unitId": "dining-out",
+    "exampleEn": "Artisanal ice cream was served at the reception.",
+    "exampleFr": "De la glace artisanale a été servie à la réception.",
+    "tipFr": "Mot TSL haute fréquence (dining-out). Repère son usage dans l'exemple."
+  },
+  "leak": {
+    "partOfSpeech": "n.",
+    "translationFr": "fuite",
+    "unitId": "housing-property",
+    "exampleEn": "Maintenance fixed the water leak near the sink.",
+    "exampleFr": "La maintenance a réparé la fuite d'eau près de l'évier.",
+    "tipFr": "Mot TSL haute fréquence (housing-property). Repère son usage dans l'exemple."
+  },
+  "occupancy": {
+    "partOfSpeech": "n.",
+    "translationFr": "taux d'occupation",
+    "unitId": "housing-property",
+    "exampleEn": "Hotel occupancy reached ninety percent in July.",
+    "exampleFr": "Le taux d'occupation de l'hôtel a atteint 90 % en juillet.",
+    "tipFr": "Mot TSL haute fréquence (housing-property). Repère son usage dans l'exemple."
+  },
+  "proficiency": {
+    "partOfSpeech": "n.",
+    "translationFr": "maîtrise / compétence",
+    "unitId": "personnel",
+    "exampleEn": "Strong proficiency in English is required.",
+    "exampleFr": "Une solide maîtrise de l'anglais est requise.",
+    "tipFr": "Mot TSL haute fréquence (personnel). Repère son usage dans l'exemple."
+  },
+  "renewal": {
+    "partOfSpeech": "n.",
+    "translationFr": "renouvellement",
+    "unitId": "general-business",
+    "exampleEn": "Submit your contract renewal before April 15.",
+    "exampleFr": "Envoyez votre renouvellement de contrat avant le 15 avril.",
+    "tipFr": "Mot TSL haute fréquence (general-business). Repère son usage dans l'exemple."
+  },
+  "urgent": {
+    "partOfSpeech": "adj.",
+    "translationFr": "urgent",
+    "unitId": "offices",
+    "exampleEn": "Please handle this urgent client request today.",
+    "exampleFr": "Veuillez traiter cette demande client urgente aujourd'hui.",
+    "tipFr": "Mot TSL haute fréquence (offices). Repère son usage dans l'exemple."
+  },
+  "annually": {
+    "partOfSpeech": "adv.",
+    "translationFr": "annuellement",
+    "unitId": "finance-budgeting",
+    "exampleEn": "Salaries are reviewed annually in January.",
+    "exampleFr": "Les salaires sont révisés chaque année en janvier.",
+    "tipFr": "Mot TSL haute fréquence (finance-budgeting). Repère son usage dans l'exemple."
+  },
+  "basketball": {
+    "partOfSpeech": "n.",
+    "translationFr": "basket-ball",
+    "unitId": "entertainment",
+    "exampleEn": "The arena hosts a basketball tournament this weekend.",
+    "exampleFr": "La salle accueille un tournoi de basket ce week-end.",
+    "tipFr": "Mot TSL haute fréquence (entertainment). Repère son usage dans l'exemple."
+  },
+  "delete": {
+    "partOfSpeech": "v.",
+    "translationFr": "supprimer",
+    "unitId": "technical-areas",
+    "exampleEn": "Delete outdated drafts from the shared drive.",
+    "exampleFr": "Supprimez les brouillons obsolètes du disque partagé.",
+    "tipFr": "Mot TSL haute fréquence (technical-areas). Repère son usage dans l'exemple."
+  },
+  "illogical": {
+    "partOfSpeech": "adj.",
+    "translationFr": "illogique",
+    "unitId": "general-business",
+    "exampleEn": "Skipping testing would be illogical before release.",
+    "exampleFr": "Ignorer les tests serait illogique avant la mise en ligne.",
+    "tipFr": "Mot TSL haute fréquence (general-business). Repère son usage dans l'exemple."
+  },
+  "pet": {
+    "partOfSpeech": "n.",
+    "translationFr": "animal de compagnie",
+    "unitId": "housing-property",
+    "exampleEn": "Pets are not permitted in the office building.",
+    "exampleFr": "Les animaux ne sont pas autorisés dans l'immeuble.",
+    "tipFr": "Mot TSL haute fréquence (housing-property). Repère son usage dans l'exemple."
+  },
+  "textbook": {
+    "partOfSpeech": "n.",
+    "translationFr": "manuel",
+    "unitId": "personnel",
+    "exampleEn": "Review chapter four in the training textbook.",
+    "exampleFr": "Relisez le chapitre quatre du manuel de formation.",
+    "tipFr": "Mot TSL haute fréquence (personnel). Repère son usage dans l'exemple."
+  },
+  "accurately": {
+    "partOfSpeech": "adv.",
+    "translationFr": "avec précision",
+    "unitId": "finance-budgeting",
+    "exampleEn": "Record all travel receipts accurately.",
+    "exampleFr": "Enregistrez tous les justificatifs de voyage avec précision.",
+    "tipFr": "Mot TSL haute fréquence (finance-budgeting). Repère son usage dans l'exemple."
+  },
+  "cabin": {
+    "partOfSpeech": "n.",
+    "translationFr": "cabine",
+    "unitId": "travel",
+    "exampleEn": "Overhead bins in the cabin are nearly full.",
+    "exampleFr": "Les coffres à bagages en cabine sont presque pleins.",
+    "tipFr": "Mot TSL haute fréquence (travel). Repère son usage dans l'exemple."
+  },
+  "conductor": {
+    "partOfSpeech": "n.",
+    "translationFr": "contrôleur (train)",
+    "unitId": "travel",
+    "exampleEn": "The train conductor checked every passenger ticket.",
+    "exampleFr": "Le contrôleur a vérifié le billet de chaque passager.",
+    "tipFr": "Mot TSL haute fréquence (travel). Repère son usage dans l'exemple."
+  },
+  "inspector": {
+    "partOfSpeech": "n.",
+    "translationFr": "inspecteur",
+    "unitId": "manufacturing",
+    "exampleEn": "The safety inspector approved the new facility.",
+    "exampleFr": "L'inspecteur sécurité a approuvé le nouveau site.",
+    "tipFr": "Mot TSL haute fréquence (manufacturing). Repère son usage dans l'exemple."
+  },
+  "intern": {
+    "partOfSpeech": "n.",
+    "translationFr": "stagiaire",
+    "unitId": "personnel",
+    "exampleEn": "Two engineering interns joined our lab in May.",
+    "exampleFr": "Deux stagiaires ingénieurs ont rejoint notre laboratoire en mai.",
+    "tipFr": "Mot TSL haute fréquence (personnel). Repère son usage dans l'exemple."
+  },
+  "semester": {
+    "partOfSpeech": "n.",
+    "translationFr": "semestre",
+    "unitId": "personnel",
+    "exampleEn": "The training course spans one full semester.",
+    "exampleFr": "La formation s'étend sur un semestre complet.",
+    "tipFr": "Mot TSL haute fréquence (personnel). Repère son usage dans l'exemple."
+  },
+  "confirmation": {
+    "partOfSpeech": "n.",
+    "translationFr": "confirmation",
+    "unitId": "travel",
+    "exampleEn": "Show your booking confirmation at the counter.",
+    "exampleFr": "Présentez votre confirmation de réservation au comptoir.",
+    "tipFr": "Mot TSL haute fréquence (travel). Repère son usage dans l'exemple."
+  },
+  "congratulation": {
+    "partOfSpeech": "n.",
+    "translationFr": "félicitation",
+    "unitId": "personnel",
+    "exampleEn": "Congratulations on your well-deserved promotion!",
+    "exampleFr": "Félicitations pour votre promotion bien méritée !",
+    "tipFr": "Mot TSL haute fréquence (personnel). Repère son usage dans l'exemple."
+  },
+  "expertise": {
+    "partOfSpeech": "n.",
+    "translationFr": "expertise",
+    "unitId": "personnel",
+    "exampleEn": "Her expertise in cloud security helped win the bid.",
+    "exampleFr": "Son expertise en sécurité cloud a aidé à remporter l'appel d'offres.",
+    "tipFr": "Mot TSL haute fréquence (personnel). Repère son usage dans l'exemple."
+  },
+  "graph": {
+    "partOfSpeech": "n.",
+    "translationFr": "graphique",
+    "unitId": "finance-budgeting",
+    "exampleEn": "The bar graph compares sales across four quarters.",
+    "exampleFr": "Le graphique en barres compare les ventes sur quatre trimestres.",
+    "tipFr": "Mot TSL haute fréquence (finance-budgeting). Repère son usage dans l'exemple."
+  },
+  "taker": {
+    "partOfSpeech": "n.",
+    "translationFr": "candidat (test taker)",
+    "unitId": "general-business",
+    "exampleEn": "Every test taker must arrive fifteen minutes early.",
+    "exampleFr": "Chaque candidat au test doit arriver quinze minutes en avance.",
+    "tipFr": "Mot TSL haute fréquence (general-business). Repère son usage dans l'exemple."
+  },
+  "utility": {
+    "partOfSpeech": "n.",
+    "translationFr": "service public / charges",
+    "unitId": "housing-property",
+    "exampleEn": "Monthly rent excludes electricity and utility bills.",
+    "exampleFr": "Le loyer mensuel exclut l'électricité et les charges.",
+    "tipFr": "Mot TSL haute fréquence (housing-property). Repère son usage dans l'exemple."
+  },
+  "voucher": {
+    "partOfSpeech": "n.",
+    "translationFr": "bon d'achat / avoir",
+    "unitId": "travel",
+    "exampleEn": "The airline offered a travel voucher for the delay.",
+    "exampleFr": "La compagnie a offert un bon de voyage pour le retard.",
+    "tipFr": "Mot TSL haute fréquence (travel). Repère son usage dans l'exemple."
+  },
+  "banker": {
+    "partOfSpeech": "n.",
+    "translationFr": "banquier",
+    "unitId": "finance-budgeting",
+    "exampleEn": "Our banker approved the equipment loan.",
+    "exampleFr": "Notre banquier a approuvé le prêt d'équipement.",
+    "tipFr": "Mot TSL haute fréquence (finance-budgeting). Repère son usage dans l'exemple."
+  },
+  "behalf": {
+    "partOfSpeech": "n.",
+    "translationFr": "au nom de (on behalf of)",
+    "unitId": "general-business",
+    "exampleEn": "I am writing on behalf of our sales director.",
+    "exampleFr": "Je vous écris au nom de notre directeur commercial.",
+    "tipFr": "Mot TSL haute fréquence (general-business). Repère son usage dans l'exemple."
+  },
+  "minimize": {
+    "partOfSpeech": "v.",
+    "translationFr": "réduire au minimum",
+    "unitId": "manufacturing",
+    "exampleEn": "Automating checks helps minimize human error.",
+    "exampleFr": "Automatiser les contrôles aide à réduire l'erreur humaine.",
+    "tipFr": "Mot TSL haute fréquence (manufacturing). Repère son usage dans l'exemple."
+  },
+  "optional": {
+    "partOfSpeech": "adj.",
+    "translationFr": "facultatif",
+    "unitId": "personnel",
+    "exampleEn": "The afternoon networking session is optional.",
+    "exampleFr": "La session de réseautage de l'après-midi est facultative.",
+    "tipFr": "Mot TSL haute fréquence (personnel). Repère son usage dans l'exemple."
+  },
+  "paycheck": {
+    "partOfSpeech": "n.",
+    "translationFr": "fiche de paie / salaire",
+    "unitId": "personnel",
+    "exampleEn": "Direct deposit speeds up your monthly paycheck.",
+    "exampleFr": "Le virement automatique accélère le versement de votre salaire.",
+    "tipFr": "Mot TSL haute fréquence (personnel). Repère son usage dans l'exemple."
+  },
+  "polite": {
+    "partOfSpeech": "adj.",
+    "translationFr": "poli",
+    "unitId": "offices",
+    "exampleEn": "Staff should always remain polite with callers.",
+    "exampleFr": "Le personnel doit toujours rester poli avec les appelants.",
+    "tipFr": "Mot TSL haute fréquence (offices). Repère son usage dans l'exemple."
+  },
+  "protective": {
+    "partOfSpeech": "adj.",
+    "translationFr": "de protection",
+    "unitId": "manufacturing",
+    "exampleEn": "Wear protective gloves in the chemical wing.",
+    "exampleFr": "Portez des gants de protection dans l'aile chimique.",
+    "tipFr": "Mot TSL haute fréquence (manufacturing). Repère son usage dans l'exemple."
+  },
+  "seller": {
+    "partOfSpeech": "n.",
+    "translationFr": "vendeur",
+    "unitId": "purchasing",
+    "exampleEn": "Contact the seller if the item arrives damaged.",
+    "exampleFr": "Contactez le vendeur si l'article arrive endommagé.",
+    "tipFr": "Mot TSL haute fréquence (purchasing). Repère son usage dans l'exemple."
+  },
+  "sidewalk": {
+    "partOfSpeech": "n.",
+    "translationFr": "trottoir",
+    "unitId": "housing-property",
+    "exampleEn": "Maintenance cleared the sidewalk after the snowfall.",
+    "exampleFr": "La maintenance a dégagé le trottoir après la neige.",
+    "tipFr": "Mot TSL haute fréquence (housing-property). Repère son usage dans l'exemple."
+  },
+  "sightsee": {
+    "partOfSpeech": "v.",
+    "translationFr": "faire du tourisme",
+    "unitId": "travel",
+    "exampleEn": "We stayed an extra day to sightsee in Kyoto.",
+    "exampleFr": "Nous sommes restés un jour de plus pour visiter Kyoto.",
+    "tipFr": "Mot TSL haute fréquence (travel). Repère son usage dans l'exemple."
+  },
+  "soup": {
+    "partOfSpeech": "n.",
+    "translationFr": "soupe",
+    "unitId": "dining-out",
+    "exampleEn": "Tomato soup is the daily special today.",
+    "exampleFr": "La soupe de tomates est le plat du jour.",
+    "tipFr": "Mot TSL haute fréquence (dining-out). Repère son usage dans l'exemple."
+  },
+  "transit": {
+    "partOfSpeech": "n.",
+    "translationFr": "transport en commun",
+    "unitId": "travel",
+    "exampleEn": "Public transit passes are subsidized by the firm.",
+    "exampleFr": "Les abonnements de transport public sont subventionnés.",
+    "tipFr": "Mot TSL haute fréquence (travel). Repère son usage dans l'exemple."
+  },
+  "wallet": {
+    "partOfSpeech": "n.",
+    "translationFr": "portefeuille",
+    "unitId": "travel",
+    "exampleEn": "Someone turned in a brown leather wallet at reception.",
+    "exampleFr": "Quelqu'un a remis un portefeuille en cuir marron à l'accueil.",
+    "tipFr": "Mot TSL haute fréquence (travel). Repère son usage dans l'exemple."
+  },
+  "cashier": {
+    "partOfSpeech": "n.",
+    "translationFr": "caissier",
+    "unitId": "purchasing",
+    "exampleEn": "Pay the cashier before exiting the store.",
+    "exampleFr": "Payez à la caisse avant de sortir du magasin.",
+    "tipFr": "Mot TSL haute fréquence (purchasing). Repère son usage dans l'exemple."
+  },
+  "casual": {
+    "partOfSpeech": "adj.",
+    "translationFr": "décontracté",
+    "unitId": "personnel",
+    "exampleEn": "Casual attire is allowed on Fridays.",
+    "exampleFr": "La tenue décontractée est autorisée le vendredi.",
+    "tipFr": "Mot TSL haute fréquence (personnel). Repère son usage dans l'exemple."
+  },
+  "drill": {
+    "partOfSpeech": "n.",
+    "translationFr": "exercice (incendie)",
+    "unitId": "offices",
+    "exampleEn": "We hold a fire drill every six months.",
+    "exampleFr": "Nous organisons un exercice incendie tous les six mois.",
+    "tipFr": "Mot TSL haute fréquence (offices). Repère son usage dans l'exemple."
+  },
+  "fountain": {
+    "partOfSpeech": "n.",
+    "translationFr": "fontaine",
+    "unitId": "housing-property",
+    "exampleEn": "A water fountain is located beside the elevator.",
+    "exampleFr": "Une fontaine à eau se trouve à côté de l'ascenseur.",
+    "tipFr": "Mot TSL haute fréquence (housing-property). Repère son usage dans l'exemple."
+  },
+  "juice": {
+    "partOfSpeech": "n.",
+    "translationFr": "jus",
+    "unitId": "dining-out",
+    "exampleEn": "Orange juice is included with the breakfast tray.",
+    "exampleFr": "Le jus d'orange est inclus dans le plateau petit-déjeuner.",
+    "tipFr": "Mot TSL haute fréquence (dining-out). Repère son usage dans l'exemple."
+  },
+  "lane": {
+    "partOfSpeech": "n.",
+    "translationFr": "voie (de circulation)",
+    "unitId": "travel",
+    "exampleEn": "The right lane is closed for road repairs.",
+    "exampleFr": "La voie de droite est fermée pour travaux.",
+    "tipFr": "Mot TSL haute fréquence (travel). Repère son usage dans l'exemple."
+  },
+  "popularity": {
+    "partOfSpeech": "n.",
+    "translationFr": "popularité",
+    "unitId": "corporate-dev",
+    "exampleEn": "The product gained rapid popularity in Europe.",
+    "exampleFr": "Le produit a rapidement gagné en popularité en Europe.",
+    "tipFr": "Mot TSL haute fréquence (corporate-dev). Repère son usage dans l'exemple."
+  },
+  "poster": {
+    "partOfSpeech": "n.",
+    "translationFr": "affiche",
+    "unitId": "entertainment",
+    "exampleEn": "Place the event poster near the main entrance.",
+    "exampleFr": "Placez l'affiche de l'événement près de l'entrée principale.",
+    "tipFr": "Mot TSL haute fréquence (entertainment). Repère son usage dans l'exemple."
+  },
+  "promptly": {
+    "partOfSpeech": "adv.",
+    "translationFr": "ponctuellement / aussitôt",
+    "unitId": "offices",
+    "exampleEn": "The meeting will begin promptly at 10:00 A.M.",
+    "exampleFr": "La réunion commencera à 10 h précises.",
+    "tipFr": "Mot TSL haute fréquence (offices). Repère son usage dans l'exemple."
+  },
+  "retailer": {
+    "partOfSpeech": "n.",
+    "translationFr": "détaillant / magasin",
+    "unitId": "purchasing",
+    "exampleEn": "The retailer announced a weekend clearance sale.",
+    "exampleFr": "Le détaillant a annoncé une liquidation ce week-end.",
+    "tipFr": "Mot TSL haute fréquence (purchasing). Repère son usage dans l'exemple."
+  },
+  "vacancy": {
+    "partOfSpeech": "n.",
+    "translationFr": "poste vacant",
+    "unitId": "personnel",
+    "exampleEn": "There is a vacancy in the IT security department.",
+    "exampleFr": "Il y a un poste vacant au service sécurité informatique.",
+    "tipFr": "Mot TSL haute fréquence (personnel). Repère son usage dans l'exemple."
+  },
+  "bench": {
+    "partOfSpeech": "n.",
+    "translationFr": "banc",
+    "unitId": "housing-property",
+    "exampleEn": "Wooden benches line the courtyard walkway.",
+    "exampleFr": "Des bancs en bois bordent l'allée de la cour.",
+    "tipFr": "Mot TSL haute fréquence (housing-property). Repère son usage dans l'exemple."
+  },
+  "cumulative": {
+    "partOfSpeech": "adj.",
+    "translationFr": "cumulé",
+    "unitId": "finance-budgeting",
+    "exampleEn": "Check the cumulative total for the fiscal year.",
+    "exampleFr": "Vérifiez le total cumulé pour l'exercice fiscal.",
+    "tipFr": "Mot TSL haute fréquence (finance-budgeting). Repère son usage dans l'exemple."
+  },
+  "directory": {
+    "partOfSpeech": "n.",
+    "translationFr": "annuaire / répertoire",
+    "unitId": "offices",
+    "exampleEn": "Look up room numbers in the building directory.",
+    "exampleFr": "Cherchez les numéros de salle dans l'annuaire de l'immeuble.",
+    "tipFr": "Mot TSL haute fréquence (offices). Repère son usage dans l'exemple."
+  },
+  "disposal": {
+    "partOfSpeech": "n.",
+    "translationFr": "élimination / mise au rebut",
+    "unitId": "manufacturing",
+    "exampleEn": "Follow safe disposal rules for old batteries.",
+    "exampleFr": "Respectez les règles d'élimination sûre des batteries usagées.",
+    "tipFr": "Mot TSL haute fréquence (manufacturing). Repère son usage dans l'exemple."
+  },
+  "housekeeper": {
+    "partOfSpeech": "n.",
+    "translationFr": "femme/valet de chambre",
+    "unitId": "travel",
+    "exampleEn": "The housekeeper refreshed the towels this morning.",
+    "exampleFr": "La femme de chambre a renouvelé les serviettes ce matin.",
+    "tipFr": "Mot TSL haute fréquence (travel). Repère son usage dans l'exemple."
+  },
+  "internship": {
+    "partOfSpeech": "n.",
+    "translationFr": "stage",
+    "unitId": "personnel",
+    "exampleEn": "She completed a six-month internship in robotics.",
+    "exampleFr": "Elle a effectué un stage de six mois en robotique.",
+    "tipFr": "Mot TSL haute fréquence (personnel). Repère son usage dans l'exemple."
+  },
+  "knowledgeable": {
+    "partOfSpeech": "adj.",
+    "translationFr": "compétent / calé",
+    "unitId": "personnel",
+    "exampleEn": "The support agent was very knowledgeable.",
+    "exampleFr": "L'agent de support était très compétent.",
+    "tipFr": "Mot TSL haute fréquence (personnel). Repère son usage dans l'exemple."
+  },
+  "organizer": {
+    "partOfSpeech": "n.",
+    "translationFr": "organisateur",
+    "unitId": "entertainment",
+    "exampleEn": "Thank the event organizer for the smooth schedule.",
+    "exampleFr": "Remerciez l'organisateur de l'événement pour ce programme fluide.",
+    "tipFr": "Mot TSL haute fréquence (entertainment). Repère son usage dans l'exemple."
+  },
+  "overdue": {
+    "partOfSpeech": "adj.",
+    "translationFr": "en retard (échu)",
+    "unitId": "finance-budgeting",
+    "exampleEn": "Two invoices are currently ten days overdue.",
+    "exampleFr": "Deux factures ont actuellement dix jours de retard.",
+    "tipFr": "Mot TSL haute fréquence (finance-budgeting). Repère son usage dans l'exemple."
+  },
+  "prediction": {
+    "partOfSpeech": "n.",
+    "translationFr": "prévision",
+    "unitId": "finance-budgeting",
+    "exampleEn": "Analysts revised their annual growth prediction.",
+    "exampleFr": "Les analystes ont révisé leur prévision de croissance annuelle.",
+    "tipFr": "Mot TSL haute fréquence (finance-budgeting). Repère son usage dans l'exemple."
+  },
+  "subscriber": {
+    "partOfSpeech": "n.",
+    "translationFr": "abonné",
+    "unitId": "general-business",
+    "exampleEn": "Subscribers receive early access to new reports.",
+    "exampleFr": "Les abonnés bénéficient d'un accès anticipé aux nouveaux rapports.",
+    "tipFr": "Mot TSL haute fréquence (general-business). Repère son usage dans l'exemple."
+  },
+  "booklet": {
+    "partOfSpeech": "n.",
+    "translationFr": "livret",
+    "unitId": "offices",
+    "exampleEn": "Read the safety booklet before starting work.",
+    "exampleFr": "Lisez le livret de sécurité avant de commencer.",
+    "tipFr": "Mot TSL haute fréquence (offices). Repère son usage dans l'exemple."
+  },
+  "conditioner": {
+    "partOfSpeech": "n.",
+    "translationFr": "climatiseur",
+    "unitId": "housing-property",
+    "exampleEn": "The air conditioner in Room 204 needs servicing.",
+    "exampleFr": "La climatisation de la salle 204 nécessite une révision.",
+    "tipFr": "Mot TSL haute fréquence (housing-property). Repère son usage dans l'exemple."
+  },
+  "enroll": {
+    "partOfSpeech": "v.",
+    "translationFr": "s'inscrire",
+    "unitId": "personnel",
+    "exampleEn": "Enroll online before the training spots fill up.",
+    "exampleFr": "Inscrivez-vous en ligne avant que les places ne soient prises.",
+    "tipFr": "Mot TSL haute fréquence (personnel). Repère son usage dans l'exemple."
+  },
+  "frustrate": {
+    "partOfSpeech": "v.",
+    "translationFr": "frustrer",
+    "unitId": "general-business",
+    "exampleEn": "Slow checkout pages frustrate online shoppers.",
+    "exampleFr": "Des pages de paiement lentes frustrent les acheteurs en ligne.",
+    "tipFr": "Mot TSL haute fréquence (general-business). Repère son usage dans l'exemple."
+  },
+  "garment": {
+    "partOfSpeech": "n.",
+    "translationFr": "vêtement",
+    "unitId": "purchasing",
+    "exampleEn": "Each garment is inspected before packaging.",
+    "exampleFr": "Chaque vêtement est inspecté avant l'emballage.",
+    "tipFr": "Mot TSL haute fréquence (purchasing). Repère son usage dans l'exemple."
+  },
+  "orientation": {
+    "partOfSpeech": "n.",
+    "translationFr": "intégration / accueil",
+    "unitId": "personnel",
+    "exampleEn": "New hires attend orientation on Monday morning.",
+    "exampleFr": "Les nouveaux employés assistent à la réunion d'intégration lundi matin.",
+    "tipFr": "Mot TSL haute fréquence (personnel). Repère son usage dans l'exemple."
+  },
+  "outlet": {
+    "partOfSpeech": "n.",
+    "translationFr": "prise électrique / magasin",
+    "unitId": "housing-property",
+    "exampleEn": "Plug the projector into the floor power outlet.",
+    "exampleFr": "Branchez le projecteur sur la prise de courant au sol.",
+    "tipFr": "Mot TSL haute fréquence (housing-property). Repère son usage dans l'exemple."
+  },
+  "packet": {
+    "partOfSpeech": "n.",
+    "translationFr": "dossier / pochette",
+    "unitId": "offices",
+    "exampleEn": "Pick up your welcome packet at registration.",
+    "exampleFr": "Récupérez votre dossier de bienvenue à l'inscription.",
+    "tipFr": "Mot TSL haute fréquence (offices). Repère son usage dans l'exemple."
+  },
+  "plumber": {
+    "partOfSpeech": "n.",
+    "translationFr": "plombier",
+    "unitId": "housing-property",
+    "exampleEn": "A plumber will inspect the kitchen pipes today.",
+    "exampleFr": "Un plombier inspectera la tuyauterie de la cuisine aujourd'hui.",
+    "tipFr": "Mot TSL haute fréquence (housing-property). Repère son usage dans l'exemple."
+  },
+  "specification": {
+    "partOfSpeech": "n.",
+    "translationFr": "spécification technique",
+    "unitId": "technical-areas",
+    "exampleEn": "Check the hardware specifications before ordering.",
+    "exampleFr": "Vérifiez les spécifications matérielles avant de commander.",
+    "tipFr": "Mot TSL haute fréquence (technical-areas). Repère son usage dans l'exemple."
+  },
+  "auto": {
+    "partOfSpeech": "n.",
+    "translationFr": "automobile",
+    "unitId": "manufacturing",
+    "exampleEn": "The auto supplier signed a five-year contract.",
+    "exampleFr": "Le fournisseur automobile a signé un contrat de cinq ans.",
+    "tipFr": "Mot TSL haute fréquence (manufacturing). Repère son usage dans l'exemple."
+  },
+  "decorate": {
+    "partOfSpeech": "v.",
+    "translationFr": "décorer",
+    "unitId": "entertainment",
+    "exampleEn": "Volunteers will decorate the hall for the gala.",
+    "exampleFr": "Des bénévoles décoreront la salle pour le gala.",
+    "tipFr": "Mot TSL haute fréquence (entertainment). Repère son usage dans l'exemple."
+  },
+  "deduction": {
+    "partOfSpeech": "n.",
+    "translationFr": "déduction",
+    "unitId": "finance-budgeting",
+    "exampleEn": "Travel meals qualify for a tax deduction.",
+    "exampleFr": "Les repas de déplacement sont éligibles à une déduction fiscale.",
+    "tipFr": "Mot TSL haute fréquence (finance-budgeting). Repère son usage dans l'exemple."
+  },
+  "definite": {
+    "partOfSpeech": "adj.",
+    "translationFr": "définitif / certain",
+    "unitId": "general-business",
+    "exampleEn": "We need a definite answer by Wednesday noon.",
+    "exampleFr": "Nous avons besoin d'une réponse définitive d'ici mercredi midi.",
+    "tipFr": "Mot TSL haute fréquence (general-business). Repère son usage dans l'exemple."
+  },
+  "economical": {
+    "partOfSpeech": "adj.",
+    "translationFr": "économique",
+    "unitId": "finance-budgeting",
+    "exampleEn": "Rail freight is more economical for heavy loads.",
+    "exampleFr": "Le fret ferroviaire est plus économique pour les charges lourdes.",
+    "tipFr": "Mot TSL haute fréquence (finance-budgeting). Repère son usage dans l'exemple."
+  },
+  "efficiently": {
+    "partOfSpeech": "adv.",
+    "translationFr": "efficacement",
+    "unitId": "offices",
+    "exampleEn": "The new workflow processes orders efficiently.",
+    "exampleFr": "Le nouveau flux traite les commandes efficacement.",
+    "tipFr": "Mot TSL haute fréquence (offices). Repère son usage dans l'exemple."
+  },
+  "flyer": {
+    "partOfSpeech": "n.",
+    "translationFr": "prospectus / tract",
+    "unitId": "general-business",
+    "exampleEn": "Distribute the promotional flyer at the entrance.",
+    "exampleFr": "Distribuez le prospectus promotionnel à l'entrée.",
+    "tipFr": "Mot TSL haute fréquence (general-business). Repère son usage dans l'exemple."
+  },
+  "franchise": {
+    "partOfSpeech": "n.",
+    "translationFr": "franchise",
+    "unitId": "corporate-dev",
+    "exampleEn": "The bakery plans to open ten franchise locations.",
+    "exampleFr": "La boulangerie prévoit d'ouvrir dix franchises.",
+    "tipFr": "Mot TSL haute fréquence (corporate-dev). Repère son usage dans l'exemple."
+  },
+  "generous": {
+    "partOfSpeech": "adj.",
+    "translationFr": "généreux",
+    "unitId": "personnel",
+    "exampleEn": "The company offers a generous relocation package.",
+    "exampleFr": "L'entreprise propose une indemnité de déménagement généreuse.",
+    "tipFr": "Mot TSL haute fréquence (personnel). Repère son usage dans l'exemple."
+  },
+  "interrupt": {
+    "partOfSpeech": "v.",
+    "translationFr": "interrompre",
+    "unitId": "offices",
+    "exampleEn": "Sorry to interrupt, but the client is on line one.",
+    "exampleFr": "Désolé d'interrompre, mais le client est en ligne une.",
+    "tipFr": "Mot TSL haute fréquence (offices). Repère son usage dans l'exemple."
+  },
+  "oven": {
+    "partOfSpeech": "n.",
+    "translationFr": "four",
+    "unitId": "dining-out",
+    "exampleEn": "The bakery installed a commercial convection oven.",
+    "exampleFr": "La boulangerie a installé un four à convection professionnel.",
+    "tipFr": "Mot TSL haute fréquence (dining-out). Repère son usage dans l'exemple."
+  },
+  "pant": {
+    "partOfSpeech": "n.",
+    "translationFr": "pantalon",
+    "unitId": "purchasing",
+    "exampleEn": "Tailored pants are included in the uniform set.",
+    "exampleFr": "Le pantalon ajusté est inclus dans l'uniforme.",
+    "tipFr": "Mot TSL haute fréquence (purchasing). Repère son usage dans l'exemple."
+  },
+  "profitable": {
+    "partOfSpeech": "adj.",
+    "translationFr": "rentable",
+    "unitId": "finance-budgeting",
+    "exampleEn": "The Asian division became profitable this year.",
+    "exampleFr": "La division Asie est devenue rentable cette année.",
+    "tipFr": "Mot TSL haute fréquence (finance-budgeting). Repère son usage dans l'exemple."
+  },
+  "refrigerator": {
+    "partOfSpeech": "n.",
+    "translationFr": "réfrigérateur",
+    "unitId": "housing-property",
+    "exampleEn": "Label your lunch inside the office refrigerator.",
+    "exampleFr": "Étiquetez votre déjeuner dans le réfrigérateur du bureau.",
+    "tipFr": "Mot TSL haute fréquence (housing-property). Repère son usage dans l'exemple."
+  },
+  "reimburse": {
+    "partOfSpeech": "v.",
+    "translationFr": "rembourser",
+    "unitId": "finance-budgeting",
+    "exampleEn": "The company will reimburse approved travel costs.",
+    "exampleFr": "L'entreprise remboursera les frais de déplacement approuvés.",
+    "tipFr": "Mot TSL haute fréquence (finance-budgeting). Repère son usage dans l'exemple."
+  },
+  "showroom": {
+    "partOfSpeech": "n.",
+    "translationFr": "salle d'exposition",
+    "unitId": "purchasing",
+    "exampleEn": "Visit our showroom to test the new desks.",
+    "exampleFr": "Visitez notre salle d'exposition pour tester les nouveaux bureaux.",
+    "tipFr": "Mot TSL haute fréquence (purchasing). Repère son usage dans l'exemple."
+  },
+  "vegetarian": {
+    "partOfSpeech": "adj.",
+    "translationFr": "végétarien",
+    "unitId": "dining-out",
+    "exampleEn": "Vegetarian dishes are marked clearly on the menu.",
+    "exampleFr": "Les plats végétariens sont clairement indiqués sur le menu.",
+    "tipFr": "Mot TSL haute fréquence (dining-out). Repère son usage dans l'exemple."
+  },
+  "administrator": {
+    "partOfSpeech": "n.",
+    "translationFr": "administrateur",
+    "unitId": "technical-areas",
+    "exampleEn": "Contact the system administrator to reset access.",
+    "exampleFr": "Contactez l'administrateur système pour réinitialiser l'accès.",
+    "tipFr": "Mot TSL haute fréquence (technical-areas). Repère son usage dans l'exemple."
+  },
+  "broker": {
+    "partOfSpeech": "n.",
+    "translationFr": "courtier",
+    "unitId": "finance-budgeting",
+    "exampleEn": "A real estate broker negotiated the warehouse lease.",
+    "exampleFr": "Un courtier immobilier a négocié le bail de l'entrepôt.",
+    "tipFr": "Mot TSL haute fréquence (finance-budgeting). Repère son usage dans l'exemple."
+  },
+  "cancellation": {
+    "partOfSpeech": "n.",
+    "translationFr": "annulation",
+    "unitId": "travel",
+    "exampleEn": "No cancellation fee applies up to 48 hours prior.",
+    "exampleFr": "Aucuns frais d'annulation ne s'appliquent jusqu'à 48 heures avant.",
+    "tipFr": "Mot TSL haute fréquence (travel). Repère son usage dans l'exemple."
+  },
+  "confidential": {
+    "partOfSpeech": "adj.",
+    "translationFr": "confidentiel",
+    "unitId": "offices",
+    "exampleEn": "All salary information is strictly confidential.",
+    "exampleFr": "Toutes les informations salariales sont strictement confidentielles.",
+    "tipFr": "Mot TSL haute fréquence (offices). Repère son usage dans l'exemple."
+  },
+  "jet": {
+    "partOfSpeech": "n.",
+    "translationFr": "jet / avion privé",
+    "unitId": "travel",
+    "exampleEn": "A corporate jet arrived at the private terminal.",
+    "exampleFr": "Un jet d'entreprise est arrivé au terminal privé.",
+    "tipFr": "Mot TSL haute fréquence (travel). Repère son usage dans l'exemple."
+  },
+  "realistic": {
+    "partOfSpeech": "adj.",
+    "translationFr": "réaliste",
+    "unitId": "general-business",
+    "exampleEn": "Set realistic milestones for the software launch.",
+    "exampleFr": "Fixez des jalons réalistes pour le lancement du logiciel.",
+    "tipFr": "Mot TSL haute fréquence (general-business). Repère son usage dans l'exemple."
+  },
+  "thoroughly": {
+    "partOfSpeech": "adv.",
+    "translationFr": "minutieusement",
+    "unitId": "offices",
+    "exampleEn": "Proofread the contract thoroughly before signing.",
+    "exampleFr": "Relisez attentivement le contrat avant de signer.",
+    "tipFr": "Mot TSL haute fréquence (offices). Repère son usage dans l'exemple."
+  },
+  "trash": {
+    "partOfSpeech": "n.",
+    "translationFr": "poubelle / déchets",
+    "unitId": "housing-property",
+    "exampleEn": "Place non-recyclable waste in the trash bin.",
+    "exampleFr": "Jetez les déchets non recyclables dans la poubelle.",
+    "tipFr": "Mot TSL haute fréquence (housing-property). Repère son usage dans l'exemple."
+  },
+  "usage": {
+    "partOfSpeech": "n.",
+    "translationFr": "utilisation / consommation",
+    "unitId": "technical-areas",
+    "exampleEn": "Monthly data usage exceeded our estimate.",
+    "exampleFr": "La consommation mensuelle de données a dépassé notre estimation.",
+    "tipFr": "Mot TSL haute fréquence (technical-areas). Repère son usage dans l'exemple."
+  },
+  "windy": {
+    "partOfSpeech": "adj.",
+    "translationFr": "venteux",
+    "unitId": "travel",
+    "exampleEn": "Flights may be delayed due to windy conditions.",
+    "exampleFr": "Les vols peuvent être retardés en raison du vent.",
+    "tipFr": "Mot TSL haute fréquence (travel). Repère son usage dans l'exemple."
+  },
+  "automate": {
+    "partOfSpeech": "v.",
+    "translationFr": "automatiser",
+    "unitId": "technical-areas",
+    "exampleEn": "We plan to automate weekly invoice reminders.",
+    "exampleFr": "Nous prévoyons d'automatiser les relances de factures hebdomadaires.",
+    "tipFr": "Mot TSL haute fréquence (technical-areas). Repère son usage dans l'exemple."
+  },
+  "ferry": {
+    "partOfSpeech": "n.",
+    "translationFr": "ferry / traversier",
+    "unitId": "travel",
+    "exampleEn": "The ferry crosses the bay every forty-five minutes.",
+    "exampleFr": "Le ferry traverse la baie toutes les quarante-cinq minutes.",
+    "tipFr": "Mot TSL haute fréquence (travel). Repère son usage dans l'exemple."
+  },
+  "finalize": {
+    "partOfSpeech": "v.",
+    "translationFr": "finaliser",
+    "unitId": "general-business",
+    "exampleEn": "Legal will finalize the agreement tomorrow.",
+    "exampleFr": "Le service juridique finalisera l'accord demain.",
+    "tipFr": "Mot TSL haute fréquence (general-business). Repère son usage dans l'exemple."
+  },
+  "incur": {
+    "partOfSpeech": "v.",
+    "translationFr": "encourir / subir",
+    "unitId": "finance-budgeting",
+    "exampleEn": "Late payments will incur a two-percent fee.",
+    "exampleFr": "Les retards de paiement entraîneront des frais de 2 %.",
+    "tipFr": "Mot TSL haute fréquence (finance-budgeting). Repère son usage dans l'exemple."
+  },
+  "instruct": {
+    "partOfSpeech": "v.",
+    "translationFr": "former / instruire",
+    "unitId": "personnel",
+    "exampleEn": "She will instruct new staff on safety protocols.",
+    "exampleFr": "Elle formera le nouveau personnel aux protocoles de sécurité.",
+    "tipFr": "Mot TSL haute fréquence (personnel). Repère son usage dans l'exemple."
+  },
+  "loyal": {
+    "partOfSpeech": "adj.",
+    "translationFr": "fidèle",
+    "unitId": "purchasing",
+    "exampleEn": "Loyal customers receive early sale access.",
+    "exampleFr": "Les clients fidèles reçoivent un accès anticipé aux ventes.",
+    "tipFr": "Mot TSL haute fréquence (purchasing). Repère son usage dans l'exemple."
+  },
+  "luncheon": {
+    "partOfSpeech": "n.",
+    "translationFr": "déjeuner officiel",
+    "unitId": "dining-out",
+    "exampleEn": "The welcome luncheon takes place on Wednesday.",
+    "exampleFr": "Le déjeuner d'accueil a lieu mercredi.",
+    "tipFr": "Mot TSL haute fréquence (dining-out). Repère son usage dans l'exemple."
+  },
+  "microphone": {
+    "partOfSpeech": "n.",
+    "translationFr": "microphone",
+    "unitId": "entertainment",
+    "exampleEn": "Test the wireless microphone before the talk.",
+    "exampleFr": "Testez le micro sans fil avant l'exposé.",
+    "tipFr": "Mot TSL haute fréquence (entertainment). Repère son usage dans l'exemple."
+  },
+  "overview": {
+    "partOfSpeech": "n.",
+    "translationFr": "aperçu général",
+    "unitId": "general-business",
+    "exampleEn": "This slide gives a quick overview of Q4 results.",
+    "exampleFr": "Cette diapositive donne un aperçu rapide des résultats du T4.",
+    "tipFr": "Mot TSL haute fréquence (general-business). Repère son usage dans l'exemple."
+  },
+  "projector": {
+    "partOfSpeech": "n.",
+    "translationFr": "projecteur",
+    "unitId": "offices",
+    "exampleEn": "Dim the lights before turning on the projector.",
+    "exampleFr": "Tamisez les lumières avant d'allumer le projecteur.",
+    "tipFr": "Mot TSL haute fréquence (offices). Repère son usage dans l'exemple."
+  },
+  "shortage": {
+    "partOfSpeech": "n.",
+    "translationFr": "pénurie",
+    "unitId": "manufacturing",
+    "exampleEn": "A chip shortage slowed production last quarter.",
+    "exampleFr": "Une pénurie de puces a ralenti la production au dernier trimestre.",
+    "tipFr": "Mot TSL haute fréquence (manufacturing). Repère son usage dans l'exemple."
+  },
+  "spacious": {
+    "partOfSpeech": "adj.",
+    "translationFr": "spacieux",
+    "unitId": "housing-property",
+    "exampleEn": "Our new boardroom is bright and spacious.",
+    "exampleFr": "Notre nouvelle salle du conseil est lumineuse et spacieuse.",
+    "tipFr": "Mot TSL haute fréquence (housing-property). Repère son usage dans l'exemple."
+  },
+  "accomplishment": {
+    "partOfSpeech": "n.",
+    "translationFr": "réussite / accomplissement",
+    "unitId": "personnel",
+    "exampleEn": "Launching ahead of schedule is a major accomplishment.",
+    "exampleFr": "Lancer en avance sur le calendrier est une grande réussite.",
+    "tipFr": "Mot TSL haute fréquence (personnel). Repère son usage dans l'exemple."
+  }
+}

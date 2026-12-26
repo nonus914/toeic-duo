@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 150" fill="none">
+  <rect width="240" height="150" rx="16" fill="#F3E8FF"/>
+  <!-- Contract paper back -->
+  <rect x="66" y="18" width="96" height="118" rx="10" fill="#E2D4F0"/>
+  <!-- Contract paper front -->
+  <rect x="58" y="12" width="98" height="118" rx="10" fill="#FFFFFF" stroke="#CE82FF" stroke-width="4"/>
+  <!-- Header stripe -->
+  <rect x="72" y="26" width="54" height="9" rx="4.5" fill="#CE82FF"/>
+  <rect x="72" y="46" width="70" height="6" rx="3" fill="#E2E8F0"/>
+  <rect x="72" y="59" width="62" height="6" rx="3" fill="#E2E8F0"/>
+  <rect x="72" y="72" width="68" height="6" rx="3" fill="#E2E8F0"/>
+  <!-- Signature squiggle -->
+  <path d="M72 108c6-12 14 6 20-4s10 4 16-2" stroke="#1CB0F6" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M72 114h46" stroke="#CBD5E1" stroke-width="2"/>
+  <!-- Gold seal -->
+  <circle cx="140" cy="106" r="16" fill="#FFC800" stroke="#E5A800" stroke-width="3"/>
+  <path d="M133 106l5 5 10-10" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Pen -->
+  <g transform="translate(174 34) rotate(24)">
+    <rect x="0" y="0" width="14" height="66" rx="6" fill="#1CB0F6" stroke="#1899D6" stroke-width="3"/>
+    <path d="M0 64l7 16 7-16z" fill="#FFC800"/>
+  </g>
+</svg>

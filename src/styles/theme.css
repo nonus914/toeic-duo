@@ -1,0 +1,96 @@
+:root {
+  --color-green: #58cc02;
+  --color-green-dark: #46a302;
+  --color-orange: #ff9600;
+  --color-orange-dark: #e07b00;
+  --color-blue: #1cb0f6;
+  --color-blue-dark: #1899d6;
+  --color-blue-soft: #ddf4ff;
+  --color-blue-soft-border: #84d8ff;
+  --color-red: #ff4b4b;
+  --color-red-dark: #ea2b2b;
+  --color-gold: #ffc800;
+  --color-gold-dark: #e5a800;
+  --color-purple: #ce82ff;
+  --color-purple-dark: #a560e8;
+
+  --surface-bg: #ffffff;
+  --surface-card: #ffffff;
+  --surface-border: #e5e5e5;
+  --surface-shadow: #e5e5e5;
+  --text-primary: #3c3c3c;
+  --text-secondary: #777777;
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+
+.dark {
+  --surface-bg: #131f24;
+  --surface-card: #1b2b33;
+  --surface-border: #2b3e47;
+  --surface-shadow: #0f191e;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+}
+
+@layer utilities {
+  .pt-safe {
+    padding-top: var(--safe-top);
+  }
+  .pb-safe {
+    padding-bottom: var(--safe-bottom);
+  }
+  .pl-safe {
+    padding-left: var(--safe-left);
+  }
+  .pr-safe {
+    padding-right: var(--safe-right);
+  }
+  .px-safe {
+    padding-left: var(--safe-left);
+    padding-right: var(--safe-right);
+  }
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  min-height: 100dvh;
+  font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+  background-color: var(--surface-bg);
+  color: var(--text-primary);
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+/* True Duolingo Chunky 3D card */
+.chunky-card,
+.duo-card {
+  border-radius: 1rem;
+  border: 2px solid var(--surface-border);
+  box-shadow: 0 4px 0 var(--surface-shadow);
+  background-color: var(--surface-card);
+}
+
+/* Floating bounce for the active node "COMMENCER" bubble */
+@keyframes duo-float {
+  0%,
+  100% {
+    transform: translate(-50%, 0);
+  }
+  50% {
+    transform: translate(-50%, -6px);
+  }
+}
+
+.animate-duo-float {
+  animation: duo-float 1.8s ease-in-out infinite;
+}

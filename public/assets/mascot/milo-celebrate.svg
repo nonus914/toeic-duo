@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <!-- Sparkles -->
+  <path d="M16 20l3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7z" fill="#FFC800"/>
+  <path d="M104 18l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5 2.5-6z" fill="#58CC02"/>
+  <circle cx="102" cy="48" r="4" fill="#1CB0F6"/>
+  <circle cx="18" cy="52" r="3.5" fill="#FF4B4B"/>
+  <rect x="80" y="10" width="7" height="7" rx="2" transform="rotate(24 83.5 13.5)" fill="#FF9600"/>
+  <ellipse cx="60" cy="112" rx="24" ry="5" fill="#E5E5E5"/>
+  <!-- Tail wagging high -->
+  <path d="M84 82c16-4 24-18 18-30-9 3-15 8-18 17z" fill="#FF9600"/>
+  <path d="M102 52c-5 2-10 5-13 10 4 3 8 4 12 1 2-4 2-8 1-11z" fill="#FFF3D6"/>
+  <!-- Ears -->
+  <path d="M30 40L22 12l28 16z" fill="#FF9600"/>
+  <path d="M33 35L29 20l15 9z" fill="#FFF3D6"/>
+  <path d="M90 40l8-28-28 16z" fill="#FF9600"/>
+  <path d="M87 35l4-15-15 9z" fill="#FFF3D6"/>
+  <!-- Body jumping -->
+  <rect x="34" y="64" width="52" height="36" rx="18" fill="#FF9600"/>
+  <ellipse cx="60" cy="83" rx="15" ry="13" fill="#FFF3D6"/>
+  <!-- Raised happy arms -->
+  <rect x="14" y="54" width="14" height="24" rx="7" transform="rotate(-48 21 66)" fill="#E07B00"/>
+  <rect x="92" y="54" width="14" height="24" rx="7" transform="rotate(48 99 66)" fill="#E07B00"/>
+  <!-- Feet -->
+  <rect x="40" y="96" width="15" height="9" rx="4.5" fill="#E07B00"/>
+  <rect x="65" y="96" width="15" height="9" rx="4.5" fill="#E07B00"/>
+  <!-- Head -->
+  <rect x="24" y="24" width="72" height="54" rx="27" fill="#FF9600"/>
+  <rect x="46" y="30" width="28" height="6" rx="3" fill="#FFB340" opacity="0.7"/>
+  <path d="M26 56c0 14 14 22 34 22s34-8 34-22c-10 4-22-4-34-4s-24 8-34 4z" fill="#FFF3D6"/>
+  <!-- Joyful arc eyes -->
+  <path d="M36 50c3-8 13-8 16 0" stroke="#2B2D42" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M68 50c3-8 13-8 16 0" stroke="#2B2D42" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Nose -->
+  <path d="M54 57h12l-6 6z" fill="#2B2D42"/>
+  <!-- Big happy grin -->
+  <path d="M47 64h26c-1 10-7 13-13 13s-12-3-13-13z" fill="#9A3412"/>
+  <path d="M52 72c3 3 13 3 16 0-2 3.5-5 5-8 5s-6-1.5-8-5z" fill="#FF7B54"/>
+  <!-- Headphones -->
+  <path d="M23 46c0-22 16-34 37-34s37 12 37 34" stroke="#1899D6" stroke-width="7" stroke-linecap="round"/>
+  <rect x="14" y="38" width="13" height="24" rx="6.5" fill="#FFC800" stroke="#E5A800" stroke-width="3"/>
+  <rect x="93" y="38" width="13" height="24" rx="6.5" fill="#FFC800" stroke="#E5A800" stroke-width="3"/>
+</svg>

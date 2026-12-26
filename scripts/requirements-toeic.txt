@@ -1,0 +1,4 @@
+# Dependencies for scripts/build_toeic_bank.py (Python 3.10+)
+# Note: Unsplash API uses stdlib urllib.request and multi-speaker MP3 assembly
+# uses the ffmpeg CLI via subprocess (no pydub / audioop dependency).
+edge-tts>=6.1.12

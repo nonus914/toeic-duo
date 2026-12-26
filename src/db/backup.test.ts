@@ -1,0 +1,108 @@
+import 'fake-indexeddb/auto';
+import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { ToeicMasterDB, ensureUserStats, recordXpAndStreak, saveNodeCompletion } from './database';
+import { exportDatabaseJson, importDatabaseJson } from './backup';
+
+describe('Dexie JSON Backup (export/import)', () => {
+  let sourceDb: ToeicMasterDB;
+  let targetDb: ToeicMasterDB;
+
+  beforeEach(() => {
+    const suffix = `${Date.now()}-${Math.random()}`;
+    sourceDb = new ToeicMasterDB(`backup-src-${suffix}`);
+    targetDb = new ToeicMasterDB(`backup-dst-${suffix}`);
+  });
+
+  afterEach(async () => {
+    await sourceDb.delete();
+    await targetDb.delete();
+  });
+
+  it('exports and imports all 5 tables with lossless fidelity', async () => {
+    await ensureUserStats(sourceDb);
+    await recordXpAndStreak(120, sourceDb);
+    await saveNodeCompletion('offices-n1', 88, sourceDb);
+
+    await sourceDb.cards.put({
+      questionId: 'p5-001',
+      part: 5,
+      theme: 'offices',
+      grammarTag: 'tense',
+      state: 'review',
+      due: Date.now() + 86_400_000,
+      stability: 3.5,
+      difficulty: 4.2,
+      elapsedDays: 1,
+      scheduledDays: 4,
+      learningSteps: 0,
+      reps: 3,
+      lapses: 1,
+      isLeech: false,
+      suspended: false,
+    });
+
+    await sourceDb.reviews.add({
+      questionId: 'p5-001',
+      part: 5,
+      grammarTag: 'tense',
+      theme: 'offices',
+      mode: 'drill',
+      selectedIndex: 2,
+      correctIndex: 2,
+      isCorrect: true,
+      rating: 'good',
+      responseTimeMs: 14000,
+      usedHint: false,
+      reviewedAt: Date.now(),
+    });
+
+    await sourceDb.sessions.add({
+      mode: 'exam',
+      status: 'completed',
+      questionIds: ['p5-001'],
+      answers: { 'p5-001': 2 },
+      correctCount: 1,
+      totalCount: 1,
+      xpEarned: 50,
+      listeningScore: 410,
+      readingScore: 390,
+      totalScore: 800,
+      cefrLevel: 'B2',
+      startedAt: Date.now() - 60_000,
+      completedAt: Date.now(),
+    });
+
+    await sourceDb.explainCache.put({
+      cacheKey: 'p5-001::2',
+      questionId: 'p5-001',
+      selectedIndex: 2,
+      explanationMd: '**Bonne réponse !**',
+      model: 'gemini-3.8-flash',
+      source: 'api',
+      createdAt: Date.now(),
+    });
+
+    const json = await exportDatabaseJson(sourceDb);
+    const parsed = JSON.parse(json) as { formatName?: string };
+    expect(parsed.formatName).toBe('dexie');
+
+    await importDatabaseJson(json, targetDb);
+
+    expect(await targetDb.cards.count()).toBe(1);
+    expect(await targetDb.reviews.count()).toBe(1);
+    expect(await targetDb.sessions.count()).toBe(1);
+    expect(await targetDb.explainCache.count()).toBe(1);
+
+    const importedStats = await targetDb.userStats.get('singleton');
+    expect(importedStats?.xpTotal).toBe(120);
+    expect(importedStats?.completedNodes['offices-n1']).toBe(88);
+
+    const importedCache = await targetDb.explainCache.get('p5-001::2');
+    expect(importedCache?.explanationMd).toBe('**Bonne réponse !**');
+  });
+
+  it('rejects malformed or non-Dexie JSON backups', async () => {
+    await expect(importDatabaseJson('not valid json', targetDb)).rejects.toThrow();
+    await expect(importDatabaseJson('{"hello":"world"}', targetDb)).rejects.toThrow();
+  });
+});

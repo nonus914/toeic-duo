@@ -1,0 +1,2476 @@
+{
+  "examId": "exam-1",
+  "title": "TOEIC Listening Test 1 (100 Q)",
+  "section": "listening",
+  "totalQuestions": 100,
+  "questions": [
+    {
+      "id": "p1-q1",
+      "part": 1,
+      "theme": "offices",
+      "choices": [
+        "A woman is typing on a computer near a window.",
+        "A woman is cleaning a bookshelf.",
+        "Papers are being stacked on the floor.",
+        "The chair has been placed on top of the desk."
+      ],
+      "correctIndex": 0,
+      "visualId": "p1-office",
+      "explanationFr": "La femme est assise face à l'écran et tape sur son clavier. Piège passif : « has been placed » et « are being stacked » ne correspondent pas à la scène.",
+      "audio": {
+        "transcript": "(A) A woman is typing on a computer near a window.\n(B) A woman is cleaning a bookshelf.\n(C) Papers are being stacked on the floor.\n(D) The chair has been placed on top of the desk.",
+        "speakers": [
+          {
+            "name": "Narrator",
+            "accent": "US",
+            "text": "(A) A woman is typing on a computer near a window.\n(B) A woman is cleaning a bookshelf.\n(C) Papers are being stacked on the floor.\n(D) The chair has been placed on top of the desk."
+          }
+        ],
+        "audioUrl": "/audio/p1-q1.mp3",
+        "mp3Url": "/audio/p1-q1.mp3"
+      }
+    },
+    {
+      "id": "p1-q2",
+      "part": 1,
+      "theme": "general-business",
+      "choices": [
+        "Attendees are leaving the conference room.",
+        "A presenter is pointing at a whiteboard.",
+        "The projector is being repaired by a technician.",
+        "A table is being moved out of the office."
+      ],
+      "correctIndex": 1,
+      "visualId": "p1-meeting",
+      "explanationFr": "Le présentateur montre le graphique sur le tableau blanc. « is being repaired » et « is being moved » sont des pièges d'action passive non représentée.",
+      "audio": {
+        "transcript": "(A) Attendees are leaving the conference room.\n(B) A presenter is pointing at a whiteboard.\n(C) The projector is being repaired by a technician.\n(D) A table is being moved out of the office.",
+        "speakers": [
+          {
+            "name": "Narrator",
+            "accent": "UK",
+            "text": "(A) Attendees are leaving the conference room.\n(B) A presenter is pointing at a whiteboard.\n(C) The projector is being repaired by a technician.\n(D) A table is being moved out of the office."
+          }
+        ],
+        "audioUrl": "/audio/p1-q2.mp3",
+        "mp3Url": "/audio/p1-q2.mp3"
+      }
+    },
+    {
+      "id": "p1-q3",
+      "part": 1,
+      "theme": "manufacturing",
+      "choices": [
+        "A worker is painting the warehouse wall.",
+        "The forklift is parked outside the building.",
+        "Boxes have been arranged on metal shelves.",
+        "All the shelves have been emptied completely."
+      ],
+      "correctIndex": 2,
+      "visualId": "p1-warehouse",
+      "explanationFr": "Les cartons sont rangés sur les étagères métalliques (« have been arranged » = état résultant). Piège de voix passive et de négation implicite.",
+      "audio": {
+        "transcript": "(A) A worker is painting the warehouse wall.\n(B) The forklift is parked outside the building.\n(C) Boxes have been arranged on metal shelves.\n(D) All the shelves have been emptied completely.",
+        "speakers": [
+          {
+            "name": "Narrator",
+            "accent": "US",
+            "text": "(A) A worker is painting the warehouse wall.\n(B) The forklift is parked outside the building.\n(C) Boxes have been arranged on metal shelves.\n(D) All the shelves have been emptied completely."
+          }
+        ],
+        "audioUrl": "/audio/p1-q3.mp3",
+        "mp3Url": "/audio/p1-q3.mp3"
+      }
+    },
+    {
+      "id": "p1-q4",
+      "part": 1,
+      "theme": "dining-out",
+      "choices": [
+        "A waiter is clearing dishes from the patio.",
+        "The awning is being folded up for the night.",
+        "Chairs have been stacked against the wall.",
+        "Customers are seated under an outdoor umbrella."
+      ],
+      "correctIndex": 3,
+      "visualId": "p1-cafe",
+      "explanationFr": "Deux clients sont assis sous le parasol à la terrasse. Les autres propositions décrivent des actions ou états absents de l'image.",
+      "audio": {
+        "transcript": "(A) A waiter is clearing dishes from the patio.\n(B) The awning is being folded up for the night.\n(C) Chairs have been stacked against the wall.\n(D) Customers are seated under an outdoor umbrella.",
+        "speakers": [
+          {
+            "name": "Narrator",
+            "accent": "UK",
+            "text": "(A) A waiter is clearing dishes from the patio.\n(B) The awning is being folded up for the night.\n(C) Chairs have been stacked against the wall.\n(D) Customers are seated under an outdoor umbrella."
+          }
+        ],
+        "audioUrl": "/audio/p1-q4.mp3",
+        "mp3Url": "/audio/p1-q4.mp3"
+      }
+    },
+    {
+      "id": "p1-q5",
+      "part": 1,
+      "theme": "travel",
+      "choices": [
+        "A traveler is standing near a departure board.",
+        "An airplane is being loaded with cargo containers.",
+        "Passengers are lining up at a security checkpoint.",
+        "The waiting benches are completely crowded."
+      ],
+      "correctIndex": 0,
+      "visualId": "p1-airport",
+      "explanationFr": "Un voyageur avec une valise rouge se tient près du panneau des départs. Piège phonétique/contextuel sur « loaded » et « crowded ».",
+      "audio": {
+        "transcript": "(A) A traveler is standing near a departure board.\n(B) An airplane is being loaded with cargo containers.\n(C) Passengers are lining up at a security checkpoint.\n(D) The waiting benches are completely crowded.",
+        "speakers": [
+          {
+            "name": "Narrator",
+            "accent": "US",
+            "text": "(A) A traveler is standing near a departure board.\n(B) An airplane is being loaded with cargo containers.\n(C) Passengers are lining up at a security checkpoint.\n(D) The waiting benches are completely crowded."
+          }
+        ],
+        "audioUrl": "/audio/p1-q5.mp3",
+        "mp3Url": "/audio/p1-q5.mp3"
+      }
+    },
+    {
+      "id": "p1-q6",
+      "part": 1,
+      "theme": "housing-property",
+      "choices": [
+        "Workers are sitting down to eat lunch.",
+        "A crane is positioned beside a building frame.",
+        "Safety cones are being loaded onto a truck.",
+        "The building has already been painted blue."
+      ],
+      "correctIndex": 1,
+      "visualId": "p1-construction",
+      "explanationFr": "Une grue est installée à côté de la structure du bâtiment en construction. Piège temporel/passif avec « has already been painted ».",
+      "audio": {
+        "transcript": "(A) Workers are sitting down to eat lunch.\n(B) A crane is positioned beside a building frame.\n(C) Safety cones are being loaded onto a truck.\n(D) The building has already been painted blue.",
+        "speakers": [
+          {
+            "name": "Narrator",
+            "accent": "UK",
+            "text": "(A) Workers are sitting down to eat lunch.\n(B) A crane is positioned beside a building frame.\n(C) Safety cones are being loaded onto a truck.\n(D) The building has already been painted blue."
+          }
+        ],
+        "audioUrl": "/audio/p1-q6.mp3",
+        "mp3Url": "/audio/p1-q6.mp3"
+      }
+    },
+    {
+      "id": "p2-q1",
+      "part": 2,
+      "theme": "offices",
+      "prompt": "Where did you put the revised budget report?",
+      "choices": [
+        "It's on the top shelf in the supply closet.",
+        "No, the budget was approved yesterday.",
+        "I reported it around nine o'clock."
+      ],
+      "correctIndex": 0,
+      "explanationFr": "Question « Where » → lieu précis. (B) est un piège oui/non et (C) répète le mot « report ».",
+      "audio": {
+        "transcript": "Where did you put the revised budget report?\n(A) It's on the top shelf in the supply closet.\n(B) No, the budget was approved yesterday.\n(C) I reported it around nine o'clock.",
+        "speakers": [
+          {
+            "name": "Speaker 1",
+            "accent": "US",
+            "text": "Where did you put the revised budget report?"
+          },
+          {
+            "name": "Speaker 2",
+            "accent": "UK",
+            "text": "A: It's on the top shelf in the supply closet. ... B: No, the budget was approved yesterday. ... C: I reported it around nine o'clock."
+          }
+        ],
+        "audioUrl": "/audio/p2-q1.mp3",
+        "mp3Url": "/audio/p2-q1.mp3"
+      }
+    },
+    {
+      "id": "p2-q2",
+      "part": 2,
+      "theme": "travel",
+      "prompt": "When is the flight from Tokyo scheduled to land?",
+      "choices": [
+        "At Gate fourteen, terminal two.",
+        "At three fifteen this afternoon.",
+        "Yes, the flight was quite comfortable."
+      ],
+      "correctIndex": 1,
+      "explanationFr": "Question « When » → horaire d'atterrissage. (A) répond à « Where » et (C) répète « flight ».",
+      "audio": {
+        "transcript": "When is the flight from Tokyo scheduled to land?\n(A) At Gate fourteen, terminal two.\n(B) At three fifteen this afternoon.\n(C) Yes, the flight was quite comfortable.",
+        "speakers": [
+          {
+            "name": "Speaker 1",
+            "accent": "UK",
+            "text": "When is the flight from Tokyo scheduled to land?"
+          },
+          {
+            "name": "Speaker 2",
+            "accent": "AU",
+            "text": "A: At Gate fourteen, terminal two. ... B: At three fifteen this afternoon. ... C: Yes, the flight was quite comfortable."
+          }
+        ],
+        "audioUrl": "/audio/p2-q2.mp3",
+        "mp3Url": "/audio/p2-q2.mp3"
+      }
+    },
+    {
+      "id": "p2-q3",
+      "part": 2,
+      "theme": "personnel",
+      "prompt": "Who is leading tomorrow's onboarding session?",
+      "choices": [
+        "At ten o'clock in Room B.",
+        "I joined the company last spring.",
+        "Probably Ms. Takahashi from Human Resources."
+      ],
+      "correctIndex": 2,
+      "explanationFr": "Question « Who » → nom de personne. (B) indique un lieu/heure et (C) est hors sujet.",
+      "audio": {
+        "transcript": "Who is leading tomorrow's onboarding session?\n(A) At ten o'clock in Room B.\n(B) I joined the company last spring.\n(C) Probably Ms. Takahashi from Human Resources.",
+        "speakers": [
+          {
+            "name": "Speaker 1",
+            "accent": "AU",
+            "text": "Who is leading tomorrow's onboarding session?"
+          },
+          {
+            "name": "Speaker 2",
+            "accent": "CA",
+            "text": "A: At ten o'clock in Room B. ... B: I joined the company last spring. ... C: Probably Ms. Takahashi from Human Resources."
+          }
+        ],
+        "audioUrl": "/audio/p2-q3.mp3",
+        "mp3Url": "/audio/p2-q3.mp3"
+      }
+    },
+    {
+      "id": "p2-q4",
+      "part": 2,
+      "theme": "purchasing",
+      "prompt": "Could you send the invoice to the accounting team?",
+      "choices": [
+        "I already forwarded it this morning.",
+        "Yes, the team won the trophy.",
+        "It arrived in a brown envelope."
+      ],
+      "correctIndex": 0,
+      "explanationFr": "Demande polie (« Could you... ») → réponse indirecte naturelle indiquant que c'est déjà fait.",
+      "audio": {
+        "transcript": "Could you send the invoice to the accounting team?\n(A) I already forwarded it this morning.\n(B) Yes, the team won the trophy.\n(C) It arrived in a brown envelope.",
+        "speakers": [
+          {
+            "name": "Speaker 1",
+            "accent": "CA",
+            "text": "Could you send the invoice to the accounting team?"
+          },
+          {
+            "name": "Speaker 2",
+            "accent": "US",
+            "text": "A: I already forwarded it this morning. ... B: Yes, the team won the trophy. ... C: It arrived in a brown envelope."
+          }
+        ],
+        "audioUrl": "/audio/p2-q4.mp3",
+        "mp3Url": "/audio/p2-q4.mp3"
+      }
+    },
+    {
+      "id": "p2-q5",
+      "part": 2,
+      "theme": "dining-out",
+      "prompt": "Would you like to book a table for six or eight?",
+      "choices": [
+        "No, I don't like reading books.",
+        "Let's reserve one for eight, just in case.",
+        "The restaurant closes at eleven."
+      ],
+      "correctIndex": 1,
+      "explanationFr": "Question alternative (« six or eight ») → choix entre les deux options. (B) piège homonyme « book ».",
+      "audio": {
+        "transcript": "Would you like to book a table for six or eight?\n(A) No, I don't like reading books.\n(B) Let's reserve one for eight, just in case.\n(C) The restaurant closes at eleven.",
+        "speakers": [
+          {
+            "name": "Speaker 1",
+            "accent": "US",
+            "text": "Would you like to book a table for six or eight?"
+          },
+          {
+            "name": "Speaker 2",
+            "accent": "UK",
+            "text": "A: No, I don't like reading books. ... B: Let's reserve one for eight, just in case. ... C: The restaurant closes at eleven."
+          }
+        ],
+        "audioUrl": "/audio/p2-q5.mp3",
+        "mp3Url": "/audio/p2-q5.mp3"
+      }
+    },
+    {
+      "id": "p2-q6",
+      "part": 2,
+      "theme": "technical-areas",
+      "prompt": "Why hasn't the software update been installed yet?",
+      "choices": [
+        "Yes, it's updated every Friday.",
+        "About thirty megabytes.",
+        "Because the server is still undergoing maintenance."
+      ],
+      "correctIndex": 2,
+      "explanationFr": "Question « Why » → explication causale avec « Because ». (B) répète « updated ».",
+      "audio": {
+        "transcript": "Why hasn't the software update been installed yet?\n(A) Yes, it's updated every Friday.\n(B) About thirty megabytes.\n(C) Because the server is still undergoing maintenance.",
+        "speakers": [
+          {
+            "name": "Speaker 1",
+            "accent": "UK",
+            "text": "Why hasn't the software update been installed yet?"
+          },
+          {
+            "name": "Speaker 2",
+            "accent": "AU",
+            "text": "A: Yes, it's updated every Friday. ... B: About thirty megabytes. ... C: Because the server is still undergoing maintenance."
+          }
+        ],
+        "audioUrl": "/audio/p2-q6.mp3",
+        "mp3Url": "/audio/p2-q6.mp3"
+      }
+    },
+    {
+      "id": "p2-q7",
+      "part": 2,
+      "theme": "finance-budgeting",
+      "prompt": "Do we have enough funds for the marketing campaign?",
+      "choices": [
+        "We're waiting for final approval from the director.",
+        "Yes, the campaign lasted two weeks.",
+        "I prefer digital advertising."
+      ],
+      "correctIndex": 0,
+      "explanationFr": "Réponse indirecte typique ETS : au lieu de yes/no, on explique que la validation est en attente.",
+      "audio": {
+        "transcript": "Do we have enough funds for the marketing campaign?\n(A) We're waiting for final approval from the director.\n(B) Yes, the campaign lasted two weeks.\n(C) I prefer digital advertising.",
+        "speakers": [
+          {
+            "name": "Speaker 1",
+            "accent": "AU",
+            "text": "Do we have enough funds for the marketing campaign?"
+          },
+          {
+            "name": "Speaker 2",
+            "accent": "CA",
+            "text": "A: We're waiting for final approval from the director. ... B: Yes, the campaign lasted two weeks. ... C: I prefer digital advertising."
+          }
+        ],
+        "audioUrl": "/audio/p2-q7.mp3",
+        "mp3Url": "/audio/p2-q7.mp3"
+      }
+    },
+    {
+      "id": "p2-q8",
+      "part": 2,
+      "theme": "general-business",
+      "prompt": "How long will the client presentation take?",
+      "choices": [
+        "In the main auditorium.",
+        "About forty-five minutes including questions.",
+        "Yes, it was very informative."
+      ],
+      "correctIndex": 1,
+      "explanationFr": "Question « How long » → durée (« About forty-five minutes »).",
+      "audio": {
+        "transcript": "How long will the client presentation take?\n(A) In the main auditorium.\n(B) About forty-five minutes including questions.\n(C) Yes, it was very informative.",
+        "speakers": [
+          {
+            "name": "Speaker 1",
+            "accent": "CA",
+            "text": "How long will the client presentation take?"
+          },
+          {
+            "name": "Speaker 2",
+            "accent": "US",
+            "text": "A: In the main auditorium. ... B: About forty-five minutes including questions. ... C: Yes, it was very informative."
+          }
+        ],
+        "audioUrl": "/audio/p2-q8.mp3",
+        "mp3Url": "/audio/p2-q8.mp3"
+      }
+    },
+    {
+      "id": "p2-q9",
+      "part": 2,
+      "theme": "manufacturing",
+      "prompt": "The shipment of steel rods arrived damaged, didn't it?",
+      "choices": [
+        "No, I didn't ship any emails.",
+        "It weighs two hundred kilograms.",
+        "Yes, we've already filed a claim with the carrier."
+      ],
+      "correctIndex": 2,
+      "explanationFr": "Question tag négative (« didn't it? ») → confirmation logique de l'incident et de l'action corrective.",
+      "audio": {
+        "transcript": "The shipment of steel rods arrived damaged, didn't it?\n(A) No, I didn't ship any emails.\n(B) It weighs two hundred kilograms.\n(C) Yes, we've already filed a claim with the carrier.",
+        "speakers": [
+          {
+            "name": "Speaker 1",
+            "accent": "US",
+            "text": "The shipment of steel rods arrived damaged, didn't it?"
+          },
+          {
+            "name": "Speaker 2",
+            "accent": "UK",
+            "text": "A: No, I didn't ship any emails. ... B: It weighs two hundred kilograms. ... C: Yes, we've already filed a claim with the carrier."
+          }
+        ],
+        "audioUrl": "/audio/p2-q9.mp3",
+        "mp3Url": "/audio/p2-q9.mp3"
+      }
+    },
+    {
+      "id": "p2-q10",
+      "part": 2,
+      "theme": "health",
+      "prompt": "Should I reschedule my dental checkup for Friday?",
+      "choices": [
+        "That would be better since the afternoon is free.",
+        "He's a very experienced doctor.",
+        "I checked the inventory list."
+      ],
+      "correctIndex": 0,
+      "explanationFr": "Proposition d'action → approbation naturelle avec justification. (C) piège lexical sur « check/checkup ».",
+      "audio": {
+        "transcript": "Should I reschedule my dental checkup for Friday?\n(A) That would be better since the afternoon is free.\n(B) He's a very experienced doctor.\n(C) I checked the inventory list.",
+        "speakers": [
+          {
+            "name": "Speaker 1",
+            "accent": "UK",
+            "text": "Should I reschedule my dental checkup for Friday?"
+          },
+          {
+            "name": "Speaker 2",
+            "accent": "AU",
+            "text": "A: That would be better since the afternoon is free. ... B: He's a very experienced doctor. ... C: I checked the inventory list."
+          }
+        ],
+        "audioUrl": "/audio/p2-q10.mp3",
+        "mp3Url": "/audio/p2-q10.mp3"
+      }
+    },
+    {
+      "id": "p2-q11",
+      "part": 2,
+      "theme": "entertainment",
+      "prompt": "What did you think of the keynote speaker?",
+      "choices": [
+        "At the convention center downtown.",
+        "Her insights on renewable energy were impressive.",
+        "I spoke to him last Tuesday."
+      ],
+      "correctIndex": 1,
+      "explanationFr": "Question d'opinion (« What did you think ») → évaluation qualitative. (C) répète « speak/spoke ».",
+      "audio": {
+        "transcript": "What did you think of the keynote speaker?\n(A) At the convention center downtown.\n(B) Her insights on renewable energy were impressive.\n(C) I spoke to him last Tuesday.",
+        "speakers": [
+          {
+            "name": "Speaker 1",
+            "accent": "AU",
+            "text": "What did you think of the keynote speaker?"
+          },
+          {
+            "name": "Speaker 2",
+            "accent": "CA",
+            "text": "A: At the convention center downtown. ... B: Her insights on renewable energy were impressive. ... C: I spoke to him last Tuesday."
+          }
+        ],
+        "audioUrl": "/audio/p2-q11.mp3",
+        "mp3Url": "/audio/p2-q11.mp3"
+      }
+    },
+    {
+      "id": "p2-q12",
+      "part": 2,
+      "theme": "housing-property",
+      "prompt": "Where can visitors park their cars today?",
+      "choices": [
+        "Yes, the park is very scenic.",
+        "Parking passes cost five dollars.",
+        "The garage on Oak Street is open to the public."
+      ],
+      "correctIndex": 2,
+      "explanationFr": "Question « Where » → localisation du parking. (B) piège homonyme « park ».",
+      "audio": {
+        "transcript": "Where can visitors park their cars today?\n(A) Yes, the park is very scenic.\n(B) Parking passes cost five dollars.\n(C) The garage on Oak Street is open to the public.",
+        "speakers": [
+          {
+            "name": "Speaker 1",
+            "accent": "CA",
+            "text": "Where can visitors park their cars today?"
+          },
+          {
+            "name": "Speaker 2",
+            "accent": "US",
+            "text": "A: Yes, the park is very scenic. ... B: Parking passes cost five dollars. ... C: The garage on Oak Street is open to the public."
+          }
+        ],
+        "audioUrl": "/audio/p2-q12.mp3",
+        "mp3Url": "/audio/p2-q12.mp3"
+      }
+    },
+    {
+      "id": "p2-q13",
+      "part": 2,
+      "theme": "offices",
+      "prompt": "Have you seen the new printer manual?",
+      "choices": [
+        "Try checking the bottom drawer by the copier.",
+        "I printed twenty copies already.",
+        "It's a laser model."
+      ],
+      "correctIndex": 0,
+      "explanationFr": "Réponse indirecte à « Have you seen... » en orientant vers l'endroit probable du manuel.",
+      "audio": {
+        "transcript": "Have you seen the new printer manual?\n(A) Try checking the bottom drawer by the copier.\n(B) I printed twenty copies already.\n(C) It's a laser model.",
+        "speakers": [
+          {
+            "name": "Speaker 1",
+            "accent": "US",
+            "text": "Have you seen the new printer manual?"
+          },
+          {
+            "name": "Speaker 2",
+            "accent": "UK",
+            "text": "A: Try checking the bottom drawer by the copier. ... B: I printed twenty copies already. ... C: It's a laser model."
+          }
+        ],
+        "audioUrl": "/audio/p2-q13.mp3",
+        "mp3Url": "/audio/p2-q13.mp3"
+      }
+    },
+    {
+      "id": "p2-q14",
+      "part": 2,
+      "theme": "corporate-dev",
+      "prompt": "Is the merger announcement scheduled for Monday or Tuesday?",
+      "choices": [
+        "Yes, they merged two years ago.",
+        "Actually, it's been postponed until next month.",
+        "In the boardroom on the fifth floor."
+      ],
+      "correctIndex": 1,
+      "explanationFr": "Réponse indirecte typique à une question alternative : aucune des deux dates car c'est reporté.",
+      "audio": {
+        "transcript": "Is the merger announcement scheduled for Monday or Tuesday?\n(A) Yes, they merged two years ago.\n(B) Actually, it's been postponed until next month.\n(C) In the boardroom on the fifth floor.",
+        "speakers": [
+          {
+            "name": "Speaker 1",
+            "accent": "UK",
+            "text": "Is the merger announcement scheduled for Monday or Tuesday?"
+          },
+          {
+            "name": "Speaker 2",
+            "accent": "AU",
+            "text": "A: Yes, they merged two years ago. ... B: Actually, it's been postponed until next month. ... C: In the boardroom on the fifth floor."
+          }
+        ],
+        "audioUrl": "/audio/p2-q14.mp3",
+        "mp3Url": "/audio/p2-q14.mp3"
+      }
+    },
+    {
+      "id": "p2-q15",
+      "part": 2,
+      "theme": "purchasing",
+      "prompt": "How much did the catering order cost in total?",
+      "choices": [
+        "Only twelve guests confirmed.",
+        "It was delivered right on time.",
+        "Let me pull up the receipt from my email."
+      ],
+      "correctIndex": 2,
+      "explanationFr": "Réponse indirecte naturelle : je vais vérifier le reçu pour vous donner le montant exact.",
+      "audio": {
+        "transcript": "How much did the catering order cost in total?\n(A) Only twelve guests confirmed.\n(B) It was delivered right on time.\n(C) Let me pull up the receipt from my email.",
+        "speakers": [
+          {
+            "name": "Speaker 1",
+            "accent": "AU",
+            "text": "How much did the catering order cost in total?"
+          },
+          {
+            "name": "Speaker 2",
+            "accent": "CA",
+            "text": "A: Only twelve guests confirmed. ... B: It was delivered right on time. ... C: Let me pull up the receipt from my email."
+          }
+        ],
+        "audioUrl": "/audio/p2-q15.mp3",
+        "mp3Url": "/audio/p2-q15.mp3"
+      }
+    },
+    {
+      "id": "p2-q16",
+      "part": 2,
+      "theme": "travel",
+      "prompt": "Would you mind sharing a taxi to the airport?",
+      "choices": [
+        "Not at all, I'll meet you in the lobby at six.",
+        "The flight leaves from gate eight.",
+        "Yes, I booked a rental car yesterday."
+      ],
+      "correctIndex": 0,
+      "explanationFr": "« Would you mind...? » : « Not at all » signifie j'accepte volontiers (piège classique TOEIC).",
+      "audio": {
+        "transcript": "Would you mind sharing a taxi to the airport?\n(A) Not at all, I'll meet you in the lobby at six.\n(B) The flight leaves from gate eight.\n(C) Yes, I booked a rental car yesterday.",
+        "speakers": [
+          {
+            "name": "Speaker 1",
+            "accent": "CA",
+            "text": "Would you mind sharing a taxi to the airport?"
+          },
+          {
+            "name": "Speaker 2",
+            "accent": "US",
+            "text": "A: Not at all, I'll meet you in the lobby at six. ... B: The flight leaves from gate eight. ... C: Yes, I booked a rental car yesterday."
+          }
+        ],
+        "audioUrl": "/audio/p2-q16.mp3",
+        "mp3Url": "/audio/p2-q16.mp3"
+      }
+    },
+    {
+      "id": "p2-q17",
+      "part": 2,
+      "theme": "personnel",
+      "prompt": "Didn't you submit your vacation request already?",
+      "choices": [
+        "The resort is near the beach.",
+        "I sent it in last Wednesday, haven't you seen it?",
+        "No, I work in the legal department."
+      ],
+      "correctIndex": 1,
+      "explanationFr": "Question interro-négative → réponse confirmant la date d'envoi.",
+      "audio": {
+        "transcript": "Didn't you submit your vacation request already?\n(A) The resort is near the beach.\n(B) I sent it in last Wednesday, haven't you seen it?\n(C) No, I work in the legal department.",
+        "speakers": [
+          {
+            "name": "Speaker 1",
+            "accent": "US",
+            "text": "Didn't you submit your vacation request already?"
+          },
+          {
+            "name": "Speaker 2",
+            "accent": "UK",
+            "text": "A: The resort is near the beach. ... B: I sent it in last Wednesday, haven't you seen it? ... C: No, I work in the legal department."
+          }
+        ],
+        "audioUrl": "/audio/p2-q17.mp3",
+        "mp3Url": "/audio/p2-q17.mp3"
+      }
+    },
+    {
+      "id": "p2-q18",
+      "part": 2,
+      "theme": "technical-areas",
+      "prompt": "Who should I contact about resetting my password?",
+      "choices": [
+        "It expires every ninety days.",
+        "I contacted the vendor this morning.",
+        "Submit a ticket through the IT help desk portal."
+      ],
+      "correctIndex": 2,
+      "explanationFr": "Réponse indirecte à « Who » : plutôt qu'un nom, on indique la procédure (le portail IT).",
+      "audio": {
+        "transcript": "Who should I contact about resetting my password?\n(A) It expires every ninety days.\n(B) I contacted the vendor this morning.\n(C) Submit a ticket through the IT help desk portal.",
+        "speakers": [
+          {
+            "name": "Speaker 1",
+            "accent": "UK",
+            "text": "Who should I contact about resetting my password?"
+          },
+          {
+            "name": "Speaker 2",
+            "accent": "AU",
+            "text": "A: It expires every ninety days. ... B: I contacted the vendor this morning. ... C: Submit a ticket through the IT help desk portal."
+          }
+        ],
+        "audioUrl": "/audio/p2-q18.mp3",
+        "mp3Url": "/audio/p2-q18.mp3"
+      }
+    },
+    {
+      "id": "p2-q19",
+      "part": 2,
+      "theme": "dining-out",
+      "prompt": "I'd recommend trying the grilled salmon special.",
+      "choices": [
+        "That sounds delicious, I'll order that.",
+        "The restaurant is on Fifth Avenue.",
+        "Yes, I grilled it last weekend."
+      ],
+      "correctIndex": 0,
+      "explanationFr": "Recommandation (statement) → réaction polie et pertinente. (C) répète le mot « grilled ».",
+      "audio": {
+        "transcript": "I'd recommend trying the grilled salmon special.\n(A) That sounds delicious, I'll order that.\n(B) The restaurant is on Fifth Avenue.\n(C) Yes, I grilled it last weekend.",
+        "speakers": [
+          {
+            "name": "Speaker 1",
+            "accent": "AU",
+            "text": "I'd recommend trying the grilled salmon special."
+          },
+          {
+            "name": "Speaker 2",
+            "accent": "CA",
+            "text": "A: That sounds delicious, I'll order that. ... B: The restaurant is on Fifth Avenue. ... C: Yes, I grilled it last weekend."
+          }
+        ],
+        "audioUrl": "/audio/p2-q19.mp3",
+        "mp3Url": "/audio/p2-q19.mp3"
+      }
+    },
+    {
+      "id": "p2-q20",
+      "part": 2,
+      "theme": "finance-budgeting",
+      "prompt": "Are you attending the quarterly earnings call?",
+      "choices": [
+        "It's in the third quarter.",
+        "Only the first half, since I have a client meeting.",
+        "Yes, I earned a bonus last year."
+      ],
+      "correctIndex": 1,
+      "explanationFr": "Réponse précise et naturelle indiquant une participation partielle. (C) piège « earnings/earned ».",
+      "audio": {
+        "transcript": "Are you attending the quarterly earnings call?\n(A) It's in the third quarter.\n(B) Only the first half, since I have a client meeting.\n(C) Yes, I earned a bonus last year.",
+        "speakers": [
+          {
+            "name": "Speaker 1",
+            "accent": "CA",
+            "text": "Are you attending the quarterly earnings call?"
+          },
+          {
+            "name": "Speaker 2",
+            "accent": "US",
+            "text": "A: It's in the third quarter. ... B: Only the first half, since I have a client meeting. ... C: Yes, I earned a bonus last year."
+          }
+        ],
+        "audioUrl": "/audio/p2-q20.mp3",
+        "mp3Url": "/audio/p2-q20.mp3"
+      }
+    },
+    {
+      "id": "p2-q21",
+      "part": 2,
+      "theme": "manufacturing",
+      "prompt": "Why is the assembly line running slower today?",
+      "choices": [
+        "At eight hundred units per hour.",
+        "Yes, we assembled it yesterday.",
+        "One of the conveyor sensors is being calibrated."
+      ],
+      "correctIndex": 2,
+      "explanationFr": "Question « Why » → cause technique (calibrage du capteur).",
+      "audio": {
+        "transcript": "Why is the assembly line running slower today?\n(A) At eight hundred units per hour.\n(B) Yes, we assembled it yesterday.\n(C) One of the conveyor sensors is being calibrated.",
+        "speakers": [
+          {
+            "name": "Speaker 1",
+            "accent": "US",
+            "text": "Why is the assembly line running slower today?"
+          },
+          {
+            "name": "Speaker 2",
+            "accent": "UK",
+            "text": "A: At eight hundred units per hour. ... B: Yes, we assembled it yesterday. ... C: One of the conveyor sensors is being calibrated."
+          }
+        ],
+        "audioUrl": "/audio/p2-q21.mp3",
+        "mp3Url": "/audio/p2-q21.mp3"
+      }
+    },
+    {
+      "id": "p2-q22",
+      "part": 2,
+      "theme": "general-business",
+      "prompt": "Let's finalize the contract terms before noon.",
+      "choices": [
+        "Agreed, I'll bring the signed draft to your office.",
+        "It lasted about two hours.",
+        "No, the term expires in December."
+      ],
+      "correctIndex": 0,
+      "explanationFr": "Suggestion (« Let's... ») → accord concret. (C) piège homonyme « terms/term ».",
+      "audio": {
+        "transcript": "Let's finalize the contract terms before noon.\n(A) Agreed, I'll bring the signed draft to your office.\n(B) It lasted about two hours.\n(C) No, the term expires in December.",
+        "speakers": [
+          {
+            "name": "Speaker 1",
+            "accent": "UK",
+            "text": "Let's finalize the contract terms before noon."
+          },
+          {
+            "name": "Speaker 2",
+            "accent": "AU",
+            "text": "A: Agreed, I'll bring the signed draft to your office. ... B: It lasted about two hours. ... C: No, the term expires in December."
+          }
+        ],
+        "audioUrl": "/audio/p2-q22.mp3",
+        "mp3Url": "/audio/p2-q22.mp3"
+      }
+    },
+    {
+      "id": "p2-q23",
+      "part": 2,
+      "theme": "entertainment",
+      "prompt": "When does the museum exhibition close?",
+      "choices": [
+        "Admission is free on Sundays.",
+        "It runs through the end of October.",
+        "In the east wing of the building."
+      ],
+      "correctIndex": 1,
+      "explanationFr": "Question « When » → date de fin d'exposition (« runs through the end of October »).",
+      "audio": {
+        "transcript": "When does the museum exhibition close?\n(A) Admission is free on Sundays.\n(B) It runs through the end of October.\n(C) In the east wing of the building.",
+        "speakers": [
+          {
+            "name": "Speaker 1",
+            "accent": "AU",
+            "text": "When does the museum exhibition close?"
+          },
+          {
+            "name": "Speaker 2",
+            "accent": "CA",
+            "text": "A: Admission is free on Sundays. ... B: It runs through the end of October. ... C: In the east wing of the building."
+          }
+        ],
+        "audioUrl": "/audio/p2-q23.mp3",
+        "mp3Url": "/audio/p2-q23.mp3"
+      }
+    },
+    {
+      "id": "p2-q24",
+      "part": 2,
+      "theme": "health",
+      "prompt": "Do you know where the first-aid kit is kept?",
+      "choices": [
+        "Yes, I feel much better now.",
+        "It was ordered last Monday.",
+        "In the cabinet next to the breakroom sink."
+      ],
+      "correctIndex": 2,
+      "explanationFr": "Question indirecte de lieu (« Do you know where... ») → localisation précise.",
+      "audio": {
+        "transcript": "Do you know where the first-aid kit is kept?\n(A) Yes, I feel much better now.\n(B) It was ordered last Monday.\n(C) In the cabinet next to the breakroom sink.",
+        "speakers": [
+          {
+            "name": "Speaker 1",
+            "accent": "CA",
+            "text": "Do you know where the first-aid kit is kept?"
+          },
+          {
+            "name": "Speaker 2",
+            "accent": "US",
+            "text": "A: Yes, I feel much better now. ... B: It was ordered last Monday. ... C: In the cabinet next to the breakroom sink."
+          }
+        ],
+        "audioUrl": "/audio/p2-q24.mp3",
+        "mp3Url": "/audio/p2-q24.mp3"
+      }
+    },
+    {
+      "id": "p2-q25",
+      "part": 2,
+      "theme": "housing-property",
+      "prompt": "Whose signature is needed on the lease renewal?",
+      "choices": [
+        "Both the tenant and the property manager must sign.",
+        "We renewed it for three years.",
+        "The office space is on the second floor."
+      ],
+      "correctIndex": 0,
+      "explanationFr": "Question « Whose » → identification des personnes qui doivent signer.",
+      "audio": {
+        "transcript": "Whose signature is needed on the lease renewal?\n(A) Both the tenant and the property manager must sign.\n(B) We renewed it for three years.\n(C) The office space is on the second floor.",
+        "speakers": [
+          {
+            "name": "Speaker 1",
+            "accent": "US",
+            "text": "Whose signature is needed on the lease renewal?"
+          },
+          {
+            "name": "Speaker 2",
+            "accent": "UK",
+            "text": "A: Both the tenant and the property manager must sign. ... B: We renewed it for three years. ... C: The office space is on the second floor."
+          }
+        ],
+        "audioUrl": "/audio/p2-q25.mp3",
+        "mp3Url": "/audio/p2-q25.mp3"
+      }
+    }
+  ],
+  "groups": [
+    {
+      "groupId": "p3-g1",
+      "part": 3,
+      "theme": "general-business",
+      "preReadSeconds": 15,
+      "audio": {
+        "transcript": "Elena: Did you review the quarterly revenue chart before our board meeting?\nMarcus: Yes, Q4 hit two hundred ten thousand dollars, which is our strongest quarter ever.\nElena: Great, let's highlight why Q3 dipped slightly and share the Q4 recovery plan.",
+        "speakers": [
+          {
+            "name": "Elena",
+            "accent": "US",
+            "text": "Did you review the quarterly revenue chart before our board meeting?"
+          },
+          {
+            "name": "Marcus",
+            "accent": "UK",
+            "text": "Yes, Q4 hit two hundred ten thousand dollars, which is our strongest quarter ever."
+          },
+          {
+            "name": "Elena",
+            "accent": "US",
+            "text": "Great, let's highlight why Q3 dipped slightly and share the Q4 recovery plan."
+          }
+        ],
+        "audioUrl": "/audio/p3-g1.mp3",
+        "mp3Url": "/audio/p3-g1.mp3"
+      },
+      "visualId": "p3-chart-sales",
+      "questions": [
+        {
+          "id": "p3-g1-q1",
+          "part": 3,
+          "theme": "general-business",
+          "prompt": "What are the speakers mainly discussing?",
+          "choices": [
+            "A quarterly revenue chart",
+            "A hiring freeze",
+            "An office relocation",
+            "A product recall"
+          ],
+          "correctIndex": 0,
+          "explanationFr": "Elena et Marcus analysent le graphique de chiffre d'affaires trimestriel."
+        },
+        {
+          "id": "p3-g1-q2",
+          "part": 3,
+          "theme": "general-business",
+          "prompt": "Which quarter had the highest revenue according to the chart?",
+          "choices": [
+            "Q1",
+            "Q4",
+            "Q2",
+            "Q3"
+          ],
+          "correctIndex": 1,
+          "explanationFr": "Le graphique et Marcus confirment Q4 avec $210K."
+        },
+        {
+          "id": "p3-g1-q3",
+          "part": 3,
+          "theme": "general-business",
+          "prompt": "What will Elena probably do during the meeting?",
+          "choices": [
+            "Cancel the board meeting",
+            "Postpone the launch to Q2",
+            "Explain the Q3 dip and Q4 recovery",
+            "Hire a new accountant"
+          ],
+          "correctIndex": 2,
+          "explanationFr": "Elena propose de mettre en avant la baisse du T3 et le plan de reprise du T4."
+        }
+      ]
+    },
+    {
+      "groupId": "p3-g2",
+      "part": 3,
+      "theme": "offices",
+      "preReadSeconds": 15,
+      "audio": {
+        "transcript": "Priya: We need a conference room for the client presentation at two o'clock on Tuesday.\nDavid: Let me check the schedule. Room B is booked for IT Security at that time.\nPriya: Oh, good catch. Room A is available at two, so I'll reserve that one right away.",
+        "speakers": [
+          {
+            "name": "Priya",
+            "accent": "UK",
+            "text": "We need a conference room for the client presentation at two o'clock on Tuesday."
+          },
+          {
+            "name": "David",
+            "accent": "CA",
+            "text": "Let me check the schedule. Room B is booked for IT Security at that time."
+          },
+          {
+            "name": "Priya",
+            "accent": "UK",
+            "text": "Oh, good catch. Room A is available at two, so I'll reserve that one right away."
+          }
+        ],
+        "audioUrl": "/audio/p3-g2.mp3",
+        "mp3Url": "/audio/p3-g2.mp3"
+      },
+      "visualId": "p3-schedule-rooms",
+      "questions": [
+        {
+          "id": "p3-g2-q1",
+          "part": 3,
+          "theme": "offices",
+          "prompt": "What do the speakers need to reserve?",
+          "choices": [
+            "A rental car",
+            "A catering truck",
+            "A projector lamp",
+            "A conference room"
+          ],
+          "correctIndex": 3,
+          "explanationFr": "Ils doivent réserver une salle de réunion pour la présentation client."
+        },
+        {
+          "id": "p3-g2-q2",
+          "part": 3,
+          "theme": "offices",
+          "prompt": "Look at the schedule. Why can't they use Room B at 14:00?",
+          "choices": [
+            "It is booked for IT Security",
+            "It is under renovation",
+            "It is used for HR Interviews",
+            "It lacks a whiteboard"
+          ],
+          "correctIndex": 0,
+          "explanationFr": "Selon le tableau, la salle B est réservée pour IT Security à 14:00."
+        },
+        {
+          "id": "p3-g2-q3",
+          "part": 3,
+          "theme": "offices",
+          "prompt": "Which room will Priya reserve?",
+          "choices": [
+            "Room B",
+            "Room A",
+            "The main lobby",
+            "Room C"
+          ],
+          "correctIndex": 1,
+          "explanationFr": "Priya indique réserver la salle A (« Room A is available at two »)."
+        }
+      ]
+    },
+    {
+      "groupId": "p3-g3",
+      "part": 3,
+      "theme": "travel",
+      "preReadSeconds": 15,
+      "audio": {
+        "transcript": "Kenji: My flight to Chicago was delayed by three hours because of heavy fog.\nSofia: That's unfortunate. Should I notify the client that our morning meeting is postponed?\nKenji: Yes, please ask if we can move it to two thirty this afternoon instead.",
+        "speakers": [
+          {
+            "name": "Kenji",
+            "accent": "US",
+            "text": "My flight to Chicago was delayed by three hours because of heavy fog."
+          },
+          {
+            "name": "Sofia",
+            "accent": "AU",
+            "text": "That's unfortunate. Should I notify the client that our morning meeting is postponed?"
+          },
+          {
+            "name": "Kenji",
+            "accent": "US",
+            "text": "Yes, please ask if we can move it to two thirty this afternoon instead."
+          }
+        ],
+        "audioUrl": "/audio/p3-g3.mp3",
+        "mp3Url": "/audio/p3-g3.mp3"
+      },
+      "questions": [
+        {
+          "id": "p3-g3-q1",
+          "part": 3,
+          "theme": "travel",
+          "prompt": "Why was Kenji's flight delayed?",
+          "choices": [
+            "A mechanical failure",
+            "Airport construction",
+            "Heavy fog",
+            "Missing crew"
+          ],
+          "correctIndex": 2,
+          "explanationFr": "Kenji précise que le retard est dû à un épais brouillard (« heavy fog »)."
+        },
+        {
+          "id": "p3-g3-q2",
+          "part": 3,
+          "theme": "travel",
+          "prompt": "What does Sofia offer to do?",
+          "choices": [
+            "Book a hotel room",
+            "Cancel the contract",
+            "Drive to the airport",
+            "Inform the client"
+          ],
+          "correctIndex": 3,
+          "explanationFr": "Sofia propose de prévenir le client du report."
+        },
+        {
+          "id": "p3-g3-q3",
+          "part": 3,
+          "theme": "travel",
+          "prompt": "When does Kenji suggest holding the meeting?",
+          "choices": [
+            "At 2:30 P.M.",
+            "At 9:00 A.M.",
+            "Tomorrow evening",
+            "Next Monday"
+          ],
+          "correctIndex": 0,
+          "explanationFr": "Il demande de déplacer la réunion à 14h30 (« two thirty this afternoon »)."
+        }
+      ]
+    },
+    {
+      "groupId": "p3-g4",
+      "part": 3,
+      "theme": "personnel",
+      "preReadSeconds": 15,
+      "audio": {
+        "transcript": "Claire: Have you reviewed the applications for the senior graphic designer position?\nTom: Yes, three candidates stood out, especially Maya Lin for her mobile UI portfolio.\nClaire: Let's invite all three for video interviews starting next Wednesday.",
+        "speakers": [
+          {
+            "name": "Claire",
+            "accent": "UK",
+            "text": "Have you reviewed the applications for the senior graphic designer position?"
+          },
+          {
+            "name": "Tom",
+            "accent": "US",
+            "text": "Yes, three candidates stood out, especially Maya Lin for her mobile UI portfolio."
+          },
+          {
+            "name": "Claire",
+            "accent": "UK",
+            "text": "Let's invite all three for video interviews starting next Wednesday."
+          }
+        ],
+        "audioUrl": "/audio/p3-g4.mp3",
+        "mp3Url": "/audio/p3-g4.mp3"
+      },
+      "questions": [
+        {
+          "id": "p3-g4-q1",
+          "part": 3,
+          "theme": "personnel",
+          "prompt": "What job position are they hiring for?",
+          "choices": [
+            "Financial analyst",
+            "Senior graphic designer",
+            "Warehouse supervisor",
+            "Sales director"
+          ],
+          "correctIndex": 1,
+          "explanationFr": "Ils discutent du poste de « senior graphic designer »."
+        },
+        {
+          "id": "p3-g4-q2",
+          "part": 3,
+          "theme": "personnel",
+          "prompt": "Why did Maya Lin impress Tom?",
+          "choices": [
+            "Her fluency in Spanish",
+            "Her accounting degree",
+            "Her mobile UI portfolio",
+            "Her previous salary"
+          ],
+          "correctIndex": 2,
+          "explanationFr": "Tom mentionne son portfolio d'interfaces mobiles."
+        },
+        {
+          "id": "p3-g4-q3",
+          "part": 3,
+          "theme": "personnel",
+          "prompt": "How will the first interviews be conducted?",
+          "choices": [
+            "In person at headquarters",
+            "By written exam only",
+            "At a job fair",
+            "By video call"
+          ],
+          "correctIndex": 3,
+          "explanationFr": "Claire propose des entretiens vidéo dès mercredi prochain."
+        }
+      ]
+    },
+    {
+      "groupId": "p3-g5",
+      "part": 3,
+      "theme": "purchasing",
+      "preReadSeconds": 15,
+      "audio": {
+        "transcript": "Liam: The shipment of ergonomic chairs arrived, but five units are missing armrests.\nHannah: That's frustrating. Did you take photos of the damaged boxes?\nLiam: Yes, I attached them to the claim email so the supplier can ship replacements.",
+        "speakers": [
+          {
+            "name": "Liam",
+            "accent": "AU",
+            "text": "The shipment of ergonomic chairs arrived, but five units are missing armrests."
+          },
+          {
+            "name": "Hannah",
+            "accent": "CA",
+            "text": "That's frustrating. Did you take photos of the damaged boxes?"
+          },
+          {
+            "name": "Liam",
+            "accent": "AU",
+            "text": "Yes, I attached them to the claim email so the supplier can ship replacements."
+          }
+        ],
+        "audioUrl": "/audio/p3-g5.mp3",
+        "mp3Url": "/audio/p3-g5.mp3"
+      },
+      "questions": [
+        {
+          "id": "p3-g5-q1",
+          "part": 3,
+          "theme": "purchasing",
+          "prompt": "What problem does Liam report?",
+          "choices": [
+            "Missing chair armrests",
+            "Late payment",
+            "Wrong fabric color",
+            "Duplicate invoice"
+          ],
+          "correctIndex": 0,
+          "explanationFr": "Cinq chaises ergonomiques sont arrivées sans accoudoirs."
+        },
+        {
+          "id": "p3-g5-q2",
+          "part": 3,
+          "theme": "purchasing",
+          "prompt": "What did Hannah ask Liam about?",
+          "choices": [
+            "The driver's signature",
+            "Photos of the packaging",
+            "The warehouse code",
+            "A refund check"
+          ],
+          "correctIndex": 1,
+          "explanationFr": "Elle lui demande s'il a photographié les cartons endommagés."
+        },
+        {
+          "id": "p3-g5-q3",
+          "part": 3,
+          "theme": "purchasing",
+          "prompt": "What does Liam expect the supplier to do?",
+          "choices": [
+            "Close the account",
+            "Offer a free desk",
+            "Send replacement parts",
+            "Visit the office"
+          ],
+          "correctIndex": 2,
+          "explanationFr": "Il a joint les photos pour que le fournisseur envoie des remplacements."
+        }
+      ]
+    },
+    {
+      "groupId": "p3-g6",
+      "part": 3,
+      "theme": "dining-out",
+      "preReadSeconds": 15,
+      "audio": {
+        "transcript": "Nadia: I'd like to reserve the private dining room for twenty colleagues on Friday.\nCarlos: It's available at seven, and we offer a fixed three-course menu for forty dollars per guest.\nNadia: Perfect. Could you include a vegetarian option for four people in our group?",
+        "speakers": [
+          {
+            "name": "Nadia",
+            "accent": "US",
+            "text": "I'd like to reserve the private dining room for twenty colleagues on Friday."
+          },
+          {
+            "name": "Carlos",
+            "accent": "US",
+            "text": "It's available at seven, and we offer a fixed three-course menu for forty dollars per guest."
+          },
+          {
+            "name": "Nadia",
+            "accent": "US",
+            "text": "Perfect. Could you include a vegetarian option for four people in our group?"
+          }
+        ],
+        "audioUrl": "/audio/p3-g6.mp3",
+        "mp3Url": "/audio/p3-g6.mp3"
+      },
+      "questions": [
+        {
+          "id": "p3-g6-q1",
+          "part": 3,
+          "theme": "dining-out",
+          "prompt": "How many guests are in Nadia's party?",
+          "choices": [
+            "Twelve",
+            "Thirty",
+            "Four",
+            "Twenty"
+          ],
+          "correctIndex": 3,
+          "explanationFr": "Nadia réserve pour « twenty colleagues »."
+        },
+        {
+          "id": "p3-g6-q2",
+          "part": 3,
+          "theme": "dining-out",
+          "prompt": "How much is the fixed menu per person?",
+          "choices": [
+            "$40",
+            "$20",
+            "$50",
+            "$75"
+          ],
+          "correctIndex": 0,
+          "explanationFr": "Carlos annonce « forty dollars per guest »."
+        },
+        {
+          "id": "p3-g6-q3",
+          "part": 3,
+          "theme": "dining-out",
+          "prompt": "What special request does Nadia make?",
+          "choices": [
+            "Live jazz music",
+            "Vegetarian meals for four",
+            "Outdoor seating",
+            "A morning brunch"
+          ],
+          "correctIndex": 1,
+          "explanationFr": "Elle demande une option végétarienne pour quatre personnes."
+        }
+      ]
+    },
+    {
+      "groupId": "p3-g7",
+      "part": 3,
+      "theme": "finance-budgeting",
+      "preReadSeconds": 15,
+      "audio": {
+        "transcript": "Owen: Our travel expenses exceeded the quarterly budget by twelve percent.\nMei: Most of that came from the international summit in Berlin last month.\nOwen: Right, so next quarter we'll encourage regional teams to attend webinars instead.",
+        "speakers": [
+          {
+            "name": "Owen",
+            "accent": "UK",
+            "text": "Our travel expenses exceeded the quarterly budget by twelve percent."
+          },
+          {
+            "name": "Mei",
+            "accent": "CA",
+            "text": "Most of that came from the international summit in Berlin last month."
+          },
+          {
+            "name": "Owen",
+            "accent": "UK",
+            "text": "Right, so next quarter we'll encourage regional teams to attend webinars instead."
+          }
+        ],
+        "audioUrl": "/audio/p3-g7.mp3",
+        "mp3Url": "/audio/p3-g7.mp3"
+      },
+      "questions": [
+        {
+          "id": "p3-g7-q1",
+          "part": 3,
+          "theme": "finance-budgeting",
+          "prompt": "What issue does Owen raise?",
+          "choices": [
+            "Revenue dropped by half",
+            "Tax forms were missing",
+            "Travel spending went over budget",
+            "Payroll was delayed"
+          ],
+          "correctIndex": 2,
+          "explanationFr": "Les frais de déplacement ont dépassé le budget de 12 %."
+        },
+        {
+          "id": "p3-g7-q2",
+          "part": 3,
+          "theme": "finance-budgeting",
+          "prompt": "What caused the overspending?",
+          "choices": [
+            "Office renovations",
+            "Emergency equipment repairs",
+            "New software licenses",
+            "An international summit in Berlin"
+          ],
+          "correctIndex": 3,
+          "explanationFr": "Mei attribue cela au sommet international de Berlin."
+        },
+        {
+          "id": "p3-g7-q3",
+          "part": 3,
+          "theme": "finance-budgeting",
+          "prompt": "What change does Owen plan for next quarter?",
+          "choices": [
+            "Promoting webinars instead of travel",
+            "Cutting salaries",
+            "Closing the Berlin branch",
+            "Increasing ticket prices"
+          ],
+          "correctIndex": 0,
+          "explanationFr": "Il encouragera les équipes à suivre des webinaires."
+        }
+      ]
+    },
+    {
+      "groupId": "p3-g8",
+      "part": 3,
+      "theme": "corporate-dev",
+      "preReadSeconds": 15,
+      "audio": {
+        "transcript": "Rachel: The R&D lab finished testing the biodegradable packaging prototype.\nVictor: How did it perform during the humidity and shipping trials?\nRachel: Better than expected—we're ready to pitch full production to executives next Monday.",
+        "speakers": [
+          {
+            "name": "Rachel",
+            "accent": "US",
+            "text": "The R&D lab finished testing the biodegradable packaging prototype."
+          },
+          {
+            "name": "Victor",
+            "accent": "UK",
+            "text": "How did it perform during the humidity and shipping trials?"
+          },
+          {
+            "name": "Rachel",
+            "accent": "US",
+            "text": "Better than expected—we're ready to pitch full production to executives next Monday."
+          }
+        ],
+        "audioUrl": "/audio/p3-g8.mp3",
+        "mp3Url": "/audio/p3-g8.mp3"
+      },
+      "questions": [
+        {
+          "id": "p3-g8-q1",
+          "part": 3,
+          "theme": "corporate-dev",
+          "prompt": "What product was recently tested?",
+          "choices": [
+            "A solar battery",
+            "Biodegradable packaging",
+            "A mobile payment app",
+            "An electric scooter"
+          ],
+          "correctIndex": 1,
+          "explanationFr": "Le labo R&D a testé un prototype d'emballage biodégradable."
+        },
+        {
+          "id": "p3-g8-q2",
+          "part": 3,
+          "theme": "corporate-dev",
+          "prompt": "What happened during the trials?",
+          "choices": [
+            "It failed the humidity test",
+            "It was too expensive",
+            "It exceeded expectations",
+            "It arrived late"
+          ],
+          "correctIndex": 2,
+          "explanationFr": "Rachel déclare : « Better than expected »."
+        },
+        {
+          "id": "p3-g8-q3",
+          "part": 3,
+          "theme": "corporate-dev",
+          "prompt": "What will happen next Monday?",
+          "choices": [
+            "A press conference",
+            "A factory shutdown",
+            "A customer survey",
+            "A pitch to executives"
+          ],
+          "correctIndex": 3,
+          "explanationFr": "Ils présenteront le passage en production aux dirigeants."
+        }
+      ]
+    },
+    {
+      "groupId": "p3-g9",
+      "part": 3,
+      "theme": "manufacturing",
+      "preReadSeconds": 15,
+      "audio": {
+        "transcript": "Sam: Line three stopped temporarily because the optical sensor needed recalibration.\nMarta: How long before production resumes?\nSam: About twenty minutes. We'll still meet today's quota of five hundred units.",
+        "speakers": [
+          {
+            "name": "Sam",
+            "accent": "CA",
+            "text": "Line three stopped temporarily because the optical sensor needed recalibration."
+          },
+          {
+            "name": "Marta",
+            "accent": "AU",
+            "text": "How long before production resumes?"
+          },
+          {
+            "name": "Sam",
+            "accent": "CA",
+            "text": "About twenty minutes. We'll still meet today's quota of five hundred units."
+          }
+        ],
+        "audioUrl": "/audio/p3-g9.mp3",
+        "mp3Url": "/audio/p3-g9.mp3"
+      },
+      "questions": [
+        {
+          "id": "p3-g9-q1",
+          "part": 3,
+          "theme": "manufacturing",
+          "prompt": "Why did assembly line three stop?",
+          "choices": [
+            "A sensor needed recalibration",
+            "Power went out",
+            "Workers took a break",
+            "Materials ran out"
+          ],
+          "correctIndex": 0,
+          "explanationFr": "Le capteur optique devait être recalibré."
+        },
+        {
+          "id": "p3-g9-q2",
+          "part": 3,
+          "theme": "manufacturing",
+          "prompt": "How long is the expected downtime?",
+          "choices": [
+            "Two hours",
+            "About twenty minutes",
+            "All afternoon",
+            "Until tomorrow"
+          ],
+          "correctIndex": 1,
+          "explanationFr": "Sam estime l'arrêt à vingt minutes."
+        },
+        {
+          "id": "p3-g9-q3",
+          "part": 3,
+          "theme": "manufacturing",
+          "prompt": "What does Sam say about today's quota?",
+          "choices": [
+            "It will be halved",
+            "It was canceled",
+            "It will still be met",
+            "It increased to 800"
+          ],
+          "correctIndex": 2,
+          "explanationFr": "Ils atteindront malgré tout le quota de 500 unités."
+        }
+      ]
+    },
+    {
+      "groupId": "p3-g10",
+      "part": 3,
+      "theme": "technical-areas",
+      "preReadSeconds": 15,
+      "audio": {
+        "transcript": "Arjun: Users are reporting slow load times after last night's database migration.\nChloe: I noticed missing indexes on the analytics table. I can add them within ten minutes.\nArjun: Great, let's monitor CPU usage closely right after you deploy the patch.",
+        "speakers": [
+          {
+            "name": "Arjun",
+            "accent": "US",
+            "text": "Users are reporting slow load times after last night's database migration."
+          },
+          {
+            "name": "Chloe",
+            "accent": "UK",
+            "text": "I noticed missing indexes on the analytics table. I can add them within ten minutes."
+          },
+          {
+            "name": "Arjun",
+            "accent": "US",
+            "text": "Great, let's monitor CPU usage closely right after you deploy the patch."
+          }
+        ],
+        "audioUrl": "/audio/p3-g10.mp3",
+        "mp3Url": "/audio/p3-g10.mp3"
+      },
+      "questions": [
+        {
+          "id": "p3-g10-q1",
+          "part": 3,
+          "theme": "technical-areas",
+          "prompt": "What issue occurred after the migration?",
+          "choices": [
+            "Deleted user accounts",
+            "Broken login emails",
+            "Expired SSL certificates",
+            "Slow load times"
+          ],
+          "correctIndex": 3,
+          "explanationFr": "Les utilisateurs signalent des temps de chargement lents."
+        },
+        {
+          "id": "p3-g10-q2",
+          "part": 3,
+          "theme": "technical-areas",
+          "prompt": "What did Chloe discover?",
+          "choices": [
+            "Missing database indexes",
+            "A virus infection",
+            "Full disk storage",
+            "An unplugged router"
+          ],
+          "correctIndex": 0,
+          "explanationFr": "Elle a repéré des index manquants sur la table analytics."
+        },
+        {
+          "id": "p3-g10-q3",
+          "part": 3,
+          "theme": "technical-areas",
+          "prompt": "What will Arjun do after the patch?",
+          "choices": [
+            "Restart the office Wi-Fi",
+            "Monitor CPU usage",
+            "Roll back the site",
+            "Email the press"
+          ],
+          "correctIndex": 1,
+          "explanationFr": "Il surveillera l'utilisation CPU après le déploiement."
+        }
+      ]
+    },
+    {
+      "groupId": "p3-g11",
+      "part": 3,
+      "theme": "housing-property",
+      "preReadSeconds": 15,
+      "audio": {
+        "transcript": "Ben: The landlord offered to renew our office lease for three more years at a five percent discount.\nIris: That's attractive, especially since moving our server room would be costly.\nBen: Let's ask them to include lobby repainting before we sign the contract.",
+        "speakers": [
+          {
+            "name": "Ben",
+            "accent": "AU",
+            "text": "The landlord offered to renew our office lease for three more years at a five percent discount."
+          },
+          {
+            "name": "Iris",
+            "accent": "US",
+            "text": "That's attractive, especially since moving our server room would be costly."
+          },
+          {
+            "name": "Ben",
+            "accent": "AU",
+            "text": "Let's ask them to include lobby repainting before we sign the contract."
+          }
+        ],
+        "audioUrl": "/audio/p3-g11.mp3",
+        "mp3Url": "/audio/p3-g11.mp3"
+      },
+      "questions": [
+        {
+          "id": "p3-g11-q1",
+          "part": 3,
+          "theme": "housing-property",
+          "prompt": "What did the landlord offer?",
+          "choices": [
+            "Free parking spaces",
+            "A larger warehouse",
+            "A lease renewal discount",
+            "New air conditioning"
+          ],
+          "correctIndex": 2,
+          "explanationFr": "Renouvellement de bail sur 3 ans avec 5 % de remise."
+        },
+        {
+          "id": "p3-g11-q2",
+          "part": 3,
+          "theme": "housing-property",
+          "prompt": "Why does Iris like the idea of staying?",
+          "choices": [
+            "She lives next door",
+            "The rent is zero",
+            "Parking is unlimited",
+            "Moving the server room is expensive"
+          ],
+          "correctIndex": 3,
+          "explanationFr": "Déménager la salle serveurs coûterait cher."
+        },
+        {
+          "id": "p3-g11-q3",
+          "part": 3,
+          "theme": "housing-property",
+          "prompt": "What condition will Ben request?",
+          "choices": [
+            "Repainting the lobby",
+            "Installing solar panels",
+            "Removing the reception desk",
+            "Shortening the lease to one year"
+          ],
+          "correctIndex": 0,
+          "explanationFr": "Il souhaite faire repeindre le hall avant de signer."
+        }
+      ]
+    },
+    {
+      "groupId": "p3-g12",
+      "part": 3,
+      "theme": "health",
+      "preReadSeconds": 15,
+      "audio": {
+        "transcript": "Grace: HR is launching an ergonomics workshop next Thursday for all remote employees.\nLeo: That sounds helpful. Will participants receive tips on desk setup and posture?\nGrace: Yes, and everyone attending can claim a fifty-dollar stipend for a monitor stand.",
+        "speakers": [
+          {
+            "name": "Grace",
+            "accent": "CA",
+            "text": "HR is launching an ergonomics workshop next Thursday for all remote employees."
+          },
+          {
+            "name": "Leo",
+            "accent": "UK",
+            "text": "That sounds helpful. Will participants receive tips on desk setup and posture?"
+          },
+          {
+            "name": "Grace",
+            "accent": "CA",
+            "text": "Yes, and everyone attending can claim a fifty-dollar stipend for a monitor stand."
+          }
+        ],
+        "audioUrl": "/audio/p3-g12.mp3",
+        "mp3Url": "/audio/p3-g12.mp3"
+      },
+      "questions": [
+        {
+          "id": "p3-g12-q1",
+          "part": 3,
+          "theme": "health",
+          "prompt": "Who is the workshop designed for?",
+          "choices": [
+            "Hospital nurses",
+            "Remote employees",
+            "Warehouse drivers",
+            "Board members"
+          ],
+          "correctIndex": 1,
+          "explanationFr": "L'atelier s'adresse à tous les salariés en télétravail."
+        },
+        {
+          "id": "p3-g12-q2",
+          "part": 3,
+          "theme": "health",
+          "prompt": "What topic will be covered?",
+          "choices": [
+            "Financial planning",
+            "Time management",
+            "Desk setup and posture",
+            "Public speaking"
+          ],
+          "correctIndex": 2,
+          "explanationFr": "On y verra l'aménagement du bureau et la posture."
+        },
+        {
+          "id": "p3-g12-q3",
+          "part": 3,
+          "theme": "health",
+          "prompt": "What benefit do attendees receive?",
+          "choices": [
+            "Two extra vacation days",
+            "A free gym bike",
+            "A new laptop",
+            "A $50 stipend for a monitor stand"
+          ],
+          "correctIndex": 3,
+          "explanationFr": "Une indemnité de 50 $ pour un support d'écran."
+        }
+      ]
+    },
+    {
+      "groupId": "p3-g13",
+      "part": 3,
+      "theme": "entertainment",
+      "preReadSeconds": 15,
+      "audio": {
+        "transcript": "Zoe: Tickets for the downtown jazz festival are selling out much faster than last year.\nNoah: No surprise, since the main stage lineup features three Grammy winners.\nZoe: We should open the VIP tent two hours early to prevent long lines at the gate.",
+        "speakers": [
+          {
+            "name": "Zoe",
+            "accent": "US",
+            "text": "Tickets for the downtown jazz festival are selling out much faster than last year."
+          },
+          {
+            "name": "Noah",
+            "accent": "US",
+            "text": "No surprise, since the main stage lineup features three Grammy winners."
+          },
+          {
+            "name": "Zoe",
+            "accent": "US",
+            "text": "We should open the VIP tent two hours early to prevent long lines at the gate."
+          }
+        ],
+        "audioUrl": "/audio/p3-g13.mp3",
+        "mp3Url": "/audio/p3-g13.mp3"
+      },
+      "questions": [
+        {
+          "id": "p3-g13-q1",
+          "part": 3,
+          "theme": "entertainment",
+          "prompt": "What event are the speakers discussing?",
+          "choices": [
+            "A jazz festival",
+            "A film premiere",
+            "A book fair",
+            "A trade expo"
+          ],
+          "correctIndex": 0,
+          "explanationFr": "Ils parlent du festival de jazz du centre-ville."
+        },
+        {
+          "id": "p3-g13-q2",
+          "part": 3,
+          "theme": "entertainment",
+          "prompt": "Why are tickets selling so quickly?",
+          "choices": [
+            "Tickets are free",
+            "Well-known headliners are performing",
+            "The venue is tiny",
+            "It runs only once a decade"
+          ],
+          "correctIndex": 1,
+          "explanationFr": "La scène principale accueille trois lauréats des Grammy."
+        },
+        {
+          "id": "p3-g13-q3",
+          "part": 3,
+          "theme": "entertainment",
+          "prompt": "What does Zoe suggest doing?",
+          "choices": [
+            "Adding another day",
+            "Canceling the event",
+            "Opening the VIP tent early",
+            "Raising parking fees"
+          ],
+          "correctIndex": 2,
+          "explanationFr": "Ouvrir la tente VIP deux heures plus tôt pour éviter les files."
+        }
+      ]
+    },
+    {
+      "groupId": "p4-g1",
+      "part": 4,
+      "theme": "entertainment",
+      "preReadSeconds": 15,
+      "audio": {
+        "transcript": "Welcome to the Annual Tech Expo. Please check your floor plan before heading inside. Our opening keynote begins at nine thirty in Keynote Hall on the left. Live robotics demonstrations will run all day in Booth Area B, just across from the Registration Desk. If you need refreshments, the Food Court is located on the far right next to Booth Area A.",
+        "speakers": [
+          {
+            "name": "Speaker",
+            "accent": "US",
+            "text": "Welcome to the Annual Tech Expo. Please check your floor plan before heading inside. Our opening keynote begins at nine thirty in Keynote Hall on the left. Live robotics demonstrations will run all day in Booth Area B, just across from the Registration Desk. If you need refreshments, the Food Court is located on the far right next to Booth Area A."
+          }
+        ],
+        "audioUrl": "/audio/p4-g1.mp3",
+        "mp3Url": "/audio/p4-g1.mp3"
+      },
+      "visualId": "p4-floorplan",
+      "questions": [
+        {
+          "id": "p4-g1-q1",
+          "part": 4,
+          "theme": "entertainment",
+          "prompt": "Where will the opening keynote take place?",
+          "choices": [
+            "Food Court",
+            "Booth Area A",
+            "Registration Desk",
+            "Keynote Hall"
+          ],
+          "correctIndex": 3,
+          "explanationFr": "L'orateur annonce que le keynote d'ouverture est dans le Keynote Hall."
+        },
+        {
+          "id": "p4-g1-q2",
+          "part": 4,
+          "theme": "entertainment",
+          "prompt": "Look at the floor plan. What is located in Booth Area B?",
+          "choices": [
+            "Robotics demonstrations",
+            "Badge pickup",
+            "Refreshments",
+            "Keynote Hall"
+          ],
+          "correctIndex": 0,
+          "explanationFr": "Le plan et l'audio confirment que Booth Area B est dédiée à la robotique."
+        },
+        {
+          "id": "p4-g1-q3",
+          "part": 4,
+          "theme": "entertainment",
+          "prompt": "What is situated next to Booth Area A?",
+          "choices": [
+            "The Registration Desk",
+            "The Food Court",
+            "The parking garage",
+            "The Keynote Hall"
+          ],
+          "correctIndex": 1,
+          "explanationFr": "L'espace restauration (Food Court) jouxte Booth Area A."
+        }
+      ]
+    },
+    {
+      "groupId": "p4-g2",
+      "part": 4,
+      "theme": "general-business",
+      "preReadSeconds": 15,
+      "audio": {
+        "transcript": "Hello everyone, registration for our Annual Summit closes this Friday. If you register early, the full three-day pass is only two hundred eighty dollars instead of the standard three fifty. Teams of five or more receive our biggest discount, paying just two hundred twenty dollars per person during early bird registration. Please visit our website to confirm your seats.",
+        "speakers": [
+          {
+            "name": "Speaker",
+            "accent": "UK",
+            "text": "Hello everyone, registration for our Annual Summit closes this Friday. If you register early, the full three-day pass is only two hundred eighty dollars instead of the standard three fifty. Teams of five or more receive our biggest discount, paying just two hundred twenty dollars per person during early bird registration. Please visit our website to confirm your seats."
+          }
+        ],
+        "audioUrl": "/audio/p4-g2.mp3",
+        "mp3Url": "/audio/p4-g2.mp3"
+      },
+      "visualId": "p4-table-pricing",
+      "questions": [
+        {
+          "id": "p4-g2-q1",
+          "part": 4,
+          "theme": "general-business",
+          "prompt": "When does registration close?",
+          "choices": [
+            "Next Monday",
+            "In two weeks",
+            "This Friday",
+            "Tomorrow morning"
+          ],
+          "correctIndex": 2,
+          "explanationFr": "Les inscriptions ferment ce vendredi."
+        },
+        {
+          "id": "p4-g2-q2",
+          "part": 4,
+          "theme": "general-business",
+          "prompt": "Look at the table. How much is a standard full 3-day pass?",
+          "choices": [
+            "$280",
+            "$160",
+            "$220",
+            "$350"
+          ],
+          "correctIndex": 3,
+          "explanationFr": "Selon le tableau, le pass 3 jours au tarif standard coûte 350 $."
+        },
+        {
+          "id": "p4-g2-q3",
+          "part": 4,
+          "theme": "general-business",
+          "prompt": "Who qualifies for the $220 early bird rate?",
+          "choices": [
+            "Teams of five or more",
+            "Students only",
+            "One-day visitors",
+            "VIP sponsors"
+          ],
+          "correctIndex": 0,
+          "explanationFr": "Le tarif de 220 $ par personne s'applique aux équipes de 5 ou plus."
+        }
+      ]
+    },
+    {
+      "groupId": "p4-g3",
+      "part": 4,
+      "theme": "travel",
+      "preReadSeconds": 15,
+      "audio": {
+        "transcript": "Good afternoon, passengers on flight QZ four-eighteen to Sydney. Due to strong tailwinds, we expect to arrive twenty minutes ahead of schedule. Please keep your seatbelts fastened while we begin our descent, and remain seated until the aircraft has reached the gate. Connecting passengers to Melbourne should proceed to terminal three.",
+        "speakers": [
+          {
+            "name": "Speaker",
+            "accent": "AU",
+            "text": "Good afternoon, passengers on flight QZ four-eighteen to Sydney. Due to strong tailwinds, we expect to arrive twenty minutes ahead of schedule. Please keep your seatbelts fastened while we begin our descent, and remain seated until the aircraft has reached the gate. Connecting passengers to Melbourne should proceed to terminal three."
+          }
+        ],
+        "audioUrl": "/audio/p4-g3.mp3",
+        "mp3Url": "/audio/p4-g3.mp3"
+      },
+      "questions": [
+        {
+          "id": "p4-g3-q1",
+          "part": 4,
+          "theme": "travel",
+          "prompt": "Why will the flight arrive early?",
+          "choices": [
+            "A shorter route",
+            "Strong tailwinds",
+            "Less luggage",
+            "Fewer passengers"
+          ],
+          "correctIndex": 1,
+          "explanationFr": "Des vents arrière favorables permettent d'arriver 20 minutes en avance."
+        },
+        {
+          "id": "p4-g3-q2",
+          "part": 4,
+          "theme": "travel",
+          "prompt": "What are passengers asked to do?",
+          "choices": [
+            "Stand up immediately",
+            "Move to terminal three now",
+            "Keep seatbelts fastened",
+            "Call the airline"
+          ],
+          "correctIndex": 2,
+          "explanationFr": "Ils doivent garder leur ceinture attachée pendant la descente."
+        },
+        {
+          "id": "p4-g3-q3",
+          "part": 4,
+          "theme": "travel",
+          "prompt": "Who should go to terminal three?",
+          "choices": [
+            "First-class travelers",
+            "Crew members",
+            "International arrivals",
+            "Passengers connecting to Melbourne"
+          ],
+          "correctIndex": 3,
+          "explanationFr": "Les passagers en correspondance pour Melbourne doivent se rendre au terminal 3."
+        }
+      ]
+    },
+    {
+      "groupId": "p4-g4",
+      "part": 4,
+      "theme": "offices",
+      "preReadSeconds": 15,
+      "audio": {
+        "transcript": "Attention all staff. Starting Monday, the main lobby elevator will be closed for scheduled safety upgrades for two weeks. During this time, please use the freight elevator near the loading dock or take the east stairwell. We apologize for the inconvenience and thank you for your patience while we modernize our building.",
+        "speakers": [
+          {
+            "name": "Speaker",
+            "accent": "CA",
+            "text": "Attention all staff. Starting Monday, the main lobby elevator will be closed for scheduled safety upgrades for two weeks. During this time, please use the freight elevator near the loading dock or take the east stairwell. We apologize for the inconvenience and thank you for your patience while we modernize our building."
+          }
+        ],
+        "audioUrl": "/audio/p4-g4.mp3",
+        "mp3Url": "/audio/p4-g4.mp3"
+      },
+      "questions": [
+        {
+          "id": "p4-g4-q1",
+          "part": 4,
+          "theme": "offices",
+          "prompt": "What is closing on Monday?",
+          "choices": [
+            "The main lobby elevator",
+            "The east stairwell",
+            "The cafeteria",
+            "The loading dock"
+          ],
+          "correctIndex": 0,
+          "explanationFr": "L'ascenseur principal du hall ferme pour travaux de sécurité."
+        },
+        {
+          "id": "p4-g4-q2",
+          "part": 4,
+          "theme": "offices",
+          "prompt": "How long will the maintenance last?",
+          "choices": [
+            "Two days",
+            "Two weeks",
+            "One month",
+            "Six hours"
+          ],
+          "correctIndex": 1,
+          "explanationFr": "La durée prévue est de deux semaines."
+        },
+        {
+          "id": "p4-g4-q3",
+          "part": 4,
+          "theme": "offices",
+          "prompt": "What alternative is suggested?",
+          "choices": [
+            "Working from home",
+            "Parking on the roof",
+            "The freight elevator or east stairwell",
+            "Using the west entrance"
+          ],
+          "correctIndex": 2,
+          "explanationFr": "Le monte-charge ou l'escalier est doivent être utilisés."
+        }
+      ]
+    },
+    {
+      "groupId": "p4-g5",
+      "part": 4,
+      "theme": "personnel",
+      "preReadSeconds": 15,
+      "audio": {
+        "transcript": "Hi Jordan, this is Elena calling from Talent Acquisition. We were very impressed with your interview for the project manager role. We'd like to schedule a final conversation with our VP of Operations on Thursday afternoon. Please call me back at five-five-five, zero-one-four-eight to confirm whether two or four o'clock works best.",
+        "speakers": [
+          {
+            "name": "Speaker",
+            "accent": "US",
+            "text": "Hi Jordan, this is Elena calling from Talent Acquisition. We were very impressed with your interview for the project manager role. We'd like to schedule a final conversation with our VP of Operations on Thursday afternoon. Please call me back at five-five-five, zero-one-four-eight to confirm whether two or four o'clock works best."
+          }
+        ],
+        "audioUrl": "/audio/p4-g5.mp3",
+        "mp3Url": "/audio/p4-g5.mp3"
+      },
+      "questions": [
+        {
+          "id": "p4-g5-q1",
+          "part": 4,
+          "theme": "personnel",
+          "prompt": "What is the purpose of the call?",
+          "choices": [
+            "To reject an application",
+            "To discuss health benefits",
+            "To confirm a flight",
+            "To schedule a final interview"
+          ],
+          "correctIndex": 3,
+          "explanationFr": "Elena souhaite fixer un dernier entretien avec le VP Opérations."
+        },
+        {
+          "id": "p4-g5-q2",
+          "part": 4,
+          "theme": "personnel",
+          "prompt": "Who will Jordan meet next?",
+          "choices": [
+            "The VP of Operations",
+            "The HR receptionist",
+            "An external client",
+            "The CEO"
+          ],
+          "correctIndex": 0,
+          "explanationFr": "L'entretien final aura lieu avec le vice-président des opérations."
+        },
+        {
+          "id": "p4-g5-q3",
+          "part": 4,
+          "theme": "personnel",
+          "prompt": "What is Jordan asked to do?",
+          "choices": [
+            "Send a new résumé",
+            "Call back to choose a time",
+            "Come in at nine tomorrow",
+            "Complete an online exam"
+          ],
+          "correctIndex": 1,
+          "explanationFr": "Jordan doit rappeler pour confirmer 14h ou 16h."
+        }
+      ]
+    },
+    {
+      "groupId": "p4-g6",
+      "part": 4,
+      "theme": "purchasing",
+      "preReadSeconds": 15,
+      "audio": {
+        "transcript": "Thank you for calling Apex Office Supplies. All orders placed before three P.M. local time qualify for same-day dispatch. For bulk orders exceeding five hundred dollars, standard shipping is free of charge. If you need to track an existing shipment, please press two and enter your six-digit order number.",
+        "speakers": [
+          {
+            "name": "Speaker",
+            "accent": "UK",
+            "text": "Thank you for calling Apex Office Supplies. All orders placed before three P.M. local time qualify for same-day dispatch. For bulk orders exceeding five hundred dollars, standard shipping is free of charge. If you need to track an existing shipment, please press two and enter your six-digit order number."
+          }
+        ],
+        "audioUrl": "/audio/p4-g6.mp3",
+        "mp3Url": "/audio/p4-g6.mp3"
+      },
+      "questions": [
+        {
+          "id": "p4-g6-q1",
+          "part": 4,
+          "theme": "purchasing",
+          "prompt": "What is the cutoff time for same-day dispatch?",
+          "choices": [
+            "12:00 P.M.",
+            "5:00 P.M.",
+            "3:00 P.M.",
+            "9:00 A.M."
+          ],
+          "correctIndex": 2,
+          "explanationFr": "Les commandes passées avant 15h partent le jour même."
+        },
+        {
+          "id": "p4-g6-q2",
+          "part": 4,
+          "theme": "purchasing",
+          "prompt": "How can customers get free standard shipping?",
+          "choices": [
+            "By ordering one item",
+            "By paying in cash",
+            "By calling on weekends",
+            "By spending over $500"
+          ],
+          "correctIndex": 3,
+          "explanationFr": "La livraison standard est offerte dès 500 $ d'achat."
+        },
+        {
+          "id": "p4-g6-q3",
+          "part": 4,
+          "theme": "purchasing",
+          "prompt": "What should callers do to track an order?",
+          "choices": [
+            "Press two and enter an order number",
+            "Wait for an operator",
+            "Send a fax",
+            "Visit the warehouse"
+          ],
+          "correctIndex": 0,
+          "explanationFr": "Il faut taper 2 puis saisir le numéro de commande à six chiffres."
+        }
+      ]
+    },
+    {
+      "groupId": "p4-g7",
+      "part": 4,
+      "theme": "finance-budgeting",
+      "preReadSeconds": 15,
+      "audio": {
+        "transcript": "In this segment of our financial update, we'll review third-quarter savings. By renegotiating our cloud hosting contracts, the firm cut operating costs by eight percent. We plan to reinvest those savings directly into automated customer support tools before the holiday shopping peak.",
+        "speakers": [
+          {
+            "name": "Speaker",
+            "accent": "US",
+            "text": "In this segment of our financial update, we'll review third-quarter savings. By renegotiating our cloud hosting contracts, the firm cut operating costs by eight percent. We plan to reinvest those savings directly into automated customer support tools before the holiday shopping peak."
+          }
+        ],
+        "audioUrl": "/audio/p4-g7.mp3",
+        "mp3Url": "/audio/p4-g7.mp3"
+      },
+      "questions": [
+        {
+          "id": "p4-g7-q1",
+          "part": 4,
+          "theme": "finance-budgeting",
+          "prompt": "How did the company reduce operating costs?",
+          "choices": [
+            "By reducing office hours",
+            "By renegotiating cloud contracts",
+            "By selling real estate",
+            "By lowering wages"
+          ],
+          "correctIndex": 1,
+          "explanationFr": "La renégociation des contrats cloud a réduit les coûts de 8 %."
+        },
+        {
+          "id": "p4-g7-q2",
+          "part": 4,
+          "theme": "finance-budgeting",
+          "prompt": "By what percentage were costs reduced?",
+          "choices": [
+            "Three percent",
+            "Twenty percent",
+            "Eight percent",
+            "Fifty percent"
+          ],
+          "correctIndex": 2,
+          "explanationFr": "L'économie est exactement de 8 % (« eight percent »)."
+        },
+        {
+          "id": "p4-g7-q3",
+          "part": 4,
+          "theme": "finance-budgeting",
+          "prompt": "Where will the savings be reinvested?",
+          "choices": [
+            "International flights",
+            "Print advertisements",
+            "Executive bonuses",
+            "Automated support tools"
+          ],
+          "correctIndex": 3,
+          "explanationFr": "Les économies financeront des outils automatisés de support client."
+        }
+      ]
+    },
+    {
+      "groupId": "p4-g8",
+      "part": 4,
+      "theme": "manufacturing",
+      "preReadSeconds": 15,
+      "audio": {
+        "transcript": "Good morning team. Yesterday's quality audit showed zero defects on our new aluminum casing batch. That's a huge milestone for the plant. To keep up this momentum, please double-check torque settings at station four before starting the afternoon shift.",
+        "speakers": [
+          {
+            "name": "Speaker",
+            "accent": "CA",
+            "text": "Good morning team. Yesterday's quality audit showed zero defects on our new aluminum casing batch. That's a huge milestone for the plant. To keep up this momentum, please double-check torque settings at station four before starting the afternoon shift."
+          }
+        ],
+        "audioUrl": "/audio/p4-g8.mp3",
+        "mp3Url": "/audio/p4-g8.mp3"
+      },
+      "questions": [
+        {
+          "id": "p4-g8-q1",
+          "part": 4,
+          "theme": "manufacturing",
+          "prompt": "What did yesterday's quality audit reveal?",
+          "choices": [
+            "Zero defects on the new batch",
+            "A broken conveyor belt",
+            "Missing safety gloves",
+            "Late raw materials"
+          ],
+          "correctIndex": 0,
+          "explanationFr": "L'audit qualité n'a détecté aucun défaut sur le nouveau lot."
+        },
+        {
+          "id": "p4-g8-q2",
+          "part": 4,
+          "theme": "manufacturing",
+          "prompt": "What should workers check before the afternoon shift?",
+          "choices": [
+            "The breakroom schedule",
+            "Torque settings at station four",
+            "Office printer ink",
+            "Parking permits"
+          ],
+          "correctIndex": 1,
+          "explanationFr": "Ils doivent vérifier les réglages de couple au poste 4."
+        },
+        {
+          "id": "p4-g8-q3",
+          "part": 4,
+          "theme": "manufacturing",
+          "prompt": "What is the speaker's tone?",
+          "choices": [
+            "Angry and urgent",
+            "Confused",
+            "Encouraging and appreciative",
+            "Skeptical"
+          ],
+          "correctIndex": 2,
+          "explanationFr": "L'orateur félicite l'équipe pour cette étape importante."
+        }
+      ]
+    },
+    {
+      "groupId": "p4-g9",
+      "part": 4,
+      "theme": "technical-areas",
+      "preReadSeconds": 15,
+      "audio": {
+        "transcript": "This is a quick reminder from Information Security. Two-factor authentication becomes mandatory for all company email accounts next Monday. Please download the authenticator app from our internal portal before Friday so you aren't locked out over the weekend. Contact the help desk if you need assistance.",
+        "speakers": [
+          {
+            "name": "Speaker",
+            "accent": "AU",
+            "text": "This is a quick reminder from Information Security. Two-factor authentication becomes mandatory for all company email accounts next Monday. Please download the authenticator app from our internal portal before Friday so you aren't locked out over the weekend. Contact the help desk if you need assistance."
+          }
+        ],
+        "audioUrl": "/audio/p4-g9.mp3",
+        "mp3Url": "/audio/p4-g9.mp3"
+      },
+      "questions": [
+        {
+          "id": "p4-g9-q1",
+          "part": 4,
+          "theme": "technical-areas",
+          "prompt": "What becomes mandatory next Monday?",
+          "choices": [
+            "Daily backups",
+            "New laptops",
+            "Working on site",
+            "Two-factor authentication"
+          ],
+          "correctIndex": 3,
+          "explanationFr": "L'authentification à deux facteurs devient obligatoire lundi prochain."
+        },
+        {
+          "id": "p4-g9-q2",
+          "part": 4,
+          "theme": "technical-areas",
+          "prompt": "Where should staff get the app?",
+          "choices": [
+            "From the internal portal",
+            "From a retail store",
+            "From a USB drive",
+            "By postal mail"
+          ],
+          "correctIndex": 0,
+          "explanationFr": "L'application se télécharge depuis le portail interne."
+        },
+        {
+          "id": "p4-g9-q3",
+          "part": 4,
+          "theme": "technical-areas",
+          "prompt": "Why should staff install it before Friday?",
+          "choices": [
+            "To earn a bonus",
+            "To avoid being locked out",
+            "To speed up Wi-Fi",
+            "To delete old emails"
+          ],
+          "correctIndex": 1,
+          "explanationFr": "Afin d'éviter un blocage de compte pendant le week-end."
+        }
+      ]
+    },
+    {
+      "groupId": "p4-g10",
+      "part": 4,
+      "theme": "health",
+      "preReadSeconds": 15,
+      "audio": {
+        "transcript": "Welcome to the Greenfield Wellness Center. Our autumn flu vaccination clinic runs every Tuesday and Thursday from nine to four in room two-oh-four. No appointment is required for employees holding a valid company ID badge. Please bring your badge when you arrive.",
+        "speakers": [
+          {
+            "name": "Speaker",
+            "accent": "UK",
+            "text": "Welcome to the Greenfield Wellness Center. Our autumn flu vaccination clinic runs every Tuesday and Thursday from nine to four in room two-oh-four. No appointment is required for employees holding a valid company ID badge. Please bring your badge when you arrive."
+          }
+        ],
+        "audioUrl": "/audio/p4-g10.mp3",
+        "mp3Url": "/audio/p4-g10.mp3"
+      },
+      "questions": [
+        {
+          "id": "p4-g10-q1",
+          "part": 4,
+          "theme": "health",
+          "prompt": "When is the vaccination clinic open?",
+          "choices": [
+            "Mondays only",
+            "Every weekend",
+            "Tuesdays and Thursdays",
+            "Fridays from noon to two"
+          ],
+          "correctIndex": 2,
+          "explanationFr": "La clinique est ouverte les mardis et jeudis de 9h à 16h."
+        },
+        {
+          "id": "p4-g10-q2",
+          "part": 4,
+          "theme": "health",
+          "prompt": "What do employees need to bring?",
+          "choices": [
+            "A paper prescription",
+            "A checkbook",
+            "A laptop",
+            "A valid company ID badge"
+          ],
+          "correctIndex": 3,
+          "explanationFr": "Le badge d'identification de l'entreprise est requis."
+        },
+        {
+          "id": "p4-g10-q3",
+          "part": 4,
+          "theme": "health",
+          "prompt": "Is an appointment necessary?",
+          "choices": [
+            "No, walk-ins are welcome",
+            "Yes, two weeks ahead",
+            "Only for managers",
+            "Yes, by phone"
+          ],
+          "correctIndex": 0,
+          "explanationFr": "Aucun rendez-vous n'est requis (« No appointment is required »)."
+        }
+      ]
+    }
+  ]
+}

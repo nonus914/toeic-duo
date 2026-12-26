@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <!-- Soft floor shadow -->
+  <ellipse cx="60" cy="110" rx="28" ry="6" fill="#E5E5E5"/>
+  <!-- Tail -->
+  <path d="M84 88c14-2 22-14 18-26-8 2-14 6-18 14z" fill="#FF9600"/>
+  <path d="M102 62c-5 1-10 4-13 9 4 3 8 4 12 2 2-4 2-8 1-11z" fill="#FFF3D6"/>
+  <!-- Ears -->
+  <path d="M30 42L24 14l26 16z" fill="#FF9600"/>
+  <path d="M33 37L30 22l14 9z" fill="#FFF3D6"/>
+  <path d="M90 42l6-28-26 16z" fill="#FF9600"/>
+  <path d="M87 37l3-15-14 9z" fill="#FFF3D6"/>
+  <!-- Body -->
+  <rect x="34" y="68" width="52" height="36" rx="18" fill="#FF9600"/>
+  <ellipse cx="60" cy="87" rx="15" ry="13" fill="#FFF3D6"/>
+  <!-- Arms -->
+  <rect x="26" y="74" width="14" height="22" rx="7" fill="#E07B00"/>
+  <rect x="80" y="74" width="14" height="22" rx="7" fill="#E07B00"/>
+  <!-- Feet -->
+  <rect x="40" y="99" width="16" height="9" rx="4.5" fill="#E07B00"/>
+  <rect x="64" y="99" width="16" height="9" rx="4.5" fill="#E07B00"/>
+  <!-- Head -->
+  <rect x="24" y="28" width="72" height="54" rx="27" fill="#FF9600"/>
+  <!-- Subtle forehead highlight -->
+  <rect x="46" y="34" width="28" height="6" rx="3" fill="#FFB340" opacity="0.65"/>
+  <!-- Cream cheeks / snout -->
+  <path d="M26 60c0 14 14 22 34 22s34-8 34-22c-10 4-22-4-34-4s-24 8-34 4z" fill="#FFF3D6"/>
+  <!-- Eyes -->
+  <circle cx="44" cy="52" r="8.5" fill="#FFFFFF"/>
+  <circle cx="76" cy="52" r="8.5" fill="#FFFFFF"/>
+  <circle cx="45" cy="52" r="5" fill="#2B2D42"/>
+  <circle cx="77" cy="52" r="5" fill="#2B2D42"/>
+  <circle cx="47" cy="50" r="2" fill="#FFFFFF"/>
+  <circle cx="79" cy="50" r="2" fill="#FFFFFF"/>
+  <!-- Nose -->
+  <path d="M54 62h12l-6 7z" fill="#2B2D42"/>
+  <!-- Smile -->
+  <path d="M51 71c4 4 14 4 18 0" stroke="#9A4E00" stroke-width="3" stroke-linecap="round"/>
+  <!-- Cheek blush -->
+  <ellipse cx="36" cy="64" rx="5" ry="3" fill="#FF7B54" opacity="0.45"/>
+  <ellipse cx="84" cy="64" rx="5" ry="3" fill="#FF7B54" opacity="0.45"/>
+  <!-- Turquoise Headphones -->
+  <path d="M23 50c0-22 16-34 37-34s37 12 37 34" stroke="#1899D6" stroke-width="7" stroke-linecap="round"/>
+  <path d="M25 46c0-18 15-28 35-28s35 10 35 28" stroke="#1CB0F6" stroke-width="3" stroke-linecap="round"/>
+  <rect x="14" y="42" width="13" height="24" rx="6.5" fill="#1CB0F6" stroke="#1899D6" stroke-width="3"/>
+  <rect x="17" y="47" width="4" height="10" rx="2" fill="#84D8FF"/>
+  <rect x="93" y="42" width="13" height="24" rx="6.5" fill="#1CB0F6" stroke="#1899D6" stroke-width="3"/>
+  <rect x="96" y="47" width="4" height="10" rx="2" fill="#84D8FF"/>
+</svg>

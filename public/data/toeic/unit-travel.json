@@ -1,0 +1,394 @@
+{
+  "unitId": "unit-travel",
+  "theme": "travel",
+  "title": "Business Travel & Logistics",
+  "titleFr": "Voyages d'affaires et déplacements",
+  "questions": [
+    {
+      "id": "u-travel-p2-q1",
+      "part": 2,
+      "theme": "travel",
+      "prompt": "Did you confirm the hotel shuttle from the airport?",
+      "choices": [
+        "Yes, it departs every thirty minutes from Terminal A.",
+        "I stayed at that hotel last November.",
+        "No, the airport is very crowded today."
+      ],
+      "correctIndex": 0,
+      "explanationFr": "Réponse affirmative suivie de l'horaire utile. (B) et (C) répètent « hotel » / « airport » sans répondre à la question.",
+      "audio": {
+        "transcript": "Did you confirm the hotel shuttle from the airport?\n(A) Yes, it departs every thirty minutes from Terminal A.\n(B) I stayed at that hotel last November.\n(C) No, the airport is very crowded today.",
+        "speakers": [
+          {
+            "name": "Speaker 1",
+            "accent": "US",
+            "text": "Did you confirm the hotel shuttle from the airport?"
+          },
+          {
+            "name": "Speaker 2",
+            "accent": "AU",
+            "text": "(A) Yes, it departs every thirty minutes from Terminal A. (B) I stayed at that hotel last November. (C) No, the airport is very crowded today."
+          }
+        ],
+        "audioUrl": "/audio/u-travel-p2-q1.mp3",
+        "mp3Url": "/audio/u-travel-p2-q1.mp3"
+      }
+    },
+    {
+      "id": "u-travel-p2-q2",
+      "part": 2,
+      "theme": "travel",
+      "prompt": "How long will the train ride to Brussels take?",
+      "choices": [
+        "From Platform 7B.",
+        "Just under two hours if there are no delays.",
+        "I rode my bicycle to the station."
+      ],
+      "correctIndex": 1,
+      "explanationFr": "Question « How long » → durée du trajet. (A) répond à « Where » et (C) joue sur le verbe « rode / ride ».",
+      "audio": {
+        "transcript": "How long will the train ride to Brussels take?\n(A) From Platform 7B.\n(B) Just under two hours if there are no delays.\n(C) I rode my bicycle to the station.",
+        "speakers": [
+          {
+            "name": "Speaker 1",
+            "accent": "UK",
+            "text": "How long will the train ride to Brussels take?"
+          },
+          {
+            "name": "Speaker 2",
+            "accent": "CA",
+            "text": "(A) From Platform 7B. (B) Just under two hours if there are no delays. (C) I rode my bicycle to the station."
+          }
+        ],
+        "audioUrl": "/audio/u-travel-p2-q2.mp3",
+        "mp3Url": "/audio/u-travel-p2-q2.mp3"
+      }
+    },
+    {
+      "id": "u-travel-p2-q3",
+      "part": 2,
+      "theme": "travel",
+      "prompt": "Would you prefer a window seat or an aisle seat?",
+      "choices": [
+        "Yes, please close the window.",
+        "The flight leaves at noon.",
+        "Either one is fine with me."
+      ],
+      "correctIndex": 2,
+      "explanationFr": "Question alternative (« A or B? ») → jamais de réponse oui/non ; « Either one is fine » est la réponse idiomatique.",
+      "audio": {
+        "transcript": "Would you prefer a window seat or an aisle seat?\n(A) Yes, please close the window.\n(B) The flight leaves at noon.\n(C) Either one is fine with me.",
+        "speakers": [
+          {
+            "name": "Speaker 1",
+            "accent": "CA",
+            "text": "Would you prefer a window seat or an aisle seat?"
+          },
+          {
+            "name": "Speaker 2",
+            "accent": "UK",
+            "text": "(A) Yes, please close the window. (B) The flight leaves at noon. (C) Either one is fine with me."
+          }
+        ],
+        "audioUrl": "/audio/u-travel-p2-q3.mp3",
+        "mp3Url": "/audio/u-travel-p2-q3.mp3"
+      }
+    },
+    {
+      "id": "u-travel-p5-q1",
+      "part": 5,
+      "theme": "travel",
+      "grammarTag": "tense",
+      "prompt": "By the time our flight reaches Zurich, the evening train ______.",
+      "choices": [
+        "will have departed",
+        "departs",
+        "departed",
+        "is departing"
+      ],
+      "correctIndex": 0,
+      "explanationFr": "« By the time + présent » annonce le futur antérieur (« will have departed »)."
+    },
+    {
+      "id": "u-travel-p5-q2",
+      "part": 5,
+      "theme": "travel",
+      "grammarTag": "preposition",
+      "prompt": "Travelers are eligible for a full refund ______ case of flight cancellation.",
+      "choices": [
+        "at",
+        "in",
+        "on",
+        "for"
+      ],
+      "correctIndex": 1,
+      "explanationFr": "Locution figée : « in case of » (en cas de)."
+    },
+    {
+      "id": "u-travel-p5-q3",
+      "part": 5,
+      "theme": "travel",
+      "grammarTag": "word-form",
+      "prompt": "Please verify the ______ of your boarding pass before approaching the gate.",
+      "choices": [
+        "accurate",
+        "accurately",
+        "accuracy",
+        "inaccurate"
+      ],
+      "correctIndex": 2,
+      "explanationFr": "Un nom est attendu entre « the » et « of » : « accuracy »."
+    },
+    {
+      "id": "u-travel-p5-q4",
+      "part": 5,
+      "theme": "travel",
+      "grammarTag": "connector",
+      "prompt": "______ heavy fog near the runway, all morning departures operated on schedule.",
+      "choices": [
+        "Although",
+        "Even though",
+        "Because",
+        "Despite"
+      ],
+      "correctIndex": 3,
+      "explanationFr": "Devant un groupe nominal (« heavy fog »), on emploie la préposition « Despite »."
+    },
+    {
+      "id": "u-travel-p5-q5",
+      "part": 5,
+      "theme": "travel",
+      "grammarTag": "gerund-infinitive",
+      "prompt": "Don't forget ______ all hotel receipts for the monthly expense report.",
+      "choices": [
+        "to keep",
+        "keeping",
+        "kept",
+        "keeps"
+      ],
+      "correctIndex": 0,
+      "explanationFr": "« forget + to + BV » signifie oublier d'accomplir une action future / à faire."
+    },
+    {
+      "id": "u-travel-p5-q6",
+      "part": 5,
+      "theme": "travel",
+      "grammarTag": "adjective-ed-ing",
+      "prompt": "The hotel staff offered a ______ upgrade after our luggage arrived late.",
+      "choices": [
+        "comforting",
+        "complimentary",
+        "complimented",
+        "compliment"
+      ],
+      "correctIndex": 1,
+      "explanationFr": "Vocabulaire voyage TOEIC : « complimentary » = offert gratuitement (ne pas confondre avec « complementary »)."
+    }
+  ],
+  "groups": [
+    {
+      "groupId": "u-travel-p3-g1",
+      "part": 3,
+      "theme": "travel",
+      "preReadSeconds": 15,
+      "audio": {
+        "transcript": "Hannah: My flight to Madrid was pushed back by two hours, so I'll miss the afternoon client briefing.\nLucas: Let me call our partner office right now and ask if they can move the session to Thursday morning.\nHannah: Thanks. Also, could you ask the hotel to hold my room past nine p.m.?",
+        "speakers": [
+          {
+            "name": "Hannah",
+            "accent": "AU",
+            "text": "My flight to Madrid was pushed back by two hours, so I'll miss the afternoon client briefing."
+          },
+          {
+            "name": "Lucas",
+            "accent": "US",
+            "text": "Let me call our partner office right now and ask if they can move the session to Thursday morning."
+          },
+          {
+            "name": "Hannah",
+            "accent": "AU",
+            "text": "Thanks. Also, could you ask the hotel to hold my room past nine p.m.?"
+          }
+        ],
+        "audioUrl": "/audio/u-travel-p3-g1.mp3",
+        "mp3Url": "/audio/u-travel-p3-g1.mp3"
+      },
+      "questions": [
+        {
+          "id": "u-travel-p3-g1-q1",
+          "part": 3,
+          "theme": "travel",
+          "prompt": "What problem does Hannah mention?",
+          "choices": [
+            "She lost her passport.",
+            "Her hotel reservation was canceled.",
+            "Her flight has been delayed.",
+            "Her laptop stopped working."
+          ],
+          "correctIndex": 2,
+          "explanationFr": "« My flight to Madrid was pushed back by two hours » signifie que son vol est retardé."
+        },
+        {
+          "id": "u-travel-p3-g1-q2",
+          "part": 3,
+          "theme": "travel",
+          "prompt": "What does Lucas offer to do?",
+          "choices": [
+            "Drive Hannah to Madrid.",
+            "Book a direct train ticket.",
+            "Deliver the briefing himself.",
+            "Ask to reschedule the client meeting."
+          ],
+          "correctIndex": 3,
+          "explanationFr": "Lucas propose d'appeler le bureau partenaire pour déplacer la session au jeudi matin."
+        },
+        {
+          "id": "u-travel-p3-g1-q3",
+          "part": 3,
+          "theme": "travel",
+          "prompt": "What additional request does Hannah make?",
+          "choices": [
+            "To have her hotel room held late.",
+            "To upgrade her airplane seat.",
+            "To cancel her dinner reservation.",
+            "To print extra presentation handouts."
+          ],
+          "correctIndex": 0,
+          "explanationFr": "Hannah demande à Lucas de prévenir l'hôtel de garder sa chambre après 21 h."
+        }
+      ]
+    },
+    {
+      "groupId": "u-travel-p6-g1",
+      "part": 6,
+      "theme": "travel",
+      "documents": [
+        {
+          "id": "u-travel-p6-g1-doc1",
+          "title": "Email: Car Rental Confirmation",
+          "type": "email",
+          "content": "Dear Mr. Moreau,\n\nYour reservation for a midsize hybrid vehicle at Geneva Airport is confirmed. Please present a valid driver's license and credit card when you [1] at the counter. [2] Returning the car with a full tank will help you avoid refueling fees. Should you need to extend your rental period, please contact our desk [3] at least six hours' notice. We hope you have a [4] journey in Switzerland."
+        }
+      ],
+      "questions": [
+        {
+          "id": "u-travel-p6-g1-q1",
+          "part": 6,
+          "theme": "travel",
+          "grammarTag": "tense",
+          "prompt": "Choose the best option for blank [1].",
+          "choices": [
+            "will arrive",
+            "arrive",
+            "arrived",
+            "arriving"
+          ],
+          "correctIndex": 1,
+          "explanationFr": "Après la conjonction temporelle « when », on utilise le présent simple (« arrive ») pour une action future."
+        },
+        {
+          "id": "u-travel-p6-g1-q2",
+          "part": 6,
+          "theme": "travel",
+          "grammarTag": "connector",
+          "prompt": "Choose the sentence that best fits blank [2].",
+          "choices": [
+            "Our headquarters moved to Zurich last year.",
+            "Breakfast is served in the lobby until ten.",
+            "Our pickup office is located directly outside Arrivals Gate 3.",
+            "Please keep your boarding pass for customs."
+          ],
+          "correctIndex": 2,
+          "explanationFr": "Insertion pratique qui guide le client vers le comptoir de prise en charge mentionné juste avant."
+        },
+        {
+          "id": "u-travel-p6-g1-q3",
+          "part": 6,
+          "theme": "travel",
+          "grammarTag": "preposition",
+          "prompt": "Choose the best option for blank [3].",
+          "choices": [
+            "in",
+            "on",
+            "of",
+            "with"
+          ],
+          "correctIndex": 3,
+          "explanationFr": "Collocation prépositionnelle : « with at least six hours' notice » (avec un préavis d'au moins six heures)."
+        },
+        {
+          "id": "u-travel-p6-g1-q4",
+          "part": 6,
+          "theme": "travel",
+          "grammarTag": "word-form",
+          "prompt": "Choose the best option for blank [4].",
+          "choices": [
+            "pleasant",
+            "pleasantly",
+            "pleasure",
+            "pleased"
+          ],
+          "correctIndex": 0,
+          "explanationFr": "Adjectif qualifiant le nom « journey » → « pleasant »."
+        }
+      ]
+    },
+    {
+      "groupId": "u-travel-p7-g1",
+      "part": 7,
+      "theme": "travel",
+      "documents": [
+        {
+          "id": "u-travel-p7-g1-doc1",
+          "title": "Notice: Corporate Rail Pass Update",
+          "type": "notice",
+          "content": "Effective July 1, employees traveling between our Paris, Brussels, and Amsterdam offices should book rail tickets through the company travel portal instead of purchasing fares directly at the station. Portal bookings automatically apply our corporate discount and attach digital receipts to your expense account. Tickets changed more than 24 hours before departure carry no modification fee."
+        }
+      ],
+      "questions": [
+        {
+          "id": "u-travel-p7-g1-q1",
+          "part": 7,
+          "theme": "travel",
+          "prompt": "How should employees reserve train tickets starting July 1?",
+          "choices": [
+            "At the station ticket window",
+            "Through the internal travel portal",
+            "By calling the Paris hotel desk",
+            "Via a travel agency in Amsterdam"
+          ],
+          "correctIndex": 1,
+          "explanationFr": "Le texte indique d'utiliser « the company travel portal » plutôt que d'acheter à la gare."
+        },
+        {
+          "id": "u-travel-p7-g1-q2",
+          "part": 7,
+          "theme": "travel",
+          "prompt": "What is one advantage of using the portal?",
+          "choices": [
+            "Free upgrades to private cabins",
+            "Complimentary airport shuttle vouchers",
+            "Automatic reduced rates and linked receipts",
+            "Same-day cash refunds at the station"
+          ],
+          "correctIndex": 2,
+          "explanationFr": "Paraphrase de « automatically apply our corporate discount and attach digital receipts »."
+        },
+        {
+          "id": "u-travel-p7-g1-q3",
+          "part": 7,
+          "theme": "travel",
+          "prompt": "When can a rail ticket be modified without a fee?",
+          "choices": [
+            "On the day of departure",
+            "Within two hours of boarding",
+            "Only after the trip is completed",
+            "More than a day before departure"
+          ],
+          "correctIndex": 3,
+          "explanationFr": "Reformulation de « more than 24 hours before departure carry no modification fee »."
+        }
+      ]
+    }
+  ]
+}

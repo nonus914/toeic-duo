@@ -1,0 +1,63 @@
+{
+  "theme": "foundations",
+  "title": "TOEIC Foundations",
+  "titleFr": "Fondations TOEIC",
+  "cefrTier": "A2/B1",
+  "color": "#CE82FF",
+  "shadowColor": "#A560E8",
+  "descriptionFr": "Démarre sans stress : temps essentiels, mots en Wh-, 50 faux amis FR/EN et 60 verbes irréguliers pros.",
+  "nodes": [
+    {
+      "id": "foundations-n1",
+      "theme": "foundations",
+      "index": 0,
+      "title": "0.1 Temps essentiels",
+      "part": 5,
+      "kind": "drill",
+      "questionIds": [
+        "p5-q2",
+        "p5-q10",
+        "p5-q14"
+      ]
+    },
+    {
+      "id": "foundations-n2",
+      "theme": "foundations",
+      "index": 1,
+      "title": "0.2 Mots Wh- (Part 2)",
+      "part": 2,
+      "kind": "drill",
+      "questionIds": [
+        "p2-q1",
+        "p2-q8",
+        "p2-q15"
+      ]
+    },
+    {
+      "id": "foundations-n3",
+      "theme": "foundations",
+      "index": 2,
+      "title": "0.3 50 Faux amis FR/EN",
+      "part": 5,
+      "kind": "drill",
+      "questionIds": [
+        "p5-q4",
+        "p5-q12",
+        "p5-q20"
+      ]
+    },
+    {
+      "id": "foundations-n4",
+      "theme": "foundations",
+      "index": 3,
+      "title": "0.4 60 Verbes irréguliers",
+      "part": 5,
+      "kind": "boss",
+      "questionIds": [
+        "p5-q5",
+        "p5-q16",
+        "p5-q25"
+      ]
+    }
+  ]
+}

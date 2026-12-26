@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 64" fill="none">
+  <ellipse cx="40" cy="58" rx="30" ry="4" fill="#E5E5E5"/>
+  <!-- Chest base -->
+  <rect x="8" y="28" width="64" height="30" rx="8" fill="#E59400" stroke="#995800" stroke-width="3.5"/>
+  <rect x="14" y="34" width="52" height="6" rx="3" fill="#FFD166" opacity="0.5"/>
+  <!-- Lid closed -->
+  <path d="M8 30Q10 10 40 10Q70 10 72 30Z" fill="#FFB020" stroke="#995800" stroke-width="3.5"/>
+  <!-- Gold straps -->
+  <rect x="20" y="28" width="7" height="30" fill="#FFC800"/>
+  <rect x="53" y="28" width="7" height="30" fill="#FFC800"/>
+  <!-- Lock -->
+  <rect x="33" y="24" width="14" height="14" rx="4" fill="#FFD94A" stroke="#995800" stroke-width="3"/>
+  <circle cx="40" cy="31" r="2.2" fill="#995800"/>
+</svg>

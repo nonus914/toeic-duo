@@ -1,0 +1,1122 @@
+{
+  "units": [
+    {
+      "theme": "general-business",
+      "title": "General Business",
+      "titleFr": "Affaires générales",
+      "color": "#58CC02",
+      "shadowColor": "#46A302",
+      "descriptionFr": "Contrats, négociations, ventes, marketing et réunions.",
+      "nodes": [
+        {
+          "id": "general-business-n1",
+          "theme": "general-business",
+          "index": 0,
+          "title": "Listening P1-P2",
+          "part": 2,
+          "kind": "drill",
+          "questionIds": [
+            "p1-q2",
+            "p2-q8",
+            "p2-q22",
+            "p1-q1"
+          ]
+        },
+        {
+          "id": "general-business-n2",
+          "theme": "general-business",
+          "index": 1,
+          "title": "Dialogues P3-P4",
+          "part": 3,
+          "kind": "drill",
+          "questionIds": [
+            "p3-g1-q1",
+            "p3-g1-q2",
+            "p3-g1-q3",
+            "p4-g2-q1",
+            "p4-g2-q2",
+            "p4-g2-q3"
+          ]
+        },
+        {
+          "id": "general-business-n3",
+          "theme": "general-business",
+          "index": 2,
+          "title": "Grammaire P5-P6",
+          "part": 5,
+          "kind": "drill",
+          "questionIds": [
+            "p5-q1",
+            "p5-q14",
+            "p5-q27",
+            "p5-q2",
+            "p5-q3"
+          ]
+        },
+        {
+          "id": "general-business-n4",
+          "theme": "general-business",
+          "index": 3,
+          "title": "Lecture P7",
+          "part": 7,
+          "kind": "drill",
+          "questionIds": [
+            "p7-s1-q1",
+            "p7-s1-q2",
+            "p7-s1-q3",
+            "p7-s2-q1",
+            "p7-s2-q2"
+          ]
+        },
+        {
+          "id": "general-business-boss",
+          "theme": "general-business",
+          "index": 4,
+          "title": "Défi Boss",
+          "part": "mixed",
+          "kind": "boss",
+          "questionIds": [
+            "p1-q2",
+            "p2-q8",
+            "p2-q22",
+            "p3-g1-q1",
+            "p3-g1-q2",
+            "p3-g1-q3"
+          ]
+        }
+      ]
+    },
+    {
+      "theme": "offices",
+      "title": "Offices",
+      "titleFr": "Vie de bureau",
+      "color": "#1CB0F6",
+      "shadowColor": "#1899D6",
+      "descriptionFr": "Procédures internes, équipements, plannings et courriers.",
+      "nodes": [
+        {
+          "id": "offices-n1",
+          "theme": "offices",
+          "index": 0,
+          "title": "Listening P1-P2",
+          "part": 2,
+          "kind": "drill",
+          "questionIds": [
+            "p1-q1",
+            "p2-q1",
+            "p2-q13",
+            "p1-q2"
+          ]
+        },
+        {
+          "id": "offices-n2",
+          "theme": "offices",
+          "index": 1,
+          "title": "Dialogues P3-P4",
+          "part": 3,
+          "kind": "drill",
+          "questionIds": [
+            "p3-g2-q1",
+            "p3-g2-q2",
+            "p3-g2-q3",
+            "p4-g4-q1",
+            "p4-g4-q2",
+            "p4-g4-q3"
+          ]
+        },
+        {
+          "id": "offices-n3",
+          "theme": "offices",
+          "index": 2,
+          "title": "Grammaire P5-P6",
+          "part": 5,
+          "kind": "drill",
+          "questionIds": [
+            "p5-q2",
+            "p5-q15",
+            "p5-q28",
+            "p6-g1-q1",
+            "p6-g1-q2"
+          ]
+        },
+        {
+          "id": "offices-n4",
+          "theme": "offices",
+          "index": 3,
+          "title": "Lecture P7",
+          "part": 7,
+          "kind": "drill",
+          "questionIds": [
+            "p7-s1-q1",
+            "p7-s1-q2",
+            "p7-s1-q3",
+            "p7-m4-q1",
+            "p7-m4-q2"
+          ]
+        },
+        {
+          "id": "offices-boss",
+          "theme": "offices",
+          "index": 4,
+          "title": "Défi Boss",
+          "part": "mixed",
+          "kind": "boss",
+          "questionIds": [
+            "p1-q1",
+            "p2-q1",
+            "p2-q13",
+            "p3-g2-q1",
+            "p3-g2-q2",
+            "p3-g2-q3"
+          ]
+        }
+      ]
+    },
+    {
+      "theme": "personnel",
+      "title": "Personnel",
+      "titleFr": "Ressources humaines",
+      "color": "#FF9600",
+      "shadowColor": "#E07B00",
+      "descriptionFr": "Recrutement, entretiens, promotions, formations et avantages.",
+      "nodes": [
+        {
+          "id": "personnel-n1",
+          "theme": "personnel",
+          "index": 0,
+          "title": "Listening P1-P2",
+          "part": 2,
+          "kind": "drill",
+          "questionIds": [
+            "p2-q3",
+            "p2-q17",
+            "p1-q1",
+            "p1-q2"
+          ]
+        },
+        {
+          "id": "personnel-n2",
+          "theme": "personnel",
+          "index": 1,
+          "title": "Dialogues P3-P4",
+          "part": 3,
+          "kind": "drill",
+          "questionIds": [
+            "p3-g4-q1",
+            "p3-g4-q2",
+            "p3-g4-q3",
+            "p4-g5-q1",
+            "p4-g5-q2",
+            "p4-g5-q3"
+          ]
+        },
+        {
+          "id": "personnel-n3",
+          "theme": "personnel",
+          "index": 2,
+          "title": "Grammaire P5-P6",
+          "part": 5,
+          "kind": "drill",
+          "questionIds": [
+            "p5-q3",
+            "p5-q16",
+            "p5-q29",
+            "p6-g3-q1",
+            "p6-g3-q2"
+          ]
+        },
+        {
+          "id": "personnel-n4",
+          "theme": "personnel",
+          "index": 3,
+          "title": "Lecture P7",
+          "part": 7,
+          "kind": "drill",
+          "questionIds": [
+            "p7-s4-q1",
+            "p7-s4-q2",
+            "p7-s4-q3",
+            "p7-s1-q1",
+            "p7-s1-q2"
+          ]
+        },
+        {
+          "id": "personnel-boss",
+          "theme": "personnel",
+          "index": 4,
+          "title": "Défi Boss",
+          "part": "mixed",
+          "kind": "boss",
+          "questionIds": [
+            "p2-q3",
+            "p2-q17",
+            "p3-g4-q1",
+            "p3-g4-q2",
+            "p3-g4-q3",
+            "p4-g5-q1"
+          ]
+        }
+      ]
+    },
+    {
+      "theme": "purchasing",
+      "title": "Purchasing",
+      "titleFr": "Achats & commandes",
+      "color": "#CE82FF",
+      "shadowColor": "#A55EEA",
+      "descriptionFr": "Commandes, devis, livraisons, fournisseurs et facturation.",
+      "nodes": [
+        {
+          "id": "purchasing-n1",
+          "theme": "purchasing",
+          "index": 0,
+          "title": "Listening P1-P2",
+          "part": 2,
+          "kind": "drill",
+          "questionIds": [
+            "p2-q4",
+            "p2-q15",
+            "p1-q1",
+            "p1-q2"
+          ]
+        },
+        {
+          "id": "purchasing-n2",
+          "theme": "purchasing",
+          "index": 1,
+          "title": "Dialogues P3-P4",
+          "part": 3,
+          "kind": "drill",
+          "questionIds": [
+            "p3-g5-q1",
+            "p3-g5-q2",
+            "p3-g5-q3",
+            "p4-g6-q1",
+            "p4-g6-q2",
+            "p4-g6-q3"
+          ]
+        },
+        {
+          "id": "purchasing-n3",
+          "theme": "purchasing",
+          "index": 2,
+          "title": "Grammaire P5-P6",
+          "part": 5,
+          "kind": "drill",
+          "questionIds": [
+            "p5-q4",
+            "p5-q17",
+            "p5-q30",
+            "p6-g2-q1",
+            "p6-g2-q2"
+          ]
+        },
+        {
+          "id": "purchasing-n4",
+          "theme": "purchasing",
+          "index": 3,
+          "title": "Lecture P7",
+          "part": 7,
+          "kind": "drill",
+          "questionIds": [
+            "p7-m1-q1",
+            "p7-m1-q2",
+            "p7-m1-q3",
+            "p7-m1-q4",
+            "p7-m1-q5"
+          ]
+        },
+        {
+          "id": "purchasing-boss",
+          "theme": "purchasing",
+          "index": 4,
+          "title": "Défi Boss",
+          "part": "mixed",
+          "kind": "boss",
+          "questionIds": [
+            "p2-q4",
+            "p2-q15",
+            "p3-g5-q1",
+            "p3-g5-q2",
+            "p3-g5-q3",
+            "p4-g6-q1"
+          ]
+        }
+      ]
+    },
+    {
+      "theme": "travel",
+      "title": "Travel",
+      "titleFr": "Voyages d'affaires",
+      "color": "#00CD9C",
+      "shadowColor": "#00A881",
+      "descriptionFr": "Vols, hôtels, locations, itinéraires et retards.",
+      "nodes": [
+        {
+          "id": "travel-n1",
+          "theme": "travel",
+          "index": 0,
+          "title": "Listening P1-P2",
+          "part": 2,
+          "kind": "drill",
+          "questionIds": [
+            "p1-q5",
+            "p2-q2",
+            "p2-q16",
+            "p1-q1"
+          ]
+        },
+        {
+          "id": "travel-n2",
+          "theme": "travel",
+          "index": 1,
+          "title": "Dialogues P3-P4",
+          "part": 3,
+          "kind": "drill",
+          "questionIds": [
+            "p3-g3-q1",
+            "p3-g3-q2",
+            "p3-g3-q3",
+            "p4-g3-q1",
+            "p4-g3-q2",
+            "p4-g3-q3"
+          ]
+        },
+        {
+          "id": "travel-n3",
+          "theme": "travel",
+          "index": 2,
+          "title": "Grammaire P5-P6",
+          "part": 5,
+          "kind": "drill",
+          "questionIds": [
+            "p5-q5",
+            "p5-q18",
+            "p5-q1",
+            "p5-q2",
+            "p5-q3"
+          ]
+        },
+        {
+          "id": "travel-n4",
+          "theme": "travel",
+          "index": 3,
+          "title": "Lecture P7",
+          "part": 7,
+          "kind": "drill",
+          "questionIds": [
+            "p7-s2-q1",
+            "p7-s2-q2",
+            "p7-s2-q3",
+            "p7-m2-q1",
+            "p7-m2-q2"
+          ]
+        },
+        {
+          "id": "travel-boss",
+          "theme": "travel",
+          "index": 4,
+          "title": "Défi Boss",
+          "part": "mixed",
+          "kind": "boss",
+          "questionIds": [
+            "p1-q5",
+            "p2-q2",
+            "p2-q16",
+            "p3-g3-q1",
+            "p3-g3-q2",
+            "p3-g3-q3"
+          ]
+        }
+      ]
+    },
+    {
+      "theme": "dining-out",
+      "title": "Dining Out",
+      "titleFr": "Restauration",
+      "color": "#FF9600",
+      "shadowColor": "#E07B00",
+      "descriptionFr": "Réservations, déjeuners d'affaires, menus et banquets.",
+      "nodes": [
+        {
+          "id": "dining-out-n1",
+          "theme": "dining-out",
+          "index": 0,
+          "title": "Listening P1-P2",
+          "part": 2,
+          "kind": "drill",
+          "questionIds": [
+            "p1-q4",
+            "p2-q5",
+            "p2-q19",
+            "p1-q1"
+          ]
+        },
+        {
+          "id": "dining-out-n2",
+          "theme": "dining-out",
+          "index": 1,
+          "title": "Dialogues P3-P4",
+          "part": 3,
+          "kind": "drill",
+          "questionIds": [
+            "p3-g6-q1",
+            "p3-g6-q2",
+            "p3-g6-q3",
+            "p3-g1-q1",
+            "p3-g1-q2",
+            "p3-g1-q3"
+          ]
+        },
+        {
+          "id": "dining-out-n3",
+          "theme": "dining-out",
+          "index": 2,
+          "title": "Grammaire P5-P6",
+          "part": 5,
+          "kind": "drill",
+          "questionIds": [
+            "p5-q10",
+            "p5-q23",
+            "p5-q1",
+            "p5-q2",
+            "p5-q3"
+          ]
+        },
+        {
+          "id": "dining-out-n4",
+          "theme": "dining-out",
+          "index": 3,
+          "title": "Lecture P7",
+          "part": 7,
+          "kind": "drill",
+          "questionIds": [
+            "p7-s3-q1",
+            "p7-s3-q2",
+            "p7-s3-q3",
+            "p7-s1-q1",
+            "p7-s1-q2"
+          ]
+        },
+        {
+          "id": "dining-out-boss",
+          "theme": "dining-out",
+          "index": 4,
+          "title": "Défi Boss",
+          "part": "mixed",
+          "kind": "boss",
+          "questionIds": [
+            "p1-q4",
+            "p2-q5",
+            "p2-q19",
+            "p3-g6-q1",
+            "p3-g6-q2",
+            "p3-g6-q3"
+          ]
+        }
+      ]
+    },
+    {
+      "theme": "finance-budgeting",
+      "title": "Finance & Budgeting",
+      "titleFr": "Finance & budget",
+      "color": "#58CC02",
+      "shadowColor": "#46A302",
+      "descriptionFr": "Budgets, bilans, investissements, banque et comptabilité.",
+      "nodes": [
+        {
+          "id": "finance-budgeting-n1",
+          "theme": "finance-budgeting",
+          "index": 0,
+          "title": "Listening P1-P2",
+          "part": 2,
+          "kind": "drill",
+          "questionIds": [
+            "p2-q7",
+            "p2-q20",
+            "p1-q1",
+            "p1-q2"
+          ]
+        },
+        {
+          "id": "finance-budgeting-n2",
+          "theme": "finance-budgeting",
+          "index": 1,
+          "title": "Dialogues P3-P4",
+          "part": 3,
+          "kind": "drill",
+          "questionIds": [
+            "p3-g7-q1",
+            "p3-g7-q2",
+            "p3-g7-q3",
+            "p4-g7-q1",
+            "p4-g7-q2",
+            "p4-g7-q3"
+          ]
+        },
+        {
+          "id": "finance-budgeting-n3",
+          "theme": "finance-budgeting",
+          "index": 2,
+          "title": "Grammaire P5-P6",
+          "part": 5,
+          "kind": "drill",
+          "questionIds": [
+            "p5-q6",
+            "p5-q19",
+            "p5-q1",
+            "p5-q2",
+            "p5-q3"
+          ]
+        },
+        {
+          "id": "finance-budgeting-n4",
+          "theme": "finance-budgeting",
+          "index": 3,
+          "title": "Lecture P7",
+          "part": 7,
+          "kind": "drill",
+          "questionIds": [
+            "p7-s7-q1",
+            "p7-s7-q2",
+            "p7-s7-q3",
+            "p7-s1-q1",
+            "p7-s1-q2"
+          ]
+        },
+        {
+          "id": "finance-budgeting-boss",
+          "theme": "finance-budgeting",
+          "index": 4,
+          "title": "Défi Boss",
+          "part": "mixed",
+          "kind": "boss",
+          "questionIds": [
+            "p2-q7",
+            "p2-q20",
+            "p3-g7-q1",
+            "p3-g7-q2",
+            "p3-g7-q3",
+            "p4-g7-q1"
+          ]
+        }
+      ]
+    },
+    {
+      "theme": "corporate-dev",
+      "title": "Corporate Development",
+      "titleFr": "Développement d'entreprise",
+      "color": "#1CB0F6",
+      "shadowColor": "#1899D6",
+      "descriptionFr": "Fusions, stratégie, recherche et croissance internationale.",
+      "nodes": [
+        {
+          "id": "corporate-dev-n1",
+          "theme": "corporate-dev",
+          "index": 0,
+          "title": "Listening P1-P2",
+          "part": 2,
+          "kind": "drill",
+          "questionIds": [
+            "p2-q14",
+            "p1-q1",
+            "p1-q2",
+            "p1-q3"
+          ]
+        },
+        {
+          "id": "corporate-dev-n2",
+          "theme": "corporate-dev",
+          "index": 1,
+          "title": "Dialogues P3-P4",
+          "part": 3,
+          "kind": "drill",
+          "questionIds": [
+            "p3-g8-q1",
+            "p3-g8-q2",
+            "p3-g8-q3",
+            "p3-g1-q1",
+            "p3-g1-q2",
+            "p3-g1-q3"
+          ]
+        },
+        {
+          "id": "corporate-dev-n3",
+          "theme": "corporate-dev",
+          "index": 2,
+          "title": "Grammaire P5-P6",
+          "part": 5,
+          "kind": "drill",
+          "questionIds": [
+            "p5-q7",
+            "p5-q20",
+            "p5-q1",
+            "p5-q2",
+            "p5-q3"
+          ]
+        },
+        {
+          "id": "corporate-dev-n4",
+          "theme": "corporate-dev",
+          "index": 3,
+          "title": "Lecture P7",
+          "part": 7,
+          "kind": "drill",
+          "questionIds": [
+            "p7-s9-q1",
+            "p7-s9-q2",
+            "p7-s9-q3",
+            "p7-s9-q4",
+            "p7-s9-q5"
+          ]
+        },
+        {
+          "id": "corporate-dev-boss",
+          "theme": "corporate-dev",
+          "index": 4,
+          "title": "Défi Boss",
+          "part": "mixed",
+          "kind": "boss",
+          "questionIds": [
+            "p2-q14",
+            "p3-g8-q1",
+            "p3-g8-q2",
+            "p3-g8-q3",
+            "p5-q7",
+            "p5-q20"
+          ]
+        }
+      ]
+    },
+    {
+      "theme": "manufacturing",
+      "title": "Manufacturing",
+      "titleFr": "Production & industrie",
+      "color": "#FF4B4B",
+      "shadowColor": "#D93636",
+      "descriptionFr": "Chaînes d'assemblage, contrôle qualité, stocks et sécurité.",
+      "nodes": [
+        {
+          "id": "manufacturing-n1",
+          "theme": "manufacturing",
+          "index": 0,
+          "title": "Listening P1-P2",
+          "part": 2,
+          "kind": "drill",
+          "questionIds": [
+            "p1-q3",
+            "p2-q9",
+            "p2-q21",
+            "p1-q1"
+          ]
+        },
+        {
+          "id": "manufacturing-n2",
+          "theme": "manufacturing",
+          "index": 1,
+          "title": "Dialogues P3-P4",
+          "part": 3,
+          "kind": "drill",
+          "questionIds": [
+            "p3-g9-q1",
+            "p3-g9-q2",
+            "p3-g9-q3",
+            "p4-g8-q1",
+            "p4-g8-q2",
+            "p4-g8-q3"
+          ]
+        },
+        {
+          "id": "manufacturing-n3",
+          "theme": "manufacturing",
+          "index": 2,
+          "title": "Grammaire P5-P6",
+          "part": 5,
+          "kind": "drill",
+          "questionIds": [
+            "p5-q8",
+            "p5-q21",
+            "p5-q1",
+            "p5-q2",
+            "p5-q3"
+          ]
+        },
+        {
+          "id": "manufacturing-n4",
+          "theme": "manufacturing",
+          "index": 3,
+          "title": "Lecture P7",
+          "part": 7,
+          "kind": "drill",
+          "questionIds": [
+            "p7-s5-q1",
+            "p7-s5-q2",
+            "p7-s5-q3",
+            "p7-s1-q1",
+            "p7-s1-q2"
+          ]
+        },
+        {
+          "id": "manufacturing-boss",
+          "theme": "manufacturing",
+          "index": 4,
+          "title": "Défi Boss",
+          "part": "mixed",
+          "kind": "boss",
+          "questionIds": [
+            "p1-q3",
+            "p2-q9",
+            "p2-q21",
+            "p3-g9-q1",
+            "p3-g9-q2",
+            "p3-g9-q3"
+          ]
+        }
+      ]
+    },
+    {
+      "theme": "technical-areas",
+      "title": "Technical Areas",
+      "titleFr": "Technologies & IT",
+      "color": "#1CB0F6",
+      "shadowColor": "#1899D6",
+      "descriptionFr": "Logiciels, cybersécurité, maintenance et supports techniques.",
+      "nodes": [
+        {
+          "id": "technical-areas-n1",
+          "theme": "technical-areas",
+          "index": 0,
+          "title": "Listening P1-P2",
+          "part": 2,
+          "kind": "drill",
+          "questionIds": [
+            "p2-q6",
+            "p2-q18",
+            "p1-q1",
+            "p1-q2"
+          ]
+        },
+        {
+          "id": "technical-areas-n2",
+          "theme": "technical-areas",
+          "index": 1,
+          "title": "Dialogues P3-P4",
+          "part": 3,
+          "kind": "drill",
+          "questionIds": [
+            "p3-g10-q1",
+            "p3-g10-q2",
+            "p3-g10-q3",
+            "p4-g9-q1",
+            "p4-g9-q2",
+            "p4-g9-q3"
+          ]
+        },
+        {
+          "id": "technical-areas-n3",
+          "theme": "technical-areas",
+          "index": 2,
+          "title": "Grammaire P5-P6",
+          "part": 5,
+          "kind": "drill",
+          "questionIds": [
+            "p5-q9",
+            "p5-q22",
+            "p6-g4-q1",
+            "p6-g4-q2",
+            "p6-g4-q3"
+          ]
+        },
+        {
+          "id": "technical-areas-n4",
+          "theme": "technical-areas",
+          "index": 3,
+          "title": "Lecture P7",
+          "part": 7,
+          "kind": "drill",
+          "questionIds": [
+            "p7-s6-q1",
+            "p7-s6-q2",
+            "p7-s6-q3",
+            "p7-s1-q1",
+            "p7-s1-q2"
+          ]
+        },
+        {
+          "id": "technical-areas-boss",
+          "theme": "technical-areas",
+          "index": 4,
+          "title": "Défi Boss",
+          "part": "mixed",
+          "kind": "boss",
+          "questionIds": [
+            "p2-q6",
+            "p2-q18",
+            "p3-g10-q1",
+            "p3-g10-q2",
+            "p3-g10-q3",
+            "p4-g9-q1"
+          ]
+        }
+      ]
+    },
+    {
+      "theme": "housing-property",
+      "title": "Housing & Property",
+      "titleFr": "Immobilier & locaux",
+      "color": "#CE82FF",
+      "shadowColor": "#A55EEA",
+      "descriptionFr": "Baux, déménagements, rénovations et gestion d'immeubles.",
+      "nodes": [
+        {
+          "id": "housing-property-n1",
+          "theme": "housing-property",
+          "index": 0,
+          "title": "Listening P1-P2",
+          "part": 2,
+          "kind": "drill",
+          "questionIds": [
+            "p1-q6",
+            "p2-q12",
+            "p2-q25",
+            "p1-q1"
+          ]
+        },
+        {
+          "id": "housing-property-n2",
+          "theme": "housing-property",
+          "index": 1,
+          "title": "Dialogues P3-P4",
+          "part": 3,
+          "kind": "drill",
+          "questionIds": [
+            "p3-g11-q1",
+            "p3-g11-q2",
+            "p3-g11-q3",
+            "p3-g1-q1",
+            "p3-g1-q2",
+            "p3-g1-q3"
+          ]
+        },
+        {
+          "id": "housing-property-n3",
+          "theme": "housing-property",
+          "index": 2,
+          "title": "Grammaire P5-P6",
+          "part": 5,
+          "kind": "drill",
+          "questionIds": [
+            "p5-q11",
+            "p5-q24",
+            "p5-q1",
+            "p5-q2",
+            "p5-q3"
+          ]
+        },
+        {
+          "id": "housing-property-n4",
+          "theme": "housing-property",
+          "index": 3,
+          "title": "Lecture P7",
+          "part": 7,
+          "kind": "drill",
+          "questionIds": [
+            "p7-m5-q1",
+            "p7-m5-q2",
+            "p7-m5-q3",
+            "p7-m5-q4",
+            "p7-m5-q5"
+          ]
+        },
+        {
+          "id": "housing-property-boss",
+          "theme": "housing-property",
+          "index": 4,
+          "title": "Défi Boss",
+          "part": "mixed",
+          "kind": "boss",
+          "questionIds": [
+            "p1-q6",
+            "p2-q12",
+            "p2-q25",
+            "p3-g11-q1",
+            "p3-g11-q2",
+            "p3-g11-q3"
+          ]
+        }
+      ]
+    },
+    {
+      "theme": "health",
+      "title": "Health",
+      "titleFr": "Santé & bien-être",
+      "color": "#00CD9C",
+      "shadowColor": "#00A881",
+      "descriptionFr": "Assurances, rendez-vous médicaux, ergonomie et prévention.",
+      "nodes": [
+        {
+          "id": "health-n1",
+          "theme": "health",
+          "index": 0,
+          "title": "Listening P1-P2",
+          "part": 2,
+          "kind": "drill",
+          "questionIds": [
+            "p2-q10",
+            "p2-q24",
+            "p1-q1",
+            "p1-q2"
+          ]
+        },
+        {
+          "id": "health-n2",
+          "theme": "health",
+          "index": 1,
+          "title": "Dialogues P3-P4",
+          "part": 3,
+          "kind": "drill",
+          "questionIds": [
+            "p3-g12-q1",
+            "p3-g12-q2",
+            "p3-g12-q3",
+            "p4-g10-q1",
+            "p4-g10-q2",
+            "p4-g10-q3"
+          ]
+        },
+        {
+          "id": "health-n3",
+          "theme": "health",
+          "index": 2,
+          "title": "Grammaire P5-P6",
+          "part": 5,
+          "kind": "drill",
+          "questionIds": [
+            "p5-q12",
+            "p5-q25",
+            "p5-q1",
+            "p5-q2",
+            "p5-q3"
+          ]
+        },
+        {
+          "id": "health-n4",
+          "theme": "health",
+          "index": 3,
+          "title": "Lecture P7",
+          "part": 7,
+          "kind": "drill",
+          "questionIds": [
+            "p7-s8-q1",
+            "p7-s8-q2",
+            "p7-s8-q3",
+            "p7-s1-q1",
+            "p7-s1-q2"
+          ]
+        },
+        {
+          "id": "health-boss",
+          "theme": "health",
+          "index": 4,
+          "title": "Défi Boss",
+          "part": "mixed",
+          "kind": "boss",
+          "questionIds": [
+            "p2-q10",
+            "p2-q24",
+            "p3-g12-q1",
+            "p3-g12-q2",
+            "p3-g12-q3",
+            "p4-g10-q1"
+          ]
+        }
+      ]
+    },
+    {
+      "theme": "entertainment",
+      "title": "Entertainment",
+      "titleFr": "Événements & culture",
+      "color": "#FF9600",
+      "shadowColor": "#E07B00",
+      "descriptionFr": "Conférences, expositions, concerts, musées et médias.",
+      "nodes": [
+        {
+          "id": "entertainment-n1",
+          "theme": "entertainment",
+          "index": 0,
+          "title": "Listening P1-P2",
+          "part": 2,
+          "kind": "drill",
+          "questionIds": [
+            "p2-q11",
+            "p2-q23",
+            "p1-q1",
+            "p1-q2"
+          ]
+        },
+        {
+          "id": "entertainment-n2",
+          "theme": "entertainment",
+          "index": 1,
+          "title": "Dialogues P3-P4",
+          "part": 3,
+          "kind": "drill",
+          "questionIds": [
+            "p3-g13-q1",
+            "p3-g13-q2",
+            "p3-g13-q3",
+            "p4-g1-q1",
+            "p4-g1-q2",
+            "p4-g1-q3"
+          ]
+        },
+        {
+          "id": "entertainment-n3",
+          "theme": "entertainment",
+          "index": 2,
+          "title": "Grammaire P5-P6",
+          "part": 5,
+          "kind": "drill",
+          "questionIds": [
+            "p5-q13",
+            "p5-q26",
+            "p5-q1",
+            "p5-q2",
+            "p5-q3"
+          ]
+        },
+        {
+          "id": "entertainment-n4",
+          "theme": "entertainment",
+          "index": 3,
+          "title": "Lecture P7",
+          "part": 7,
+          "kind": "drill",
+          "questionIds": [
+            "p7-m3-q1",
+            "p7-m3-q2",
+            "p7-m3-q3",
+            "p7-m3-q4",
+            "p7-m3-q5"
+          ]
+        },
+        {
+          "id": "entertainment-boss",
+          "theme": "entertainment",
+          "index": 4,
+          "title": "Défi Boss",
+          "part": "mixed",
+          "kind": "boss",
+          "questionIds": [
+            "p2-q11",
+            "p2-q23",
+            "p3-g13-q1",
+            "p3-g13-q2",
+            "p3-g13-q3",
+            "p4-g1-q1"
+          ]
+        }
+      ]
+    }
+  ]
+}

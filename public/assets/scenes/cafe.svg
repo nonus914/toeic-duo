@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 150" fill="none">
+  <rect width="240" height="150" rx="16" fill="#FFF7E6"/>
+  <!-- Striped awning -->
+  <rect x="24" y="16" width="192" height="24" rx="8" fill="#FF9600"/>
+  <rect x="52" y="16" width="26" height="24" fill="#FFFFFF"/>
+  <rect x="106" y="16" width="26" height="24" fill="#FFFFFF"/>
+  <rect x="160" y="16" width="26" height="24" fill="#FFFFFF"/>
+  <!-- Menu board -->
+  <rect x="34" y="54" width="54" height="42" rx="6" fill="#2B2D42"/>
+  <rect x="44" y="64" width="34" height="5" rx="2.5" fill="#FFC800"/>
+  <rect x="44" y="74" width="26" height="4" rx="2" fill="#FFFFFF"/>
+  <rect x="44" y="83" width="30" height="4" rx="2" fill="#58CC02"/>
+  <!-- Counter -->
+  <rect x="18" y="108" width="204" height="14" rx="6" fill="#D9A066"/>
+  <rect x="26" y="122" width="188" height="22" rx="4" fill="#B57D46"/>
+  <!-- Coffee cup -->
+  <rect x="112" y="78" width="34" height="30" rx="7" fill="#FFFFFF" stroke="#E07B00" stroke-width="3.5"/>
+  <path d="M146 84h8a6 6 0 010 12h-8" stroke="#E07B00" stroke-width="3.5"/>
+  <path d="M122 68c0-6 4-6 4-12M134 68c0-6 4-6 4-12" stroke="#FF9600" stroke-width="3" stroke-linecap="round"/>
+  <!-- Croissant plate -->
+  <ellipse cx="182" cy="105" rx="22" ry="6" fill="#E5E5E5"/>
+  <path d="M166 102c4-14 28-14 32 0z" fill="#FFB340" stroke="#E07B00" stroke-width="2.5"/>
+</svg>

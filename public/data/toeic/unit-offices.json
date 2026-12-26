@@ -1,0 +1,394 @@
+{
+  "unitId": "unit-offices",
+  "theme": "offices",
+  "title": "Offices & Workplace Procedures",
+  "titleFr": "Vie de bureau et procédures internes",
+  "questions": [
+    {
+      "id": "u-offices-p2-q1",
+      "part": 2,
+      "theme": "offices",
+      "prompt": "Where should I store the extra printer cartridges?",
+      "choices": [
+        "In the locked cabinet beside the copy room.",
+        "Yes, we printed twenty copies.",
+        "The printer was installed last Tuesday."
+      ],
+      "correctIndex": 0,
+      "explanationFr": "Question « Where » → lieu de rangement précis. (B) est un piège oui/non avec répétition de « printed » et (C) répond à « When ».",
+      "audio": {
+        "transcript": "Where should I store the extra printer cartridges?\n(A) In the locked cabinet beside the copy room.\n(B) Yes, we printed twenty copies.\n(C) The printer was installed last Tuesday.",
+        "speakers": [
+          {
+            "name": "Speaker 1",
+            "accent": "US",
+            "text": "Where should I store the extra printer cartridges?"
+          },
+          {
+            "name": "Speaker 2",
+            "accent": "UK",
+            "text": "(A) In the locked cabinet beside the copy room. (B) Yes, we printed twenty copies. (C) The printer was installed last Tuesday."
+          }
+        ],
+        "audioUrl": "/audio/u-offices-p2-q1.mp3",
+        "mp3Url": "/audio/u-offices-p2-q1.mp3"
+      }
+    },
+    {
+      "id": "u-offices-p2-q2",
+      "part": 2,
+      "theme": "offices",
+      "prompt": "Could you reserve Conference Room B for Thursday afternoon?",
+      "choices": [
+        "It was a very productive conference.",
+        "Sorry, it's already booked until four o'clock.",
+        "Yes, I reserved a table for two."
+      ],
+      "correctIndex": 1,
+      "explanationFr": "Demande polie (« Could you... ») → réponse indirecte naturelle expliquant l'indisponibilité. (A) et (C) répètent « conference » / « reserved » hors contexte.",
+      "audio": {
+        "transcript": "Could you reserve Conference Room B for Thursday afternoon?\n(A) It was a very productive conference.\n(B) Sorry, it's already booked until four o'clock.\n(C) Yes, I reserved a table for two.",
+        "speakers": [
+          {
+            "name": "Speaker 1",
+            "accent": "CA",
+            "text": "Could you reserve Conference Room B for Thursday afternoon?"
+          },
+          {
+            "name": "Speaker 2",
+            "accent": "AU",
+            "text": "(A) It was a very productive conference. (B) Sorry, it's already booked until four o'clock. (C) Yes, I reserved a table for two."
+          }
+        ],
+        "audioUrl": "/audio/u-offices-p2-q2.mp3",
+        "mp3Url": "/audio/u-offices-p2-q2.mp3"
+      }
+    },
+    {
+      "id": "u-offices-p2-q3",
+      "part": 2,
+      "theme": "offices",
+      "prompt": "Why is the badge scanner at the main entrance blinking red?",
+      "choices": [
+        "Around eight thirty every morning.",
+        "I already scanned the signed contract.",
+        "IT is resetting the security firmware right now."
+      ],
+      "correctIndex": 2,
+      "explanationFr": "Question « Why » → cause technique du voyant rouge. (A) répond à « When » et (B) joue sur la répétition de « scanned ».",
+      "audio": {
+        "transcript": "Why is the badge scanner at the main entrance blinking red?\n(A) Around eight thirty every morning.\n(B) I already scanned the signed contract.\n(C) IT is resetting the security firmware right now.",
+        "speakers": [
+          {
+            "name": "Speaker 1",
+            "accent": "AU",
+            "text": "Why is the badge scanner at the main entrance blinking red?"
+          },
+          {
+            "name": "Speaker 2",
+            "accent": "US",
+            "text": "(A) Around eight thirty every morning. (B) I already scanned the signed contract. (C) IT is resetting the security firmware right now."
+          }
+        ],
+        "audioUrl": "/audio/u-offices-p2-q3.mp3",
+        "mp3Url": "/audio/u-offices-p2-q3.mp3"
+      }
+    },
+    {
+      "id": "u-offices-p5-q1",
+      "part": 5,
+      "theme": "offices",
+      "grammarTag": "word-form",
+      "prompt": "All internal memos must be formatted ______ before being distributed to clients.",
+      "choices": [
+        "consistently",
+        "consistent",
+        "consistency",
+        "consist"
+      ],
+      "correctIndex": 0,
+      "explanationFr": "Un adverbe (« consistently ») est requis pour modifier le participe passé « formatted »."
+    },
+    {
+      "id": "u-offices-p5-q2",
+      "part": 5,
+      "theme": "offices",
+      "grammarTag": "tense",
+      "prompt": "Since the hybrid work policy took effect, desk bookings ______ significantly.",
+      "choices": [
+        "increase",
+        "have increased",
+        "increased",
+        "will increase"
+      ],
+      "correctIndex": 1,
+      "explanationFr": "« Since + événement passé » déclenche le present perfect (« have increased »)."
+    },
+    {
+      "id": "u-offices-p5-q3",
+      "part": 5,
+      "theme": "offices",
+      "grammarTag": "agreement",
+      "prompt": "The stack of archived invoices on the reception desk ______ to be shredded today.",
+      "choices": [
+        "need",
+        "are needing",
+        "needs",
+        "have needed"
+      ],
+      "correctIndex": 2,
+      "explanationFr": "Le sujet grammatical est « The stack » (singulier), et non « invoices » → verbe au singulier (« needs »)."
+    },
+    {
+      "id": "u-offices-p5-q4",
+      "part": 5,
+      "theme": "offices",
+      "grammarTag": "passive",
+      "prompt": "The office air-conditioning filters are ______ by a certified technician every quarter.",
+      "choices": [
+        "replace",
+        "replacing",
+        "replaces",
+        "replaced"
+      ],
+      "correctIndex": 3,
+      "explanationFr": "Voix passive au présent simple : « are + participe passé » (« are replaced »)."
+    },
+    {
+      "id": "u-offices-p5-q5",
+      "part": 5,
+      "theme": "offices",
+      "grammarTag": "preposition",
+      "prompt": "Please submit your office supply requests ______ the end of the business day.",
+      "choices": [
+        "by",
+        "until",
+        "during",
+        "among"
+      ],
+      "correctIndex": 0,
+      "explanationFr": "Date limite ponctuelle (au plus tard à) → « by ». « Until » exprime une durée continue."
+    },
+    {
+      "id": "u-offices-p5-q6",
+      "part": 5,
+      "theme": "offices",
+      "grammarTag": "collocation",
+      "prompt": "Employees should ______ their desks clear of confidential files at the end of each shift.",
+      "choices": [
+        "hold",
+        "keep",
+        "stay",
+        "remain"
+      ],
+      "correctIndex": 1,
+      "explanationFr": "Collocation idiomatique avec adjectif attribut : « keep + objet + clear of »."
+    }
+  ],
+  "groups": [
+    {
+      "groupId": "u-offices-p3-g1",
+      "part": 3,
+      "theme": "offices",
+      "preReadSeconds": 15,
+      "audio": {
+        "transcript": "Claire: Hi David, have the new ergonomic chairs arrived on the fourth floor yet?\nDavid: Not yet. The courier called to say the delivery van was delayed by roadwork near the bridge.\nPriya: Good to know. I'll notify the reception desk so someone can greet the driver after two o'clock.",
+        "speakers": [
+          {
+            "name": "Claire",
+            "accent": "US",
+            "text": "Hi David, have the new ergonomic chairs arrived on the fourth floor yet?"
+          },
+          {
+            "name": "David",
+            "accent": "UK",
+            "text": "Not yet. The courier called to say the delivery van was delayed by roadwork near the bridge."
+          },
+          {
+            "name": "Priya",
+            "accent": "AU",
+            "text": "Good to know. I'll notify the reception desk so someone can greet the driver after two o'clock."
+          }
+        ],
+        "audioUrl": "/audio/u-offices-p3-g1.mp3",
+        "mp3Url": "/audio/u-offices-p3-g1.mp3"
+      },
+      "questions": [
+        {
+          "id": "u-offices-p3-g1-q1",
+          "part": 3,
+          "theme": "offices",
+          "prompt": "What are the speakers waiting to receive?",
+          "choices": [
+            "Desktop monitors",
+            "Filing cabinets",
+            "Ergonomic chairs",
+            "Security badges"
+          ],
+          "correctIndex": 2,
+          "explanationFr": "Claire demande explicitement si les nouvelles chaises ergonomiques (« ergonomic chairs ») sont arrivées."
+        },
+        {
+          "id": "u-offices-p3-g1-q2",
+          "part": 3,
+          "theme": "offices",
+          "prompt": "Why has the delivery been delayed?",
+          "choices": [
+            "The supplier sent the wrong invoice.",
+            "The freight elevator is broken.",
+            "The driver misplaced the address.",
+            "There is roadwork near the bridge."
+          ],
+          "correctIndex": 3,
+          "explanationFr": "David précise que le camion est retardé par des travaux routiers près du pont (« roadwork near the bridge »)."
+        },
+        {
+          "id": "u-offices-p3-g1-q3",
+          "part": 3,
+          "theme": "offices",
+          "prompt": "What will Priya do next?",
+          "choices": [
+            "Inform the reception desk.",
+            "Cancel the furniture order.",
+            "Drive to the warehouse.",
+            "Call the bridge authority."
+          ],
+          "correctIndex": 0,
+          "explanationFr": "Priya indique qu'elle va prévenir l'accueil (« notify the reception desk »)."
+        }
+      ]
+    },
+    {
+      "groupId": "u-offices-p6-g1",
+      "part": 6,
+      "theme": "offices",
+      "documents": [
+        {
+          "id": "u-offices-p6-g1-doc1",
+          "title": "Notice: Mailroom Relocation",
+          "type": "notice",
+          "content": "Starting next Monday, the central mailroom will move from Suite 102 to Suite 305. All outgoing courier parcels must [1] to the new location by 4:30 p.m. each day. [2] Employees who expect large freight deliveries should notify the facilities team in advance. Our staff appreciates your [3] during this transition period. Updated floor maps are available on the intranet [4] reference."
+        }
+      ],
+      "questions": [
+        {
+          "id": "u-offices-p6-g1-q1",
+          "part": 6,
+          "theme": "offices",
+          "grammarTag": "passive",
+          "prompt": "Choose the best option for blank [1].",
+          "choices": [
+            "bring",
+            "be brought",
+            "brought",
+            "bringing"
+          ],
+          "correctIndex": 1,
+          "explanationFr": "Sens passif après le modal « must » : les colis doivent être apportés (« must be brought »)."
+        },
+        {
+          "id": "u-offices-p6-g1-q2",
+          "part": 6,
+          "theme": "offices",
+          "grammarTag": "connector",
+          "prompt": "Choose the sentence that best fits blank [2].",
+          "choices": [
+            "The cafeteria menu will feature seasonal salads.",
+            "Annual performance reviews begin in December.",
+            "The freight elevator beside Suite 305 offers direct loading-dock access.",
+            "Please recycle all empty toner cartridges."
+          ],
+          "correctIndex": 2,
+          "explanationFr": "Insertion cohérente qui introduit logiquement la phrase suivante sur les livraisons de fret volumineuses."
+        },
+        {
+          "id": "u-offices-p6-g1-q3",
+          "part": 6,
+          "theme": "offices",
+          "grammarTag": "word-form",
+          "prompt": "Choose the best option for blank [3].",
+          "choices": [
+            "patient",
+            "patiently",
+            "impatient",
+            "patience"
+          ],
+          "correctIndex": 3,
+          "explanationFr": "Après le déterminant possessif « your », un nom est attendu (« patience »)."
+        },
+        {
+          "id": "u-offices-p6-g1-q4",
+          "part": 6,
+          "theme": "offices",
+          "grammarTag": "preposition",
+          "prompt": "Choose the best option for blank [4].",
+          "choices": [
+            "for",
+            "at",
+            "with",
+            "over"
+          ],
+          "correctIndex": 0,
+          "explanationFr": "Expression figée : « for reference » (pour consultation / référence)."
+        }
+      ]
+    },
+    {
+      "groupId": "u-offices-p7-g1",
+      "part": 7,
+      "theme": "offices",
+      "documents": [
+        {
+          "id": "u-offices-p7-g1-doc1",
+          "title": "Email: Shared Desk Booking Update",
+          "type": "email",
+          "content": "To: All Regional Staff\nFrom: Workplace Operations\nSubject: Updated Hot-Desking Policy\n\nBeginning May 1, staff members visiting the headquarters must reserve a workstation through the FlexSeat app at least 24 hours ahead of arrival. Bookings not checked in by 10:00 a.m. will automatically be released so that other colleagues can use the space. Quiet booths on the sixth floor remain available on a first-come, first-served basis and do not require advance scheduling."
+        }
+      ],
+      "questions": [
+        {
+          "id": "u-offices-p7-g1-q1",
+          "part": 7,
+          "theme": "offices",
+          "prompt": "What are visiting employees required to do starting May 1?",
+          "choices": [
+            "Purchase a monthly parking pass.",
+            "Book a desk a day in advance via an app.",
+            "Submit a paper request to Security.",
+            "Work exclusively on the sixth floor."
+          ],
+          "correctIndex": 1,
+          "explanationFr": "Paraphrase de « reserve a workstation through the FlexSeat app at least 24 hours ahead of arrival »."
+        },
+        {
+          "id": "u-offices-p7-g1-q2",
+          "part": 7,
+          "theme": "offices",
+          "prompt": "What happens if an employee fails to check in by 10:00 a.m.?",
+          "choices": [
+            "The employee's app account is suspended.",
+            "The desk is converted into a quiet booth.",
+            "The reservation is opened up to others.",
+            "A fee is charged to the department budget."
+          ],
+          "correctIndex": 2,
+          "explanationFr": "« automatically be released so that other colleagues can use the space » est reformulé par « opened up to others »."
+        },
+        {
+          "id": "u-offices-p7-g1-q3",
+          "part": 7,
+          "theme": "offices",
+          "prompt": "Which workspaces do NOT need to be booked ahead of time?",
+          "choices": [
+            "Fourth-floor conference rooms",
+            "Reception-area visitor lounges",
+            "Headquarters executive suites",
+            "Sixth-floor quiet booths"
+          ],
+          "correctIndex": 3,
+          "explanationFr": "Le texte précise que les « Quiet booths on the sixth floor » ne nécessitent pas de réservation préalable."
+        }
+      ]
+    }
+  ]
+}
