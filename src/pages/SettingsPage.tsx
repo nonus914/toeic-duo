@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
+  Calendar,
   CheckCircle2,
   Database,
   Download,
@@ -24,6 +25,7 @@ import {
   updateUserSettings,
 } from '../db/database';
 import { downloadBackup, importDatabaseJson } from '../db/backup';
+import { getDaysUntilExam } from '../engine/examCountdown';
 import type { ThemePreference, UserStatsRecord } from '../types/toeic';
 
 export interface SettingsPageProps {
@@ -109,6 +111,24 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
       showNotice('error', err instanceof Error ? err.message : 'Erreur lors de la sauvegarde du jeton.');
     } finally {
       setBusyAction(null);
+    }
+  };
+
+  const handleExamDateChange = async (value: string) => {
+    const nextDate = value.trim() || null;
+    const updated = await updateUserSettings({ examDate: nextDate });
+    setStats(updated);
+    onDataImported?.();
+    if (nextDate) {
+      const days = getDaysUntilExam(nextDate);
+      showNotice(
+        'success',
+        days !== null
+          ? `Date d’examen enregistrée : ${days === 0 ? "Jour J !" : `J-${days}`}.`
+          : 'Date d’examen enregistrée.',
+      );
+    } else {
+      showNotice('success', 'Date d’examen effacée.');
     }
   };
 
@@ -282,6 +302,46 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
             >
               {stats?.sfxEnabled ?? true ? 'Activés' : 'Coupés'}
             </button>
+          </div>
+        </section>
+
+        {/* TOEIC Exam Date */}
+        <section className="rounded-2xl border-2 border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900/60">
+          <div className="mb-2 flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <Calendar className="h-4 w-4 text-[#1CB0F6]" />
+              <h2 className="text-sm font-extrabold">Date de ton examen TOEIC</h2>
+            </div>
+            {(() => {
+              const d = getDaysUntilExam(stats?.examDate);
+              if (d === null) return null;
+              return (
+                <span className="rounded-full bg-[#DDF4FF] px-2.5 py-0.5 font-mono text-[11px] font-black text-[#1899D6]">
+                  {d === 0 ? 'Jour J' : `J-${d}`}
+                </span>
+              );
+            })()}
+          </div>
+          <p className="mb-3 text-xs font-semibold text-slate-500 dark:text-slate-400">
+            Affiche un compte à rebours J-XX et le rythme conseillé pour atteindre ton objectif.
+          </p>
+          <div className="flex items-center gap-2">
+            <input
+              type="date"
+              aria-label="Date de ton examen TOEIC"
+              value={stats?.examDate ?? ''}
+              onChange={(e) => void handleExamDateChange(e.target.value)}
+              className="min-h-[44px] flex-1 rounded-2xl border-2 border-slate-200 bg-slate-50 px-3 text-[16px] font-bold text-slate-900 outline-none focus:border-[#1CB0F6] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+            />
+            {stats?.examDate && (
+              <button
+                type="button"
+                onClick={() => void handleExamDateChange('')}
+                className="min-h-[44px] rounded-2xl border-b-4 border-slate-300 bg-slate-100 px-3 text-xs font-extrabold text-slate-700 transition-transform active:translate-y-1 active:border-b-0 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+              >
+                Effacer
+              </button>
+            )}
           </div>
         </section>
 

@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useMotionValue, useTransform } from 'framer-motion';
 import {
   ChevronLeft,
   ChevronRight,
@@ -19,8 +19,10 @@ import {
   type VocabDeckId,
 } from '../services/vocabLoader';
 import { incrementDailyRoutine } from '../db/database';
+import { recordQuestProgress } from '../engine/dailyQuests';
 import { reviewQuestion } from '../engine/fsrs';
 import { sfx } from '../engine/sfx';
+import { haptics } from '../engine/haptics';
 import { ETS_THEMES, type EtsThemeId, type UserStatsRecord } from '../types/toeic';
 import { TopAppBar } from '../components/ui/TopAppBar';
 import { MatchMadnessGame } from '../components/vocab/MatchMadnessGame';
@@ -34,6 +36,123 @@ export interface VocabPageProps {
   onOpenStats: () => void;
   onOpenSettings: () => void;
 }
+
+interface SwipeableFlashcardProps {
+  item: TslVocabItem;
+  flipped: boolean;
+  onToggleFlip: () => void;
+  onSwipeRate: (isCorrect: boolean, label: string) => void;
+}
+
+const SwipeableFlashcard: React.FC<SwipeableFlashcardProps> = ({
+  item,
+  flipped,
+  onToggleFlip,
+  onSwipeRate,
+}) => {
+  const x = useMotionValue(0);
+  const rotate = useTransform(x, [-160, 0, 160], [-10, 0, 10]);
+  const knowOpacity = useTransform(x, [25, 95], [0, 1]);
+  const reviewOpacity = useTransform(x, [-95, -25], [1, 0]);
+  const draggedRef = useRef(false);
+
+  return (
+    <div className="overflow-x-hidden py-2">
+      <motion.div
+        data-testid="vocab-swipe-card"
+        style={{ x, rotate, perspective: 1000 }}
+        drag="x"
+        dragConstraints={{ left: 0, right: 0 }}
+        dragElastic={0.85}
+        onDragStart={() => {
+          draggedRef.current = true;
+        }}
+        onDragEnd={(_, info) => {
+          if (info.offset.x > 95) {
+            haptics.success();
+            sfx.playCorrect(1);
+            onSwipeRate(true, 'Je connais');
+          } else if (info.offset.x < -95) {
+            haptics.error();
+            sfx.playWrong();
+            onSwipeRate(false, 'À revoir');
+          }
+          window.setTimeout(() => {
+            draggedRef.current = false;
+          }, 80);
+        }}
+        whileDrag={{ cursor: 'grabbing' }}
+        className="relative select-none touch-pan-y"
+      >
+        {/* Progressive Tinder stamps */}
+        <motion.div
+          style={{ opacity: knowOpacity }}
+          className="pointer-events-none absolute left-3 top-3 z-20 -rotate-12 rounded-xl border-[3px] border-[#58CC02] bg-white/95 px-2.5 py-1 text-xs font-black uppercase tracking-wider text-[#46A302] shadow-sm"
+        >
+          Je connais
+        </motion.div>
+        <motion.div
+          style={{ opacity: reviewOpacity }}
+          className="pointer-events-none absolute right-3 top-3 z-20 rotate-12 rounded-xl border-[3px] border-[#FF4B4B] bg-white/95 px-2.5 py-1 text-xs font-black uppercase tracking-wider text-[#C82323] shadow-sm"
+        >
+          À revoir
+        </motion.div>
+
+        <motion.button
+          type="button"
+          onClick={() => {
+            if (draggedRef.current) return;
+            onToggleFlip();
+          }}
+          animate={{ rotateY: flipped ? 180 : 0 }}
+          transition={{ duration: 0.42, ease: 'easeOut' }}
+          style={{ transformStyle: 'preserve-3d' }}
+          className="relative flex h-[250px] w-full items-center justify-center focus:outline-none"
+          aria-label="Retourner la flashcard"
+        >
+          {/* Front (EN) */}
+          <div
+            style={{ backfaceVisibility: 'hidden' }}
+            className="duo-card absolute inset-0 flex flex-col items-center justify-center gap-3 bg-white p-6 dark:bg-[#1B2B33]"
+          >
+            <div className="flex items-center gap-2">
+              <span className="rounded-full bg-[#DDF4FF] px-3 py-0.5 text-[11px] font-black uppercase text-[#1899D6]">
+                {item.partOfSpeech}
+              </span>
+              <span className="rounded-full bg-[#FFF3D6] px-2.5 py-0.5 font-mono text-[10px] font-black text-[#C76C00]">
+                TSL #{item.frequencyRank}
+              </span>
+            </div>
+            <div className="text-center text-3xl font-black tracking-tight text-[#3C3C3C] dark:text-white">
+              {item.word}
+            </div>
+            <div className="flex items-center gap-1.5 text-xs font-bold text-[#777777]">
+              <RotateCw className="h-3.5 w-3.5" />
+              Glisse ou touche pour retourner
+            </div>
+          </div>
+
+          {/* Back (FR + EN/FR examples) */}
+          <div
+            style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
+            className="duo-card absolute inset-0 flex flex-col items-center justify-center gap-2 border-[#84D8FF] bg-[#EAF7FF] p-5 text-center"
+          >
+            <div className="text-2xl font-black text-[#1899D6]">{item.translationFr}</div>
+            <p className="text-xs font-extrabold italic leading-snug text-[#3C3C3C]">
+              « {item.exampleEn} »
+            </p>
+            <p className="text-[11px] font-bold leading-snug text-[#555555]">{item.exampleFr}</p>
+            {item.audioUrl && (
+              <span className="mt-1 rounded-full border border-[#58CC02]/40 bg-white px-2.5 py-0.5 text-[10px] font-black text-[#46A302]">
+                Audio neural HD disponible
+              </span>
+            )}
+          </div>
+        </motion.button>
+      </motion.div>
+    </div>
+  );
+};
 
 export const VocabPage: React.FC<VocabPageProps> = ({
   userStats,
@@ -189,6 +308,12 @@ export const VocabPage: React.FC<VocabPageProps> = ({
         isCorrect ? 0 : -1,
       );
       await incrementDailyRoutine('vocab', 1);
+      if (isCorrect) {
+        const qRes = await recordQuestProgress('tsl-vocab', 1);
+        if (qRes.justCompletedQuest || qRes.justCompletedAll) {
+          sfx.playQuestComplete();
+        }
+      }
     } catch {
       // ignore IndexedDB error
     }
@@ -370,7 +495,7 @@ export const VocabPage: React.FC<VocabPageProps> = ({
               setFlipped(false);
             }}
             placeholder="Rechercher un mot anglais ou français…"
-            className="min-h-[44px] w-full rounded-2xl border-2 border-[#E5E5E5] bg-white pl-10 pr-9 text-xs font-bold text-[#3C3C3C] placeholder:text-[#94A3B8] focus:border-[#1CB0F6] focus:outline-none dark:border-[#2B3E47] dark:bg-[#1B2B33] dark:text-white"
+            className="min-h-[44px] w-full rounded-2xl border-2 border-[#E5E5E5] bg-white pl-10 pr-9 text-[16px] font-bold text-[#3C3C3C] placeholder:text-[#94A3B8] focus:border-[#1CB0F6] focus:outline-none dark:border-[#2B3E47] dark:bg-[#1B2B33] dark:text-white"
           />
           {searchQuery && (
             <button
@@ -498,61 +623,14 @@ export const VocabPage: React.FC<VocabPageProps> = ({
                 )}
               </div>
 
-              {/* 3D flippable flashcard */}
-              <div style={{ perspective: 1000 }}>
-                <motion.button
-                  type="button"
-                  onClick={() => setFlipped((f) => !f)}
-                  animate={{ rotateY: flipped ? 180 : 0 }}
-                  transition={{ duration: 0.42, ease: 'easeOut' }}
-                  style={{ transformStyle: 'preserve-3d' }}
-                  className="relative flex h-[250px] w-full items-center justify-center focus:outline-none"
-                  aria-label="Retourner la flashcard"
-                >
-                  {/* Front (EN) */}
-                  <div
-                    style={{ backfaceVisibility: 'hidden' }}
-                    className="duo-card absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 bg-white dark:bg-[#1B2B33]"
-                  >
-                    <div className="flex items-center gap-2">
-                      <span className="rounded-full bg-[#DDF4FF] px-3 py-0.5 text-[11px] font-black uppercase text-[#1899D6]">
-                        {current.partOfSpeech}
-                      </span>
-                      <span className="rounded-full bg-[#FFF3D6] px-2.5 py-0.5 font-mono text-[10px] font-black text-[#C76C00]">
-                        TSL #{current.frequencyRank}
-                      </span>
-                    </div>
-                    <div className="text-3xl font-black tracking-tight text-[#3C3C3C] dark:text-white text-center">
-                      {current.word}
-                    </div>
-                    <div className="flex items-center gap-1.5 text-xs font-bold text-[#777777]">
-                      <RotateCw className="h-3.5 w-3.5" />
-                      Touche pour retourner
-                    </div>
-                  </div>
-
-                  {/* Back (FR + EN/FR examples) */}
-                  <div
-                    style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
-                    className="duo-card absolute inset-0 flex flex-col items-center justify-center gap-2 p-5 bg-[#EAF7FF] border-[#84D8FF] text-center"
-                  >
-                    <div className="text-2xl font-black text-[#1899D6]">
-                      {current.translationFr}
-                    </div>
-                    <p className="text-xs font-extrabold italic text-[#3C3C3C] leading-snug">
-                      « {current.exampleEn} »
-                    </p>
-                    <p className="text-[11px] font-bold text-[#555555] leading-snug">
-                      {current.exampleFr}
-                    </p>
-                    {current.audioUrl && (
-                      <span className="mt-1 rounded-full bg-white px-2.5 py-0.5 text-[10px] font-black text-[#46A302] border border-[#58CC02]/40">
-                        Audio neural HD disponible
-                      </span>
-                    )}
-                  </div>
-                </motion.button>
-              </div>
+              {/* Swipeable 3D flippable flashcard */}
+              <SwipeableFlashcard
+                key={current.id}
+                item={current}
+                flipped={flipped}
+                onToggleFlip={() => setFlipped((f) => !f)}
+                onSwipeRate={(isOk, label) => void handleRate(isOk, label)}
+              />
 
               {/* Audio + prev/next controls */}
               <div className="flex items-center justify-center gap-3">

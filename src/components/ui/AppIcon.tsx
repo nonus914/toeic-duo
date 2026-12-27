@@ -19,7 +19,10 @@ export type AppIconName =
   | 'download'
   | 'upload'
   | 'mute'
-  | 'unmute';
+  | 'unmute'
+  | 'heart'
+  | 'heart-broken'
+  | 'mic';
 
 export interface AppIconProps {
   name: AppIconName;

@@ -44,6 +44,7 @@ export interface PracticeHubPageProps {
   onStartFoundationsBlitz: () => void;
   onStartBlitzPart5: () => void;
   onStartPreReadSim: () => void;
+  onStartSpeakingChallenge?: () => void;
   onStartLeechDrill: (questionIds: string[]) => void;
   onStartGrammarDrill: (tag: GrammarTag, labelFr: string) => void;
   onStartPartDrill: (part: ToeicPart) => void;
@@ -116,6 +117,7 @@ export const PracticeHubPage: React.FC<PracticeHubPageProps> = ({
   onStartFoundationsBlitz,
   onStartBlitzPart5,
   onStartPreReadSim,
+  onStartSpeakingChallenge,
   onStartLeechDrill,
   onStartGrammarDrill,
   onStartPartDrill,
@@ -419,6 +421,34 @@ export const PracticeHubPage: React.FC<PracticeHubPageProps> = ({
               <span className="text-xs font-black leading-tight">Pre-reading P3/P4</span>
             </button>
           </div>
+
+          {/* Speaking Challenge: 5 sentences */}
+          {onStartSpeakingChallenge && (
+            <div className="duo-card flex items-center gap-3.5 border-[#84D8FF] bg-[#EAF7FF] p-4">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border-b-[4px] border-[#1899D6] bg-[#1CB0F6]">
+                <Mic className="h-7 w-7 text-white" />
+              </div>
+              <div className="min-w-0 flex-1 space-y-2">
+                <div>
+                  <div className="text-[10px] font-black uppercase tracking-wider text-[#1899D6]">
+                    Défi Vocal · 5 phrases
+                  </div>
+                  <h2 className="text-sm font-black leading-tight text-[#3C3C3C]">
+                    Défi Prononciation (5 phrases)
+                  </h2>
+                </div>
+                <button
+                  type="button"
+                  data-testid="speaking-challenge-button"
+                  onClick={onStartSpeakingChallenge}
+                  className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl border-b-[4px] border-[#1899D6] bg-[#1CB0F6] px-3.5 text-xs font-black uppercase text-white active:translate-y-[2px] active:border-b-2"
+                >
+                  <Play className="h-3.5 w-3.5 fill-white" />
+                  Démarrer
+                </button>
+              </div>
+            </div>
+          )}
 
           {/* Blitz mode: Faux amis & Verbes irréguliers */}
           <div className="duo-card flex items-center gap-3.5 border-[#CE82FF] bg-[#F8F0FF] p-4">

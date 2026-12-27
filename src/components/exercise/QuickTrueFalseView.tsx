@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useMotionValue, useTransform } from 'framer-motion';
 import { Check, Timer, X } from 'lucide-react';
 import type { ToeicQuestion } from '../../types/toeic';
+import { haptics } from '../../engine/haptics';
 import { MiloMascot } from '../ui/MiloMascot';
 
 export interface QuickTrueFalseViewProps {
@@ -25,6 +26,11 @@ export const QuickTrueFalseView: React.FC<QuickTrueFalseViewProps> = ({
   const candidateWord = question.choices[candidateChoiceIdx] ?? question.choices[0];
   const filledSentence = (question.prompt ?? '').replace(/_{3,}/g, candidateWord);
   const truth = candidateChoiceIdx === question.correctIndex;
+  const x = useMotionValue(0);
+  const rotate = useTransform(x, [-150, 0, 150], [-8, 0, 8]);
+  const trueOpacity = useTransform(x, [25, 85], [0, 1]);
+  const falseOpacity = useTransform(x, [-85, -25], [1, 0]);
+  const canDrag = !disabled && !revealed;
 
   useEffect(() => {
     setSecondsLeft(12);
@@ -58,25 +64,62 @@ export const QuickTrueFalseView: React.FC<QuickTrueFalseViewProps> = ({
         </span>
       </div>
 
-      <div className="flex items-center gap-3">
-        <MiloMascot
-          mood={revealed ? (selectedBool === truth ? 'celebrate' : 'oops') : 'thinking'}
-          size={64}
-          interactive
-          hintText="Est-ce que cette phrase est grammaticalement correcte ?"
-        />
-        <div className="duo-card flex-1 p-4 bg-white dark:bg-[#1B2B33]">
-          <div className="mb-1 text-[10px] font-black uppercase tracking-wider text-[#1CB0F6]">
-            Cette phrase est-elle correcte ?
+      <div className="overflow-x-hidden py-1">
+        <motion.div
+          key={question.id}
+          data-testid="tf-quick-swipe-card"
+          style={{ x, rotate }}
+          drag={canDrag ? 'x' : false}
+          dragConstraints={{ left: 0, right: 0 }}
+          dragElastic={0.8}
+          onDragEnd={(_, info) => {
+            if (!canDrag) return;
+            if (info.offset.x > 85) {
+              haptics.tap();
+              onSelect(true);
+            } else if (info.offset.x < -85) {
+              haptics.tap();
+              onSelect(false);
+            }
+          }}
+          className="relative flex items-center gap-3 select-none touch-pan-y"
+        >
+          <motion.span
+            style={{ opacity: trueOpacity }}
+            className="pointer-events-none absolute right-2 top-1 z-20 -rotate-12 rounded-xl border-[3px] border-[#58CC02] bg-white/95 px-2.5 py-0.5 text-xs font-black uppercase text-[#46A302]"
+          >
+            VRAI
+          </motion.span>
+          <motion.span
+            style={{ opacity: falseOpacity }}
+            className="pointer-events-none absolute left-16 top-1 z-20 rotate-12 rounded-xl border-[3px] border-[#FF4B4B] bg-white/95 px-2.5 py-0.5 text-xs font-black uppercase text-[#C82323]"
+          >
+            FAUX
+          </motion.span>
+          <MiloMascot
+            mood={revealed ? (selectedBool === truth ? 'celebrate' : 'oops') : 'thinking'}
+            size={64}
+            interactive
+            hintText="Est-ce que cette phrase est grammaticalement correcte ?"
+          />
+          <div className="duo-card flex-1 p-4 bg-white dark:bg-[#1B2B33]">
+            <div className="mb-1 text-[10px] font-black uppercase tracking-wider text-[#1CB0F6]">
+              Cette phrase est-elle correcte ?
+            </div>
+            <p className="text-base font-extrabold leading-relaxed text-[#3C3C3C] dark:text-slate-100">
+              « {filledSentence.replace(candidateWord, '')}
+              <mark className="mx-0.5 rounded-lg bg-[#FFF3D6] px-1.5 py-0.5 font-black text-[#C76C00]">
+                {candidateWord}
+              </mark>
+              »
+            </p>
           </div>
-          <p className="text-base font-extrabold leading-relaxed text-[#3C3C3C] dark:text-slate-100">
-            « {filledSentence.replace(candidateWord, '')}
-            <mark className="mx-0.5 rounded-lg bg-[#FFF3D6] px-1.5 py-0.5 font-black text-[#C76C00]">
-              {candidateWord}
-            </mark>
-            »
+        </motion.div>
+        {canDrag && (
+          <p className="mt-1 text-center text-[10px] font-bold text-[#94A3B8]">
+            Glisse à gauche (Faux) ou à droite (Vrai)
           </p>
-        </div>
+        )}
       </div>
 
       <div className="grid grid-cols-2 gap-3">

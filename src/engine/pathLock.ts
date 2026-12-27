@@ -1,6 +1,19 @@
 import type { EtsThemeId, PathUnit } from '../types/toeic';
 
-export const PASS_THRESHOLD_PCT = 70;
+export const MAX_HEARTS = 3;
+export const MIN_HEARTS_TO_PASS = 1;
+
+/**
+ * Returns true if the node has been validated with at least 1 remaining heart.
+ * Stored values in `completedNodes` are best scores (>= 1 once passed; legacy
+ * percentage scores like 70–100 also satisfy >= 1).
+ */
+export function isNodeCompleted(
+  completedNodes: Record<string, number>,
+  nodeId: string,
+): boolean {
+  return (completedNodes[nodeId] ?? 0) >= MIN_HEARTS_TO_PASS;
+}
 
 export function isNodeUnlocked(
   units: PathUnit[],
@@ -31,11 +44,11 @@ export function isNodeUnlocked(
   if (unlockedUnits.includes(current.unitTheme)) {
     if (current.indexInUnit === 0) return true;
     const prevInUnit = flatNodes[pos - 1];
-    return (completedNodes[prevInUnit.id] ?? -1) >= PASS_THRESHOLD_PCT;
+    return isNodeCompleted(completedNodes, prevInUnit.id);
   }
 
   const prev = flatNodes[pos - 1];
-  return (completedNodes[prev.id] ?? -1) >= PASS_THRESHOLD_PCT;
+  return isNodeCompleted(completedNodes, prev.id);
 }
 
 export function isUnitUnlocked(
@@ -53,5 +66,5 @@ export function isUnitUnlocked(
   const prevUnit = units[unitIndex - 1];
   if (!prevUnit || prevUnit.nodes.length === 0) return true;
   const lastPrevNode = prevUnit.nodes[prevUnit.nodes.length - 1];
-  return (completedNodes[lastPrevNode.id] ?? -1) >= PASS_THRESHOLD_PCT;
+  return isNodeCompleted(completedNodes, lastPrevNode.id);
 }

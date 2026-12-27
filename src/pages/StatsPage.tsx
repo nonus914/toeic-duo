@@ -1,9 +1,16 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowLeft, Award, Download, Flame, Settings, Target, TrendingUp, Zap } from 'lucide-react';
+import { ArrowLeft, Award, Calendar, Download, Flame, Settings, Target, TrendingUp, Zap } from 'lucide-react';
 import { db, ensureUserStats } from '../db/database';
 import { downloadBackup } from '../db/backup';
 import { getGrammarMastery } from '../engine/fsrs';
 import { getTotalCefr } from '../engine/scoring';
+import { isNodeCompleted } from '../engine/pathLock';
+import {
+  buildLast30DaysGrid,
+  getDaysUntilExam,
+  getRecommendedDailyPace,
+  type CalendarDayCell,
+} from '../engine/examCountdown';
 import type {
   GrammarMasteryStat,
   GrammarTag,
@@ -12,6 +19,7 @@ import type {
   ToeicPart,
   UserStatsRecord,
 } from '../types/toeic';
+import { AppIcon } from '../components/ui/AppIcon';
 import { ChunkyButton } from '../components/ui/ChunkyButton';
 import { ProgressBar } from '../components/ui/ProgressBar';
 
@@ -44,19 +52,23 @@ export const StatsPage: React.FC<StatsPageProps> = ({
   const [partStats, setPartStats] = useState<PartAccuracyStat[]>([]);
   const [topPriorities, setTopPriorities] = useState<GrammarMasteryStat[]>([]);
   const [recentSessions, setRecentSessions] = useState<SessionRecord[]>([]);
+  const [calendarDays, setCalendarDays] = useState<CalendarDayCell[]>([]);
+  const [selectedDay, setSelectedDay] = useState<CalendarDayCell | null>(null);
   const [globalAccuracy, setGlobalAccuracy] = useState<number>(0);
   const [backupMsg, setBackupMsg] = useState<string | null>(null);
 
   useEffect(() => {
     let active = true;
     (async () => {
-      const [userStats, reviews, sessions, grammar] = await Promise.all([
+      const [userStats, reviews, sessions, grammar, activities] = await Promise.all([
         ensureUserStats(),
         db.reviews.toArray(),
         db.sessions.orderBy('startedAt').reverse().limit(12).toArray(),
         getGrammarMastery(),
+        db.dailyActivity.toArray(),
       ]);
       if (!active) return;
+      setCalendarDays(buildLast30DaysGrid(activities));
       const sortedPriorities = [...grammar]
         .sort((a, b) => a.accuracyPct - b.accuracyPct)
         .slice(0, 3);
@@ -221,6 +233,97 @@ export const StatsPage: React.FC<StatsPageProps> = ({
           Sauvegarder / Transférer (.json)
         </button>
         {backupMsg && <p className="text-center text-[11px] font-bold text-[#46A302]">{backupMsg}</p>}
+      </section>
+
+      {/* Exam Countdown J-XX card */}
+      {(() => {
+        const daysLeft = getDaysUntilExam(stats?.examDate);
+        if (daysLeft === null) return null;
+        const completedCount = Object.keys(stats?.completedNodes ?? {}).filter((id) =>
+          isNodeCompleted(stats?.completedNodes ?? {}, id),
+        ).length;
+        const pace = getRecommendedDailyPace(daysLeft, completedCount, 56);
+        return (
+          <section
+            data-testid="stats-countdown-card"
+            className="duo-card flex items-center justify-between gap-3 border-[#1CB0F6] bg-[#EAF7FF] p-4 dark:border-[#1899D6] dark:bg-[#132C3A]"
+          >
+            <div className="min-w-0">
+              <div className="flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-[#1899D6] dark:text-[#7ED6FF]">
+                <Calendar className="h-4 w-4 shrink-0" />
+                Objectif TOEIC
+              </div>
+              <div className="mt-0.5 text-sm font-black text-[#3C3C3C] dark:text-white">
+                {pace.labelFr}
+              </div>
+              <div className="text-[11px] font-bold text-[#666666] dark:text-slate-300">
+                {pace.remainingNodes} leçons restantes
+              </div>
+            </div>
+            <div className="shrink-0 rounded-2xl bg-[#1CB0F6] px-3.5 py-2 text-center font-mono text-lg font-black text-white shadow-[0_3px_0_#1899D6]">
+              {daysLeft === 0 ? 'J-0' : `J-${daysLeft}`}
+            </div>
+          </section>
+        );
+      })()}
+
+      {/* 30-day activity calendar */}
+      <section data-testid="stats-calendar-30d" className="duo-card space-y-3 p-4">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <AppIcon name="flame" size={18} />
+            <h2 className="text-sm font-black text-[#3C3C3C] dark:text-white">
+              Calendrier 30 jours
+            </h2>
+          </div>
+          {selectedDay && (
+            <span className="font-mono text-[10px] font-black text-[#1899D6]">
+              {selectedDay.labelShort} ·{' '}
+              {selectedDay.frozenUsed ? 'Gelé' : `${selectedDay.xpEarned} XP`}
+            </span>
+          )}
+        </div>
+        <div className="grid grid-cols-10 gap-1.5">
+          {calendarDays.map((cell) => {
+            const bgClass = cell.frozenUsed
+              ? 'bg-[#84D8FF] border-[#1CB0F6]'
+              : cell.intensity === 4
+                ? 'bg-[#46A302] border-[#357E00]'
+                : cell.intensity === 3
+                  ? 'bg-[#58CC02] border-[#46A302]'
+                  : cell.intensity === 2
+                    ? 'bg-[#A5ED6E] border-[#7BD437]'
+                    : cell.intensity === 1
+                      ? 'bg-[#D7FFB8] border-[#A5ED6E]'
+                      : 'bg-[#F0F0F0] border-[#E0E0E0] dark:bg-[#233239] dark:border-[#2B3E47]';
+            return (
+              <button
+                key={cell.date}
+                type="button"
+                onClick={() => setSelectedDay(cell)}
+                aria-label={`${cell.labelShort} : ${cell.frozenUsed ? 'protégé par un gel' : `${cell.xpEarned} XP`}`}
+                className={`aspect-square w-full rounded-md border transition-transform active:scale-90 ${bgClass} ${
+                  cell.isToday ? 'ring-2 ring-[#FFC800] ring-offset-1' : ''
+                }`}
+              />
+            );
+          })}
+        </div>
+        <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] font-bold text-[#777777]">
+          <span className="inline-flex items-center gap-1">
+            <span className="inline-block h-2.5 w-2.5 rounded-sm bg-[#84D8FF] border border-[#1CB0F6]" />
+            Jour gelé
+          </span>
+          <div className="flex items-center gap-1">
+            <span>Moins</span>
+            <span className="inline-block h-2.5 w-2.5 rounded-sm bg-[#F0F0F0] border border-[#E0E0E0]" />
+            <span className="inline-block h-2.5 w-2.5 rounded-sm bg-[#D7FFB8]" />
+            <span className="inline-block h-2.5 w-2.5 rounded-sm bg-[#A5ED6E]" />
+            <span className="inline-block h-2.5 w-2.5 rounded-sm bg-[#58CC02]" />
+            <span className="inline-block h-2.5 w-2.5 rounded-sm bg-[#46A302]" />
+            <span>Plus</span>
+          </div>
+        </div>
       </section>
 
       {/* Daily goal with glossy thick progress bar */}

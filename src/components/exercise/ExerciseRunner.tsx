@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import confetti from 'canvas-confetti';
-import { X, Trophy, ArrowRight, Flame, Zap } from 'lucide-react';
+import { X, Trophy, ArrowRight, RotateCcw } from 'lucide-react';
 import type {
   PolymorphicExercise,
   SessionMode,
@@ -11,9 +11,13 @@ import type {
 import { getGroupForQuestion, loadInteractiveExercises } from '../../services/contentLoader';
 import { buildMixedLessonSteps, type MixedLessonStep } from '../../engine/lessonMixer';
 import { reviewQuestion } from '../../engine/fsrs';
-import { PASS_THRESHOLD_PCT } from '../../engine/pathLock';
-import { db, incrementDailyRoutine, recordXpAndStreak, saveNodeCompletion } from '../../db/database';
+import { MAX_HEARTS } from '../../engine/pathLock';
+import { applyXpBoost, consumeShieldHeart } from '../../engine/chests';
+import { recordQuestProgress } from '../../engine/dailyQuests';
+import { db, incrementDailyRoutine, recordXpAndStreak, saveNodeCompletion, updateUserSettings } from '../../db/database';
+import { SPEAKING_MUTE_DURATION_MS } from '../../engine/speechMatch';
 import { sfx } from '../../engine/sfx';
+import { AppIcon } from '../ui/AppIcon';
 import { ProgressBar } from '../ui/ProgressBar';
 import { ChunkyButton } from '../ui/ChunkyButton';
 import { FeedbackBanner } from '../ui/FeedbackBanner';
@@ -40,10 +44,21 @@ export interface ExerciseRunnerProps {
   questions: ToeicQuestion[];
   preloadedSteps?: MixedLessonStep[];
   nodeId?: string;
+  isBossNode?: boolean;
+  shieldHeartsAvailable?: number;
+  xpBoostUntil?: number | null;
+  estimatedScoreBefore?: number;
   blitzSecondsPerQuestion?: number;
   preReadOverrideSeconds?: number;
   preReadHighlightMode?: boolean;
-  onComplete?: (summary: { correct: number; total: number; xpEarned: number; scorePct: number }) => void;
+  onComplete?: (summary: {
+    correct: number;
+    total: number;
+    xpEarned: number;
+    scorePct: number;
+    heartsRemaining: number;
+    passed: boolean;
+  }) => void;
   onExit: () => void;
 }
 
@@ -61,6 +76,10 @@ export const ExerciseRunner: React.FC<ExerciseRunnerProps> = ({
   questions,
   preloadedSteps,
   nodeId,
+  isBossNode = false,
+  shieldHeartsAvailable = 0,
+  xpBoostUntil = null,
+  estimatedScoreBefore = 450,
   blitzSecondsPerQuestion,
   preReadOverrideSeconds,
   preReadHighlightMode = false,
@@ -80,8 +99,27 @@ export const ExerciseRunner: React.FC<ExerciseRunnerProps> = ({
   const [combo, setCombo] = useState(0);
   const [correctTotal, setCorrectTotal] = useState(0);
   const [xpEarned, setXpEarned] = useState(0);
+  const [finalXpEarned, setFinalXpEarned] = useState(0);
+  const [xpBoosted, setXpBoosted] = useState(false);
   const [displayXp, setDisplayXp] = useState(0);
+  const [scoreBeforeDisplay, setScoreBeforeDisplay] = useState(estimatedScoreBefore);
+  const [scoreAfterDisplay, setScoreAfterDisplay] = useState(estimatedScoreBefore);
+  const [scoreGain, setScoreGain] = useState(0);
+  const [hearts, setHearts] = useState(MAX_HEARTS);
+  const [usedShield, setUsedShield] = useState(false);
+  const [heartShakeKey, setHeartShakeKey] = useState(0);
+  const [showBrokenHeart, setShowBrokenHeart] = useState(false);
+  const [outOfHearts, setOutOfHearts] = useState(false);
+  const [mistakeLog, setMistakeLog] = useState<Array<{ label: string; translationFr?: string }>>([]);
+  const [missedSteps, setMissedSteps] = useState<RunnerStep[]>([]);
+  const [revengeQueue, setRevengeQueue] = useState<RunnerStep[]>([]);
+  const [revengeIntro, setRevengeIntro] = useState(false);
+  const [inRevenge, setInRevenge] = useState(false);
+  const [initialStepCount, setInitialStepCount] = useState(0);
   const [finished, setFinished] = useState(false);
+  const useHearts = mode !== 'exam' && !blitzSecondsPerQuestion;
+  const shieldConsumedRef = useRef(false);
+  const revengeTimerRef = useRef<number | null>(null);
   const [explainOpen, setExplainOpen] = useState(false);
   const [explainTarget, setExplainTarget] = useState<{
     question: ToeicQuestion;
@@ -212,7 +250,10 @@ export const ExerciseRunner: React.FC<ExerciseRunnerProps> = ({
       }
 
       if (!active) return;
+      const grantShield = useHearts && isBossNode && shieldHeartsAvailable > 0;
+      const startHearts = grantShield ? MAX_HEARTS + 1 : MAX_HEARTS;
       setSteps(nextSteps);
+      setInitialStepCount(nextSteps.length);
       setStepIdx(0);
       setAnswers({});
       setInteractiveValues({});
@@ -222,7 +263,23 @@ export const ExerciseRunner: React.FC<ExerciseRunnerProps> = ({
       setCombo(0);
       setCorrectTotal(0);
       setXpEarned(0);
+      setFinalXpEarned(0);
+      setXpBoosted(false);
       setDisplayXp(0);
+      setHearts(startHearts);
+      setUsedShield(grantShield);
+      if (grantShield && !shieldConsumedRef.current) {
+        shieldConsumedRef.current = true;
+        void consumeShieldHeart();
+      }
+      setHeartShakeKey(0);
+      setShowBrokenHeart(false);
+      setOutOfHearts(false);
+      setMistakeLog([]);
+      setMissedSteps([]);
+      setRevengeQueue([]);
+      setRevengeIntro(false);
+      setInRevenge(false);
       setFinished(false);
       stepStartRef.current = Date.now();
       stepDurationsRef.current = [];
@@ -232,33 +289,49 @@ export const ExerciseRunner: React.FC<ExerciseRunnerProps> = ({
     void build();
     return () => {
       active = false;
+      if (revengeTimerRef.current) {
+        window.clearTimeout(revengeTimerRef.current);
+        revengeTimerRef.current = null;
+      }
     };
-  }, [questions, preloadedSteps, mode, nodeId, blitzSecondsPerQuestion]);
+  }, [questions, preloadedSteps, mode, nodeId, blitzSecondsPerQuestion, useHearts, isBossNode, shieldHeartsAvailable]);
 
   useEffect(() => {
     if (!finished) return;
+    const targetXp = finalXpEarned > 0 ? finalXpEarned : xpEarned;
     let current = 0;
-    const step = Math.max(1, Math.ceil(xpEarned / 22));
+    const xpStep = Math.max(1, Math.ceil(targetXp / 22));
+    const scoreStart = scoreBeforeDisplay;
+    const scoreTarget = Math.min(990, scoreStart + scoreGain);
+    let frame = 0;
+    const totalFrames = 22;
     const interval = window.setInterval(() => {
-      current += step;
-      if (current >= xpEarned) {
-        setDisplayXp(xpEarned);
-        window.clearInterval(interval);
+      frame += 1;
+      current += xpStep;
+      if (current >= targetXp) {
+        setDisplayXp(targetXp);
       } else {
         setDisplayXp(current);
       }
+      const nextScore = Math.round(scoreStart + ((scoreTarget - scoreStart) * Math.min(frame, totalFrames)) / totalFrames);
+      setScoreAfterDisplay(nextScore);
+      if (current >= targetXp && frame >= totalFrames) {
+        window.clearInterval(interval);
+      }
     }, 30);
     return () => window.clearInterval(interval);
-  }, [finished, xpEarned]);
+  }, [finished, finalXpEarned, xpEarned, scoreBeforeDisplay, scoreGain]);
 
-  const currentStep = steps[stepIdx];
+  const activeList = inRevenge ? revengeQueue : steps;
+  const currentStep = activeList[stepIdx];
   const progressPct =
-    steps.length > 0 ? Math.round(((stepIdx + (finished ? 1 : 0)) / steps.length) * 100) : 0;
+    activeList.length > 0 ? Math.round(((stepIdx + (finished ? 1 : 0)) / activeList.length) * 100) : 0;
 
   const isAutoCompleteStep =
     currentStep?.kind === 'interactive' &&
     (currentStep.exercise.exerciseType === 'interactive-story' ||
-      currentStep.exercise.exerciseType === 'match-pairs');
+      currentStep.exercise.exerciseType === 'match-pairs' ||
+      currentStep.exercise.exerciseType === 'tap-to-speak');
 
   const currentQuestions = useMemo(() => {
     if (!currentStep) return [];
@@ -303,15 +376,131 @@ export const ExerciseRunner: React.FC<ExerciseRunnerProps> = ({
     });
   };
 
+  const recordMissedStep = (step: RunnerStep) => {
+    if (!useHearts || inRevenge) return;
+    setMissedSteps((prev) => (prev.some((s) => s.key === step.key) ? prev : [...prev, step]));
+  };
+
+  const resetStepAnswer = (step: RunnerStep) => {
+    setInteractiveValues((prev) => {
+      const next = { ...prev };
+      delete next[step.key];
+      return next;
+    });
+    setInteractiveResults((prev) => {
+      const next = { ...prev };
+      delete next[step.key];
+      return next;
+    });
+    setTfAnswers((prev) => {
+      const next = { ...prev };
+      delete next[step.key];
+      return next;
+    });
+    if (step.kind === 'single') {
+      setAnswers((prev) => {
+        const next = { ...prev };
+        delete next[step.question.id];
+        return next;
+      });
+    } else if (step.kind === 'group') {
+      setAnswers((prev) => {
+        const next = { ...prev };
+        for (const q of step.questions) delete next[q.id];
+        return next;
+      });
+    }
+  };
+
+  const startRevengeRound = () => {
+    if (revengeTimerRef.current) {
+      window.clearTimeout(revengeTimerRef.current);
+      revengeTimerRef.current = null;
+    }
+    const queue = [...missedSteps];
+    for (const st of queue) resetStepAnswer(st);
+    setRevengeQueue(queue);
+    setRevengeIntro(false);
+    setInRevenge(true);
+    setStepIdx(0);
+    setSubmitted(false);
+    stepStartRef.current = Date.now();
+  };
+
+  const loseHeart = (mistakeLabel: string, translationFr?: string) => {
+    if (!useHearts || inRevenge) return;
+    setHearts((prev) => Math.max(0, prev - 1));
+    setHeartShakeKey((k) => k + 1);
+    setShowBrokenHeart(true);
+    setMistakeLog((prev) => [...prev, { label: mistakeLabel, translationFr }]);
+    window.setTimeout(() => setShowBrokenHeart(false), 750);
+  };
+
+  const handleRestartModule = () => {
+    sfx.play('tap');
+    setStepIdx(0);
+    setAnswers({});
+    setInteractiveValues({});
+    setInteractiveResults({});
+    setTfAnswers({});
+    setSubmitted(false);
+    setCombo(0);
+    setCorrectTotal(0);
+    setXpEarned(0);
+    setFinalXpEarned(0);
+    setXpBoosted(false);
+    setDisplayXp(0);
+    setHearts(usedShield ? MAX_HEARTS + 1 : MAX_HEARTS);
+    setHeartShakeKey(0);
+    setShowBrokenHeart(false);
+    setOutOfHearts(false);
+    setMistakeLog([]);
+    setMissedSteps([]);
+    setRevengeQueue([]);
+    setRevengeIntro(false);
+    setInRevenge(false);
+    setFinished(false);
+    stepStartRef.current = Date.now();
+    stepDurationsRef.current = [];
+  };
+
+  const handleSkipSpeaking = (mute15Min: boolean) => {
+    if (mute15Min) {
+      void updateUserSettings({
+        muteSpeakingUntil: Date.now() + SPEAKING_MUTE_DURATION_MS,
+      });
+    }
+    sfx.play('tap');
+    // Skip cleanly without losing any heart, combo, or logging a mistake
+    if (stepIdx + 1 < activeList.length) {
+      setStepIdx((i) => i + 1);
+      setSubmitted(false);
+      stepStartRef.current = Date.now();
+    } else {
+      void handleContinue();
+    }
+  };
+
   const applyInteractiveResult = (
     stepKey: string,
     isOk: boolean,
     correctAnswerLabel?: string,
+    mistakeTranslationFr?: string,
   ) => {
     const nextCombo = isOk ? combo + 1 : 0;
-    const gainedXp = isOk ? (nextCombo >= 3 ? 15 : 10) : 2;
+    const gainedXp = inRevenge ? (isOk ? 5 : 0) : isOk ? (nextCombo >= 3 ? 15 : 10) : 2;
     setCombo(nextCombo);
-    if (isOk) setCorrectTotal((c) => c + 1);
+    if (isOk) {
+      if (!inRevenge) setCorrectTotal((c) => c + 1);
+    } else {
+      const targetStep = activeList.find((s) => s.key === stepKey);
+      if (targetStep && !inRevenge) {
+        recordMissedStep(targetStep);
+      } else if (targetStep && inRevenge) {
+        setRevengeQueue((prev) => [...prev, targetStep]);
+      }
+      loseHeart(correctAnswerLabel ?? title, mistakeTranslationFr);
+    }
     setXpEarned((x) => x + gainedXp);
     setInteractiveResults((prev) => ({
       ...prev,
@@ -328,7 +517,12 @@ export const ExerciseRunner: React.FC<ExerciseRunnerProps> = ({
     if (currentStep.kind === 'interactive') {
       const val = interactiveValues[currentStep.key] ?? null;
       const result = evaluateInteractiveExercise(currentStep.exercise, val);
-      applyInteractiveResult(currentStep.key, result.isCorrect, result.correctAnswerLabel);
+      applyInteractiveResult(
+        currentStep.key,
+        result.isCorrect,
+        result.correctAnswerLabel,
+        currentStep.exercise.translationFr,
+      );
       return;
     }
 
@@ -336,9 +530,18 @@ export const ExerciseRunner: React.FC<ExerciseRunnerProps> = ({
       const truth = currentStep.candidateIdx === currentStep.question.correctIndex;
       const isOk = tfAnswers[currentStep.key] === truth;
       const nextCombo = isOk ? combo + 1 : 0;
-      const gainedXp = isOk ? (nextCombo >= 3 ? 15 : 10) : 2;
+      const gainedXp = inRevenge ? (isOk ? 5 : 0) : isOk ? (nextCombo >= 3 ? 15 : 10) : 2;
       setCombo(nextCombo);
-      if (isOk) setCorrectTotal((c) => c + 1);
+      if (isOk) {
+        if (!inRevenge) setCorrectTotal((c) => c + 1);
+      } else {
+        if (!inRevenge) recordMissedStep(currentStep);
+        else setRevengeQueue((prev) => [...prev, currentStep]);
+        loseHeart(
+          currentStep.question.choices[currentStep.question.correctIndex] ?? 'Vrai / Faux',
+          currentStep.question.translationFr,
+        );
+      }
       setXpEarned((x) => x + gainedXp);
       setSubmitted(true);
       return;
@@ -348,6 +551,9 @@ export const ExerciseRunner: React.FC<ExerciseRunnerProps> = ({
     let gainedCorrect = 0;
     let gainedXp = 0;
     let nextCombo = combo;
+    let anyWrong = false;
+    let firstWrongLabel = '';
+    let firstWrongFr: string | undefined;
 
     for (const q of currentQuestions) {
       const sel = answers[q.id];
@@ -355,26 +561,49 @@ export const ExerciseRunner: React.FC<ExerciseRunnerProps> = ({
       if (isOk) {
         gainedCorrect += 1;
         nextCombo += 1;
-        gainedXp += nextCombo >= 3 ? 15 : 10;
+        gainedXp += inRevenge ? 5 : nextCombo >= 3 ? 15 : 10;
       } else {
         nextCombo = 0;
-        gainedXp += 2;
+        gainedXp += inRevenge ? 0 : 2;
+        if (!anyWrong) {
+          anyWrong = true;
+          firstWrongLabel = q.choices[q.correctIndex] ?? 'Réponse incorrecte';
+          firstWrongFr = q.translationFr;
+        }
       }
-      try {
-        await reviewQuestion(q, isOk, perQuestionMs, mode, false, sel);
-      } catch {
-        // Non-blocking
+      if (!inRevenge) {
+        try {
+          await reviewQuestion(q, isOk, perQuestionMs, mode, false, sel);
+        } catch {
+          // Non-blocking
+        }
       }
     }
 
+    if (anyWrong) {
+      if (!inRevenge) recordMissedStep(currentStep);
+      else setRevengeQueue((prev) => [...prev, currentStep]);
+      loseHeart(firstWrongLabel, firstWrongFr);
+    }
+
     setCombo(nextCombo);
-    setCorrectTotal((c) => c + gainedCorrect);
+    if (!inRevenge) setCorrectTotal((c) => c + gainedCorrect);
     setXpEarned((x) => x + gainedXp);
     setSubmitted(true);
   };
 
   const handleContinue = async () => {
-    if (stepIdx + 1 < steps.length) {
+    if (useHearts && !inRevenge && hearts <= 0) {
+      setSubmitted(false);
+      setOutOfHearts(true);
+      return;
+    }
+
+    if (stepIdx + 1 < activeList.length) {
+      const nextItem = activeList[stepIdx + 1];
+      if (inRevenge && nextItem) {
+        resetStepAnswer(nextItem);
+      }
       setStepIdx((i) => i + 1);
       setSubmitted(false);
       stepStartRef.current = Date.now();
@@ -384,14 +613,36 @@ export const ExerciseRunner: React.FC<ExerciseRunnerProps> = ({
       return;
     }
 
+    // Trigger Revenge Round before victory screen when there were mistakes and hearts remain
+    if (useHearts && !inRevenge && missedSteps.length > 0 && hearts >= 1) {
+      setSubmitted(false);
+      setRevengeIntro(true);
+      revengeTimerRef.current = window.setTimeout(() => {
+        startRevengeRound();
+      }, 1400);
+      return;
+    }
+
+    const totalBaseCount = initialStepCount > 0 ? initialStepCount : steps.length;
+    const accuracy =
+      totalBaseCount > 0 ? Math.min(100, Math.round((correctTotal / totalBaseCount) * 100)) : 0;
+    const { finalXp, boosted } = applyXpBoost(xpEarned, xpBoostUntil);
+    const estGain = Math.max(2, Math.round((correctTotal / Math.max(1, totalBaseCount)) * 12));
+    setScoreBeforeDisplay(estimatedScoreBefore);
+    setScoreAfterDisplay(estimatedScoreBefore);
+    setScoreGain(estGain);
+    setFinalXpEarned(finalXp);
+    setXpBoosted(boosted);
+    setInRevenge(false);
     setFinished(true);
-    sfx.play('celebrate');
-    const scorePct =
-      steps.length > 0 ? Math.min(100, Math.round((correctTotal / steps.length) * 100)) : 0;
+    sfx.playLevelComplete();
+
+    const passed = !useHearts || hearts >= 1;
+    const isFlawless = useHearts && mistakeLog.length === 0;
 
     try {
       void confetti({
-        particleCount: scorePct >= PASS_THRESHOLD_PCT ? 95 : 40,
+        particleCount: passed ? 95 : 40,
         spread: 75,
         origin: { y: 0.6 },
         colors: ['#58CC02', '#FFC800', '#1CB0F6', '#FF9600'],
@@ -402,14 +653,24 @@ export const ExerciseRunner: React.FC<ExerciseRunnerProps> = ({
     }
 
     try {
-      await recordXpAndStreak(xpEarned);
-      if (nodeId) {
-        await saveNodeCompletion(nodeId, scorePct);
+      await recordXpAndStreak(finalXp, db, new Date(), totalBaseCount);
+      if (nodeId && passed) {
+        await saveNodeCompletion(nodeId, Math.max(1, Math.min(MAX_HEARTS, hearts)));
       }
-      if (mode === 'path') {
+      if (mode === 'path' && passed) {
         await incrementDailyRoutine('path', 1);
+        const qRes = await recordQuestProgress('path-module', 1);
+        if (qRes.justCompletedQuest || qRes.justCompletedAll) sfx.playQuestComplete();
       } else if (mode === 'hub') {
-        await incrementDailyRoutine('fsrs', Math.max(1, steps.length));
+        await incrementDailyRoutine('fsrs', Math.max(1, totalBaseCount));
+      }
+      if (blitzSecondsPerQuestion) {
+        const qRes = await recordQuestProgress('blitz-part5', 1);
+        if (qRes.justCompletedQuest || qRes.justCompletedAll) sfx.playQuestComplete();
+      }
+      if (isFlawless && (mode === 'path' || mode === 'drill')) {
+        const qRes = await recordQuestProgress('flawless-module', 1);
+        if (qRes.justCompletedQuest || qRes.justCompletedAll) sfx.playQuestComplete();
       }
       await db.sessions.add({
         mode,
@@ -418,8 +679,8 @@ export const ExerciseRunner: React.FC<ExerciseRunnerProps> = ({
         questionIds: questions.map((q) => q.id),
         answers,
         correctCount: correctTotal,
-        totalCount: steps.length,
-        xpEarned,
+        totalCount: totalBaseCount,
+        xpEarned: finalXp,
         startedAt: stepStartRef.current,
         completedAt: Date.now(),
       });
@@ -429,9 +690,11 @@ export const ExerciseRunner: React.FC<ExerciseRunnerProps> = ({
 
     onComplete?.({
       correct: correctTotal,
-      total: steps.length,
-      xpEarned,
-      scorePct,
+      total: totalBaseCount,
+      xpEarned: finalXp,
+      scorePct: accuracy,
+      heartsRemaining: hearts,
+      passed,
     });
   };
 
@@ -509,22 +772,134 @@ export const ExerciseRunner: React.FC<ExerciseRunnerProps> = ({
     );
   }
 
-  if (finished) {
-    const accuracy =
-      steps.length > 0 ? Math.min(100, Math.round((correctTotal / steps.length) * 100)) : 0;
-    const passed = accuracy >= PASS_THRESHOLD_PCT;
+  if (outOfHearts) {
     return (
-      <div className="min-h-dvh flex flex-col items-center justify-center px-6 py-10 text-center max-w-md mx-auto space-y-6 bg-white dark:bg-[#131F24]">
-        <MiloMascot mood={passed ? 'celebrate' : 'thinking'} size={130} />
-        <div className="space-y-1">
+      <div
+        data-testid="out-of-hearts-screen"
+        className="min-h-dvh flex flex-col items-center justify-center px-6 py-10 text-center max-w-md mx-auto space-y-5 bg-white dark:bg-[#131F24]"
+      >
+        <div className="flex items-center gap-1.5">
+          {[0, 1, 2].map((i) => (
+            <AppIcon key={i} name="heart-broken" size={30} />
+          ))}
+        </div>
+        <MiloMascot mood="oops" size={118} animateIdle={false} />
+        <div className="space-y-1.5">
           <h2 className="text-3xl font-black text-[#3C3C3C] dark:text-white">
-            {passed ? 'Leçon réussie !' : 'Presque !'}
+            Plus de cœurs !
+          </h2>
+          <p className="text-sm font-bold text-[#777777] dark:text-slate-300">
+            Tu as utilisé tes 3 cœurs sur ce module. Repars tranquillement avec 3 cœurs neufs !
+          </p>
+        </div>
+
+        {mistakeLog.length > 0 && (
+          <div className="w-full rounded-2xl border-2 border-[#FFDFE0] bg-[#FFF5F5] p-3.5 text-left space-y-2 dark:border-[#EA2B2B]/50 dark:bg-[#2A191C]">
+            <div className="text-[11px] font-black uppercase tracking-wide text-[#C82323]">
+              À retenir ({mistakeLog.length})
+            </div>
+            <ul className="space-y-1.5">
+              {mistakeLog.map((m, i) => (
+                <li
+                  key={i}
+                  className="rounded-xl bg-white/85 px-3 py-2 text-xs font-bold text-[#3C3C3C] dark:bg-black/25 dark:text-slate-100"
+                >
+                  <div className="font-black text-[#A51D1D] dark:text-[#FF9E9E]">{m.label}</div>
+                  {m.translationFr && (
+                    <div className="mt-0.5 text-[11px] text-[#777777] dark:text-slate-300">
+                      FR · {m.translationFr}
+                    </div>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        <div className="w-full space-y-2.5 pt-1">
+          <ChunkyButton variant="green" fullWidth size="lg" onClick={handleRestartModule}>
+            <RotateCcw className="h-4 w-4" />
+            Recommencer le module
+          </ChunkyButton>
+          <ChunkyButton variant="ghost" fullWidth size="md" onClick={onExit}>
+            Retour au parcours
+          </ChunkyButton>
+        </div>
+      </div>
+    );
+  }
+
+  if (revengeIntro) {
+    return (
+      <div
+        data-testid="revenge-intro-screen"
+        className="min-h-dvh flex flex-col items-center justify-center px-6 py-10 text-center max-w-md mx-auto space-y-5 bg-white dark:bg-[#131F24]"
+      >
+        <MiloMascot mood="thinking" size={118} />
+        <div className="space-y-1.5">
+          <div className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#FFC800] bg-[#FFF8DC] px-3 py-1 text-[11px] font-black uppercase tracking-wider text-[#C76C00]">
+            <AppIcon name="flame" size={14} />
+            Tour de revanche
+          </div>
+          <h2 className="text-2xl font-black text-[#3C3C3C] dark:text-white">
+            Corrige tes {missedSteps.length} erreur{missedSteps.length > 1 ? 's' : ''} !
+          </h2>
+          <p className="text-sm font-bold text-[#777777] dark:text-slate-300">
+            Aucun cœur ne sera retiré pendant la revanche.
+          </p>
+        </div>
+        <ChunkyButton variant="orange" fullWidth size="lg" onClick={startRevengeRound}>
+          C&apos;est parti
+        </ChunkyButton>
+      </div>
+    );
+  }
+
+  if (finished) {
+    const totalBaseCount = initialStepCount > 0 ? initialStepCount : steps.length;
+    const accuracy =
+      totalBaseCount > 0 ? Math.min(100, Math.round((correctTotal / totalBaseCount) * 100)) : 0;
+    const passed = !useHearts || hearts >= 1;
+    const isFlawless = useHearts && mistakeLog.length === 0;
+    const estPct = Math.round((scoreAfterDisplay / 990) * 100);
+    return (
+      <div className="min-h-dvh flex flex-col items-center justify-center px-6 py-10 text-center max-w-md mx-auto space-y-5 bg-white dark:bg-[#131F24]">
+        <MiloMascot mood={passed ? 'celebrate' : 'thinking'} size={126} />
+        <div className="space-y-1.5">
+          <div className="flex flex-wrap items-center justify-center gap-1.5">
+            {isFlawless && (
+              <span
+                data-testid="flawless-badge"
+                className="inline-flex items-center gap-1 rounded-full border-2 border-[#E5A800] bg-[#FFC800] px-3 py-1 text-[11px] font-black uppercase tracking-wider text-[#4A3200] shadow-[0_2px_0_#C99200]"
+              >
+                <AppIcon name="trophy" size={14} />
+                Sans faute !
+              </span>
+            )}
+            {xpBoosted && (
+              <span className="inline-flex items-center gap-1 rounded-full border-2 border-[#FF9600] bg-[#FFF3D6] px-2.5 py-1 text-[11px] font-black text-[#C76C00]">
+                <AppIcon name="bolt" size={13} />
+                Boost ×2
+              </span>
+            )}
+          </div>
+          <h2 className="text-3xl font-black text-[#3C3C3C] dark:text-white">
+            Leçon réussie !
           </h2>
           <p className="text-sm font-bold text-[#777777] dark:text-slate-400">{title}</p>
-          {nodeId && !passed && (
-            <p className="mt-2 rounded-2xl border-2 border-[#FFC800] bg-[#FFF8DC] px-3 py-2 text-xs font-extrabold text-[#8A5A00]">
-              Atteins {PASS_THRESHOLD_PCT} % pour débloquer la leçon suivante.
-            </p>
+          {useHearts && (
+            <div className="mt-2 inline-flex items-center gap-1 rounded-full border-2 border-[#FFDFE0] bg-[#FFF5F5] px-3 py-1">
+              {Array.from({ length: Math.max(MAX_HEARTS, hearts) }).map((_, i) => (
+                <AppIcon
+                  key={i}
+                  name={i < hearts ? 'heart' : 'heart-broken'}
+                  size={18}
+                />
+              ))}
+              <span className="ml-1 font-mono text-xs font-black text-[#C82323]">
+                {hearts}/{usedShield ? MAX_HEARTS + 1 : MAX_HEARTS}
+              </span>
+            </div>
           )}
         </div>
 
@@ -537,19 +912,35 @@ export const ExerciseRunner: React.FC<ExerciseRunnerProps> = ({
           <div className="duo-card border-[#1CB0F6] bg-[#DDF4FF] p-3">
             <ArrowRight className="w-5 h-5 mx-auto text-[#1899D6] mb-1" />
             <div className="font-mono text-xl font-black text-[#1899D6]">
-              {correctTotal}/{steps.length}
+              {correctTotal}/{totalBaseCount}
             </div>
             <div className="text-[10px] font-black uppercase text-[#1899D6]/80">Score</div>
           </div>
           <div className="duo-card border-[#FFC800] bg-[#FFF3D6] p-3">
-            <img
-              src="/assets/icons/streak-flame.svg"
-              alt=""
-              className="w-5 h-5 mx-auto mb-1 animate-bounce"
-            />
+            <AppIcon name="flame" size={20} className="mx-auto mb-1 animate-bounce" />
             <div className="font-mono text-xl font-black text-[#E07B00]">+{displayXp}</div>
             <div className="text-[10px] font-black uppercase text-[#E07B00]/80">XP</div>
           </div>
+        </div>
+
+        {/* Live animated TOEIC Score /990 gauge */}
+        <div className="duo-card w-full space-y-2 p-3.5 text-left">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs font-black text-[#3C3C3C] dark:text-slate-100">
+              Score TOEIC estimé
+            </span>
+            <div className="flex items-center gap-1.5">
+              <span className="font-mono text-sm font-black text-[#1899D6]">
+                {scoreAfterDisplay}/990
+              </span>
+              {scoreGain > 0 && (
+                <span className="rounded-full bg-[#E8F9D4] px-2 py-0.5 font-mono text-[10px] font-black text-[#46A302]">
+                  +{scoreGain} pts
+                </span>
+              )}
+            </div>
+          </div>
+          <ProgressBar value={estPct} color="blue" height="md" label="Score TOEIC estimé" />
         </div>
 
         {blitzSecondsPerQuestion && avgStepSeconds && (
@@ -594,6 +985,97 @@ export const ExerciseRunner: React.FC<ExerciseRunnerProps> = ({
         ? currentStep.question.explanationFr
         : undefined;
 
+  let feedbackEnglishSentence: string | undefined;
+  let feedbackTranslationFr: string | undefined;
+  let feedbackGlossary: Record<string, string> | undefined;
+
+  if (currentStep.kind === 'interactive') {
+    const ex = currentStep.exercise;
+    feedbackTranslationFr = ex.translationFr;
+    switch (ex.exerciseType) {
+      case 'tap-what-you-hear':
+        feedbackEnglishSentence = ex.sentence;
+        feedbackGlossary = ex.glossary;
+        break;
+      case 'translate-sentence':
+        feedbackEnglishSentence =
+          ex.direction === 'en-to-fr' ? ex.sourceSentence : ex.targetWords.join(' ');
+        feedbackGlossary = ex.glossary;
+        break;
+      case 'fill-gap-tiles':
+        feedbackEnglishSentence = ex.sentenceWithGap.replace(
+          /_{3,}/g,
+          ex.choices[ex.correctIndex] ?? '',
+        );
+        feedbackGlossary = ex.glossary;
+        break;
+      case 'type-missing-word':
+        feedbackEnglishSentence = ex.sentenceWithGap.replace(/_{3,}/g, ex.missingWord);
+        feedbackGlossary = ex.glossary;
+        break;
+      case 'synonym-sprint':
+        feedbackEnglishSentence = `${ex.targetWord} = ${ex.choices[ex.correctIndex]?.word ?? ''}`;
+        break;
+      case 'reorder-blocks':
+        feedbackEnglishSentence = ex.correctOrder.map((idx) => ex.blocks[idx]).join(' ');
+        break;
+      case 'spot-the-error': {
+        const segs = [...ex.segments];
+        segs[ex.errorIndex] = ex.correctedSegment;
+        feedbackEnglishSentence = segs.join(' ');
+        break;
+      }
+      case 'complete-conversation':
+        feedbackEnglishSentence = `${ex.incomingText} — ${ex.choices[ex.correctIndex] ?? ''}`;
+        feedbackGlossary = ex.glossary;
+        break;
+      case 'quick-true-false':
+        feedbackEnglishSentence = ex.statement;
+        feedbackTranslationFr = ex.translationFr ?? ex.statementFr;
+        break;
+      case 'highlight-evidence':
+        feedbackEnglishSentence = ex.sentences[ex.correctSentenceIndex];
+        feedbackGlossary = ex.glossary;
+        break;
+      case 'interactive-story':
+        feedbackGlossary = ex.glossary;
+        break;
+      case 'match-pairs':
+        break;
+      case 'tap-to-speak':
+        feedbackEnglishSentence = ex.sentence;
+        feedbackGlossary = ex.glossary;
+        break;
+    }
+  } else if (currentStep.kind === 'single') {
+    const q = currentStep.question;
+    const correctChoice = q.choices[q.correctIndex] ?? '';
+    if (q.part === 5 && (q.prompt ?? '').includes('___')) {
+      feedbackEnglishSentence = (q.prompt ?? '').replace(/_{3,}/g, correctChoice);
+    } else if (q.part === 2) {
+      feedbackEnglishSentence = `${q.prompt ?? ''} — ${correctChoice}`;
+    } else {
+      feedbackEnglishSentence = correctChoice;
+    }
+    feedbackTranslationFr = q.translationFr ?? q.explanationFr;
+  } else if (currentStep.kind === 'tf') {
+    const q = currentStep.question;
+    const correctChoice = q.choices[q.correctIndex] ?? '';
+    feedbackEnglishSentence =
+      q.part === 5 && (q.prompt ?? '').includes('___')
+        ? (q.prompt ?? '').replace(/_{3,}/g, correctChoice)
+        : correctChoice;
+    feedbackTranslationFr = q.translationFr ?? q.explanationFr;
+  } else if (currentStep.kind === 'group') {
+    const firstQ =
+      currentStep.questions.find((q) => answers[q.id] !== q.correctIndex) ??
+      currentStep.questions[0];
+    if (firstQ) {
+      feedbackEnglishSentence = firstQ.choices[firstQ.correctIndex];
+      feedbackTranslationFr = firstQ.translationFr ?? firstQ.explanationFr;
+    }
+  }
+
   return (
     <div className="min-h-dvh flex flex-col bg-white dark:bg-[#131F24]">
       <header className="sticky top-0 z-20 bg-white dark:bg-[#131F24] border-b-2 border-[#E5E5E5] dark:border-[#2B3E47] px-4 py-3 pt-safe">
@@ -606,24 +1088,58 @@ export const ExerciseRunner: React.FC<ExerciseRunnerProps> = ({
           >
             <X className="w-5 h-5" />
           </button>
-          <div className="flex-1">
-            <ProgressBar value={progressPct} color="green" height="md" />
+          <div className="relative flex-1 pt-0.5">
+            {inRevenge && (
+              <div className="pointer-events-none absolute -top-3.5 left-1/2 -translate-x-1/2 inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-[#FFF3D6] px-2 py-0.5 text-[9px] font-black uppercase tracking-wide text-[#C76C00]">
+                <AppIcon name="flame" size={11} />
+                Revanche
+              </div>
+            )}
+            {!inRevenge && combo >= 2 && (
+              <motion.div
+                key={combo}
+                data-testid="combo-badge"
+                initial={{ opacity: 0, y: 4, scale: 0.9 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{ type: 'spring', stiffness: 450, damping: 22 }}
+                className={`pointer-events-none absolute -top-3.5 left-1/2 -translate-x-1/2 inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-[9px] font-black uppercase tracking-wide ${
+                  combo >= 3
+                    ? 'bg-[#FFC800] text-[#4A3200] shadow-[0_2px_0_#D9A000]'
+                    : 'bg-[#E8F9D4] text-[#46A302]'
+                }`}
+              >
+                <AppIcon name="flame" size={11} />
+                {combo} à la suite
+              </motion.div>
+            )}
+            <ProgressBar
+              value={progressPct}
+              color={inRevenge ? 'orange' : 'green'}
+              onFire={!inRevenge && combo >= 3}
+              height="md"
+            />
           </div>
-          {combo >= 2 && (
+          {useHearts && (
             <motion.div
-              key={combo}
-              initial={{ scale: 0.75 }}
-              animate={{ scale: 1 }}
-              transition={{ type: 'spring', stiffness: 450, damping: 20 }}
-              className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#FFF3D6] border-2 border-[#FFC800] text-[#C76C00] font-black text-[11px] whitespace-nowrap"
+              key={heartShakeKey}
+              data-testid="hearts-counter"
+              animate={
+                heartShakeKey > 0
+                  ? { x: [0, -5, 5, -3, 3, 0], scale: [1, 1.15, 1] }
+                  : { x: 0, scale: 1 }
+              }
+              transition={{ duration: 0.42 }}
+              className="flex shrink-0 items-center gap-1 rounded-full bg-[#FFF5F5] px-2.5 py-1 dark:bg-[#2E1A1D]"
+              aria-label={`${hearts} cœurs restants`}
             >
-              {combo >= 3 && <MiloMascot mood="celebrate" size={24} />}
-              {combo >= 5 ? (
-                <Zap className="w-3.5 h-3.5 fill-[#FF9600]" />
-              ) : (
-                <Flame className="w-3.5 h-3.5 fill-[#FF9600]" />
-              )}
-              {combo}×
+              {hearts > MAX_HEARTS && <AppIcon name="shield" size={16} />}
+              <AppIcon
+                name={showBrokenHeart || hearts === 0 ? 'heart-broken' : 'heart'}
+                size={22}
+              />
+              <span className="font-mono text-sm font-black text-[#EA2B2B] dark:text-[#FF7A7A]">
+                {hearts}
+              </span>
             </motion.div>
           )}
         </div>
@@ -670,6 +1186,7 @@ export const ExerciseRunner: React.FC<ExerciseRunnerProps> = ({
               setInteractiveValues((prev) => ({ ...prev, [currentStep.key]: val }))
             }
             onAutoComplete={(isOk) => applyInteractiveResult(currentStep.key, isOk)}
+            onSkipWithoutPenalty={handleSkipSpeaking}
             revealed={submitted}
             disabled={submitted}
           />
@@ -789,10 +1306,13 @@ export const ExerciseRunner: React.FC<ExerciseRunnerProps> = ({
         isCorrect={stepIsAllCorrect}
         comboCount={combo}
         correctAnswerLabel={!stepIsAllCorrect ? singleCorrectLabel : undefined}
+        englishSentence={feedbackEnglishSentence}
+        translationFr={feedbackTranslationFr}
+        glossary={feedbackGlossary}
         explanationShort={explanationText}
         onExplain={openExplain}
         onContinue={() => void handleContinue()}
-        continueLabel={stepIdx + 1 < steps.length ? 'Continuer' : 'Terminer'}
+        continueLabel={stepIdx + 1 < activeList.length ? 'Continuer' : 'Terminer'}
       />
 
       <ExplainSheet

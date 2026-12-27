@@ -1,14 +1,22 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { BarChart3, Settings } from 'lucide-react';
 import type { UserStatsRecord } from '../../types/toeic';
 import { AppIcon } from './AppIcon';
 import { haptics } from '../../engine/haptics';
+import { getXpBoostRemainingMs } from '../../engine/chests';
 
 export interface TopAppBarProps {
   userStats: UserStatsRecord | null;
   onOpenStats?: () => void;
   onOpenSettings?: () => void;
   onToggleSfx?: () => void;
+}
+
+function formatMmSs(ms: number): string {
+  const totalSec = Math.max(0, Math.ceil(ms / 1000));
+  const m = Math.floor(totalSec / 60);
+  const s = totalSec % 60;
+  return `${m}:${String(s).padStart(2, '0')}`;
 }
 
 const ToeicFlagBadge: React.FC = () => (
@@ -33,11 +41,35 @@ export const TopAppBar: React.FC<TopAppBarProps> = ({
   onToggleSfx,
 }) => {
   const sfxEnabled = userStats?.sfxEnabled ?? true;
+  const [boostRemainingMs, setBoostRemainingMs] = useState(() =>
+    getXpBoostRemainingMs(userStats),
+  );
+
+  useEffect(() => {
+    setBoostRemainingMs(getXpBoostRemainingMs(userStats));
+    if (!userStats?.xpBoostUntil || userStats.xpBoostUntil <= Date.now()) return undefined;
+    const id = window.setInterval(() => {
+      setBoostRemainingMs(getXpBoostRemainingMs(userStats));
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [userStats]);
 
   return (
     <header className="sticky top-0 z-30 border-b-2 border-[#E5E5E5] bg-white px-3 pb-2 pt-[max(0.5rem,env(safe-area-inset-top))] dark:border-[#2B3E47] dark:bg-[#131F24]">
       <div className="mx-auto flex w-full max-w-[430px] items-center justify-between gap-1.5 min-w-0">
-        <ToeicFlagBadge />
+        <div className="flex shrink-0 items-center gap-1.5">
+          <ToeicFlagBadge />
+          {boostRemainingMs > 0 && (
+            <span
+              data-testid="xp-boost-pill"
+              className="inline-flex shrink-0 items-center gap-0.5 rounded-lg border border-[#FFC800] bg-[#FFF3D6] px-1.5 py-0.5 font-mono text-[10px] font-black text-[#C76C00]"
+              title="Boost XP ×2 actif"
+            >
+              <AppIcon name="bolt" size={12} />
+              ×2 {formatMmSs(boostRemainingMs)}
+            </span>
+          )}
+        </div>
 
         <div className="flex items-center gap-2 min-w-0">
           <div className="flex items-center gap-0.5 font-extrabold text-[#FF9600]" title="Série quotidienne">

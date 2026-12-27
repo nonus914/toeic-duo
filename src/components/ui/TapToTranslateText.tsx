@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 
 const DEFAULT_TOEIC_GLOSSARY: Record<string, string> = {
@@ -9,7 +10,17 @@ const DEFAULT_TOEIC_GLOSSARY: Record<string, string> = {
   schedule: 'planning / horaire',
   reschedule: 'reprogrammer',
   postpone: 'reporter',
+  postponed: 'reporté',
+  mandatory: 'obligatoire',
+  optional: 'facultatif',
+  inquire: 'se renseigner',
+  inquiry: 'demande de renseignements',
+  venue: 'lieu / salle',
+  agenda: 'ordre du jour',
+  itinerary: 'itinéraire',
+  reimbursement: 'remboursement',
   quarterly: 'trimestriel',
+  annually: 'annuellement',
   revenue: 'chiffre d’affaires',
   budget: 'budget',
   shipment: 'livraison / expédition',
@@ -110,10 +121,59 @@ const DEFAULT_TOEIC_GLOSSARY: Record<string, string> = {
   employee: 'employé',
   branch: 'filiale / agence',
   headquarters: 'siège social',
+  supplier: 'fournisseur',
+  suppliers: 'fournisseurs',
+  warranty: 'garantie',
+  inventory: 'stock / inventaire',
+  compliant: 'conforme',
+  compliance: 'conformité',
+  signature: 'signature',
+  authorize: 'autoriser',
+  authorized: 'autorisé',
+  notify: 'notifier / informer',
+  immediately: 'immédiatement',
+  temporary: 'temporaire',
+  permanent: 'permanent',
+  estimate: 'devis / estimation',
+  eligible: 'éligible',
+  expense: 'dépense / frais',
+  expenses: 'dépenses / frais',
+  briefing: 'briefing / point rapide',
+  launch: 'lancement / lancer',
+  proposal: 'proposition',
+  negotiate: 'négocier',
+  equipment: 'équipement',
+  facility: 'installation / site',
+  inspection: 'inspection',
+  refunds: 'remboursements',
+  transfer: 'transfert / transférer',
+  relocate: 'déménager',
+  voucher: 'bon d’achat',
+  attendees: 'participants',
+  attendee: 'participant',
+  register: 's’inscrire',
+  registration: 'inscription',
+  shortage: 'pénurie',
+  surplus: 'excédent',
+  defective: 'défectueux',
+  replacement: 'remplacement',
+  scheduled: 'prévu / planifié',
+  currently: 'actuellement',
+  prior: 'avant / préalable',
+  regarding: 'concernant',
 };
 
 function cleanWord(token: string): string {
   return token.toLowerCase().replace(/^[^a-zà-ÿ0-9'-]+|[^a-zà-ÿ0-9'-]+$/gi, '');
+}
+
+interface ActivePopoverState {
+  idx: number;
+  word: string;
+  translation: string;
+  top: number;
+  bottom: number;
+  centerX: number;
 }
 
 export interface TapToTranslateTextProps {
@@ -127,19 +187,30 @@ export const TapToTranslateText: React.FC<TapToTranslateTextProps> = ({
   glossary,
   className = '',
 }) => {
-  const [activeIdx, setActiveIdx] = useState<number | null>(null);
+  const [active, setActive] = useState<ActivePopoverState | null>(null);
   const rootRef = useRef<HTMLSpanElement | null>(null);
+  const popoverRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    if (activeIdx === null) return;
+    if (!active) return undefined;
     const onOutside = (e: PointerEvent) => {
-      if (rootRef.current && !rootRef.current.contains(e.target as Node)) {
-        setActiveIdx(null);
+      const target = e.target as Node;
+      if (
+        rootRef.current?.contains(target) ||
+        popoverRef.current?.contains(target)
+      ) {
+        return;
       }
+      setActive(null);
     };
+    const onScroll = () => setActive(null);
     document.addEventListener('pointerdown', onOutside);
-    return () => document.removeEventListener('pointerdown', onOutside);
-  }, [activeIdx]);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      document.removeEventListener('pointerdown', onOutside);
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, [active]);
 
   const mergedGlossary: Record<string, string> = {};
   for (const [k, v] of Object.entries(DEFAULT_TOEIC_GLOSSARY)) {
@@ -153,6 +224,58 @@ export const TapToTranslateText: React.FC<TapToTranslateTextProps> = ({
 
   const tokens = text.split(/(\s+)/);
 
+  const renderPopover = () => {
+    if (typeof document === 'undefined' || !active) return null;
+    const vw = typeof window !== 'undefined' ? window.innerWidth : 390;
+    const vh = typeof window !== 'undefined' ? window.innerHeight : 844;
+    const maxWidth = Math.min(220, vw - 24);
+    const half = maxWidth / 2;
+    const rawLeft = active.centerX - half;
+    const left = Math.max(12, Math.min(vw - maxWidth - 12, rawLeft));
+    const arrowLeft = Math.max(16, Math.min(maxWidth - 16, active.centerX - left));
+    const showBelow = active.bottom + 68 < vh - 24;
+    const top = showBelow ? active.bottom + 8 : Math.max(12, active.top - 52);
+
+    return createPortal(
+      <AnimatePresence>
+        <motion.div
+          ref={popoverRef}
+          role="tooltip"
+          data-testid="translate-popover"
+          initial={{ opacity: 0, y: showBelow ? -4 : 4, scale: 0.94 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, scale: 0.94 }}
+          transition={{ duration: 0.14 }}
+          style={{
+            position: 'fixed',
+            top,
+            left,
+            width: maxWidth,
+            zIndex: 80,
+          }}
+          className="rounded-xl border-2 border-[#E5E5E5] bg-white px-3 py-2 text-center shadow-[0_4px_0_#E5E5E5] dark:border-slate-600 dark:bg-[#1B2B33]"
+        >
+          <div className="text-[10px] font-black uppercase tracking-wide text-[#1899D6]">
+            {active.word}
+          </div>
+          <div className="text-xs font-extrabold leading-tight text-[#3C3C3C] dark:text-white">
+            {active.translation}
+          </div>
+          <span
+            aria-hidden="true"
+            style={{ left: arrowLeft }}
+            className={`absolute h-3 w-3 -translate-x-1/2 rotate-45 bg-white dark:bg-[#1B2B33] ${
+              showBelow
+                ? '-top-[7px] border-l-2 border-t-2 border-[#E5E5E5] dark:border-slate-600'
+                : '-bottom-[7px] border-b-2 border-r-2 border-[#E5E5E5] dark:border-slate-600'
+            }`}
+          />
+        </motion.div>
+      </AnimatePresence>,
+      document.body,
+    );
+  };
+
   return (
     <span ref={rootRef} className={`inline leading-relaxed ${className}`}>
       {tokens.map((tok, idx) => {
@@ -161,45 +284,39 @@ export const TapToTranslateText: React.FC<TapToTranslateTextProps> = ({
         const translation = key ? mergedGlossary[key] : undefined;
         if (!translation) return <React.Fragment key={idx}>{tok}</React.Fragment>;
 
-        const isOpen = activeIdx === idx;
+        const isOpen = active?.idx === idx;
         return (
-          <span key={idx} className="relative inline-block">
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                setActiveIdx((prev) => (prev === idx ? null : idx));
-              }}
-              className={`inline border-b-2 border-dotted transition-colors focus:outline-none ${
-                isOpen
-                  ? 'border-[#1CB0F6] bg-[#DDF4FF] rounded px-0.5 text-[#1899D6]'
-                  : 'border-[#84D8FF] hover:bg-[#EAF7FF] rounded px-0.5'
-              }`}
-              aria-label={`Traduire ${key}`}
-            >
-              {tok}
-            </button>
-            <AnimatePresence>
-              {isOpen && (
-                <motion.span
-                  role="tooltip"
-                  initial={{ opacity: 0, y: 6, scale: 0.94 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: 4, scale: 0.94 }}
-                  transition={{ duration: 0.14 }}
-                  className="pointer-events-none absolute bottom-full left-1/2 z-50 mb-2 w-max max-w-[180px] -translate-x-1/2 whitespace-normal text-center leading-tight rounded-xl border-2 border-[#E5E5E5] bg-white px-3 py-1.5 text-xs font-black text-[#3C3C3C] shadow-[0_4px_0_#E5E5E5]"
-                >
-                  {translation}
-                  <span
-                    className="absolute -bottom-[7px] left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 border-b-2 border-r-2 border-[#E5E5E5] bg-white"
-                    aria-hidden="true"
-                  />
-                </motion.span>
-              )}
-            </AnimatePresence>
-          </span>
+          <button
+            key={idx}
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              if (isOpen) {
+                setActive(null);
+                return;
+              }
+              const rect = (e.currentTarget as HTMLButtonElement).getBoundingClientRect();
+              setActive({
+                idx,
+                word: key,
+                translation,
+                top: rect.top,
+                bottom: rect.bottom,
+                centerX: rect.left + rect.width / 2,
+              });
+            }}
+            className={`inline border-b-2 border-dotted transition-colors focus:outline-none ${
+              isOpen
+                ? 'rounded bg-[#DDF4FF] px-0.5 text-[#1899D6] border-[#1CB0F6]'
+                : 'rounded px-0.5 border-[#84D8FF] hover:bg-[#EAF7FF]'
+            }`}
+            aria-label={`Traduire ${key}`}
+          >
+            {tok}
+          </button>
         );
       })}
+      {renderPopover()}
     </span>
   );
 };

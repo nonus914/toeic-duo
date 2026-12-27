@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { isNodeUnlocked, isUnitUnlocked, PASS_THRESHOLD_PCT } from './pathLock';
+import {
+  isNodeCompleted,
+  isNodeUnlocked,
+  isUnitUnlocked,
+  MAX_HEARTS,
+  MIN_HEARTS_TO_PASS,
+} from './pathLock';
 import type { PathUnit } from '../types/toeic';
 
 const mockUnits: PathUnit[] = [
@@ -29,7 +35,16 @@ const mockUnits: PathUnit[] = [
   },
 ];
 
-describe('pathLock', () => {
+describe('pathLock (3-hearts rule)', () => {
+  it('uses 3 max hearts and requires at least 1 remaining heart to pass', () => {
+    expect(MAX_HEARTS).toBe(3);
+    expect(MIN_HEARTS_TO_PASS).toBe(1);
+    expect(isNodeCompleted({}, 'u1-n1')).toBe(false);
+    expect(isNodeCompleted({ 'u1-n1': 0 }, 'u1-n1')).toBe(false);
+    expect(isNodeCompleted({ 'u1-n1': 1 }, 'u1-n1')).toBe(true);
+    expect(isNodeCompleted({ 'u1-n1': 3 }, 'u1-n1')).toBe(true);
+  });
+
   it('unlocks only the very first lesson by default', () => {
     expect(isNodeUnlocked(mockUnits, 'u1-n1', {})).toBe(true);
     expect(isNodeUnlocked(mockUnits, 'u1-n2', {})).toBe(false);
@@ -38,21 +53,22 @@ describe('pathLock', () => {
     expect(isUnitUnlocked(mockUnits, 1, {})).toBe(false);
   });
 
-  it('keeps next node locked if score is below 70%', () => {
-    expect(isNodeUnlocked(mockUnits, 'u1-n2', { 'u1-n1': PASS_THRESHOLD_PCT - 1 })).toBe(false);
-    expect(isNodeUnlocked(mockUnits, 'u1-n2', { 'u1-n1': PASS_THRESHOLD_PCT })).toBe(true);
+  it('unlocks next node when previous node is finished with >= 1 heart (not 0)', () => {
+    expect(isNodeUnlocked(mockUnits, 'u1-n2', { 'u1-n1': 0 })).toBe(false);
+    expect(isNodeUnlocked(mockUnits, 'u1-n2', { 'u1-n1': 1 })).toBe(true);
+    expect(isNodeUnlocked(mockUnits, 'u1-n2', { 'u1-n1': 2 })).toBe(true);
   });
 
-  it('unlocks next unit when last node of previous unit >= 70%', () => {
-    expect(isUnitUnlocked(mockUnits, 1, { 'u1-n1': 100, 'u1-n2': 65 })).toBe(false);
-    expect(isUnitUnlocked(mockUnits, 1, { 'u1-n1': 100, 'u1-n2': 70 })).toBe(true);
-    expect(isNodeUnlocked(mockUnits, 'u2-n1', { 'u1-n1': 100, 'u1-n2': 70 })).toBe(true);
+  it('unlocks next unit when last node of previous unit is passed with >= 1 heart', () => {
+    expect(isUnitUnlocked(mockUnits, 1, { 'u1-n1': 3, 'u1-n2': 0 })).toBe(false);
+    expect(isUnitUnlocked(mockUnits, 1, { 'u1-n1': 3, 'u1-n2': 1 })).toBe(true);
+    expect(isNodeUnlocked(mockUnits, 'u2-n1', { 'u1-n1': 3, 'u1-n2': 1 })).toBe(true);
   });
 
   it('unlocks unit jump via unlockedUnits while still gating inner nodes', () => {
     expect(isUnitUnlocked(mockUnits, 1, {}, ['offices'])).toBe(true);
     expect(isNodeUnlocked(mockUnits, 'u2-n1', {}, ['offices'])).toBe(true);
     expect(isNodeUnlocked(mockUnits, 'u2-n2', {}, ['offices'])).toBe(false);
-    expect(isNodeUnlocked(mockUnits, 'u2-n2', { 'u2-n1': 80 }, ['offices'])).toBe(true);
+    expect(isNodeUnlocked(mockUnits, 'u2-n2', { 'u2-n1': 2 }, ['offices'])).toBe(true);
   });
 });

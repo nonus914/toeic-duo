@@ -5,6 +5,8 @@ export interface ProgressBarProps {
   value: number;
   color?: 'green' | 'blue' | 'orange' | 'gold' | 'red' | 'purple';
   height?: 'sm' | 'md' | 'lg';
+  /** Activates golden/fiery glow when user hits a combo >= 3 */
+  onFire?: boolean;
   className?: string;
   label?: string;
 }
@@ -31,6 +33,7 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
   value,
   color = 'green',
   height = 'md',
+  onFire = false,
   className = '',
   label,
 }) => {
@@ -44,15 +47,22 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={Math.round(pct)}
-      className={`w-full overflow-hidden rounded-full bg-[#E5E5E5] dark:bg-[#2B3E47] ${HEIGHT_STYLES[height]} ${className}`}
+      data-on-fire={onFire ? 'true' : undefined}
+      className={`w-full overflow-hidden rounded-full bg-[#E5E5E5] transition-shadow duration-300 dark:bg-[#2B3E47] ${
+        onFire ? 'shadow-[0_0_12px_rgba(255,150,0,0.55)] ring-2 ring-[#FFC800]/60' : ''
+      } ${HEIGHT_STYLES[height]} ${className}`}
     >
       <div
-        className={`relative h-full rounded-full transition-all duration-300 ease-out ${styles.bg}`}
+        className={`relative h-full rounded-full transition-all duration-300 ease-out ${
+          onFire ? 'bg-gradient-to-r from-[#FF9600] via-[#FFC800] to-[#FF6B00]' : styles.bg
+        }`}
         style={{ width: pct > 0 ? `${Math.max(6, pct)}%` : '0%' }}
       >
         {pct > 0 && (
           <span
-            className={`absolute left-1.5 right-1.5 top-[3px] h-[4px] rounded-full opacity-75 ${styles.shine}`}
+            className={`absolute left-1.5 right-1.5 top-[3px] h-[4px] rounded-full ${
+              onFire ? 'animate-pulse bg-[#FFF2B2] opacity-90' : `opacity-75 ${styles.shine}`
+            }`}
           />
         )}
       </div>

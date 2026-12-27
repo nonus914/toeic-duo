@@ -375,10 +375,11 @@ export async function loadInteractiveExercises(): Promise<PolymorphicExercise[]>
 export async function getPathLessonSteps(
   unit: PathUnit,
   node: PathNode,
+  skipSpeaking = false,
 ): Promise<MixedLessonStep[]> {
   const interactiveBank = await loadInteractiveExercises();
   const unitId = unit.unitId ?? unit.theme;
-  return getPathLessonExercises(unitId, node.index, interactiveBank, unit.nodes.length);
+  return getPathLessonExercises(unitId, node.index, interactiveBank, unit.nodes.length, skipSpeaking);
 }
 
 /** Clear in-memory cache (useful in unit tests). */

@@ -1,7 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
-import { buildMixedLessonSteps, getPathLessonExercises } from './lessonMixer';
+import {
+  buildMixedLessonSteps,
+  getExerciseCharacterKey,
+  getPathLessonExercises,
+} from './lessonMixer';
 import type {
   EtsThemeId,
   ExerciseType,
@@ -21,17 +25,21 @@ const REQUIRED_TYPES: ExerciseType[] = [
   'highlight-evidence',
   'reorder-blocks',
   'quick-true-false',
+  'translate-sentence',
+  'fill-gap-tiles',
+  'type-missing-word',
+  'synonym-sprint',
 ];
 
 describe('Interactive polymorphic exercises bank', () => {
-  it('contains >= 336 unique exercises across 14 units (>= 24 per unit, >= 5 types each)', () => {
+  it('contains >= 470 unique exercises across 14 units (>= 32 per unit, all 12 types)', () => {
     const file = path.join(ROOT, 'public/data/interactive/exercises.json');
     expect(fs.existsSync(file)).toBe(true);
     const data = JSON.parse(fs.readFileSync(file, 'utf-8')) as {
       exercises: PolymorphicExercise[];
     };
     expect(Array.isArray(data.exercises)).toBe(true);
-    expect(data.exercises.length).toBeGreaterThanOrEqual(336);
+    expect(data.exercises.length).toBeGreaterThanOrEqual(470);
 
     const ids = data.exercises.map((e) => e.id);
     expect(new Set(ids).size).toBe(ids.length);
@@ -43,15 +51,15 @@ describe('Interactive polymorphic exercises bank', () => {
 
     const byTheme = new Map<string, PolymorphicExercise[]>();
     for (const ex of data.exercises) {
-      const list = byTheme.get(ex.theme) ?? [];
+      const list = byTheme.get(ex.unitId ?? ex.theme) ?? [];
       list.push(ex);
-      byTheme.set(ex.theme, list);
+      byTheme.set(ex.unitId ?? ex.theme, list);
     }
     expect(byTheme.size).toBe(14);
     for (const [, items] of byTheme) {
-      expect(items.length).toBeGreaterThanOrEqual(24);
+      expect(items.length).toBeGreaterThanOrEqual(32);
       const themeTypes = new Set(items.map((x) => x.exerciseType));
-      expect(themeTypes.size).toBeGreaterThanOrEqual(5);
+      expect(themeTypes.size).toBeGreaterThanOrEqual(10);
     }
   });
 });
@@ -102,7 +110,6 @@ describe('buildMixedLessonSteps anti-boredom mixer', () => {
       expect(triple).toBe(false);
     }
 
-    // Starter node opens with tap-what-you-hear, interactive-story, complete-conversation, spot-the-error
     expect(steps[0].exerciseType).toBe('tap-what-you-hear');
     expect(steps[1].exerciseType).toBe('interactive-story');
     expect(steps[2].exerciseType).toBe('complete-conversation');
@@ -110,8 +117,8 @@ describe('buildMixedLessonSteps anti-boredom mixer', () => {
   });
 });
 
-describe('getPathLessonExercises 56-lesson strict uniqueness (14 units x 4 levels)', () => {
-  it('returns >= 6 disjoint exercises per lesson, >= 4 types each, 0% overlap across all 56 lessons', () => {
+describe('getPathLessonExercises 56-lesson strict uniqueness (14 units x 4 levels, 8+ per lesson)', () => {
+  it('returns >= 8 disjoint exercises, >= 6 types, no consecutive type/character repeats, 0% overlap', () => {
     const unit0 = JSON.parse(
       fs.readFileSync(path.join(ROOT, 'public/data/interactive/unit-0-foundations.json'), 'utf-8'),
     ) as PathUnit;
@@ -126,7 +133,6 @@ describe('getPathLessonExercises 56-lesson strict uniqueness (14 units x 4 level
     expect(allUnits.length).toBe(14);
 
     const globalSeenIds = new Set<string>();
-    const unitIdSets = new Map<string, Set<string>>();
     let totalLessonsChecked = 0;
     let totalExercisesServed = 0;
 
@@ -136,49 +142,57 @@ describe('getPathLessonExercises 56-lesson strict uniqueness (14 units x 4 level
       expect(unit.nodes.length).toBe(4);
 
       const seenInUnit = new Set<string>();
-      unitIdSets.set(unitId, seenInUnit);
+      const openingTypes = new Set<ExerciseType | 'standard'>();
 
       for (let idx = 0; idx < unit.nodes.length; idx += 1) {
         const node = unit.nodes[idx];
         expect(node.index).toBe(idx);
         expect(node.unitId ?? node.theme).toBe(unitId);
 
-        const steps = getPathLessonExercises(unitId, node.index, exercisesRaw.exercises, unit.nodes.length);
+        const steps = getPathLessonExercises(
+          unitId,
+          node.index,
+          exercisesRaw.exercises,
+          unit.nodes.length,
+        );
         totalLessonsChecked += 1;
         totalExercisesServed += steps.length;
+        openingTypes.add(steps[0].exerciseType);
 
-        // 1. At least 6 exercises belonging strictly to the right unit
-        expect(steps.length).toBeGreaterThanOrEqual(6);
+        // 1. At least 8 exercises belonging strictly to the right unit
+        expect(steps.length).toBeGreaterThanOrEqual(8);
         for (const step of steps) {
           expect(step.interactive).toBeDefined();
           const ex = step.interactive!;
           expect(ex.unitId ?? ex.theme).toBe(unitId);
 
-          // 2. 0% overlap between levels 1, 2, 3, and 4 of the same unit
+          // 2. 0% overlap within unit and globally
           expect(seenInUnit.has(ex.id)).toBe(false);
           seenInUnit.add(ex.id);
-
-          // 3. 0% overlap between any two different units globally
           expect(globalSeenIds.has(ex.id)).toBe(false);
           globalSeenIds.add(ex.id);
         }
 
-        // 4. At least 4 distinct exercise types per lesson & never > 2 identical in a row
+        // 3. At least 6 distinct exercise types per lesson
         const distinctTypes = new Set(steps.map((s) => s.exerciseType));
-        expect(distinctTypes.size).toBeGreaterThanOrEqual(4);
-        for (let i = 2; i < steps.length; i += 1) {
-          const triple =
-            steps[i].exerciseType === steps[i - 1].exerciseType &&
-            steps[i].exerciseType === steps[i - 2].exerciseType;
-          expect(triple).toBe(false);
+        expect(distinctTypes.size).toBeGreaterThanOrEqual(6);
+
+        // 4. Never 2 identical exercise types or 2 identical characters in a row
+        for (let i = 1; i < steps.length; i += 1) {
+          expect(steps[i].exerciseType).not.toBe(steps[i - 1].exerciseType);
+          const charCur = getExerciseCharacterKey(steps[i].interactive!);
+          const charPrev = getExerciseCharacterKey(steps[i - 1].interactive!);
+          expect(charCur).not.toBe(charPrev);
         }
       }
+
+      // 5. Distinct opening types across levels 1..4 of a unit
+      expect(openingTypes.size).toBeGreaterThanOrEqual(3);
     }
 
     expect(totalLessonsChecked).toBe(56);
     expect(totalExercisesServed).toBe(exercisesRaw.exercises.length);
     expect(globalSeenIds.size).toBe(exercisesRaw.exercises.length);
-    expect(unitIdSets.size).toBe(14);
   });
 
   it('throws explicitly instead of falling back globally for unknown unitId or bad lessonIndex', () => {

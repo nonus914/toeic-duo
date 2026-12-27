@@ -1,11 +1,23 @@
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { BookOpen, Check, CheckCircle2, Crown, Flame, Lock, Star, X } from 'lucide-react';
+import { BookOpen, Check, CheckCircle2, ChevronDown, ChevronUp, Crown, Lock, Star, X } from 'lucide-react';
+import confetti from 'canvas-confetti';
 import { loadPathUnits } from '../services/contentLoader';
-import { getLocalDateKey } from '../db/database';
-import { isNodeUnlocked, isUnitUnlocked, PASS_THRESHOLD_PCT } from '../engine/pathLock';
-import type { PathNode, PathUnit, UserStatsRecord } from '../types/toeic';
+import { getLocalDateKey, updateUserSettings } from '../db/database';
+import { ensureDailyQuests, DAILY_QUEST_ALL_BONUS_XP } from '../engine/dailyQuests';
+import {
+  claimUnitChest,
+  isUnitChestUnlocked,
+  isXpBoostActive,
+  type ChestRewardMeta,
+} from '../engine/chests';
+import { getDaysUntilExam } from '../engine/examCountdown';
+import { isNodeCompleted, isNodeUnlocked, isUnitUnlocked } from '../engine/pathLock';
+import { sfx } from '../engine/sfx';
+import type { DailyQuestsRecord, PathNode, PathUnit, UserStatsRecord } from '../types/toeic';
+import { AppIcon } from '../components/ui/AppIcon';
+import { ProgressBar } from '../components/ui/ProgressBar';
 import { MiloMascot } from '../components/ui/MiloMascot';
 import { CastCharacter, type ToeicAccent } from '../components/ui/CastCharacter';
 import { TopAppBar } from '../components/ui/TopAppBar';
@@ -18,6 +30,7 @@ export interface PathPageProps {
   onJumpToUnit: (unit: PathUnit) => void;
   onStartPlacementTest?: () => void;
   onToggleSfx?: () => void;
+  onStatsChanged?: () => void;
   onOpenStats: () => void;
   onOpenSettings: () => void;
 }
@@ -55,22 +68,45 @@ interface SelectedNodeState {
   };
 }
 
-const TreasureChest: React.FC<{ opened: boolean; onOpen: () => void }> = ({ opened, onOpen }) => (
+const TreasureChest: React.FC<{
+  opened: boolean;
+  unlocked: boolean;
+  onOpen: () => void;
+}> = ({ opened, unlocked, onOpen }) => (
   <button
     type="button"
+    data-testid="unit-chest-button"
     onClick={(e) => {
       e.stopPropagation();
       onOpen();
     }}
-    aria-label={opened ? 'Coffre ouvert' : 'Ouvrir le coffre bonus'}
-    className="group relative flex h-[58px] w-[72px] items-center justify-center transition-transform active:scale-95"
+    aria-label={
+      opened
+        ? 'Coffre déjà ouvert'
+        : unlocked
+          ? 'Ouvrir le coffre de récompense'
+          : 'Coffre verrouillé — termine les 4 niveaux'
+    }
+    className={`group relative flex h-[62px] w-[78px] flex-col items-center justify-center transition-transform active:scale-95 ${
+      unlocked && !opened ? 'animate-duo-float' : !unlocked ? 'opacity-65 grayscale-[35%]' : ''
+    }`}
   >
     <img
       src={opened ? '/assets/icons/chest-open.svg' : '/assets/icons/chest-closed.svg'}
       alt=""
-      className="h-full w-full object-contain drop-shadow-[0_3px_0_rgba(0,0,0,0.08)]"
+      className="h-[52px] w-[66px] object-contain drop-shadow-[0_3px_0_rgba(0,0,0,0.1)]"
       draggable={false}
     />
+    {unlocked && !opened && (
+      <span className="absolute -top-2 rounded-full border border-[#E5A800] bg-[#FFC800] px-2 py-0.5 text-[9px] font-black uppercase tracking-wide text-[#4A3200] shadow-[0_2px_0_#C99200]">
+        Ouvrir
+      </span>
+    )}
+    {!unlocked && !opened && (
+      <span className="absolute -bottom-1 inline-flex items-center gap-0.5 rounded-full bg-[#E5E5E5] px-1.5 py-0.5 text-[9px] font-black text-[#666666]">
+        <Lock className="h-2.5 w-2.5" /> 4/4
+      </span>
+    )}
   </button>
 );
 
@@ -82,6 +118,7 @@ export const PathPage: React.FC<PathPageProps> = ({
   onJumpToUnit,
   onStartPlacementTest,
   onToggleSfx,
+  onStatsChanged,
   onOpenStats,
   onOpenSettings,
 }) => {
@@ -90,7 +127,9 @@ export const PathPage: React.FC<PathPageProps> = ({
   const [error, setError] = useState<string | null>(null);
   const [selectedNode, setSelectedNode] = useState<SelectedNodeState | null>(null);
   const [guideUnit, setGuideUnit] = useState<PathUnit | null>(null);
-  const [openedChests, setOpenedChests] = useState<Record<string, boolean>>({});
+  const [questsRecord, setQuestsRecord] = useState<DailyQuestsRecord | null>(null);
+  const [questsExpanded, setQuestsExpanded] = useState(true);
+  const [chestModal, setChestModal] = useState<ChestRewardMeta | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const [shakingNodeId, setShakingNodeId] = useState<string | null>(null);
 
@@ -113,6 +152,27 @@ export const PathPage: React.FC<PathPageProps> = ({
       active = false;
     };
   }, []);
+
+  useEffect(() => {
+    let active = true;
+    void ensureDailyQuests().then((rec) => {
+      if (active) setQuestsRecord(rec);
+    });
+    return () => {
+      active = false;
+    };
+  }, [userStats?.xpTotal, userStats?.updatedAt]);
+
+  useEffect(() => {
+    const today = getLocalDateKey();
+    if (userStats?.lastFreezeToastDate === today) {
+      showToast('Gel de série utilisé ! Ta série est protégée.');
+      void updateUserSettings({ lastFreezeToastDate: null }).then(() => {
+        onStatsChanged?.();
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [userStats?.lastFreezeToastDate]);
 
   useEffect(() => {
     if (!selectedNode) return undefined;
@@ -147,7 +207,7 @@ export const PathPage: React.FC<PathPageProps> = ({
   for (const unit of units) {
     for (const node of unit.nodes) {
       const unlocked = isNodeUnlocked(units, node.id, completedNodes, unlockedUnits);
-      const passed = (completedNodes[node.id] ?? -1) >= PASS_THRESHOLD_PCT;
+      const passed = isNodeCompleted(completedNodes, node.id);
       if (unlocked && !passed) {
         activeNodeId = node.id;
         break;
@@ -156,16 +216,41 @@ export const PathPage: React.FC<PathPageProps> = ({
     if (activeNodeId) break;
   }
 
-  const handleOpenChest = (unitTheme: string) => {
-    if (openedChests[unitTheme]) return;
-    setOpenedChests((prev) => ({ ...prev, [unitTheme]: true }));
-    showToast('Coffre bonus ouvert ! Continue ton unité pour le badge.');
+  const handleOpenChest = async (unit: PathUnit, unitIndex: number) => {
+    const unlocked = isUnitChestUnlocked(unit, completedNodes);
+    const alreadyOpened = Boolean(userStats?.openedChests?.[unit.theme]);
+    if (alreadyOpened) {
+      showToast('Ce coffre a déjà été ouvert !');
+      return;
+    }
+    if (!unlocked) {
+      showToast('Valide les 4 niveaux de cette unité pour ouvrir ce coffre.');
+      return;
+    }
+
+    const res = await claimUnitChest(unit.theme, unitIndex);
+    if (!res.alreadyOpened) {
+      sfx.playChestOpen();
+      try {
+        void confetti({
+          particleCount: 70,
+          spread: 72,
+          origin: { y: 0.6 },
+          colors: ['#FFC800', '#58CC02', '#1CB0F6', '#FF9600'],
+          disableForReducedMotion: true,
+        });
+      } catch {
+        // ignore in headless
+      }
+      setChestModal(res.meta);
+      onStatsChanged?.();
+    }
   };
 
   const handleTapLockedNode = (nodeId: string) => {
     setShakingNodeId(nodeId);
     setSelectedNode(null);
-    showToast(`Milo : valide la leçon précédente à ${PASS_THRESHOLD_PCT} % minimum !`);
+    showToast('Milo : termine la leçon précédente avec au moins 1 cœur !');
     window.setTimeout(() => setShakingNodeId((prev) => (prev === nodeId ? null : prev)), 400);
   };
 
@@ -262,82 +347,133 @@ export const PathPage: React.FC<PathPageProps> = ({
         )}
       </AnimatePresence>
 
-      {/* Daily Routine (20 min) widget */}
+      {/* Countdown J-XX & active bonuses strip */}
       {(() => {
-        const today = getLocalDateKey();
-        const dr =
-          userStats?.dailyRoutine && userStats.dailyRoutine.date === today
-            ? userStats.dailyRoutine
-            : {
-                date: today,
-                vocabReviewed: 0,
-                pathLessonsCompleted: 0,
-                fsrsReviewed: 0,
-                bonusClaimed: false,
-              };
-        const items = [
-          {
-            label: '10 mots Vocabulaire',
-            progress: `${Math.min(10, dr.vocabReviewed)}/10`,
-            done: dr.vocabReviewed >= 10,
-          },
-          {
-            label: '1 Leçon du Parcours',
-            progress: `${Math.min(1, dr.pathLessonsCompleted)}/1`,
-            done: dr.pathLessonsCompleted >= 1,
-          },
-          {
-            label: '5 cartes Révision FSRS',
-            progress: `${Math.min(5, dr.fsrsReviewed)}/5`,
-            done: dr.fsrsReviewed >= 5,
-          },
-        ];
-        const doneTotal = items.filter((i) => i.done).length;
+        const daysLeft = getDaysUntilExam(userStats?.examDate);
+        const freezes = userStats?.streakFreezes ?? 0;
+        const shields = userStats?.shieldHearts ?? 0;
+        const boostOn = isXpBoostActive(userStats);
+        if (daysLeft === null && freezes === 0 && shields === 0 && !boostOn) return null;
         return (
-          <section className="mx-4 mt-3 space-y-2.5 border-[#FFC800] bg-[#FFF8DC] p-3.5 duo-card">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-[#7A5200]">
-                <Flame className="h-4 w-4 fill-[#FF9600] text-[#E07B00]" />
-                Routine du Jour (20 min)
-              </div>
+          <div className="mx-4 mt-3 flex flex-wrap items-center gap-1.5">
+            {daysLeft !== null && (
               <span
-                className={`rounded-full px-2.5 py-0.5 text-[10px] font-black ${
-                  dr.bonusClaimed
-                    ? 'bg-[#58CC02] text-white'
-                    : 'border border-[#FFC800] bg-white text-[#C76C00]'
-                }`}
+                data-testid="exam-countdown-badge"
+                className="inline-flex items-center gap-1 rounded-full border-2 border-[#1CB0F6] bg-[#DDF4FF] px-2.5 py-1 font-mono text-[11px] font-black text-[#1899D6]"
               >
-                {dr.bonusClaimed ? 'Bonus +50 XP reçu !' : `Bonus +50 XP (${doneTotal}/3)`}
+                <AppIcon name="clock" size={14} />
+                {daysLeft === 0 ? "Jour J !" : `J-${daysLeft}`}
               </span>
-            </div>
-            <div className="grid grid-cols-3 gap-1.5">
-              {items.map((item) => (
-                <div
-                  key={item.label}
-                  className={`min-w-0 rounded-xl border-2 px-1.5 py-2 text-center ${
-                    item.done
-                      ? 'border-[#58CC02] bg-[#E8F9D4] text-[#2D6803]'
-                      : 'border-[#E5E5E5] bg-white text-[#555555]'
+            )}
+            {freezes > 0 && (
+              <span className="inline-flex items-center gap-1 rounded-full border-2 border-[#84D8FF] bg-white px-2.5 py-1 text-[11px] font-black text-[#1899D6]">
+                <AppIcon name="shield" size={14} />
+                {freezes} gel{freezes > 1 ? 's' : ''}
+              </span>
+            )}
+            {shields > 0 && (
+              <span className="inline-flex items-center gap-1 rounded-full border-2 border-[#FF4B4B]/40 bg-white px-2.5 py-1 text-[11px] font-black text-[#C82323]">
+                <AppIcon name="heart" size={14} />
+                {shields} bouclier{shields > 1 ? 's' : ''}
+              </span>
+            )}
+            {boostOn && (
+              <span className="inline-flex items-center gap-1 rounded-full border-2 border-[#FFC800] bg-[#FFF3D6] px-2.5 py-1 text-[11px] font-black text-[#C76C00]">
+                <AppIcon name="bolt" size={14} />
+                XP ×2
+              </span>
+            )}
+          </div>
+        );
+      })()}
+
+      {/* Collapsible Daily Quests card */}
+      {(() => {
+        const quests = questsRecord?.quests ?? [];
+        const doneTotal = quests.filter((q) => q.completed).length;
+        const allClaimed = Boolean(questsRecord?.allCompletedBonusClaimed);
+        return (
+          <section
+            data-testid="daily-quests-card"
+            className="mx-4 mt-3 space-y-2.5 border-[#FFC800] bg-[#FFF8DC] p-3.5 duo-card dark:border-[#B8860B] dark:bg-[#2A2312]"
+          >
+            <button
+              type="button"
+              onClick={() => setQuestsExpanded((prev) => !prev)}
+              aria-expanded={questsExpanded}
+              className="flex min-h-[36px] w-full items-center justify-between gap-2 text-left"
+            >
+              <div className="flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-[#7A5200] dark:text-[#FFDE7A]">
+                <AppIcon name="flame" size={18} />
+                Quêtes du jour
+              </div>
+              <div className="flex items-center gap-1.5">
+                <span
+                  className={`rounded-full px-2.5 py-0.5 text-[10px] font-black ${
+                    allClaimed
+                      ? 'bg-[#58CC02] text-white'
+                      : 'border border-[#FFC800] bg-white text-[#C76C00]'
                   }`}
                 >
-                  <div className="flex items-center justify-center gap-1 font-mono text-[11px] font-black">
-                    {item.done && <CheckCircle2 className="h-3.5 w-3.5 text-[#46A302]" />}
-                    {item.progress}
-                  </div>
-                  <div className="mt-0.5 break-words text-[9px] font-extrabold leading-tight">
-                    {item.label}
-                  </div>
-                </div>
-              ))}
-            </div>
-            {onStartPlacementTest && (
-              <button
-                type="button"
-                onClick={onStartPlacementTest}
-                className="min-h-[44px] w-full rounded-2xl border-2 border-b-[3px] border-[#84D8FF] bg-[#DDF4FF] px-3 py-2 text-xs font-black text-[#1899D6] transition-transform active:translate-y-[2px] active:border-b-2 dark:border-[#1CB0F6]/50 dark:bg-sky-950/50 dark:text-[#7ED6FF]"
-              >
-                Test de placement express (5 min)
-              </button>
+                  {allClaimed
+                    ? `+${DAILY_QUEST_ALL_BONUS_XP} XP reçu !`
+                    : `+${DAILY_QUEST_ALL_BONUS_XP} XP (${doneTotal}/3)`}
+                </span>
+                {questsExpanded ? (
+                  <ChevronUp className="h-4 w-4 text-[#7A5200] dark:text-[#FFDE7A]" />
+                ) : (
+                  <ChevronDown className="h-4 w-4 text-[#7A5200] dark:text-[#FFDE7A]" />
+                )}
+              </div>
+            </button>
+
+            {questsExpanded && (
+              <div className="space-y-2">
+                {quests.map((q) => {
+                  const pct = Math.min(100, Math.round((q.progress / Math.max(1, q.target)) * 100));
+                  return (
+                    <div
+                      key={q.id}
+                      className={`rounded-xl border-2 px-3 py-2 ${
+                        q.completed
+                          ? 'border-[#58CC02] bg-[#E8F9D4] dark:bg-[#193017]'
+                          : 'border-[#E5E5E5] bg-white dark:border-[#3A4D56] dark:bg-[#1B2B33]'
+                      }`}
+                    >
+                      <div className="mb-1.5 flex items-center justify-between gap-2">
+                        <span
+                          className={`min-w-0 text-xs font-extrabold leading-tight ${
+                            q.completed
+                              ? 'text-[#2D6803] dark:text-[#9BEF57]'
+                              : 'text-[#3C3C3C] dark:text-slate-100'
+                          }`}
+                        >
+                          {q.titleFr}
+                        </span>
+                        <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[11px] font-black text-[#777777] dark:text-slate-300">
+                          {q.completed && <CheckCircle2 className="h-3.5 w-3.5 text-[#46A302]" />}
+                          {Math.min(q.target, q.progress)}/{q.target}
+                        </span>
+                      </div>
+                      <ProgressBar
+                        value={pct}
+                        color={q.completed ? 'green' : 'gold'}
+                        height="sm"
+                        label={q.titleFr}
+                      />
+                    </div>
+                  );
+                })}
+                {onStartPlacementTest && (
+                  <button
+                    type="button"
+                    onClick={onStartPlacementTest}
+                    className="min-h-[44px] w-full rounded-2xl border-2 border-b-[3px] border-[#84D8FF] bg-[#DDF4FF] px-3 py-2 text-xs font-black text-[#1899D6] transition-transform active:translate-y-[2px] active:border-b-2 dark:border-[#1CB0F6]/50 dark:bg-sky-950/50 dark:text-[#7ED6FF]"
+                  >
+                    Test de placement express (5 min)
+                  </button>
+                )}
+              </div>
             )}
           </section>
         );
@@ -364,8 +500,8 @@ export const PathPage: React.FC<PathPageProps> = ({
           !error &&
           units.map((unit, unitIndex) => {
             const unitUnlocked = isUnitUnlocked(units, unitIndex, completedNodes, unlockedUnits);
-            const doneCount = unit.nodes.filter(
-              (n) => (completedNodes[n.id] ?? -1) >= PASS_THRESHOLD_PCT,
+            const doneCount = unit.nodes.filter((n) =>
+              isNodeCompleted(completedNodes, n.id),
             ).length;
             const unitPct =
               unit.nodes.length > 0 ? Math.round((doneCount / unit.nodes.length) * 100) : 0;
@@ -470,7 +606,7 @@ export const PathPage: React.FC<PathPageProps> = ({
                         animateIdle={false}
                       />
                     ) : (
-                      <CastCharacter accent={castAccent} size={66} interactive />
+                      <CastCharacter accent={castAccent} size={66} interactive animateIdle={false} />
                     )}
                   </div>
 
@@ -478,7 +614,7 @@ export const PathPage: React.FC<PathPageProps> = ({
                     const offset =
                       S_CURVE_OFFSETS[(unitIndex * 3 + nodeIdx) % S_CURVE_OFFSETS.length];
                     const bestScore = completedNodes[node.id];
-                    const isPassed = bestScore !== undefined && bestScore >= PASS_THRESHOLD_PCT;
+                    const isPassed = bestScore !== undefined && isNodeCompleted(completedNodes, node.id);
                     const isUnlocked = isNodeUnlocked(units, node.id, completedNodes, unlockedUnits);
                     const isActive = node.id === activeNodeId;
                     const isBoss = node.kind === 'boss';
@@ -604,20 +740,18 @@ export const PathPage: React.FC<PathPageProps> = ({
                           </div>
                         </div>
 
-                        {nodeIdx === 1 && (
-                          <div
-                            className="my-0.5 flex justify-center"
-                            style={{ transform: `translateX(${unitIndex % 2 === 0 ? -36 : 36}px)` }}
-                          >
-                            <TreasureChest
-                              opened={Boolean(openedChests[unit.theme])}
-                              onOpen={() => handleOpenChest(unit.theme)}
-                            />
-                          </div>
-                        )}
                       </React.Fragment>
                     );
                   })}
+
+                  {/* Reward chest at the end of each unit (unlocked after 4/4 levels) */}
+                  <div className="mt-1 flex flex-col items-center justify-center">
+                    <TreasureChest
+                      opened={Boolean(userStats?.openedChests?.[unit.theme])}
+                      unlocked={isUnitChestUnlocked(unit, completedNodes)}
+                      onOpen={() => void handleOpenChest(unit, unitIndex)}
+                    />
+                  </div>
                 </div>
               </section>
             );
@@ -625,6 +759,45 @@ export const PathPage: React.FC<PathPageProps> = ({
       </main>
 
       {renderNodePopover()}
+
+      {/* Chest Reward Modal */}
+      <AnimatePresence>
+        {chestModal && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+            <motion.div
+              data-testid="chest-reward-modal"
+              initial={{ scale: 0.85, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              transition={{ type: 'spring', stiffness: 380, damping: 24 }}
+              className="w-full max-w-[340px] rounded-3xl border-2 border-[#FFC800] bg-white p-6 text-center shadow-xl dark:bg-[#1B2B33]"
+            >
+              <img
+                src="/assets/icons/chest-open.svg"
+                alt=""
+                className="mx-auto mb-3 h-20 w-24 object-contain"
+              />
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF3D6] px-3 py-1 text-[11px] font-black uppercase tracking-wider text-[#C76C00]">
+                <AppIcon name={chestModal.icon} size={14} />
+                Bonus débloqué
+              </div>
+              <h3 className="mt-2 text-2xl font-black text-[#3C3C3C] dark:text-white">
+                {chestModal.titleFr}
+              </h3>
+              <p className="mt-1.5 text-sm font-bold text-[#777777] dark:text-slate-300">
+                {chestModal.descriptionFr}
+              </p>
+              <button
+                type="button"
+                onClick={() => setChestModal(null)}
+                className="mt-5 flex min-h-[46px] w-full items-center justify-center rounded-2xl border-b-4 border-[#46A302] bg-[#58CC02] text-sm font-black uppercase tracking-wider text-white transition-transform active:translate-y-[3px] active:border-b-0"
+              >
+                Génial !
+              </button>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
 
       {/* Unit Guide Sheet */}
       <AnimatePresence>

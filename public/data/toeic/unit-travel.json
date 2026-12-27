@@ -32,7 +32,8 @@
         ],
         "audioUrl": "/audio/u-travel-p2-q1.mp3",
         "mp3Url": "/audio/u-travel-p2-q1.mp3"
-      }
+      },
+      "translationFr": "Échange validé : « Did you confirm the hotel shuttle from the airport? » → « Yes, it departs every thirty minutes from Terminal A. ». Réponse affirmative suivie de l'horaire utile. (B) et (C) répètent « hotel » / « airport » sans répondre à la question."
     },
     {
       "id": "u-travel-p2-q2",
@@ -62,7 +63,8 @@
         ],
         "audioUrl": "/audio/u-travel-p2-q2.mp3",
         "mp3Url": "/audio/u-travel-p2-q2.mp3"
-      }
+      },
+      "translationFr": "Échange validé : « How long will the train ride to Brussels take? » → « Just under two hours if there are no delays. ». Question « How long » → durée du trajet. (A) répond à « Where » et (C) joue sur le verbe « rode / ride »."
     },
     {
       "id": "u-travel-p2-q3",
@@ -92,7 +94,8 @@
         ],
         "audioUrl": "/audio/u-travel-p2-q3.mp3",
         "mp3Url": "/audio/u-travel-p2-q3.mp3"
-      }
+      },
+      "translationFr": "Échange validé : « Would you prefer a window seat or an aisle seat? » → « Either one is fine with me. ». Question alternative (« A or B? ») → jamais de réponse oui/non ; « Either one is fine » est la réponse idiomatique."
     },
     {
       "id": "u-travel-p5-q1",
@@ -107,7 +110,8 @@
         "is departing"
       ],
       "correctIndex": 0,
-      "explanationFr": "« By the time + présent » annonce le futur antérieur (« will have departed »)."
+      "explanationFr": "« By the time + présent » annonce le futur antérieur (« will have departed »).",
+      "translationFr": "Phrase correcte : « By the time our flight reaches Zurich, the evening train will have departed. » — « By the time + présent » annonce le futur antérieur (« will have departed »)."
     },
     {
       "id": "u-travel-p5-q2",
@@ -122,7 +126,8 @@
         "for"
       ],
       "correctIndex": 1,
-      "explanationFr": "Locution figée : « in case of » (en cas de)."
+      "explanationFr": "Locution figée : « in case of » (en cas de).",
+      "translationFr": "Phrase correcte : « Travelers are eligible for a full refund in case of flight cancellation. » — Locution figée : « in case of » (en cas de)."
     },
     {
       "id": "u-travel-p5-q3",
@@ -137,7 +142,8 @@
         "inaccurate"
       ],
       "correctIndex": 2,
-      "explanationFr": "Un nom est attendu entre « the » et « of » : « accuracy »."
+      "explanationFr": "Un nom est attendu entre « the » et « of » : « accuracy ».",
+      "translationFr": "Phrase correcte : « Please verify the accuracy of your boarding pass before approaching the gate. » — Un nom est attendu entre « the » et « of » : « accuracy »."
     },
     {
       "id": "u-travel-p5-q4",
@@ -152,7 +158,8 @@
         "Despite"
       ],
       "correctIndex": 3,
-      "explanationFr": "Devant un groupe nominal (« heavy fog »), on emploie la préposition « Despite »."
+      "explanationFr": "Devant un groupe nominal (« heavy fog »), on emploie la préposition « Despite ».",
+      "translationFr": "Phrase correcte : « Despite heavy fog near the runway, all morning departures operated on schedule. » — Devant un groupe nominal (« heavy fog »), on emploie la préposition « Despite »."
     },
     {
       "id": "u-travel-p5-q5",
@@ -167,7 +174,8 @@
         "keeps"
       ],
       "correctIndex": 0,
-      "explanationFr": "« forget + to + BV » signifie oublier d'accomplir une action future / à faire."
+      "explanationFr": "« forget + to + BV » signifie oublier d'accomplir une action future / à faire.",
+      "translationFr": "Phrase correcte : « Don't forget to keep all hotel receipts for the monthly expense report. » — « forget + to + BV » signifie oublier d'accomplir une action future / à faire."
     },
     {
       "id": "u-travel-p5-q6",
@@ -182,7 +190,8 @@
         "compliment"
       ],
       "correctIndex": 1,
-      "explanationFr": "Vocabulaire voyage TOEIC : « complimentary » = offert gratuitement (ne pas confondre avec « complementary »)."
+      "explanationFr": "Vocabulaire voyage TOEIC : « complimentary » = offert gratuitement (ne pas confondre avec « complementary »).",
+      "translationFr": "Phrase correcte : « The hotel staff offered a complimentary upgrade after our luggage arrived late. » — Vocabulaire voyage TOEIC : « complimentary » = offert gratuitement (ne pas confondre avec « complementary »)."
     }
   ],
   "groups": [
@@ -226,7 +235,8 @@
             "Her laptop stopped working."
           ],
           "correctIndex": 2,
-          "explanationFr": "« My flight to Madrid was pushed back by two hours » signifie que son vol est retardé."
+          "explanationFr": "« My flight to Madrid was pushed back by two hours » signifie que son vol est retardé.",
+          "translationFr": "Réponse correcte : « Her flight has been delayed. » — « My flight to Madrid was pushed back by two hours » signifie que son vol est retardé."
         },
         {
           "id": "u-travel-p3-g1-q2",
@@ -240,7 +250,8 @@
             "Ask to reschedule the client meeting."
           ],
           "correctIndex": 3,
-          "explanationFr": "Lucas propose d'appeler le bureau partenaire pour déplacer la session au jeudi matin."
+          "explanationFr": "Lucas propose d'appeler le bureau partenaire pour déplacer la session au jeudi matin.",
+          "translationFr": "Réponse correcte : « Ask to reschedule the client meeting. » — Lucas propose d'appeler le bureau partenaire pour déplacer la session au jeudi matin."
         },
         {
           "id": "u-travel-p3-g1-q3",
@@ -254,7 +265,8 @@
             "To print extra presentation handouts."
           ],
           "correctIndex": 0,
-          "explanationFr": "Hannah demande à Lucas de prévenir l'hôtel de garder sa chambre après 21 h."
+          "explanationFr": "Hannah demande à Lucas de prévenir l'hôtel de garder sa chambre après 21 h.",
+          "translationFr": "Réponse correcte : « To have her hotel room held late. » — Hannah demande à Lucas de prévenir l'hôtel de garder sa chambre après 21 h."
         }
       ]
     },
@@ -284,7 +296,8 @@
             "arriving"
           ],
           "correctIndex": 1,
-          "explanationFr": "Après la conjonction temporelle « when », on utilise le présent simple (« arrive ») pour une action future."
+          "explanationFr": "Après la conjonction temporelle « when », on utilise le présent simple (« arrive ») pour une action future.",
+          "translationFr": "Phrase correcte : « Choose the best option for blank [1]. (arrive) » — Après la conjonction temporelle « when », on utilise le présent simple (« arrive ») pour une action future."
         },
         {
           "id": "u-travel-p6-g1-q2",
@@ -299,7 +312,8 @@
             "Please keep your boarding pass for customs."
           ],
           "correctIndex": 2,
-          "explanationFr": "Insertion pratique qui guide le client vers le comptoir de prise en charge mentionné juste avant."
+          "explanationFr": "Insertion pratique qui guide le client vers le comptoir de prise en charge mentionné juste avant.",
+          "translationFr": "Phrase correcte : « Choose the sentence that best fits blank [2]. (Our pickup office is located directly outside Arrivals Gate 3.) » — Insertion pratique qui guide le client vers le comptoir de prise en charge mentionné juste avant."
         },
         {
           "id": "u-travel-p6-g1-q3",
@@ -314,7 +328,8 @@
             "with"
           ],
           "correctIndex": 3,
-          "explanationFr": "Collocation prépositionnelle : « with at least six hours' notice » (avec un préavis d'au moins six heures)."
+          "explanationFr": "Collocation prépositionnelle : « with at least six hours' notice » (avec un préavis d'au moins six heures).",
+          "translationFr": "Phrase correcte : « Choose the best option for blank [3]. (with) » — Collocation prépositionnelle : « with at least six hours' notice » (avec un préavis d'au moins six heures)."
         },
         {
           "id": "u-travel-p6-g1-q4",
@@ -329,7 +344,8 @@
             "pleased"
           ],
           "correctIndex": 0,
-          "explanationFr": "Adjectif qualifiant le nom « journey » → « pleasant »."
+          "explanationFr": "Adjectif qualifiant le nom « journey » → « pleasant ».",
+          "translationFr": "Phrase correcte : « Choose the best option for blank [4]. (pleasant) » — Adjectif qualifiant le nom « journey » → « pleasant »."
         }
       ]
     },
@@ -358,7 +374,8 @@
             "Via a travel agency in Amsterdam"
           ],
           "correctIndex": 1,
-          "explanationFr": "Le texte indique d'utiliser « the company travel portal » plutôt que d'acheter à la gare."
+          "explanationFr": "Le texte indique d'utiliser « the company travel portal » plutôt que d'acheter à la gare.",
+          "translationFr": "Réponse correcte : « Through the internal travel portal » — Le texte indique d'utiliser « the company travel portal » plutôt que d'acheter à la gare."
         },
         {
           "id": "u-travel-p7-g1-q2",
@@ -372,7 +389,8 @@
             "Same-day cash refunds at the station"
           ],
           "correctIndex": 2,
-          "explanationFr": "Paraphrase de « automatically apply our corporate discount and attach digital receipts »."
+          "explanationFr": "Paraphrase de « automatically apply our corporate discount and attach digital receipts ».",
+          "translationFr": "Réponse correcte : « Automatic reduced rates and linked receipts » — Paraphrase de « automatically apply our corporate discount and attach digital receipts »."
         },
         {
           "id": "u-travel-p7-g1-q3",
@@ -386,7 +404,8 @@
             "More than a day before departure"
           ],
           "correctIndex": 3,
-          "explanationFr": "Reformulation de « more than 24 hours before departure carry no modification fee »."
+          "explanationFr": "Reformulation de « more than 24 hours before departure carry no modification fee ».",
+          "translationFr": "Réponse correcte : « More than a day before departure » — Reformulation de « more than 24 hours before departure carry no modification fee »."
         }
       ]
     }

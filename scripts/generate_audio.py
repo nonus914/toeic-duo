@@ -33,11 +33,76 @@ try:
 except ImportError:
     edge_tts = None  # type: ignore[assignment]
 
+# Strict canonical mapping for the 4 main TOEIC cast characters:
+#   - claire-uk (female, UK) -> en-GB-SoniaNeural (fallback en-GB-LibbyNeural)
+#   - maya-au   (female, AU) -> en-AU-NatashaNeural
+#   - alex-us   (male,   US) -> en-US-AndrewNeural (fallback en-US-GuyNeural)
+#   - liam-ca   (male,   CA) -> en-CA-LiamNeural
+CANONICAL_ACCENT_VOICES: dict[str, str] = {
+    "US": "en-US-AndrewNeural",
+    "UK": "en-GB-SoniaNeural",
+    "CA": "en-CA-LiamNeural",
+    "AU": "en-AU-NatashaNeural",
+}
+
+CANONICAL_CHARACTER_VOICES: dict[str, tuple[str, str]] = {
+    "alex-us": ("US", "en-US-AndrewNeural"),
+    "kenji-us": ("US", "en-US-ChristopherNeural"),
+    "claire-uk": ("UK", "en-GB-SoniaNeural"),
+    "sofia-uk": ("UK", "en-GB-LibbyNeural"),
+    "liam-ca": ("CA", "en-CA-LiamNeural"),
+    "maya-au": ("AU", "en-AU-NatashaNeural"),
+}
+
+CANONICAL_SPEAKER_ACCENT: dict[str, str] = {
+    "alex": "US",
+    "kenji": "US",
+    "claire": "UK",
+    "sofia": "UK",
+    "liam": "CA",
+    "maya": "AU",
+}
+
+VOICE_BY_ACCENT_GENDER: dict[tuple[str, str], list[str]] = {
+    ("US", "M"): ["en-US-AndrewNeural", "en-US-ChristopherNeural", "en-US-GuyNeural"],
+    ("US", "F"): ["en-US-EmmaMultilingualNeural", "en-US-JennyNeural"],
+    ("UK", "M"): ["en-GB-RyanNeural", "en-GB-ThomasNeural"],
+    ("UK", "F"): ["en-GB-SoniaNeural", "en-GB-LibbyNeural"],
+    ("CA", "M"): ["en-CA-LiamNeural"],
+    ("CA", "F"): ["en-CA-ClaraNeural"],
+    ("AU", "M"): ["en-AU-WilliamNeural"],
+    ("AU", "F"): ["en-AU-NatashaNeural"],
+}
+
+FEMALE_NAMES: set[str] = {
+    "claire", "maya", "elena", "priya", "nadia", "rachel", "grace", "zoe",
+    "sofia", "hannah", "mei", "aria", "emma", "sarah", "laura", "anna",
+    "maria", "lisa", "julia", "chloe", "emily", "olivia", "sophie", "woman",
+    "speaker 2", "ms.", "mrs.", "dr. chen", "dr. patel",
+}
+
+MALE_NAMES: set[str] = {
+    "alex", "liam", "kenji", "owen", "sam", "arjun", "ben", "marcus",
+    "david", "tom", "carlos", "victor", "daniel", "james", "michael", "paul",
+    "mark", "john", "ryan", "eric", "lucas", "marco", "man", "mr.",
+}
+
 NEURAL_VOICES: dict[str, list[str]] = {
-    "US": ["en-US-AndrewMultilingualNeural", "en-US-EmmaMultilingualNeural"],
-    "UK": ["en-GB-OliverNeural", "en-GB-HollieNeural"],
+    "US": ["en-US-AndrewNeural", "en-US-EmmaMultilingualNeural"],
+    "UK": ["en-GB-SoniaNeural", "en-GB-RyanNeural"],
     "CA": ["en-CA-LiamNeural", "en-CA-ClaraNeural"],
-    "AU": ["en-AU-WilliamMultilingualNeural", "en-AU-NatashaNeural"],
+    "AU": ["en-AU-NatashaNeural", "en-AU-WilliamNeural"],
+}
+
+VOICE_FALLBACKS: dict[str, list[str]] = {
+    "en-US-AndrewNeural": ["en-US-ChristopherNeural", "en-US-GuyNeural"],
+    "en-US-ChristopherNeural": ["en-US-AndrewNeural", "en-US-GuyNeural"],
+    "en-US-AndrewMultilingualNeural": ["en-US-AndrewNeural", "en-US-GuyNeural"],
+    "en-GB-SoniaNeural": ["en-GB-LibbyNeural"],
+    "en-GB-LibbyNeural": ["en-GB-SoniaNeural"],
+    "en-GB-RyanNeural": ["en-GB-ThomasNeural"],
+    "en-CA-LiamNeural": ["en-US-GuyNeural"],
+    "en-AU-NatashaNeural": ["en-GB-SoniaNeural", "en-GB-LibbyNeural"],
 }
 
 ACCENT_CYCLE: list[str] = ["US", "UK", "CA", "AU"]
@@ -62,19 +127,46 @@ def _ensure_audio_dict(item: dict[str, Any]) -> dict[str, Any]:
     return audio
 
 
+def _infer_gender(name: str) -> str | None:
+    low = name.strip().lower()
+    if low in FEMALE_NAMES or low.startswith("ms ") or low.startswith("ms.") or low.startswith("mrs"):
+        return "F"
+    if low in MALE_NAMES or low.startswith("mr ") or low.startswith("mr."):
+        return "M"
+    first = low.split()[0] if low else ""
+    if first in FEMALE_NAMES:
+        return "F"
+    if first in MALE_NAMES:
+        return "M"
+    return None
+
+
 def _pick_accent_voice(
     accent: str | None,
     cursor: int,
     exclude: set[str] | None = None,
+    speaker_name: str | None = None,
 ) -> str:
-    """Pick a neural voice for the requested accent, avoiding excluded voices when possible."""
+    """Pick a neural voice matching both accent and speaker gender when known."""
     norm_accent = (accent or "").upper()
+    if speaker_name:
+        canon_acc = CANONICAL_SPEAKER_ACCENT.get(speaker_name.strip().lower())
+        if canon_acc:
+            return CANONICAL_ACCENT_VOICES[canon_acc]
+
     if norm_accent not in NEURAL_VOICES:
         norm_accent = ACCENT_CYCLE[cursor % len(ACCENT_CYCLE)]
 
-    pool = NEURAL_VOICES[norm_accent]
     excluded = exclude or set()
+    gender = _infer_gender(speaker_name) if speaker_name else None
+    if gender and (norm_accent, gender) in VOICE_BY_ACCENT_GENDER:
+        g_pool = VOICE_BY_ACCENT_GENDER[(norm_accent, gender)]
+        for candidate in g_pool:
+            if candidate not in excluded:
+                return candidate
+        return g_pool[0]
 
+    pool = NEURAL_VOICES[norm_accent]
     for offset in range(len(pool)):
         candidate = pool[(cursor + offset) % len(pool)]
         if candidate not in excluded:
@@ -158,11 +250,7 @@ async def _tts_save(text: str, voice: str, out_path: Path, retries: int = 3) -> 
     if not clean:
         raise ValueError(f"Empty TTS text for {out_path.name}")
 
-    candidate_voices = [voice]
-    if voice == "en-US-AndrewMultilingualNeural":
-        candidate_voices.extend(["en-US-GuyNeural", "en-US-EmmaMultilingualNeural"])
-    else:
-        candidate_voices.append("en-US-EmmaMultilingualNeural")
+    candidate_voices = [voice] + VOICE_FALLBACKS.get(voice, [])
 
     last_err: Exception | None = None
     for idx, v in enumerate(candidate_voices):
@@ -246,7 +334,9 @@ def _extract_part3_segments(group: dict[str, Any], idx: int) -> tuple[list[tuple
 
     for name, accent, text in parsed_lines:
         if name not in voice_by_speaker:
-            chosen = _pick_accent_voice(accent, idx + speaker_counter, exclude=used_voices)
+            chosen = _pick_accent_voice(
+                accent, idx + speaker_counter, exclude=used_voices, speaker_name=name
+            )
             voice_by_speaker[name] = chosen
             used_voices.add(chosen)
             speaker_counter += 1
@@ -260,12 +350,15 @@ def _extract_part4_text_and_voice(group: dict[str, Any], idx: int) -> tuple[str,
     audio = group.get("audio") or {}
     speakers_data = audio.get("speakers") or []
     accent: str | None = None
+    first_speaker: str | None = None
     text_parts: list[str] = []
 
     if isinstance(speakers_data, list) and speakers_data:
         for line in speakers_data:
             if not isinstance(line, dict):
                 continue
+            if not first_speaker and line.get("name"):
+                first_speaker = str(line.get("name")).strip()
             if not accent and line.get("accent"):
                 accent = str(line.get("accent")).strip().upper()
             part_text = _clean_text(str(line.get("text") or ""))
@@ -277,7 +370,7 @@ def _extract_part4_text_and_voice(group: dict[str, Any], idx: int) -> tuple[str,
         if transcript:
             text_parts.append(transcript)
 
-    voice = _pick_accent_voice(accent, idx)
+    voice = _pick_accent_voice(accent, idx, speaker_name=first_speaker)
     return " ".join(text_parts), voice
 
 
@@ -348,10 +441,19 @@ async def _synthesize_task(
 
             elif part == 0:
                 text = _clean_text(str(task.get("text") or ""))
+                char_id = str(item.get("characterId") or "").strip().lower()
+                speaker_name = str(item.get("speaker") or "").strip() or None
                 accent = str(task.get("accent") or "").upper() or None
-                voice = _pick_accent_voice(accent, idx)
+                if char_id in CANONICAL_CHARACTER_VOICES:
+                    accent, voice = CANONICAL_CHARACTER_VOICES[char_id]
+                else:
+                    if speaker_name and speaker_name.lower() in CANONICAL_SPEAKER_ACCENT:
+                        accent = CANONICAL_SPEAKER_ACCENT[speaker_name.lower()]
+                    voice = CANONICAL_ACCENT_VOICES.get(accent or "US", "en-US-AndrewNeural")
                 if not text:
                     return (item_id, "error: empty interactive text", False)
+                item["accent"] = accent or item.get("accent") or "US"
+                item["voice"] = voice
                 raw_path = task_tmp / "interactive.mp3"
                 await _tts_save(text, voice, raw_path)
                 await asyncio.to_thread(_normalize_single_mp3, raw_path, out_path)
@@ -445,6 +547,10 @@ def _collect_tasks(
                     text = str(ex.get("sentence") or "").strip()
                 elif ex_type == "complete-conversation":
                     text = str(ex.get("incomingText") or "").strip()
+                elif ex_type == "translate-sentence" and ex.get("direction") == "en-to-fr":
+                    text = str(ex.get("sourceSentence") or "").strip()
+                elif ex_type == "tap-to-speak":
+                    text = str(ex.get("sentence") or "").strip()
                 if text:
                     seen_ids.add(ex_id)
                     tasks.append(

@@ -32,7 +32,8 @@
         ],
         "audioUrl": "/audio/u-personnel-p2-q1.mp3",
         "mp3Url": "/audio/u-personnel-p2-q1.mp3"
-      }
+      },
+      "translationFr": "Échange validé : « Who is conducting the final interview for the data analyst role? » → « The director of Business Intelligence. ». Question « Who » → personne ou fonction responsable. (B) est un lieu et (C) répète le radical « analyz- »."
     },
     {
       "id": "u-personnel-p2-q2",
@@ -62,7 +63,8 @@
         ],
         "audioUrl": "/audio/u-personnel-p2-q2.mp3",
         "mp3Url": "/audio/u-personnel-p2-q2.mp3"
-      }
+      },
+      "translationFr": "Échange validé : « Have the new interns received their payroll forms yet? » → « HR is emailing them out this afternoon. ». Question fermée → réponse indirecte naturelle (« ils vont être envoyés cet après-midi »). (A) répète « intern »."
     },
     {
       "id": "u-personnel-p2-q3",
@@ -92,7 +94,8 @@
         ],
         "audioUrl": "/audio/u-personnel-p2-q3.mp3",
         "mp3Url": "/audio/u-personnel-p2-q3.mp3"
-      }
+      },
+      "translationFr": "Échange validé : « When does the leadership training workshop begin? » → « Right after the Monday morning briefing. ». Question « When » → repère temporel indirect (« juste après le briefing du lundi matin »)."
     },
     {
       "id": "u-personnel-p5-q1",
@@ -107,7 +110,8 @@
         "which"
       ],
       "correctIndex": 0,
-      "explanationFr": "Pronom relatif possessif devant le nom « portfolios » → « whose »."
+      "explanationFr": "Pronom relatif possessif devant le nom « portfolios » → « whose ».",
+      "translationFr": "Phrase correcte : « Applicants whose portfolios include cloud architecture projects will be prioritized. » — Pronom relatif possessif devant le nom « portfolios » → « whose »."
     },
     {
       "id": "u-personnel-p5-q2",
@@ -122,7 +126,8 @@
         "encouragement"
       ],
       "correctIndex": 1,
-      "explanationFr": "Ressenti d'une personne (« candidates ») → adjectif en -ed (« encouraged »)."
+      "explanationFr": "Ressenti d'une personne (« candidates ») → adjectif en -ed (« encouraged »).",
+      "translationFr": "Phrase correcte : « Several candidates expressed how encouraged they were about the flexible benefits package. » — Ressenti d'une personne (« candidates ») → adjectif en -ed (« encouraged »)."
     },
     {
       "id": "u-personnel-p5-q3",
@@ -137,7 +142,8 @@
         "verified"
       ],
       "correctIndex": 2,
-      "explanationFr": "Le verbe « recommend » sans complément de personne direct est suivi du gérondif (« verifying »)."
+      "explanationFr": "Le verbe « recommend » sans complément de personne direct est suivi du gérondif (« verifying »).",
+      "translationFr": "Phrase correcte : « Human Resources strongly recommends verifying references before extending a formal offer. » — Le verbe « recommend » sans complément de personne direct est suivi du gérondif (« verifying »)."
     },
     {
       "id": "u-personnel-p5-q4",
@@ -152,7 +158,8 @@
         "submit"
       ],
       "correctIndex": 3,
-      "explanationFr": "Subjonctif anglais après « request that » → base verbale invariable (« submit »)."
+      "explanationFr": "Subjonctif anglais après « request that » → base verbale invariable (« submit »).",
+      "translationFr": "Phrase correcte : « The committee requested that every department head submit an updated staffing plan. » — Subjonctif anglais après « request that » → base verbale invariable (« submit »)."
     },
     {
       "id": "u-personnel-p5-q5",
@@ -167,7 +174,8 @@
         "they"
       ],
       "correctIndex": 0,
-      "explanationFr": "Locution figée « by themselves » (par eux-mêmes / en autonomie)."
+      "explanationFr": "Locution figée « by themselves » (par eux-mêmes / en autonomie).",
+      "translationFr": "Phrase correcte : « New hires may choose between attending the orientation online or completing it by themselves. » — Locution figée « by themselves » (par eux-mêmes / en autonomie)."
     },
     {
       "id": "u-personnel-p5-q6",
@@ -182,7 +190,8 @@
         "During"
       ],
       "correctIndex": 1,
-      "explanationFr": "Devant une proposition conjuguée (« Ms. Novak has led... »), il faut une conjonction de concession (« Although »)."
+      "explanationFr": "Devant une proposition conjuguée (« Ms. Novak has led... »), il faut une conjonction de concession (« Although »).",
+      "translationFr": "Phrase correcte : « Although Ms. Novak has only led the team for six months, retention rates have already improved. » — Devant une proposition conjuguée (« Ms. Novak has led... »), il faut une conjonction de concession (« Although »)."
     }
   ],
   "groups": [
@@ -226,7 +235,8 @@
             "Logistics coordinator"
           ],
           "correctIndex": 2,
-          "explanationFr": "Owen mentionne le poste de « senior project manager »."
+          "explanationFr": "Owen mentionne le poste de « senior project manager ».",
+          "translationFr": "Réponse correcte : « Senior project manager » — Owen mentionne le poste de « senior project manager »."
         },
         {
           "id": "u-personnel-p3-g1-q2",
@@ -240,7 +250,8 @@
             "Five"
           ],
           "correctIndex": 3,
-          "explanationFr": "Quarante candidatures ont été reçues, mais cinq candidats (« five candidates ») ont été présélectionnés."
+          "explanationFr": "Quarante candidatures ont été reçues, mais cinq candidats (« five candidates ») ont été présélectionnés.",
+          "translationFr": "Réponse correcte : « Five » — Quarante candidatures ont été reçues, mais cinq candidats (« five candidates ») ont été présélectionnés."
         },
         {
           "id": "u-personnel-p3-g1-q3",
@@ -254,7 +265,8 @@
             "Call all forty applicants personally."
           ],
           "correctIndex": 0,
-          "explanationFr": "Owen dit : « I'll share their résumés with you before lunch »."
+          "explanationFr": "Owen dit : « I'll share their résumés with you before lunch ».",
+          "translationFr": "Réponse correcte : « Send the shortlisted résumés to Mei. » — Owen dit : « I'll share their résumés with you before lunch »."
         }
       ]
     },
@@ -284,7 +296,8 @@
             "reliable"
           ],
           "correctIndex": 1,
-          "explanationFr": "Collocation officielle : « eligible for » (éligible à un avantage)."
+          "explanationFr": "Collocation officielle : « eligible for » (éligible à un avantage).",
+          "translationFr": "Phrase correcte : « Choose the best option for blank [1]. (eligible) » — Collocation officielle : « eligible for » (éligible à un avantage)."
         },
         {
           "id": "u-personnel-p6-g1-q2",
@@ -299,7 +312,8 @@
             "Cafeteria vouchers expire at the end of June."
           ],
           "correctIndex": 2,
-          "explanationFr": "La phrase précise exactement ce que couvre le remboursement de formation mentionné juste avant."
+          "explanationFr": "La phrase précise exactement ce que couvre le remboursement de formation mentionné juste avant.",
+          "translationFr": "Phrase correcte : « Choose the sentence that best fits blank [2]. (This covers accredited university classes, certifications, and industry bootcamps.) » — La phrase précise exactement ce que couvre le remboursement de formation mentionné juste avant."
         },
         {
           "id": "u-personnel-p6-g1-q3",
@@ -314,7 +328,8 @@
             "with"
           ],
           "correctIndex": 3,
-          "explanationFr": "Locution prépositionnelle fixe : « along with » (ainsi que / accompagné de)."
+          "explanationFr": "Locution prépositionnelle fixe : « along with » (ainsi que / accompagné de).",
+          "translationFr": "Phrase correcte : « Choose the best option for blank [3]. (with) » — Locution prépositionnelle fixe : « along with » (ainsi que / accompagné de)."
         },
         {
           "id": "u-personnel-p6-g1-q4",
@@ -329,7 +344,8 @@
             "issues"
           ],
           "correctIndex": 0,
-          "explanationFr": "Voix passive au présent simple : « are issued » (sont versés)."
+          "explanationFr": "Voix passive au présent simple : « are issued » (sont versés).",
+          "translationFr": "Phrase correcte : « Choose the best option for blank [4]. (issued) » — Voix passive au présent simple : « are issued » (sont versés)."
         }
       ]
     },
@@ -358,7 +374,8 @@
             "Submitting references before June 1"
           ],
           "correctIndex": 1,
-          "explanationFr": "Reformulation de « two days on-site per week » au bureau de Dublin."
+          "explanationFr": "Reformulation de « two days on-site per week » au bureau de Dublin.",
+          "translationFr": "Réponse correcte : « Working from the Dublin office twice a week » — Reformulation de « two days on-site per week » au bureau de Dublin."
         },
         {
           "id": "u-personnel-p7-g1-q2",
@@ -372,7 +389,8 @@
             "A recommendation from a London manager"
           ],
           "correctIndex": 2,
-          "explanationFr": "« two completed case studies » est paraphrasé par « two finished research projects »."
+          "explanationFr": "« two completed case studies » est paraphrasé par « two finished research projects ».",
+          "translationFr": "Réponse correcte : « Examples of two finished research projects » — « two completed case studies » est paraphrasé par « two finished research projects »."
         },
         {
           "id": "u-personnel-p7-g1-q3",
@@ -386,7 +404,8 @@
             "June 15"
           ],
           "correctIndex": 3,
-          "explanationFr": "Date limite explicite : « no later than June 15 »."
+          "explanationFr": "Date limite explicite : « no later than June 15 ».",
+          "translationFr": "Réponse correcte : « June 15 » — Date limite explicite : « no later than June 15 »."
         }
       ]
     }

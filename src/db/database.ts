@@ -2,6 +2,8 @@ import Dexie, { type EntityTable } from 'dexie';
 import {
   ETS_THEMES,
   type CardRecord,
+  type DailyActivityRecord,
+  type DailyQuestsRecord,
   type EtsThemeId,
   type ExplainCacheRecord,
   type ReviewRecord,
@@ -15,6 +17,8 @@ export class ToeicMasterDB extends Dexie {
   sessions!: EntityTable<SessionRecord, 'id'>;
   explainCache!: EntityTable<ExplainCacheRecord, 'cacheKey'>;
   userStats!: EntityTable<UserStatsRecord, 'id'>;
+  dailyActivity!: EntityTable<DailyActivityRecord, 'date'>;
+  dailyQuests!: EntityTable<DailyQuestsRecord, 'date'>;
 
   constructor(name = 'ToeicMasterDB') {
     super(name);
@@ -24,6 +28,15 @@ export class ToeicMasterDB extends Dexie {
       sessions: '++id, mode, status, startedAt, completedAt',
       explainCache: 'cacheKey, questionId, createdAt',
       userStats: 'id',
+    });
+    this.version(2).stores({
+      cards: 'questionId, part, theme, grammarTag, due, isLeech, suspended',
+      reviews: '++id, questionId, part, grammarTag, reviewedAt, mode',
+      sessions: '++id, mode, status, startedAt, completedAt',
+      explainCache: 'cacheKey, questionId, createdAt',
+      userStats: 'id',
+      dailyActivity: 'date',
+      dailyQuests: 'date',
     });
   }
 }
@@ -37,6 +50,18 @@ export function getLocalDateKey(date: Date = new Date()): string {
   const month = String(date.getMonth() + 1).padStart(2, '0');
   const day = String(date.getDate()).padStart(2, '0');
   return `${year}-${month}-${day}`;
+}
+
+export function parseLocalDateKey(key: string): Date {
+  const [y, m, d] = key.split('-').map(Number);
+  return new Date(y, (m || 1) - 1, d || 1, 0, 0, 0, 0);
+}
+
+export function daysBetweenLocalDates(fromKey: string, toKey: string): number {
+  const from = parseLocalDateKey(fromKey);
+  const to = parseLocalDateKey(toKey);
+  const diffMs = to.getTime() - from.getTime();
+  return Math.round(diffMs / 86_400_000);
 }
 
 function getYesterdayDateKey(now: Date = new Date()): string {
@@ -59,29 +84,64 @@ export function createDefaultUserStats(now: Date = new Date()): UserStatsRecord 
     apiToken: '',
     completedNodes: {},
     unlockedThemes: allThemes,
+    streakFreezes: 0,
+    xpBoostUntil: null,
+    shieldHearts: 0,
+    openedChests: {},
+    examDate: null,
+    lastFreezeToastDate: null,
+    muteSpeakingUntil: null,
     storagePersisted: false,
     updatedAt: now.getTime(),
   };
 }
 
-export async function ensureUserStats(database: ToeicMasterDB = db): Promise<UserStatsRecord> {
+export async function ensureUserStats(
+  database: ToeicMasterDB = db,
+  now: Date = new Date(),
+): Promise<UserStatsRecord> {
   const existing = await database.userStats.get('singleton');
-  const today = getLocalDateKey();
+  const today = getLocalDateKey(now);
 
   if (!existing) {
-    const initial = createDefaultUserStats();
+    const initial = createDefaultUserStats(now);
     await database.userStats.put(initial);
     return initial;
   }
 
-  // Roll daily XP counter when a new calendar day begins
+  // Roll daily XP counter and apply automatic Streak Freeze when a single day was missed
   if (existing.lastActiveDate !== today) {
-    const yesterday = getYesterdayDateKey();
+    const yesterday = getYesterdayDateKey(now);
+    const gap = daysBetweenLocalDates(existing.lastActiveDate, today);
+
+    let nextStreak = existing.streakDays;
+    let nextFreezes = existing.streakFreezes ?? 0;
+    let nextLastActive = existing.lastActiveDate;
+    let nextFreezeToastDate = existing.lastFreezeToastDate ?? null;
+
+    if (gap === 2 && existing.streakDays > 0 && nextFreezes >= 1) {
+      nextFreezes -= 1;
+      nextLastActive = yesterday;
+      nextFreezeToastDate = today;
+      const prevAct = await database.dailyActivity.get(yesterday);
+      await database.dailyActivity.put({
+        date: yesterday,
+        xpEarned: prevAct?.xpEarned ?? 0,
+        questionsAnswered: prevAct?.questionsAnswered ?? 0,
+        frozenUsed: true,
+      });
+    } else if (gap >= 2) {
+      nextStreak = 0;
+    }
+
     const updated: UserStatsRecord = {
       ...existing,
       xpToday: 0,
-      streakDays: existing.lastActiveDate === yesterday ? existing.streakDays : 0,
-      updatedAt: Date.now(),
+      streakDays: nextStreak,
+      streakFreezes: nextFreezes,
+      lastActiveDate: nextLastActive,
+      lastFreezeToastDate: nextFreezeToastDate,
+      updatedAt: now.getTime(),
     };
     await database.userStats.put(updated);
     return updated;
@@ -119,13 +179,15 @@ export async function requestPersistentStorage(database: ToeicMasterDB = db): Pr
 export async function recordXpAndStreak(
   xpDelta: number,
   database: ToeicMasterDB = db,
-  now: Date = new Date()
+  now: Date = new Date(),
+  questionsDelta = 0,
 ): Promise<UserStatsRecord> {
   const today = getLocalDateKey(now);
   const yesterday = getYesterdayDateKey(now);
-  const current = await ensureUserStats(database);
+  const current = await ensureUserStats(database, now);
 
   const safeDelta = Math.max(0, Math.round(xpDelta));
+  const safeQuestions = Math.max(0, Math.round(questionsDelta));
   let nextStreak = current.streakDays;
   let nextXpToday = current.xpToday;
 
@@ -148,6 +210,17 @@ export async function recordXpAndStreak(
   };
 
   await database.userStats.put(updated);
+
+  if (safeDelta > 0 || safeQuestions > 0) {
+    const prevAct = await database.dailyActivity.get(today);
+    await database.dailyActivity.put({
+      date: today,
+      xpEarned: (prevAct?.xpEarned ?? 0) + safeDelta,
+      questionsAnswered: (prevAct?.questionsAnswered ?? 0) + safeQuestions,
+      frozenUsed: prevAct?.frozenUsed,
+    });
+  }
+
   return updated;
 }
 
@@ -256,7 +329,12 @@ export async function markCourseChapterCompleted(
 }
 
 export async function updateUserSettings(
-  patch: Partial<Pick<UserStatsRecord, 'themePreference' | 'sfxEnabled' | 'apiToken' | 'dailyGoalXp'>>,
+  patch: Partial<
+    Pick<
+      UserStatsRecord,
+      'themePreference' | 'sfxEnabled' | 'apiToken' | 'dailyGoalXp' | 'examDate' | 'lastFreezeToastDate' | 'muteSpeakingUntil'
+    >
+  >,
   database: ToeicMasterDB = db
 ): Promise<UserStatsRecord> {
   const current = await ensureUserStats(database);
@@ -273,7 +351,15 @@ export async function resetAllProgress(database: ToeicMasterDB = db): Promise<Us
   const fresh = createDefaultUserStats();
   await database.transaction(
     'rw',
-    [database.cards, database.reviews, database.sessions, database.explainCache, database.userStats],
+    [
+      database.cards,
+      database.reviews,
+      database.sessions,
+      database.explainCache,
+      database.userStats,
+      database.dailyActivity,
+      database.dailyQuests,
+    ],
     async () => {
       await Promise.all([
         database.cards.clear(),
@@ -281,6 +367,8 @@ export async function resetAllProgress(database: ToeicMasterDB = db): Promise<Us
         database.sessions.clear(),
         database.explainCache.clear(),
         database.userStats.clear(),
+        database.dailyActivity.clear(),
+        database.dailyQuests.clear(),
       ]);
       await database.userStats.put(fresh);
     }

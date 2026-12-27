@@ -32,7 +32,8 @@
         ],
         "audioUrl": "/audio/u-offices-p2-q1.mp3",
         "mp3Url": "/audio/u-offices-p2-q1.mp3"
-      }
+      },
+      "translationFr": "Échange validé : « Where should I store the extra printer cartridges? » → « In the locked cabinet beside the copy room. ». Question « Where » → lieu de rangement précis. (B) est un piège oui/non avec répétition de « printed » et (C) répond à « When »."
     },
     {
       "id": "u-offices-p2-q2",
@@ -62,7 +63,8 @@
         ],
         "audioUrl": "/audio/u-offices-p2-q2.mp3",
         "mp3Url": "/audio/u-offices-p2-q2.mp3"
-      }
+      },
+      "translationFr": "Échange validé : « Could you reserve Conference Room B for Thursday afternoon? » → « Sorry, it's already booked until four o'clock. ». Demande polie (« Could you... ») → réponse indirecte naturelle expliquant l'indisponibilité. (A) et (C) répètent « conference » / « reserved » hors contexte."
     },
     {
       "id": "u-offices-p2-q3",
@@ -92,7 +94,8 @@
         ],
         "audioUrl": "/audio/u-offices-p2-q3.mp3",
         "mp3Url": "/audio/u-offices-p2-q3.mp3"
-      }
+      },
+      "translationFr": "Échange validé : « Why is the badge scanner at the main entrance blinking red? » → « IT is resetting the security firmware right now. ». Question « Why » → cause technique du voyant rouge. (A) répond à « When » et (B) joue sur la répétition de « scanned »."
     },
     {
       "id": "u-offices-p5-q1",
@@ -107,7 +110,8 @@
         "consist"
       ],
       "correctIndex": 0,
-      "explanationFr": "Un adverbe (« consistently ») est requis pour modifier le participe passé « formatted »."
+      "explanationFr": "Un adverbe (« consistently ») est requis pour modifier le participe passé « formatted ».",
+      "translationFr": "Phrase correcte : « All internal memos must be formatted consistently before being distributed to clients. » — Un adverbe (« consistently ») est requis pour modifier le participe passé « formatted »."
     },
     {
       "id": "u-offices-p5-q2",
@@ -122,7 +126,8 @@
         "will increase"
       ],
       "correctIndex": 1,
-      "explanationFr": "« Since + événement passé » déclenche le present perfect (« have increased »)."
+      "explanationFr": "« Since + événement passé » déclenche le present perfect (« have increased »).",
+      "translationFr": "Phrase correcte : « Since the hybrid work policy took effect, desk bookings have increased significantly. » — « Since + événement passé » déclenche le present perfect (« have increased »)."
     },
     {
       "id": "u-offices-p5-q3",
@@ -137,7 +142,8 @@
         "have needed"
       ],
       "correctIndex": 2,
-      "explanationFr": "Le sujet grammatical est « The stack » (singulier), et non « invoices » → verbe au singulier (« needs »)."
+      "explanationFr": "Le sujet grammatical est « The stack » (singulier), et non « invoices » → verbe au singulier (« needs »).",
+      "translationFr": "Phrase correcte : « The stack of archived invoices on the reception desk needs to be shredded today. » — Le sujet grammatical est « The stack » (singulier), et non « invoices » → verbe au singulier (« needs »)."
     },
     {
       "id": "u-offices-p5-q4",
@@ -152,7 +158,8 @@
         "replaced"
       ],
       "correctIndex": 3,
-      "explanationFr": "Voix passive au présent simple : « are + participe passé » (« are replaced »)."
+      "explanationFr": "Voix passive au présent simple : « are + participe passé » (« are replaced »).",
+      "translationFr": "Phrase correcte : « The office air-conditioning filters are replaced by a certified technician every quarter. » — Voix passive au présent simple : « are + participe passé » (« are replaced »)."
     },
     {
       "id": "u-offices-p5-q5",
@@ -167,7 +174,8 @@
         "among"
       ],
       "correctIndex": 0,
-      "explanationFr": "Date limite ponctuelle (au plus tard à) → « by ». « Until » exprime une durée continue."
+      "explanationFr": "Date limite ponctuelle (au plus tard à) → « by ». « Until » exprime une durée continue.",
+      "translationFr": "Phrase correcte : « Please submit your office supply requests by the end of the business day. » — Date limite ponctuelle (au plus tard à) → « by ». « Until » exprime une durée continue."
     },
     {
       "id": "u-offices-p5-q6",
@@ -182,7 +190,8 @@
         "remain"
       ],
       "correctIndex": 1,
-      "explanationFr": "Collocation idiomatique avec adjectif attribut : « keep + objet + clear of »."
+      "explanationFr": "Collocation idiomatique avec adjectif attribut : « keep + objet + clear of ».",
+      "translationFr": "Phrase correcte : « Employees should keep their desks clear of confidential files at the end of each shift. » — Collocation idiomatique avec adjectif attribut : « keep + objet + clear of »."
     }
   ],
   "groups": [
@@ -226,7 +235,8 @@
             "Security badges"
           ],
           "correctIndex": 2,
-          "explanationFr": "Claire demande explicitement si les nouvelles chaises ergonomiques (« ergonomic chairs ») sont arrivées."
+          "explanationFr": "Claire demande explicitement si les nouvelles chaises ergonomiques (« ergonomic chairs ») sont arrivées.",
+          "translationFr": "Réponse correcte : « Ergonomic chairs » — Claire demande explicitement si les nouvelles chaises ergonomiques (« ergonomic chairs ») sont arrivées."
         },
         {
           "id": "u-offices-p3-g1-q2",
@@ -240,7 +250,8 @@
             "There is roadwork near the bridge."
           ],
           "correctIndex": 3,
-          "explanationFr": "David précise que le camion est retardé par des travaux routiers près du pont (« roadwork near the bridge »)."
+          "explanationFr": "David précise que le camion est retardé par des travaux routiers près du pont (« roadwork near the bridge »).",
+          "translationFr": "Réponse correcte : « There is roadwork near the bridge. » — David précise que le camion est retardé par des travaux routiers près du pont (« roadwork near the bridge »)."
         },
         {
           "id": "u-offices-p3-g1-q3",
@@ -254,7 +265,8 @@
             "Call the bridge authority."
           ],
           "correctIndex": 0,
-          "explanationFr": "Priya indique qu'elle va prévenir l'accueil (« notify the reception desk »)."
+          "explanationFr": "Priya indique qu'elle va prévenir l'accueil (« notify the reception desk »).",
+          "translationFr": "Réponse correcte : « Inform the reception desk. » — Priya indique qu'elle va prévenir l'accueil (« notify the reception desk »)."
         }
       ]
     },
@@ -284,7 +296,8 @@
             "bringing"
           ],
           "correctIndex": 1,
-          "explanationFr": "Sens passif après le modal « must » : les colis doivent être apportés (« must be brought »)."
+          "explanationFr": "Sens passif après le modal « must » : les colis doivent être apportés (« must be brought »).",
+          "translationFr": "Phrase correcte : « Choose the best option for blank [1]. (be brought) » — Sens passif après le modal « must » : les colis doivent être apportés (« must be brought »)."
         },
         {
           "id": "u-offices-p6-g1-q2",
@@ -299,7 +312,8 @@
             "Please recycle all empty toner cartridges."
           ],
           "correctIndex": 2,
-          "explanationFr": "Insertion cohérente qui introduit logiquement la phrase suivante sur les livraisons de fret volumineuses."
+          "explanationFr": "Insertion cohérente qui introduit logiquement la phrase suivante sur les livraisons de fret volumineuses.",
+          "translationFr": "Phrase correcte : « Choose the sentence that best fits blank [2]. (The freight elevator beside Suite 305 offers direct loading-dock access.) » — Insertion cohérente qui introduit logiquement la phrase suivante sur les livraisons de fret volumineuses."
         },
         {
           "id": "u-offices-p6-g1-q3",
@@ -314,7 +328,8 @@
             "patience"
           ],
           "correctIndex": 3,
-          "explanationFr": "Après le déterminant possessif « your », un nom est attendu (« patience »)."
+          "explanationFr": "Après le déterminant possessif « your », un nom est attendu (« patience »).",
+          "translationFr": "Phrase correcte : « Choose the best option for blank [3]. (patience) » — Après le déterminant possessif « your », un nom est attendu (« patience »)."
         },
         {
           "id": "u-offices-p6-g1-q4",
@@ -329,7 +344,8 @@
             "over"
           ],
           "correctIndex": 0,
-          "explanationFr": "Expression figée : « for reference » (pour consultation / référence)."
+          "explanationFr": "Expression figée : « for reference » (pour consultation / référence).",
+          "translationFr": "Phrase correcte : « Choose the best option for blank [4]. (for) » — Expression figée : « for reference » (pour consultation / référence)."
         }
       ]
     },
@@ -358,7 +374,8 @@
             "Work exclusively on the sixth floor."
           ],
           "correctIndex": 1,
-          "explanationFr": "Paraphrase de « reserve a workstation through the FlexSeat app at least 24 hours ahead of arrival »."
+          "explanationFr": "Paraphrase de « reserve a workstation through the FlexSeat app at least 24 hours ahead of arrival ».",
+          "translationFr": "Réponse correcte : « Book a desk a day in advance via an app. » — Paraphrase de « reserve a workstation through the FlexSeat app at least 24 hours ahead of arrival »."
         },
         {
           "id": "u-offices-p7-g1-q2",
@@ -372,7 +389,8 @@
             "A fee is charged to the department budget."
           ],
           "correctIndex": 2,
-          "explanationFr": "« automatically be released so that other colleagues can use the space » est reformulé par « opened up to others »."
+          "explanationFr": "« automatically be released so that other colleagues can use the space » est reformulé par « opened up to others ».",
+          "translationFr": "Réponse correcte : « The reservation is opened up to others. » — « automatically be released so that other colleagues can use the space » est reformulé par « opened up to others »."
         },
         {
           "id": "u-offices-p7-g1-q3",
@@ -386,7 +404,8 @@
             "Sixth-floor quiet booths"
           ],
           "correctIndex": 3,
-          "explanationFr": "Le texte précise que les « Quiet booths on the sixth floor » ne nécessitent pas de réservation préalable."
+          "explanationFr": "Le texte précise que les « Quiet booths on the sixth floor » ne nécessitent pas de réservation préalable.",
+          "translationFr": "Réponse correcte : « Sixth-floor quiet booths » — Le texte précise que les « Quiet booths on the sixth floor » ne nécessitent pas de réservation préalable."
         }
       ]
     }

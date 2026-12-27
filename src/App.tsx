@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { ensureUserStats, unlockUnitTheme, updateUserSettings } from './db/database';
 import { getDueCards } from './engine/fsrs';
-import { PASS_THRESHOLD_PCT } from './engine/pathLock';
 import { sfx } from './engine/sfx';
 import {
   getDailyMixQuestions,
@@ -9,7 +8,9 @@ import {
   getPathLessonSteps,
   getPlacementTestQuestions,
   getQuestionsByIds,
+  loadInteractiveExercises,
 } from './services/contentLoader';
+import { isSpeakingMuted } from './engine/speechMatch';
 import type { MixedLessonStep } from './engine/lessonMixer';
 import { loadFoundationDeck } from './services/vocabLoader';
 import type {
@@ -41,6 +42,7 @@ interface ActiveSession {
   questions: ToeicQuestion[];
   preloadedSteps?: MixedLessonStep[];
   nodeId?: string;
+  isBossNode?: boolean;
   jumpToUnitTheme?: EtsThemeId;
   blitzSecondsPerQuestion?: number;
   preReadOverrideSeconds?: number;
@@ -118,8 +120,9 @@ export const App: React.FC = () => {
     async (node: PathNode, unit: PathUnit) => {
       sfx.unlock();
       try {
+        const skipSpeaking = isSpeakingMuted(userStats?.muteSpeakingUntil);
         const [preloadedSteps, questions] = await Promise.all([
-          getPathLessonSteps(unit, node),
+          getPathLessonSteps(unit, node, skipSpeaking),
           getQuestionsByIds(node.questionIds),
         ]);
         if (preloadedSteps.length === 0) {
@@ -134,14 +137,37 @@ export const App: React.FC = () => {
           questions,
           preloadedSteps,
           nodeId: node.id,
+          isBossNode: node.kind === 'boss',
         });
       } catch (err) {
         const msg = err instanceof Error ? err.message : 'Erreur de chargement de la leçon.';
         showTempNotice(msg);
       }
     },
-    [showTempNotice],
+    [showTempNotice, userStats?.muteSpeakingUntil],
   );
+
+  const handleStartSpeakingChallenge = useCallback(async () => {
+    sfx.unlock();
+    const bank = await loadInteractiveExercises();
+    const speaking = bank.filter((ex) => ex.exerciseType === 'tap-to-speak').slice(0, 5);
+    if (speaking.length === 0) {
+      showTempNotice('Aucun exercice de prononciation disponible.');
+      return;
+    }
+    const preloadedSteps: MixedLessonStep[] = speaking.map((ex) => ({
+      key: ex.id,
+      exerciseType: ex.exerciseType,
+      interactive: ex,
+    }));
+    setActiveSession({
+      sessionKey: `drill-speaking-${Date.now()}`,
+      title: 'Défi Prononciation (5 phrases)',
+      mode: 'drill',
+      questions: [],
+      preloadedSteps,
+    });
+  }, [showTempNotice]);
 
   const handleJumpToUnit = useCallback(
     async (unit: PathUnit) => {
@@ -349,8 +375,15 @@ export const App: React.FC = () => {
   }, [refreshStatsAndDue]);
 
   const handleSessionComplete = useCallback(
-    async (summary: { correct: number; total: number; xpEarned: number; scorePct: number }) => {
-      if (activeSession?.jumpToUnitTheme && summary.scorePct >= PASS_THRESHOLD_PCT) {
+    async (summary: {
+      correct: number;
+      total: number;
+      xpEarned: number;
+      scorePct: number;
+      heartsRemaining: number;
+      passed: boolean;
+    }) => {
+      if (activeSession?.jumpToUnitTheme && summary.passed) {
         await unlockUnitTheme(activeSession.jumpToUnitTheme);
         showTempNotice('Unité débloquée ! Bravo pour ce test éclair.');
       }
@@ -380,6 +413,13 @@ export const App: React.FC = () => {
           questions={activeSession.questions}
           preloadedSteps={activeSession.preloadedSteps}
           nodeId={activeSession.nodeId}
+          isBossNode={activeSession.isBossNode}
+          shieldHeartsAvailable={userStats?.shieldHearts ?? 0}
+          xpBoostUntil={userStats?.xpBoostUntil ?? null}
+          estimatedScoreBefore={Math.min(
+            980,
+            450 + Math.round((Object.keys(userStats?.completedNodes ?? {}).length / 56) * 440),
+          )}
           blitzSecondsPerQuestion={activeSession.blitzSecondsPerQuestion}
           preReadOverrideSeconds={activeSession.preReadOverrideSeconds}
           preReadHighlightMode={activeSession.preReadHighlightMode}
@@ -448,6 +488,7 @@ export const App: React.FC = () => {
           onJumpToUnit={(unit) => void handleJumpToUnit(unit)}
           onStartPlacementTest={() => void handleStartPlacementTest()}
           onToggleSfx={() => handleSfxChange(!(userStats?.sfxEnabled ?? true))}
+          onStatsChanged={() => void refreshStatsAndDue()}
           onOpenStats={() => setStatsOpen(true)}
           onOpenSettings={() => setSettingsOpen(true)}
         />
@@ -490,6 +531,7 @@ export const App: React.FC = () => {
           onStartFoundationsBlitz={() => void handleStartFoundationsBlitz()}
           onStartBlitzPart5={() => void handleStartBlitzPart5()}
           onStartPreReadSim={() => void handleStartPreReadSim()}
+          onStartSpeakingChallenge={() => void handleStartSpeakingChallenge()}
           onStartLeechDrill={(ids) => void handleStartLeechDrill(ids)}
           onStartGrammarDrill={(tag, label) => void handleStartGrammarDrill(tag, label)}
           onStartPartDrill={(part) => void handleStartPartDrill(part)}

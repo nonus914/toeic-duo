@@ -88,6 +88,39 @@ describe('Dexie JSON Backup (export/import)', () => {
       createdAt: Date.now(),
     });
 
+    await sourceDb.dailyActivity.put({
+      date: '2026-12-27',
+      xpEarned: 120,
+      questionsAnswered: 14,
+      frozenUsed: false,
+    });
+
+    await sourceDb.dailyQuests.put({
+      date: '2026-12-27',
+      quests: [
+        {
+          id: 'path-module',
+          titleFr: 'Terminer 1 module du Parcours',
+          target: 1,
+          progress: 1,
+          completed: true,
+        },
+      ],
+      allCompletedBonusClaimed: false,
+      updatedAt: Date.now(),
+    });
+
+    const srcStats = await sourceDb.userStats.get('singleton');
+    if (srcStats) {
+      await sourceDb.userStats.put({
+        ...srcStats,
+        streakFreezes: 2,
+        shieldHearts: 1,
+        examDate: '2027-02-15',
+        openedChests: { foundations: 'streak-freeze' },
+      });
+    }
+
     const json = await exportDatabaseJson(sourceDb);
     const parsed = JSON.parse(json) as { formatName?: string };
     expect(parsed.formatName).toBe('dexie');
@@ -98,10 +131,16 @@ describe('Dexie JSON Backup (export/import)', () => {
     expect(await targetDb.reviews.count()).toBe(1);
     expect(await targetDb.sessions.count()).toBe(1);
     expect(await targetDb.explainCache.count()).toBe(1);
+    expect(await targetDb.dailyActivity.count()).toBe(1);
+    expect(await targetDb.dailyQuests.count()).toBe(1);
 
     const importedStats = await targetDb.userStats.get('singleton');
     expect(importedStats?.xpTotal).toBe(120);
     expect(importedStats?.completedNodes['offices-n1']).toBe(88);
+    expect(importedStats?.streakFreezes).toBe(2);
+    expect(importedStats?.shieldHearts).toBe(1);
+    expect(importedStats?.examDate).toBe('2027-02-15');
+    expect(importedStats?.openedChests?.foundations).toBe('streak-freeze');
 
     const importedCache = await targetDb.explainCache.get('p5-001::2');
     expect(importedCache?.explanationMd).toBe('**Bonne réponse !**');

@@ -28,7 +28,8 @@
         ],
         "audioUrl": "/audio/p1-q1.mp3",
         "mp3Url": "/audio/p1-q1.mp3"
-      }
+      },
+      "translationFr": "Description correcte : « A woman is typing on a computer near a window. ». La femme est assise face à l'écran et tape sur son clavier. Piège passif : « has been placed » et « are being stacked » ne correspondent pas à la scène."
     },
     {
       "id": "p1-q2",
@@ -54,7 +55,8 @@
         ],
         "audioUrl": "/audio/p1-q2.mp3",
         "mp3Url": "/audio/p1-q2.mp3"
-      }
+      },
+      "translationFr": "Description correcte : « A presenter is pointing at a whiteboard. ». Le présentateur montre le graphique sur le tableau blanc. « is being repaired » et « is being moved » sont des pièges d'action passive non représentée."
     },
     {
       "id": "p1-q3",
@@ -80,7 +82,8 @@
         ],
         "audioUrl": "/audio/p1-q3.mp3",
         "mp3Url": "/audio/p1-q3.mp3"
-      }
+      },
+      "translationFr": "Description correcte : « Boxes have been arranged on metal shelves. ». Les cartons sont rangés sur les étagères métalliques (« have been arranged » = état résultant). Piège de voix passive et de négation implicite."
     },
     {
       "id": "p1-q4",
@@ -106,7 +109,8 @@
         ],
         "audioUrl": "/audio/p1-q4.mp3",
         "mp3Url": "/audio/p1-q4.mp3"
-      }
+      },
+      "translationFr": "Description correcte : « Customers are seated under an outdoor umbrella. ». Deux clients sont assis sous le parasol à la terrasse. Les autres propositions décrivent des actions ou états absents de l'image."
     },
     {
       "id": "p1-q5",
@@ -132,7 +136,8 @@
         ],
         "audioUrl": "/audio/p1-q5.mp3",
         "mp3Url": "/audio/p1-q5.mp3"
-      }
+      },
+      "translationFr": "Description correcte : « A traveler is standing near a departure board. ». Un voyageur avec une valise rouge se tient près du panneau des départs. Piège phonétique/contextuel sur « loaded » et « crowded »."
     },
     {
       "id": "p1-q6",
@@ -158,7 +163,8 @@
         ],
         "audioUrl": "/audio/p1-q6.mp3",
         "mp3Url": "/audio/p1-q6.mp3"
-      }
+      },
+      "translationFr": "Description correcte : « A crane is positioned beside a building frame. ». Une grue est installée à côté de la structure du bâtiment en construction. Piège temporel/passif avec « has already been painted »."
     },
     {
       "id": "p2-q1",
@@ -188,7 +194,8 @@
         ],
         "audioUrl": "/audio/p2-q1.mp3",
         "mp3Url": "/audio/p2-q1.mp3"
-      }
+      },
+      "translationFr": "Échange validé : « Where did you put the revised budget report? » → « It's on the top shelf in the supply closet. ». Question « Where » → lieu précis. (B) est un piège oui/non et (C) répète le mot « report »."
     },
     {
       "id": "p2-q2",
@@ -218,7 +225,8 @@
         ],
         "audioUrl": "/audio/p2-q2.mp3",
         "mp3Url": "/audio/p2-q2.mp3"
-      }
+      },
+      "translationFr": "Échange validé : « When is the flight from Tokyo scheduled to land? » → « At three fifteen this afternoon. ». Question « When » → horaire d'atterrissage. (A) répond à « Where » et (C) répète « flight »."
     },
     {
       "id": "p2-q3",
@@ -248,7 +256,8 @@
         ],
         "audioUrl": "/audio/p2-q3.mp3",
         "mp3Url": "/audio/p2-q3.mp3"
-      }
+      },
+      "translationFr": "Échange validé : « Who is leading tomorrow's onboarding session? » → « Probably Ms. Takahashi from Human Resources. ». Question « Who » → nom de personne. (B) indique un lieu/heure et (C) est hors sujet."
     },
     {
       "id": "p2-q4",
@@ -278,7 +287,8 @@
         ],
         "audioUrl": "/audio/p2-q4.mp3",
         "mp3Url": "/audio/p2-q4.mp3"
-      }
+      },
+      "translationFr": "Échange validé : « Could you send the invoice to the accounting team? » → « I already forwarded it this morning. ». Demande polie (« Could you... ») → réponse indirecte naturelle indiquant que c'est déjà fait."
     },
     {
       "id": "p2-q5",
@@ -308,7 +318,8 @@
         ],
         "audioUrl": "/audio/p2-q5.mp3",
         "mp3Url": "/audio/p2-q5.mp3"
-      }
+      },
+      "translationFr": "Échange validé : « Would you like to book a table for six or eight? » → « Let's reserve one for eight, just in case. ». Question alternative (« six or eight ») → choix entre les deux options. (B) piège homonyme « book »."
     },
     {
       "id": "p2-q6",
@@ -338,7 +349,8 @@
         ],
         "audioUrl": "/audio/p2-q6.mp3",
         "mp3Url": "/audio/p2-q6.mp3"
-      }
+      },
+      "translationFr": "Échange validé : « Why hasn't the software update been installed yet? » → « Because the server is still undergoing maintenance. ». Question « Why » → explication causale avec « Because ». (B) répète « updated »."
     },
     {
       "id": "p2-q7",
@@ -368,7 +380,8 @@
         ],
         "audioUrl": "/audio/p2-q7.mp3",
         "mp3Url": "/audio/p2-q7.mp3"
-      }
+      },
+      "translationFr": "Échange validé : « Do we have enough funds for the marketing campaign? » → « We're waiting for final approval from the director. ». Réponse indirecte typique ETS : au lieu de yes/no, on explique que la validation est en attente."
     },
     {
       "id": "p2-q8",
@@ -398,7 +411,8 @@
         ],
         "audioUrl": "/audio/p2-q8.mp3",
         "mp3Url": "/audio/p2-q8.mp3"
-      }
+      },
+      "translationFr": "Échange validé : « How long will the client presentation take? » → « About forty-five minutes including questions. ». Question « How long » → durée (« About forty-five minutes »)."
     },
     {
       "id": "p2-q9",
@@ -428,7 +442,8 @@
         ],
         "audioUrl": "/audio/p2-q9.mp3",
         "mp3Url": "/audio/p2-q9.mp3"
-      }
+      },
+      "translationFr": "Échange validé : « The shipment of steel rods arrived damaged, didn't it? » → « Yes, we've already filed a claim with the carrier. ». Question tag négative (« didn't it? ») → confirmation logique de l'incident et de l'action corrective."
     },
     {
       "id": "p2-q10",
@@ -458,7 +473,8 @@
         ],
         "audioUrl": "/audio/p2-q10.mp3",
         "mp3Url": "/audio/p2-q10.mp3"
-      }
+      },
+      "translationFr": "Échange validé : « Should I reschedule my dental checkup for Friday? » → « That would be better since the afternoon is free. ». Proposition d'action → approbation naturelle avec justification. (C) piège lexical sur « check/checkup »."
     },
     {
       "id": "p2-q11",
@@ -488,7 +504,8 @@
         ],
         "audioUrl": "/audio/p2-q11.mp3",
         "mp3Url": "/audio/p2-q11.mp3"
-      }
+      },
+      "translationFr": "Échange validé : « What did you think of the keynote speaker? » → « Her insights on renewable energy were impressive. ». Question d'opinion (« What did you think ») → évaluation qualitative. (C) répète « speak/spoke »."
     },
     {
       "id": "p2-q12",
@@ -518,7 +535,8 @@
         ],
         "audioUrl": "/audio/p2-q12.mp3",
         "mp3Url": "/audio/p2-q12.mp3"
-      }
+      },
+      "translationFr": "Échange validé : « Where can visitors park their cars today? » → « The garage on Oak Street is open to the public. ». Question « Where » → localisation du parking. (B) piège homonyme « park »."
     },
     {
       "id": "p2-q13",
@@ -548,7 +566,8 @@
         ],
         "audioUrl": "/audio/p2-q13.mp3",
         "mp3Url": "/audio/p2-q13.mp3"
-      }
+      },
+      "translationFr": "Échange validé : « Have you seen the new printer manual? » → « Try checking the bottom drawer by the copier. ». Réponse indirecte à « Have you seen... » en orientant vers l'endroit probable du manuel."
     },
     {
       "id": "p2-q14",
@@ -578,7 +597,8 @@
         ],
         "audioUrl": "/audio/p2-q14.mp3",
         "mp3Url": "/audio/p2-q14.mp3"
-      }
+      },
+      "translationFr": "Échange validé : « Is the merger announcement scheduled for Monday or Tuesday? » → « Actually, it's been postponed until next month. ». Réponse indirecte typique à une question alternative : aucune des deux dates car c'est reporté."
     },
     {
       "id": "p2-q15",
@@ -608,7 +628,8 @@
         ],
         "audioUrl": "/audio/p2-q15.mp3",
         "mp3Url": "/audio/p2-q15.mp3"
-      }
+      },
+      "translationFr": "Échange validé : « How much did the catering order cost in total? » → « Let me pull up the receipt from my email. ». Réponse indirecte naturelle : je vais vérifier le reçu pour vous donner le montant exact."
     },
     {
       "id": "p2-q16",
@@ -638,7 +659,8 @@
         ],
         "audioUrl": "/audio/p2-q16.mp3",
         "mp3Url": "/audio/p2-q16.mp3"
-      }
+      },
+      "translationFr": "Échange validé : « Would you mind sharing a taxi to the airport? » → « Not at all, I'll meet you in the lobby at six. ». « Would you mind...? » : « Not at all » signifie j'accepte volontiers (piège classique TOEIC)."
     },
     {
       "id": "p2-q17",
@@ -668,7 +690,8 @@
         ],
         "audioUrl": "/audio/p2-q17.mp3",
         "mp3Url": "/audio/p2-q17.mp3"
-      }
+      },
+      "translationFr": "Échange validé : « Didn't you submit your vacation request already? » → « I sent it in last Wednesday, haven't you seen it? ». Question interro-négative → réponse confirmant la date d'envoi."
     },
     {
       "id": "p2-q18",
@@ -698,7 +721,8 @@
         ],
         "audioUrl": "/audio/p2-q18.mp3",
         "mp3Url": "/audio/p2-q18.mp3"
-      }
+      },
+      "translationFr": "Échange validé : « Who should I contact about resetting my password? » → « Submit a ticket through the IT help desk portal. ». Réponse indirecte à « Who » : plutôt qu'un nom, on indique la procédure (le portail IT)."
     },
     {
       "id": "p2-q19",
@@ -728,7 +752,8 @@
         ],
         "audioUrl": "/audio/p2-q19.mp3",
         "mp3Url": "/audio/p2-q19.mp3"
-      }
+      },
+      "translationFr": "Échange validé : « I'd recommend trying the grilled salmon special. » → « That sounds delicious, I'll order that. ». Recommandation (statement) → réaction polie et pertinente. (C) répète le mot « grilled »."
     },
     {
       "id": "p2-q20",
@@ -758,7 +783,8 @@
         ],
         "audioUrl": "/audio/p2-q20.mp3",
         "mp3Url": "/audio/p2-q20.mp3"
-      }
+      },
+      "translationFr": "Échange validé : « Are you attending the quarterly earnings call? » → « Only the first half, since I have a client meeting. ». Réponse précise et naturelle indiquant une participation partielle. (C) piège « earnings/earned »."
     },
     {
       "id": "p2-q21",
@@ -788,7 +814,8 @@
         ],
         "audioUrl": "/audio/p2-q21.mp3",
         "mp3Url": "/audio/p2-q21.mp3"
-      }
+      },
+      "translationFr": "Échange validé : « Why is the assembly line running slower today? » → « One of the conveyor sensors is being calibrated. ». Question « Why » → cause technique (calibrage du capteur)."
     },
     {
       "id": "p2-q22",
@@ -818,7 +845,8 @@
         ],
         "audioUrl": "/audio/p2-q22.mp3",
         "mp3Url": "/audio/p2-q22.mp3"
-      }
+      },
+      "translationFr": "Échange validé : « Let's finalize the contract terms before noon. » → « Agreed, I'll bring the signed draft to your office. ». Suggestion (« Let's... ») → accord concret. (C) piège homonyme « terms/term »."
     },
     {
       "id": "p2-q23",
@@ -848,7 +876,8 @@
         ],
         "audioUrl": "/audio/p2-q23.mp3",
         "mp3Url": "/audio/p2-q23.mp3"
-      }
+      },
+      "translationFr": "Échange validé : « When does the museum exhibition close? » → « It runs through the end of October. ». Question « When » → date de fin d'exposition (« runs through the end of October »)."
     },
     {
       "id": "p2-q24",
@@ -878,7 +907,8 @@
         ],
         "audioUrl": "/audio/p2-q24.mp3",
         "mp3Url": "/audio/p2-q24.mp3"
-      }
+      },
+      "translationFr": "Échange validé : « Do you know where the first-aid kit is kept? » → « In the cabinet next to the breakroom sink. ». Question indirecte de lieu (« Do you know where... ») → localisation précise."
     },
     {
       "id": "p2-q25",
@@ -908,7 +938,8 @@
         ],
         "audioUrl": "/audio/p2-q25.mp3",
         "mp3Url": "/audio/p2-q25.mp3"
-      }
+      },
+      "translationFr": "Échange validé : « Whose signature is needed on the lease renewal? » → « Both the tenant and the property manager must sign. ». Question « Whose » → identification des personnes qui doivent signer."
     }
   ],
   "groups": [
@@ -953,7 +984,8 @@
             "A product recall"
           ],
           "correctIndex": 0,
-          "explanationFr": "Elena et Marcus analysent le graphique de chiffre d'affaires trimestriel."
+          "explanationFr": "Elena et Marcus analysent le graphique de chiffre d'affaires trimestriel.",
+          "translationFr": "Réponse correcte : « A quarterly revenue chart » — Elena et Marcus analysent le graphique de chiffre d'affaires trimestriel."
         },
         {
           "id": "p3-g1-q2",
@@ -967,7 +999,8 @@
             "Q3"
           ],
           "correctIndex": 1,
-          "explanationFr": "Le graphique et Marcus confirment Q4 avec $210K."
+          "explanationFr": "Le graphique et Marcus confirment Q4 avec $210K.",
+          "translationFr": "Réponse correcte : « Q4 » — Le graphique et Marcus confirment Q4 avec $210K."
         },
         {
           "id": "p3-g1-q3",
@@ -981,7 +1014,8 @@
             "Hire a new accountant"
           ],
           "correctIndex": 2,
-          "explanationFr": "Elena propose de mettre en avant la baisse du T3 et le plan de reprise du T4."
+          "explanationFr": "Elena propose de mettre en avant la baisse du T3 et le plan de reprise du T4.",
+          "translationFr": "Réponse correcte : « Explain the Q3 dip and Q4 recovery » — Elena propose de mettre en avant la baisse du T3 et le plan de reprise du T4."
         }
       ]
     },
@@ -1026,7 +1060,8 @@
             "A conference room"
           ],
           "correctIndex": 3,
-          "explanationFr": "Ils doivent réserver une salle de réunion pour la présentation client."
+          "explanationFr": "Ils doivent réserver une salle de réunion pour la présentation client.",
+          "translationFr": "Réponse correcte : « A conference room » — Ils doivent réserver une salle de réunion pour la présentation client."
         },
         {
           "id": "p3-g2-q2",
@@ -1040,7 +1075,8 @@
             "It lacks a whiteboard"
           ],
           "correctIndex": 0,
-          "explanationFr": "Selon le tableau, la salle B est réservée pour IT Security à 14:00."
+          "explanationFr": "Selon le tableau, la salle B est réservée pour IT Security à 14:00.",
+          "translationFr": "Réponse correcte : « It is booked for IT Security » — Selon le tableau, la salle B est réservée pour IT Security à 14:00."
         },
         {
           "id": "p3-g2-q3",
@@ -1054,7 +1090,8 @@
             "Room C"
           ],
           "correctIndex": 1,
-          "explanationFr": "Priya indique réserver la salle A (« Room A is available at two »)."
+          "explanationFr": "Priya indique réserver la salle A (« Room A is available at two »).",
+          "translationFr": "Réponse correcte : « Room A » — Priya indique réserver la salle A (« Room A is available at two »)."
         }
       ]
     },
@@ -1098,7 +1135,8 @@
             "Missing crew"
           ],
           "correctIndex": 2,
-          "explanationFr": "Kenji précise que le retard est dû à un épais brouillard (« heavy fog »)."
+          "explanationFr": "Kenji précise que le retard est dû à un épais brouillard (« heavy fog »).",
+          "translationFr": "Réponse correcte : « Heavy fog » — Kenji précise que le retard est dû à un épais brouillard (« heavy fog »)."
         },
         {
           "id": "p3-g3-q2",
@@ -1112,7 +1150,8 @@
             "Inform the client"
           ],
           "correctIndex": 3,
-          "explanationFr": "Sofia propose de prévenir le client du report."
+          "explanationFr": "Sofia propose de prévenir le client du report.",
+          "translationFr": "Réponse correcte : « Inform the client » — Sofia propose de prévenir le client du report."
         },
         {
           "id": "p3-g3-q3",
@@ -1126,7 +1165,8 @@
             "Next Monday"
           ],
           "correctIndex": 0,
-          "explanationFr": "Il demande de déplacer la réunion à 14h30 (« two thirty this afternoon »)."
+          "explanationFr": "Il demande de déplacer la réunion à 14h30 (« two thirty this afternoon »).",
+          "translationFr": "Réponse correcte : « At 2:30 P.M. » — Il demande de déplacer la réunion à 14h30 (« two thirty this afternoon »)."
         }
       ]
     },
@@ -1170,7 +1210,8 @@
             "Sales director"
           ],
           "correctIndex": 1,
-          "explanationFr": "Ils discutent du poste de « senior graphic designer »."
+          "explanationFr": "Ils discutent du poste de « senior graphic designer ».",
+          "translationFr": "Réponse correcte : « Senior graphic designer » — Ils discutent du poste de « senior graphic designer »."
         },
         {
           "id": "p3-g4-q2",
@@ -1184,7 +1225,8 @@
             "Her previous salary"
           ],
           "correctIndex": 2,
-          "explanationFr": "Tom mentionne son portfolio d'interfaces mobiles."
+          "explanationFr": "Tom mentionne son portfolio d'interfaces mobiles.",
+          "translationFr": "Réponse correcte : « Her mobile UI portfolio » — Tom mentionne son portfolio d'interfaces mobiles."
         },
         {
           "id": "p3-g4-q3",
@@ -1198,7 +1240,8 @@
             "By video call"
           ],
           "correctIndex": 3,
-          "explanationFr": "Claire propose des entretiens vidéo dès mercredi prochain."
+          "explanationFr": "Claire propose des entretiens vidéo dès mercredi prochain.",
+          "translationFr": "Réponse correcte : « By video call » — Claire propose des entretiens vidéo dès mercredi prochain."
         }
       ]
     },
@@ -1242,7 +1285,8 @@
             "Duplicate invoice"
           ],
           "correctIndex": 0,
-          "explanationFr": "Cinq chaises ergonomiques sont arrivées sans accoudoirs."
+          "explanationFr": "Cinq chaises ergonomiques sont arrivées sans accoudoirs.",
+          "translationFr": "Réponse correcte : « Missing chair armrests » — Cinq chaises ergonomiques sont arrivées sans accoudoirs."
         },
         {
           "id": "p3-g5-q2",
@@ -1256,7 +1300,8 @@
             "A refund check"
           ],
           "correctIndex": 1,
-          "explanationFr": "Elle lui demande s'il a photographié les cartons endommagés."
+          "explanationFr": "Elle lui demande s'il a photographié les cartons endommagés.",
+          "translationFr": "Réponse correcte : « Photos of the packaging » — Elle lui demande s'il a photographié les cartons endommagés."
         },
         {
           "id": "p3-g5-q3",
@@ -1270,7 +1315,8 @@
             "Visit the office"
           ],
           "correctIndex": 2,
-          "explanationFr": "Il a joint les photos pour que le fournisseur envoie des remplacements."
+          "explanationFr": "Il a joint les photos pour que le fournisseur envoie des remplacements.",
+          "translationFr": "Réponse correcte : « Send replacement parts » — Il a joint les photos pour que le fournisseur envoie des remplacements."
         }
       ]
     },
@@ -1314,7 +1360,8 @@
             "Twenty"
           ],
           "correctIndex": 3,
-          "explanationFr": "Nadia réserve pour « twenty colleagues »."
+          "explanationFr": "Nadia réserve pour « twenty colleagues ».",
+          "translationFr": "Réponse correcte : « Twenty » — Nadia réserve pour « twenty colleagues »."
         },
         {
           "id": "p3-g6-q2",
@@ -1328,7 +1375,8 @@
             "$75"
           ],
           "correctIndex": 0,
-          "explanationFr": "Carlos annonce « forty dollars per guest »."
+          "explanationFr": "Carlos annonce « forty dollars per guest ».",
+          "translationFr": "Réponse correcte : « $40 » — Carlos annonce « forty dollars per guest »."
         },
         {
           "id": "p3-g6-q3",
@@ -1342,7 +1390,8 @@
             "A morning brunch"
           ],
           "correctIndex": 1,
-          "explanationFr": "Elle demande une option végétarienne pour quatre personnes."
+          "explanationFr": "Elle demande une option végétarienne pour quatre personnes.",
+          "translationFr": "Réponse correcte : « Vegetarian meals for four » — Elle demande une option végétarienne pour quatre personnes."
         }
       ]
     },
@@ -1386,7 +1435,8 @@
             "Payroll was delayed"
           ],
           "correctIndex": 2,
-          "explanationFr": "Les frais de déplacement ont dépassé le budget de 12 %."
+          "explanationFr": "Les frais de déplacement ont dépassé le budget de 12 %.",
+          "translationFr": "Réponse correcte : « Travel spending went over budget » — Les frais de déplacement ont dépassé le budget de 12 %."
         },
         {
           "id": "p3-g7-q2",
@@ -1400,7 +1450,8 @@
             "An international summit in Berlin"
           ],
           "correctIndex": 3,
-          "explanationFr": "Mei attribue cela au sommet international de Berlin."
+          "explanationFr": "Mei attribue cela au sommet international de Berlin.",
+          "translationFr": "Réponse correcte : « An international summit in Berlin » — Mei attribue cela au sommet international de Berlin."
         },
         {
           "id": "p3-g7-q3",
@@ -1414,7 +1465,8 @@
             "Increasing ticket prices"
           ],
           "correctIndex": 0,
-          "explanationFr": "Il encouragera les équipes à suivre des webinaires."
+          "explanationFr": "Il encouragera les équipes à suivre des webinaires.",
+          "translationFr": "Réponse correcte : « Promoting webinars instead of travel » — Il encouragera les équipes à suivre des webinaires."
         }
       ]
     },
@@ -1458,7 +1510,8 @@
             "An electric scooter"
           ],
           "correctIndex": 1,
-          "explanationFr": "Le labo R&D a testé un prototype d'emballage biodégradable."
+          "explanationFr": "Le labo R&D a testé un prototype d'emballage biodégradable.",
+          "translationFr": "Réponse correcte : « Biodegradable packaging » — Le labo R&D a testé un prototype d'emballage biodégradable."
         },
         {
           "id": "p3-g8-q2",
@@ -1472,7 +1525,8 @@
             "It arrived late"
           ],
           "correctIndex": 2,
-          "explanationFr": "Rachel déclare : « Better than expected »."
+          "explanationFr": "Rachel déclare : « Better than expected ».",
+          "translationFr": "Réponse correcte : « It exceeded expectations » — Rachel déclare : « Better than expected »."
         },
         {
           "id": "p3-g8-q3",
@@ -1486,7 +1540,8 @@
             "A pitch to executives"
           ],
           "correctIndex": 3,
-          "explanationFr": "Ils présenteront le passage en production aux dirigeants."
+          "explanationFr": "Ils présenteront le passage en production aux dirigeants.",
+          "translationFr": "Réponse correcte : « A pitch to executives » — Ils présenteront le passage en production aux dirigeants."
         }
       ]
     },
@@ -1530,7 +1585,8 @@
             "Materials ran out"
           ],
           "correctIndex": 0,
-          "explanationFr": "Le capteur optique devait être recalibré."
+          "explanationFr": "Le capteur optique devait être recalibré.",
+          "translationFr": "Réponse correcte : « A sensor needed recalibration » — Le capteur optique devait être recalibré."
         },
         {
           "id": "p3-g9-q2",
@@ -1544,7 +1600,8 @@
             "Until tomorrow"
           ],
           "correctIndex": 1,
-          "explanationFr": "Sam estime l'arrêt à vingt minutes."
+          "explanationFr": "Sam estime l'arrêt à vingt minutes.",
+          "translationFr": "Réponse correcte : « About twenty minutes » — Sam estime l'arrêt à vingt minutes."
         },
         {
           "id": "p3-g9-q3",
@@ -1558,7 +1615,8 @@
             "It increased to 800"
           ],
           "correctIndex": 2,
-          "explanationFr": "Ils atteindront malgré tout le quota de 500 unités."
+          "explanationFr": "Ils atteindront malgré tout le quota de 500 unités.",
+          "translationFr": "Réponse correcte : « It will still be met » — Ils atteindront malgré tout le quota de 500 unités."
         }
       ]
     },
@@ -1602,7 +1660,8 @@
             "Slow load times"
           ],
           "correctIndex": 3,
-          "explanationFr": "Les utilisateurs signalent des temps de chargement lents."
+          "explanationFr": "Les utilisateurs signalent des temps de chargement lents.",
+          "translationFr": "Réponse correcte : « Slow load times » — Les utilisateurs signalent des temps de chargement lents."
         },
         {
           "id": "p3-g10-q2",
@@ -1616,7 +1675,8 @@
             "An unplugged router"
           ],
           "correctIndex": 0,
-          "explanationFr": "Elle a repéré des index manquants sur la table analytics."
+          "explanationFr": "Elle a repéré des index manquants sur la table analytics.",
+          "translationFr": "Réponse correcte : « Missing database indexes » — Elle a repéré des index manquants sur la table analytics."
         },
         {
           "id": "p3-g10-q3",
@@ -1630,7 +1690,8 @@
             "Email the press"
           ],
           "correctIndex": 1,
-          "explanationFr": "Il surveillera l'utilisation CPU après le déploiement."
+          "explanationFr": "Il surveillera l'utilisation CPU après le déploiement.",
+          "translationFr": "Réponse correcte : « Monitor CPU usage » — Il surveillera l'utilisation CPU après le déploiement."
         }
       ]
     },
@@ -1674,7 +1735,8 @@
             "New air conditioning"
           ],
           "correctIndex": 2,
-          "explanationFr": "Renouvellement de bail sur 3 ans avec 5 % de remise."
+          "explanationFr": "Renouvellement de bail sur 3 ans avec 5 % de remise.",
+          "translationFr": "Réponse correcte : « A lease renewal discount » — Renouvellement de bail sur 3 ans avec 5 % de remise."
         },
         {
           "id": "p3-g11-q2",
@@ -1688,7 +1750,8 @@
             "Moving the server room is expensive"
           ],
           "correctIndex": 3,
-          "explanationFr": "Déménager la salle serveurs coûterait cher."
+          "explanationFr": "Déménager la salle serveurs coûterait cher.",
+          "translationFr": "Réponse correcte : « Moving the server room is expensive » — Déménager la salle serveurs coûterait cher."
         },
         {
           "id": "p3-g11-q3",
@@ -1702,7 +1765,8 @@
             "Shortening the lease to one year"
           ],
           "correctIndex": 0,
-          "explanationFr": "Il souhaite faire repeindre le hall avant de signer."
+          "explanationFr": "Il souhaite faire repeindre le hall avant de signer.",
+          "translationFr": "Réponse correcte : « Repainting the lobby » — Il souhaite faire repeindre le hall avant de signer."
         }
       ]
     },
@@ -1746,7 +1810,8 @@
             "Board members"
           ],
           "correctIndex": 1,
-          "explanationFr": "L'atelier s'adresse à tous les salariés en télétravail."
+          "explanationFr": "L'atelier s'adresse à tous les salariés en télétravail.",
+          "translationFr": "Réponse correcte : « Remote employees » — L'atelier s'adresse à tous les salariés en télétravail."
         },
         {
           "id": "p3-g12-q2",
@@ -1760,7 +1825,8 @@
             "Public speaking"
           ],
           "correctIndex": 2,
-          "explanationFr": "On y verra l'aménagement du bureau et la posture."
+          "explanationFr": "On y verra l'aménagement du bureau et la posture.",
+          "translationFr": "Réponse correcte : « Desk setup and posture » — On y verra l'aménagement du bureau et la posture."
         },
         {
           "id": "p3-g12-q3",
@@ -1774,7 +1840,8 @@
             "A $50 stipend for a monitor stand"
           ],
           "correctIndex": 3,
-          "explanationFr": "Une indemnité de 50 $ pour un support d'écran."
+          "explanationFr": "Une indemnité de 50 $ pour un support d'écran.",
+          "translationFr": "Réponse correcte : « A $50 stipend for a monitor stand » — Une indemnité de 50 $ pour un support d'écran."
         }
       ]
     },
@@ -1818,7 +1885,8 @@
             "A trade expo"
           ],
           "correctIndex": 0,
-          "explanationFr": "Ils parlent du festival de jazz du centre-ville."
+          "explanationFr": "Ils parlent du festival de jazz du centre-ville.",
+          "translationFr": "Réponse correcte : « A jazz festival » — Ils parlent du festival de jazz du centre-ville."
         },
         {
           "id": "p3-g13-q2",
@@ -1832,7 +1900,8 @@
             "It runs only once a decade"
           ],
           "correctIndex": 1,
-          "explanationFr": "La scène principale accueille trois lauréats des Grammy."
+          "explanationFr": "La scène principale accueille trois lauréats des Grammy.",
+          "translationFr": "Réponse correcte : « Well-known headliners are performing » — La scène principale accueille trois lauréats des Grammy."
         },
         {
           "id": "p3-g13-q3",
@@ -1846,7 +1915,8 @@
             "Raising parking fees"
           ],
           "correctIndex": 2,
-          "explanationFr": "Ouvrir la tente VIP deux heures plus tôt pour éviter les files."
+          "explanationFr": "Ouvrir la tente VIP deux heures plus tôt pour éviter les files.",
+          "translationFr": "Réponse correcte : « Opening the VIP tent early » — Ouvrir la tente VIP deux heures plus tôt pour éviter les files."
         }
       ]
     },
@@ -1881,7 +1951,8 @@
             "Keynote Hall"
           ],
           "correctIndex": 3,
-          "explanationFr": "L'orateur annonce que le keynote d'ouverture est dans le Keynote Hall."
+          "explanationFr": "L'orateur annonce que le keynote d'ouverture est dans le Keynote Hall.",
+          "translationFr": "Réponse correcte : « Keynote Hall » — L'orateur annonce que le keynote d'ouverture est dans le Keynote Hall."
         },
         {
           "id": "p4-g1-q2",
@@ -1895,7 +1966,8 @@
             "Keynote Hall"
           ],
           "correctIndex": 0,
-          "explanationFr": "Le plan et l'audio confirment que Booth Area B est dédiée à la robotique."
+          "explanationFr": "Le plan et l'audio confirment que Booth Area B est dédiée à la robotique.",
+          "translationFr": "Réponse correcte : « Robotics demonstrations » — Le plan et l'audio confirment que Booth Area B est dédiée à la robotique."
         },
         {
           "id": "p4-g1-q3",
@@ -1909,7 +1981,8 @@
             "The Keynote Hall"
           ],
           "correctIndex": 1,
-          "explanationFr": "L'espace restauration (Food Court) jouxte Booth Area A."
+          "explanationFr": "L'espace restauration (Food Court) jouxte Booth Area A.",
+          "translationFr": "Réponse correcte : « The Food Court » — L'espace restauration (Food Court) jouxte Booth Area A."
         }
       ]
     },
@@ -1944,7 +2017,8 @@
             "Tomorrow morning"
           ],
           "correctIndex": 2,
-          "explanationFr": "Les inscriptions ferment ce vendredi."
+          "explanationFr": "Les inscriptions ferment ce vendredi.",
+          "translationFr": "Réponse correcte : « This Friday » — Les inscriptions ferment ce vendredi."
         },
         {
           "id": "p4-g2-q2",
@@ -1958,7 +2032,8 @@
             "$350"
           ],
           "correctIndex": 3,
-          "explanationFr": "Selon le tableau, le pass 3 jours au tarif standard coûte 350 $."
+          "explanationFr": "Selon le tableau, le pass 3 jours au tarif standard coûte 350 $.",
+          "translationFr": "Réponse correcte : « $350 » — Selon le tableau, le pass 3 jours au tarif standard coûte 350 $."
         },
         {
           "id": "p4-g2-q3",
@@ -1972,7 +2047,8 @@
             "VIP sponsors"
           ],
           "correctIndex": 0,
-          "explanationFr": "Le tarif de 220 $ par personne s'applique aux équipes de 5 ou plus."
+          "explanationFr": "Le tarif de 220 $ par personne s'applique aux équipes de 5 ou plus.",
+          "translationFr": "Réponse correcte : « Teams of five or more » — Le tarif de 220 $ par personne s'applique aux équipes de 5 ou plus."
         }
       ]
     },
@@ -2006,7 +2082,8 @@
             "Fewer passengers"
           ],
           "correctIndex": 1,
-          "explanationFr": "Des vents arrière favorables permettent d'arriver 20 minutes en avance."
+          "explanationFr": "Des vents arrière favorables permettent d'arriver 20 minutes en avance.",
+          "translationFr": "Réponse correcte : « Strong tailwinds » — Des vents arrière favorables permettent d'arriver 20 minutes en avance."
         },
         {
           "id": "p4-g3-q2",
@@ -2020,7 +2097,8 @@
             "Call the airline"
           ],
           "correctIndex": 2,
-          "explanationFr": "Ils doivent garder leur ceinture attachée pendant la descente."
+          "explanationFr": "Ils doivent garder leur ceinture attachée pendant la descente.",
+          "translationFr": "Réponse correcte : « Keep seatbelts fastened » — Ils doivent garder leur ceinture attachée pendant la descente."
         },
         {
           "id": "p4-g3-q3",
@@ -2034,7 +2112,8 @@
             "Passengers connecting to Melbourne"
           ],
           "correctIndex": 3,
-          "explanationFr": "Les passagers en correspondance pour Melbourne doivent se rendre au terminal 3."
+          "explanationFr": "Les passagers en correspondance pour Melbourne doivent se rendre au terminal 3.",
+          "translationFr": "Réponse correcte : « Passengers connecting to Melbourne » — Les passagers en correspondance pour Melbourne doivent se rendre au terminal 3."
         }
       ]
     },
@@ -2068,7 +2147,8 @@
             "The loading dock"
           ],
           "correctIndex": 0,
-          "explanationFr": "L'ascenseur principal du hall ferme pour travaux de sécurité."
+          "explanationFr": "L'ascenseur principal du hall ferme pour travaux de sécurité.",
+          "translationFr": "Réponse correcte : « The main lobby elevator » — L'ascenseur principal du hall ferme pour travaux de sécurité."
         },
         {
           "id": "p4-g4-q2",
@@ -2082,7 +2162,8 @@
             "Six hours"
           ],
           "correctIndex": 1,
-          "explanationFr": "La durée prévue est de deux semaines."
+          "explanationFr": "La durée prévue est de deux semaines.",
+          "translationFr": "Réponse correcte : « Two weeks » — La durée prévue est de deux semaines."
         },
         {
           "id": "p4-g4-q3",
@@ -2096,7 +2177,8 @@
             "Using the west entrance"
           ],
           "correctIndex": 2,
-          "explanationFr": "Le monte-charge ou l'escalier est doivent être utilisés."
+          "explanationFr": "Le monte-charge ou l'escalier est doivent être utilisés.",
+          "translationFr": "Réponse correcte : « The freight elevator or east stairwell » — Le monte-charge ou l'escalier est doivent être utilisés."
         }
       ]
     },
@@ -2130,7 +2212,8 @@
             "To schedule a final interview"
           ],
           "correctIndex": 3,
-          "explanationFr": "Elena souhaite fixer un dernier entretien avec le VP Opérations."
+          "explanationFr": "Elena souhaite fixer un dernier entretien avec le VP Opérations.",
+          "translationFr": "Réponse correcte : « To schedule a final interview » — Elena souhaite fixer un dernier entretien avec le VP Opérations."
         },
         {
           "id": "p4-g5-q2",
@@ -2144,7 +2227,8 @@
             "The CEO"
           ],
           "correctIndex": 0,
-          "explanationFr": "L'entretien final aura lieu avec le vice-président des opérations."
+          "explanationFr": "L'entretien final aura lieu avec le vice-président des opérations.",
+          "translationFr": "Réponse correcte : « The VP of Operations » — L'entretien final aura lieu avec le vice-président des opérations."
         },
         {
           "id": "p4-g5-q3",
@@ -2158,7 +2242,8 @@
             "Complete an online exam"
           ],
           "correctIndex": 1,
-          "explanationFr": "Jordan doit rappeler pour confirmer 14h ou 16h."
+          "explanationFr": "Jordan doit rappeler pour confirmer 14h ou 16h.",
+          "translationFr": "Réponse correcte : « Call back to choose a time » — Jordan doit rappeler pour confirmer 14h ou 16h."
         }
       ]
     },
@@ -2192,7 +2277,8 @@
             "9:00 A.M."
           ],
           "correctIndex": 2,
-          "explanationFr": "Les commandes passées avant 15h partent le jour même."
+          "explanationFr": "Les commandes passées avant 15h partent le jour même.",
+          "translationFr": "Réponse correcte : « 3:00 P.M. » — Les commandes passées avant 15h partent le jour même."
         },
         {
           "id": "p4-g6-q2",
@@ -2206,7 +2292,8 @@
             "By spending over $500"
           ],
           "correctIndex": 3,
-          "explanationFr": "La livraison standard est offerte dès 500 $ d'achat."
+          "explanationFr": "La livraison standard est offerte dès 500 $ d'achat.",
+          "translationFr": "Réponse correcte : « By spending over $500 » — La livraison standard est offerte dès 500 $ d'achat."
         },
         {
           "id": "p4-g6-q3",
@@ -2220,7 +2307,8 @@
             "Visit the warehouse"
           ],
           "correctIndex": 0,
-          "explanationFr": "Il faut taper 2 puis saisir le numéro de commande à six chiffres."
+          "explanationFr": "Il faut taper 2 puis saisir le numéro de commande à six chiffres.",
+          "translationFr": "Réponse correcte : « Press two and enter an order number » — Il faut taper 2 puis saisir le numéro de commande à six chiffres."
         }
       ]
     },
@@ -2254,7 +2342,8 @@
             "By lowering wages"
           ],
           "correctIndex": 1,
-          "explanationFr": "La renégociation des contrats cloud a réduit les coûts de 8 %."
+          "explanationFr": "La renégociation des contrats cloud a réduit les coûts de 8 %.",
+          "translationFr": "Réponse correcte : « By renegotiating cloud contracts » — La renégociation des contrats cloud a réduit les coûts de 8 %."
         },
         {
           "id": "p4-g7-q2",
@@ -2268,7 +2357,8 @@
             "Fifty percent"
           ],
           "correctIndex": 2,
-          "explanationFr": "L'économie est exactement de 8 % (« eight percent »)."
+          "explanationFr": "L'économie est exactement de 8 % (« eight percent »).",
+          "translationFr": "Réponse correcte : « Eight percent » — L'économie est exactement de 8 % (« eight percent »)."
         },
         {
           "id": "p4-g7-q3",
@@ -2282,7 +2372,8 @@
             "Automated support tools"
           ],
           "correctIndex": 3,
-          "explanationFr": "Les économies financeront des outils automatisés de support client."
+          "explanationFr": "Les économies financeront des outils automatisés de support client.",
+          "translationFr": "Réponse correcte : « Automated support tools » — Les économies financeront des outils automatisés de support client."
         }
       ]
     },
@@ -2316,7 +2407,8 @@
             "Late raw materials"
           ],
           "correctIndex": 0,
-          "explanationFr": "L'audit qualité n'a détecté aucun défaut sur le nouveau lot."
+          "explanationFr": "L'audit qualité n'a détecté aucun défaut sur le nouveau lot.",
+          "translationFr": "Réponse correcte : « Zero defects on the new batch » — L'audit qualité n'a détecté aucun défaut sur le nouveau lot."
         },
         {
           "id": "p4-g8-q2",
@@ -2330,7 +2422,8 @@
             "Parking permits"
           ],
           "correctIndex": 1,
-          "explanationFr": "Ils doivent vérifier les réglages de couple au poste 4."
+          "explanationFr": "Ils doivent vérifier les réglages de couple au poste 4.",
+          "translationFr": "Réponse correcte : « Torque settings at station four » — Ils doivent vérifier les réglages de couple au poste 4."
         },
         {
           "id": "p4-g8-q3",
@@ -2344,7 +2437,8 @@
             "Skeptical"
           ],
           "correctIndex": 2,
-          "explanationFr": "L'orateur félicite l'équipe pour cette étape importante."
+          "explanationFr": "L'orateur félicite l'équipe pour cette étape importante.",
+          "translationFr": "Réponse correcte : « Encouraging and appreciative » — L'orateur félicite l'équipe pour cette étape importante."
         }
       ]
     },
@@ -2378,7 +2472,8 @@
             "Two-factor authentication"
           ],
           "correctIndex": 3,
-          "explanationFr": "L'authentification à deux facteurs devient obligatoire lundi prochain."
+          "explanationFr": "L'authentification à deux facteurs devient obligatoire lundi prochain.",
+          "translationFr": "Réponse correcte : « Two-factor authentication » — L'authentification à deux facteurs devient obligatoire lundi prochain."
         },
         {
           "id": "p4-g9-q2",
@@ -2392,7 +2487,8 @@
             "By postal mail"
           ],
           "correctIndex": 0,
-          "explanationFr": "L'application se télécharge depuis le portail interne."
+          "explanationFr": "L'application se télécharge depuis le portail interne.",
+          "translationFr": "Réponse correcte : « From the internal portal » — L'application se télécharge depuis le portail interne."
         },
         {
           "id": "p4-g9-q3",
@@ -2406,7 +2502,8 @@
             "To delete old emails"
           ],
           "correctIndex": 1,
-          "explanationFr": "Afin d'éviter un blocage de compte pendant le week-end."
+          "explanationFr": "Afin d'éviter un blocage de compte pendant le week-end.",
+          "translationFr": "Réponse correcte : « To avoid being locked out » — Afin d'éviter un blocage de compte pendant le week-end."
         }
       ]
     },
@@ -2440,7 +2537,8 @@
             "Fridays from noon to two"
           ],
           "correctIndex": 2,
-          "explanationFr": "La clinique est ouverte les mardis et jeudis de 9h à 16h."
+          "explanationFr": "La clinique est ouverte les mardis et jeudis de 9h à 16h.",
+          "translationFr": "Réponse correcte : « Tuesdays and Thursdays » — La clinique est ouverte les mardis et jeudis de 9h à 16h."
         },
         {
           "id": "p4-g10-q2",
@@ -2454,7 +2552,8 @@
             "A valid company ID badge"
           ],
           "correctIndex": 3,
-          "explanationFr": "Le badge d'identification de l'entreprise est requis."
+          "explanationFr": "Le badge d'identification de l'entreprise est requis.",
+          "translationFr": "Réponse correcte : « A valid company ID badge » — Le badge d'identification de l'entreprise est requis."
         },
         {
           "id": "p4-g10-q3",
@@ -2468,7 +2567,8 @@
             "Yes, by phone"
           ],
           "correctIndex": 0,
-          "explanationFr": "Aucun rendez-vous n'est requis (« No appointment is required »)."
+          "explanationFr": "Aucun rendez-vous n'est requis (« No appointment is required »).",
+          "translationFr": "Réponse correcte : « No, walk-ins are welcome » — Aucun rendez-vous n'est requis (« No appointment is required »)."
         }
       ]
     }

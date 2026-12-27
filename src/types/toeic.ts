@@ -61,7 +61,20 @@ export type ExerciseType =
   | 'match-pairs'
   | 'highlight-evidence'
   | 'reorder-blocks'
-  | 'quick-true-false';
+  | 'quick-true-false'
+  | 'translate-sentence'
+  | 'fill-gap-tiles'
+  | 'type-missing-word'
+  | 'synonym-sprint'
+  | 'tap-to-speak';
+
+export type ToeicCharacterId =
+  | 'alex-us'
+  | 'claire-uk'
+  | 'liam-ca'
+  | 'maya-au'
+  | 'kenji-us'
+  | 'sofia-uk';
 
 export interface BaseInteractiveExercise {
   id: string;
@@ -69,7 +82,10 @@ export interface BaseInteractiveExercise {
   part: ToeicPart;
   theme: EtsThemeId;
   unitId?: EtsThemeId;
+  characterId?: ToeicCharacterId;
   grammarTag?: GrammarTag;
+  voice?: string;
+  translationFr?: string;
   explanationFr: string;
   sourceQuestionId?: string;
 }
@@ -164,6 +180,71 @@ export interface QuickTrueFalseExercise extends BaseInteractiveExercise {
   accent?: 'US' | 'UK' | 'CA' | 'AU';
 }
 
+export interface TranslateSentenceExercise extends BaseInteractiveExercise {
+  exerciseType: 'translate-sentence';
+  direction: 'en-to-fr' | 'fr-to-en';
+  promptFr: string;
+  sourceSentence: string;
+  targetWords: string[];
+  distractors: string[];
+  translationFr: string;
+  accent: 'US' | 'UK' | 'CA' | 'AU';
+  audioUrl?: string;
+  glossary?: Record<string, string>;
+}
+
+export interface FillGapTilesExercise extends BaseInteractiveExercise {
+  exerciseType: 'fill-gap-tiles';
+  promptFr: string;
+  sentenceWithGap: string;
+  choices: string[];
+  correctIndex: number;
+  translationFr: string;
+  accent: 'US' | 'UK' | 'CA' | 'AU';
+  glossary?: Record<string, string>;
+}
+
+export interface TypeMissingWordExercise extends BaseInteractiveExercise {
+  exerciseType: 'type-missing-word';
+  promptFr: string;
+  sentenceWithGap: string;
+  missingWord: string;
+  acceptedAnswers?: string[];
+  hintFr: string;
+  translationFr: string;
+  accent: 'US' | 'UK' | 'CA' | 'AU';
+  glossary?: Record<string, string>;
+}
+
+export interface SynonymSprintChoice {
+  word: string;
+  hintFr?: string;
+  icon?: string;
+}
+
+export interface SynonymSprintExercise extends BaseInteractiveExercise {
+  exerciseType: 'synonym-sprint';
+  mode: 'synonym' | 'odd-one-out';
+  promptFr: string;
+  targetWord: string;
+  contextSentence?: string;
+  choices: SynonymSprintChoice[];
+  correctIndex: number;
+  translationFr: string;
+  accent: 'US' | 'UK' | 'CA' | 'AU';
+}
+
+export interface TapToSpeakExercise extends BaseInteractiveExercise {
+  exerciseType: 'tap-to-speak';
+  promptFr: string;
+  sentence: string;
+  translationFr: string;
+  accent: 'US' | 'UK' | 'CA' | 'AU';
+  audioUrl?: string;
+  glossary?: Record<string, string>;
+  distractors?: string[];
+}
+
 export type PolymorphicExercise =
   | TapWhatYouHearExercise
   | InteractiveStoryExercise
@@ -172,7 +253,12 @@ export type PolymorphicExercise =
   | MatchPairsExercise
   | HighlightEvidenceExercise
   | ReorderBlocksExercise
-  | QuickTrueFalseExercise;
+  | QuickTrueFalseExercise
+  | TranslateSentenceExercise
+  | FillGapTilesExercise
+  | TypeMissingWordExercise
+  | SynonymSprintExercise
+  | TapToSpeakExercise;
 
 export interface ToeicQuestion {
   id: string;
@@ -183,6 +269,7 @@ export interface ToeicQuestion {
   choices: string[];
   correctIndex: number;
   grammarTag?: GrammarTag;
+  translationFr?: string;
   explanationFr: string;
   audio?: ToeicAudioSpec;
   visualId?: string;
@@ -527,6 +614,32 @@ export interface ExplainCacheRecord {
   createdAt: number;
 }
 
+export type ChestRewardType = 'streak-freeze' | 'xp-boost' | 'shield-heart';
+
+export type DailyQuestId = 'path-module' | 'tsl-vocab' | 'blitz-or-flawless';
+
+export interface DailyQuestItem {
+  id: DailyQuestId;
+  titleFr: string;
+  target: number;
+  progress: number;
+  completed: boolean;
+}
+
+export interface DailyQuestsRecord {
+  date: string; // YYYY-MM-DD local
+  quests: DailyQuestItem[];
+  allCompletedBonusClaimed: boolean;
+  updatedAt: number;
+}
+
+export interface DailyActivityRecord {
+  date: string; // YYYY-MM-DD local
+  xpEarned: number;
+  questionsAnswered: number;
+  frozenUsed?: boolean;
+}
+
 export interface DailyRoutineProgress {
   date: string; // YYYY-MM-DD local
   vocabReviewed: number;
@@ -550,6 +663,13 @@ export interface UserStatsRecord {
   unlockedThemes: EtsThemeId[];
   unlockedUnits?: EtsThemeId[];
   dailyRoutine?: DailyRoutineProgress;
+  streakFreezes?: number;
+  xpBoostUntil?: number | null;
+  shieldHearts?: number;
+  openedChests?: Record<string, ChestRewardType>;
+  examDate?: string | null;
+  lastFreezeToastDate?: string | null;
+  muteSpeakingUntil?: number | null;
   storagePersisted: boolean;
   updatedAt: number;
 }

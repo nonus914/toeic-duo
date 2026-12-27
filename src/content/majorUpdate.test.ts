@@ -133,3 +133,87 @@ describe('Cloudflare Pages PWA assets', () => {
     expect(fs.existsSync(path.join(ROOT, 'public/_redirects'))).toBe(false);
   });
 });
+
+describe('French translations & canonical character/voice QA', () => {
+  it('ensures 100% of interactive exercises and exam questions have non-empty translationFr and strict voice mapping', () => {
+    const speakerAccent: Record<string, string> = {
+      Alex: 'US',
+      Kenji: 'US',
+      Claire: 'UK',
+      Sofia: 'UK',
+      Liam: 'CA',
+      Maya: 'AU',
+    };
+    const allowedVoices: Record<string, string[]> = {
+      US: ['en-US-AndrewNeural', 'en-US-ChristopherNeural', 'en-US-GuyNeural'],
+      UK: ['en-GB-SoniaNeural', 'en-GB-LibbyNeural'],
+      CA: ['en-CA-LiamNeural'],
+      AU: ['en-AU-NatashaNeural'],
+    };
+
+    const exFile = path.join(ROOT, 'public/data/interactive/exercises.json');
+    const exData = JSON.parse(fs.readFileSync(exFile, 'utf-8')) as {
+      exercises: Array<Record<string, unknown>>;
+    };
+    expect(exData.exercises.length).toBeGreaterThanOrEqual(470);
+
+    const charMeta: Record<string, { accent: string; voice: string }> = {
+      'alex-us': { accent: 'US', voice: 'en-US-AndrewNeural' },
+      'kenji-us': { accent: 'US', voice: 'en-US-ChristopherNeural' },
+      'claire-uk': { accent: 'UK', voice: 'en-GB-SoniaNeural' },
+      'sofia-uk': { accent: 'UK', voice: 'en-GB-LibbyNeural' },
+      'liam-ca': { accent: 'CA', voice: 'en-CA-LiamNeural' },
+      'maya-au': { accent: 'AU', voice: 'en-AU-NatashaNeural' },
+    };
+
+    for (const ex of exData.exercises) {
+      expect(typeof ex.translationFr).toBe('string');
+      expect((ex.translationFr as string).trim().length).toBeGreaterThan(2);
+
+      if (typeof ex.characterId === 'string') {
+        expect(charMeta[ex.characterId]).toBeDefined();
+      }
+
+      if (ex.exerciseType === 'complete-conversation') {
+        const sp = String(ex.speaker ?? '');
+        const acc = String(ex.accent ?? '');
+        expect(speakerAccent[sp]).toBe(acc);
+        expect(allowedVoices[acc]).toContain(String(ex.voice ?? ''));
+      } else if (ex.exerciseType === 'tap-what-you-hear') {
+        const acc = String(ex.accent ?? '');
+        expect(allowedVoices[acc]).toContain(String(ex.voice ?? ''));
+      } else if (ex.exerciseType === 'translate-sentence' && ex.direction === 'en-to-fr') {
+        const charId = String(ex.characterId ?? '');
+        if (charMeta[charId]) {
+          expect(ex.accent).toBe(charMeta[charId].accent);
+          expect(ex.voice).toBe(charMeta[charId].voice);
+        }
+      } else if (ex.exerciseType === 'interactive-story') {
+        const bubbles = (ex.bubbles as Array<{ speaker: string; accent: string }>) ?? [];
+        for (const b of bubbles) {
+          if (speakerAccent[b.speaker]) {
+            expect(b.accent).toBe(speakerAccent[b.speaker]);
+          }
+        }
+      }
+    }
+
+    for (const n of [1, 2, 3]) {
+      const file = path.join(ROOT, `public/data/exams/exam_0${n}.json`);
+      const exam = JSON.parse(fs.readFileSync(file, 'utf-8')) as {
+        listening: { questions?: Array<{ translationFr?: string }>; groups?: Array<{ questions: Array<{ translationFr?: string }> }> };
+        reading: { questions?: Array<{ translationFr?: string }>; groups?: Array<{ questions: Array<{ translationFr?: string }> }> };
+      };
+      for (const sec of [exam.listening, exam.reading]) {
+        const all = [
+          ...(sec.questions ?? []),
+          ...(sec.groups ?? []).flatMap((g) => g.questions),
+        ];
+        for (const q of all) {
+          expect(typeof q.translationFr).toBe('string');
+          expect((q.translationFr ?? '').trim().length).toBeGreaterThan(2);
+        }
+      }
+    }
+  });
+});
