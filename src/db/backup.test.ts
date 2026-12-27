@@ -1,6 +1,12 @@
 import 'fake-indexeddb/auto';
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { ToeicMasterDB, ensureUserStats, recordXpAndStreak, saveNodeCompletion } from './database';
+import {
+  ToeicMasterDB,
+  ensureUserStats,
+  recordXpAndStreak,
+  resetAllProgress,
+  saveNodeCompletion,
+} from './database';
 import { exportDatabaseJson, importDatabaseJson } from './backup';
 
 describe('Dexie JSON Backup (export/import)', () => {
@@ -104,5 +110,73 @@ describe('Dexie JSON Backup (export/import)', () => {
   it('rejects malformed or non-Dexie JSON backups', async () => {
     await expect(importDatabaseJson('not valid json', targetDb)).rejects.toThrow();
     await expect(importDatabaseJson('{"hello":"world"}', targetDb)).rejects.toThrow();
+  });
+
+  it('resetAllProgress clears all tables and resets userStats to zero', async () => {
+    await ensureUserStats(sourceDb);
+    await recordXpAndStreak(240, sourceDb);
+    await saveNodeCompletion('foundations-n1', 90, sourceDb);
+    await sourceDb.cards.put({
+      questionId: 'p5-002',
+      part: 5,
+      theme: 'offices',
+      grammarTag: 'tense',
+      state: 'review',
+      due: Date.now() + 86_400_000,
+      stability: 2,
+      difficulty: 5,
+      elapsedDays: 1,
+      scheduledDays: 2,
+      learningSteps: 0,
+      reps: 1,
+      lapses: 0,
+      isLeech: false,
+      suspended: false,
+    });
+    await sourceDb.reviews.add({
+      questionId: 'p5-002',
+      part: 5,
+      grammarTag: 'tense',
+      theme: 'offices',
+      mode: 'drill',
+      selectedIndex: 0,
+      correctIndex: 0,
+      isCorrect: true,
+      rating: 'good',
+      responseTimeMs: 5000,
+      usedHint: false,
+      reviewedAt: Date.now(),
+    });
+    await sourceDb.sessions.add({
+      mode: 'path',
+      status: 'completed',
+      questionIds: ['p5-002'],
+      answers: { 'p5-002': 0 },
+      correctCount: 1,
+      totalCount: 1,
+      xpEarned: 20,
+      startedAt: Date.now() - 10_000,
+      completedAt: Date.now(),
+    });
+    await sourceDb.explainCache.put({
+      cacheKey: 'p5-002::0',
+      questionId: 'p5-002',
+      selectedIndex: 0,
+      explanationMd: 'OK',
+      model: 'gemini-3.8-flash',
+      source: 'api',
+      createdAt: Date.now(),
+    });
+
+    await resetAllProgress(sourceDb);
+
+    expect(await sourceDb.cards.count()).toBe(0);
+    expect(await sourceDb.reviews.count()).toBe(0);
+    expect(await sourceDb.sessions.count()).toBe(0);
+    expect(await sourceDb.explainCache.count()).toBe(0);
+    const stats = await sourceDb.userStats.get('singleton');
+    expect(stats?.xpTotal).toBe(0);
+    expect(stats?.streakDays).toBe(0);
+    expect(stats?.completedNodes).toEqual({});
   });
 });

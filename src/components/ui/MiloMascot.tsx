@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { sfx } from '../../engine/sfx';
 import type { MiloMood } from '../../types/toeic';
@@ -10,6 +11,8 @@ export interface MiloMascotProps {
   alt?: string;
   /** Enables tap-to-bounce + encouragement/hint speech bubble */
   interactive?: boolean;
+  /** Enables continuous idle animation loop (disable on off-screen list items for 60fps scroll) */
+  animateIdle?: boolean;
   /** Optional custom tip displayed when user taps Milo */
   hintText?: string;
 }
@@ -54,17 +57,92 @@ const MiloFoxFallback: React.FC<{ size: number }> = ({ size }) => (
   </svg>
 );
 
+export interface ViewportBubbleAnchor {
+  top: number;
+  bottom: number;
+  centerX: number;
+}
+
+export const ViewportSpeechBubble: React.FC<{
+  text: string | null;
+  anchor: ViewportBubbleAnchor | null;
+  borderColor?: string;
+  accentLabel?: string;
+  onDismiss?: () => void;
+}> = ({ text, anchor, borderColor = '#E5E5E5', accentLabel, onDismiss }) => {
+  if (typeof document === 'undefined') return null;
+
+  const vw = typeof window !== 'undefined' ? window.innerWidth : 390;
+  const maxBubbleWidth = Math.min(398, vw - 32);
+  const bubbleLeftEdge = (vw - maxBubbleWidth) / 2;
+  const placeBelow = anchor ? anchor.top < 110 : false;
+  const arrowLeft = anchor
+    ? Math.max(20, Math.min(maxBubbleWidth - 20, anchor.centerX - bubbleLeftEdge))
+    : maxBubbleWidth / 2;
+
+  return createPortal(
+    <AnimatePresence>
+      {text && anchor && (
+        <motion.div
+          key={text}
+          data-testid="speech-bubble"
+          role="status"
+          initial={{ opacity: 0, y: placeBelow ? -6 : 6, scale: 0.94 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: placeBelow ? -4 : 4, scale: 0.94 }}
+          transition={{ duration: 0.16 }}
+          onClick={onDismiss}
+          style={{
+            position: 'fixed',
+            left: '16px',
+            right: '16px',
+            maxWidth: '398px',
+            marginInline: 'auto',
+            top: placeBelow ? `${anchor.bottom + 12}px` : undefined,
+            bottom: placeBelow ? undefined : `${window.innerHeight - anchor.top + 12}px`,
+            borderColor,
+            boxShadow: `0 4px 0 ${borderColor}`,
+          }}
+          className="z-[70] rounded-2xl border-2 bg-white px-4 py-2.5 text-center text-xs font-extrabold leading-snug text-[#3C3C3C] dark:bg-[#1B2B33] dark:text-slate-100"
+        >
+          {accentLabel && (
+            <div className="mb-0.5 text-[10px] font-black uppercase tracking-wider text-[#1899D6] dark:text-[#7ED6FF]">
+              {accentLabel}
+            </div>
+          )}
+          <span>{text}</span>
+          <span
+            aria-hidden="true"
+            style={{
+              left: `${arrowLeft}px`,
+              borderColor,
+              ...(placeBelow
+                ? { top: '-7px', borderLeftWidth: '2px', borderTopWidth: '2px' }
+                : { bottom: '-7px', borderRightWidth: '2px', borderBottomWidth: '2px' }),
+            }}
+            className="absolute h-3 w-3 -translate-x-1/2 rotate-45 bg-white dark:bg-[#1B2B33]"
+          />
+        </motion.div>
+      )}
+    </AnimatePresence>,
+    document.body,
+  );
+};
+
 export const MiloMascot: React.FC<MiloMascotProps> = ({
   mood = 'idle',
   size = 84,
   className = '',
   alt = 'Milo mascotte',
   interactive = false,
+  animateIdle = true,
   hintText,
 }) => {
   const [imgFailed, setImgFailed] = useState(false);
   const [bubble, setBubble] = useState<string | null>(null);
+  const [anchor, setAnchor] = useState<ViewportBubbleAnchor | null>(null);
   const [bounceKey, setBounceKey] = useState(0);
+  const triggerRef = useRef<HTMLDivElement | null>(null);
   const timerRef = useRef<number | null>(null);
 
   const src = `/assets/mascot/${MOOD_TO_FILE[mood]}`;
@@ -74,91 +152,114 @@ export const MiloMascot: React.FC<MiloMascotProps> = ({
   }, [src]);
 
   useEffect(() => {
+    if (!bubble) return undefined;
+    const closeOnScroll = () => setBubble(null);
+    window.addEventListener('scroll', closeOnScroll, { passive: true });
+    return () => window.removeEventListener('scroll', closeOnScroll);
+  }, [bubble]);
+
+  useEffect(() => {
     return () => {
       if (timerRef.current !== null) window.clearTimeout(timerRef.current);
     };
   }, []);
 
-  const handleTap = () => {
+  const handleTap = (e: React.MouseEvent) => {
     if (!interactive) return;
+    e.stopPropagation();
     setBounceKey((k) => k + 1);
     try {
       sfx.play('tap');
     } catch {
       // ignore audio error
     }
+    const rect = triggerRef.current?.getBoundingClientRect();
+    if (rect) {
+      setAnchor({
+        top: rect.top,
+        bottom: rect.bottom,
+        centerX: rect.left + rect.width / 2,
+      });
+    }
     const text = hintText ?? ENCOURAGEMENTS[bounceKey % ENCOURAGEMENTS.length];
     setBubble(text);
     if (timerRef.current !== null) window.clearTimeout(timerRef.current);
-    timerRef.current = window.setTimeout(() => setBubble(null), 2800);
+    timerRef.current = window.setTimeout(() => setBubble(null), 3200);
   };
 
-  const mascotVisual = (
-    <motion.div
-      key={bounceKey}
-      className="inline-flex h-full w-full items-center justify-center"
-      initial={bounceKey > 0 ? { scale: 1 } : false}
-      animate={
-        bounceKey > 0
-          ? { scale: [1, 1.14, 0.94, 1], y: [0, -8, 0] }
-          : MOOD_ANIMATIONS[mood]
-      }
-      transition={
-        bounceKey > 0
-          ? { duration: 0.42, ease: 'easeOut' }
-          : {
-              duration: mood === 'celebrate' ? 0.9 : mood === 'oops' ? 0.45 : 2.6,
-              repeat: mood === 'oops' ? 1 : Infinity,
-              ease: 'easeInOut',
-            }
-      }
-    >
-      {imgFailed ? (
-        <MiloFoxFallback size={size} />
-      ) : (
-        <img
-          src={src}
-          alt={alt}
-          width={size}
-          height={size}
-          className="h-full w-full object-contain select-none"
-          onError={() => setImgFailed(true)}
-          draggable={false}
-        />
-      )}
-    </motion.div>
-  );
+  const mascotVisual =
+    animateIdle || bounceKey > 0 ? (
+      <motion.div
+        key={bounceKey}
+        className="inline-flex h-full w-full items-center justify-center"
+        initial={bounceKey > 0 ? { scale: 1 } : false}
+        animate={
+          bounceKey > 0
+            ? { scale: [1, 1.14, 0.94, 1], y: [0, -8, 0] }
+            : MOOD_ANIMATIONS[mood]
+        }
+        transition={
+          bounceKey > 0
+            ? { duration: 0.42, ease: 'easeOut' }
+            : {
+                duration: mood === 'celebrate' ? 0.9 : mood === 'oops' ? 0.45 : 2.6,
+                repeat: mood === 'oops' ? 1 : Infinity,
+                ease: 'easeInOut',
+              }
+        }
+      >
+        {imgFailed ? (
+          <MiloFoxFallback size={size} />
+        ) : (
+          <img
+            src={src}
+            alt={alt}
+            width={size}
+            height={size}
+            className="h-full w-full object-contain select-none"
+            onError={() => setImgFailed(true)}
+            draggable={false}
+          />
+        )}
+      </motion.div>
+    ) : (
+      <div className="inline-flex h-full w-full items-center justify-center">
+        {imgFailed ? (
+          <MiloFoxFallback size={size} />
+        ) : (
+          <img
+            src={src}
+            alt={alt}
+            width={size}
+            height={size}
+            className="h-full w-full object-contain select-none"
+            onError={() => setImgFailed(true)}
+            draggable={false}
+          />
+        )}
+      </div>
+    );
 
   return (
     <div
+      ref={triggerRef}
       className={`relative inline-flex shrink-0 items-center justify-center ${className}`}
       style={{ width: size, height: size }}
     >
-      <AnimatePresence>
-        {bubble && (
-          <motion.div
-            initial={{ opacity: 0, y: 6, scale: 0.92 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 4, scale: 0.92 }}
-            transition={{ duration: 0.16 }}
-            role="status"
-            className="pointer-events-none absolute -top-12 left-1/2 z-40 w-[180px] -translate-x-1/2 rounded-2xl border-2 border-[#E5E5E5] bg-white px-3 py-1.5 text-center text-[11px] font-extrabold leading-tight text-[#3C3C3C] shadow-[0_3px_0_#E5E5E5]"
-          >
-            {bubble}
-            <span
-              className="absolute -bottom-[7px] left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 border-b-2 border-r-2 border-[#E5E5E5] bg-white"
-              aria-hidden="true"
-            />
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <ViewportSpeechBubble
+        text={bubble}
+        anchor={anchor}
+        borderColor="#E5E5E5"
+        accentLabel="Milo"
+        onDismiss={() => setBubble(null)}
+      />
 
       {interactive ? (
         <button
           type="button"
           onClick={handleTap}
           aria-label="Encouragement de Milo"
-          className="h-full w-full cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1CB0F6] rounded-2xl"
+          className="h-full w-full cursor-pointer rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1CB0F6]"
         >
           {mascotVisual}
         </button>

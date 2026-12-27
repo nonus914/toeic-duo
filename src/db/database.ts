@@ -268,3 +268,31 @@ export async function updateUserSettings(
   await database.userStats.put(updated);
   return updated;
 }
+
+export async function resetAllProgress(database: ToeicMasterDB = db): Promise<UserStatsRecord> {
+  const fresh = createDefaultUserStats();
+  await database.transaction(
+    'rw',
+    [database.cards, database.reviews, database.sessions, database.explainCache, database.userStats],
+    async () => {
+      await Promise.all([
+        database.cards.clear(),
+        database.reviews.clear(),
+        database.sessions.clear(),
+        database.explainCache.clear(),
+        database.userStats.clear(),
+      ]);
+      await database.userStats.put(fresh);
+    }
+  );
+
+  try {
+    if (typeof window !== 'undefined' && window.localStorage) {
+      window.localStorage.clear();
+    }
+  } catch {
+    // Ignore storage errors (e.g., private browsing or non-browser tests)
+  }
+
+  return fresh;
+}

@@ -11,6 +11,7 @@ import {
   Moon,
   Monitor,
   Sun,
+  Trash2,
   Upload,
   Volume2,
   VolumeX,
@@ -19,6 +20,7 @@ import {
 import {
   ensureUserStats,
   requestPersistentStorage,
+  resetAllProgress,
   updateUserSettings,
 } from '../db/database';
 import { downloadBackup, importDatabaseJson } from '../db/backup';
@@ -50,6 +52,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
   const [storagePersisted, setStoragePersisted] = useState<boolean>(false);
   const [busyAction, setBusyAction] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<FeedbackState | null>(null);
+  const [confirmResetOpen, setConfirmResetOpen] = useState(false);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
@@ -157,6 +160,21 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
     } catch (err) {
       showNotice('error', err instanceof Error ? err.message : 'Échec de l’import JSON.');
     } finally {
+      setBusyAction(null);
+    }
+  };
+
+  const handleConfirmReset = async () => {
+    setBusyAction('reset');
+    try {
+      await resetAllProgress();
+      onDataImported?.();
+      setConfirmResetOpen(false);
+      if (typeof window !== 'undefined') {
+        window.location.reload();
+      }
+    } catch (err) {
+      showNotice('error', err instanceof Error ? err.message : 'Échec de la réinitialisation.');
       setBusyAction(null);
     }
   };
@@ -384,7 +402,68 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
             className="hidden"
           />
         </section>
+
+        {/* Danger Zone */}
+        <section className="rounded-2xl border-2 border-[#FF4B4B]/40 bg-[#FFF5F5] p-4 dark:border-[#FF4B4B]/50 dark:bg-[#2A1619] space-y-3">
+          <div className="flex items-center gap-2">
+            <Trash2 className="h-4 w-4 text-[#EA2B2B] dark:text-[#FF7878]" />
+            <h2 className="text-sm font-extrabold text-[#C92A2A] dark:text-[#FF8A8A]">
+              Zone de danger
+            </h2>
+          </div>
+          <p className="text-xs font-semibold text-[#7A2727] dark:text-slate-300">
+            Remet à zéro toute ta progression locale : XP, série, unités débloquées, examens blancs et cartes FSRS.
+          </p>
+          <button
+            type="button"
+            onClick={() => setConfirmResetOpen(true)}
+            disabled={busyAction === 'reset'}
+            className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-2xl border-b-4 border-[#EA2B2B] bg-[#FF4B4B] px-4 text-sm font-extrabold text-white transition-transform active:translate-y-1 active:border-b-0 disabled:opacity-60"
+          >
+            <Trash2 className="h-4 w-4" />
+            <span>Réinitialiser ma progression</span>
+          </button>
+        </section>
       </div>
+
+      {confirmResetOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="reset-dialog-title"
+        >
+          <div className="w-[calc(100%-0px)] max-w-[360px] rounded-3xl border-2 border-[#E5E5E5] bg-white p-5 shadow-[0_6px_0_rgba(0,0,0,0.12)] dark:border-[#2B3E47] dark:bg-[#1B2B33]">
+            <h3
+              id="reset-dialog-title"
+              className="text-lg font-black text-[#3C3C3C] dark:text-white"
+            >
+              Réinitialiser ma progression ?
+            </h3>
+            <p className="mt-2 text-sm font-bold text-[#666666] dark:text-slate-300">
+              Tout remettre à zéro : XP, série, unités, examens et révisions FSRS ?
+            </p>
+            <div className="mt-5 grid grid-cols-2 gap-2.5">
+              <button
+                type="button"
+                onClick={() => setConfirmResetOpen(false)}
+                disabled={busyAction === 'reset'}
+                className="flex min-h-[44px] items-center justify-center rounded-2xl border-2 border-b-4 border-[#E5E5E5] bg-white px-3 text-sm font-extrabold text-[#555555] transition-transform active:translate-y-[2px] active:border-b-2 dark:border-[#2B3E47] dark:bg-[#131F24] dark:text-slate-200"
+              >
+                Annuler
+              </button>
+              <button
+                type="button"
+                onClick={() => void handleConfirmReset()}
+                disabled={busyAction === 'reset'}
+                className="flex min-h-[44px] items-center justify-center rounded-2xl border-b-4 border-[#EA2B2B] bg-[#FF4B4B] px-3 text-sm font-extrabold text-white transition-transform active:translate-y-1 active:border-b-0 disabled:opacity-60"
+              >
+                {busyAction === 'reset' ? 'Effacement…' : 'Oui, tout effacer'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

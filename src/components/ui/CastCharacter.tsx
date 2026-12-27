@@ -1,6 +1,8 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
+import { sfx } from '../../engine/sfx';
 import type { ToeicSpeakerLine } from '../../types/toeic';
+import { ViewportSpeechBubble, type ViewportBubbleAnchor } from './MiloMascot';
 
 export type ToeicAccent = 'US' | 'UK' | 'CA' | 'AU';
 
@@ -53,6 +55,13 @@ export const CAST_BY_ACCENT: Record<ToeicAccent, CastMember> = {
   },
 };
 
+const CAST_TIPS: Record<ToeicAccent, string> = {
+  US: 'Écoute bien les liaisons rapides et les « t » adoucis américains (ex. water, better).',
+  UK: 'Repère les voyelles longues britanniques et les « r » muets en fin de mot (car, report).',
+  CA: 'Accent très clair et proche de l’américain : concentre-toi sur l’intonation finale.',
+  AU: 'Attention aux diphtongues australiennes : « today » peut sonner proche de « todie » !',
+};
+
 const ALL_ACCENTS: ToeicAccent[] = ['US', 'UK', 'CA', 'AU'];
 
 function hashId(str: string): number {
@@ -100,6 +109,8 @@ export interface CastCharacterProps {
   size?: number;
   speaking?: boolean;
   showLabel?: boolean;
+  interactive?: boolean;
+  tipText?: string;
   className?: string;
 }
 
@@ -108,38 +119,116 @@ export const CastCharacter: React.FC<CastCharacterProps> = ({
   size = 64,
   speaking = false,
   showLabel = true,
+  interactive = false,
+  tipText,
   className = '',
 }) => {
   const member = CAST_BY_ACCENT[accent];
+  const triggerRef = useRef<HTMLDivElement | null>(null);
+  const timerRef = useRef<number | null>(null);
+  const [bubble, setBubble] = useState<string | null>(null);
+  const [anchor, setAnchor] = useState<ViewportBubbleAnchor | null>(null);
+  const [bounceKey, setBounceKey] = useState(0);
+
+  useEffect(() => {
+    if (!bubble) return undefined;
+    const closeOnScroll = () => setBubble(null);
+    window.addEventListener('scroll', closeOnScroll, { passive: true });
+    return () => window.removeEventListener('scroll', closeOnScroll);
+  }, [bubble]);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+    };
+  }, []);
+
+  const handleTap = (e: React.MouseEvent) => {
+    if (!interactive) return;
+    e.stopPropagation();
+    setBounceKey((k) => k + 1);
+    try {
+      sfx.play('tap');
+    } catch {
+      // ignore audio error
+    }
+    const rect = triggerRef.current?.getBoundingClientRect();
+    if (rect) {
+      setAnchor({
+        top: rect.top,
+        bottom: rect.bottom,
+        centerX: rect.left + rect.width / 2,
+      });
+    }
+    setBubble(tipText ?? CAST_TIPS[accent]);
+    if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+    timerRef.current = window.setTimeout(() => setBubble(null), 3200);
+  };
+
+  const avatar = (
+    <motion.div
+      key={bounceKey}
+      animate={
+        bounceKey > 0
+          ? { scale: [1, 1.12, 0.96, 1], y: [0, -6, 0] }
+          : speaking
+            ? { scale: [1, 1.08, 1], y: [0, -3, 0] }
+            : { scale: 1, y: 0 }
+      }
+      transition={
+        bounceKey > 0
+          ? { duration: 0.36, ease: 'easeOut' }
+          : speaking
+            ? { duration: 0.75, repeat: Infinity, ease: 'easeInOut' }
+            : { duration: 0.2 }
+      }
+      className="relative rounded-full p-0.5"
+      style={{
+        width: size + 8,
+        height: size + 8,
+        backgroundColor: speaking ? member.color : 'transparent',
+        boxShadow: speaking ? `0 0 0 4px ${member.bgSoft}` : undefined,
+      }}
+    >
+      <img
+        src={member.src}
+        alt={`${member.name} (${member.accent})`}
+        width={size}
+        height={size}
+        className="h-full w-full rounded-full bg-white object-contain"
+        draggable={false}
+      />
+      <span
+        className="absolute -bottom-1 -right-1 rounded-full border-2 border-white px-1.5 py-0.5 text-[9px] font-black uppercase leading-none text-white shadow-sm"
+        style={{ backgroundColor: member.color }}
+      >
+        {member.accent}
+      </span>
+    </motion.div>
+  );
 
   return (
-    <div className={`inline-flex flex-col items-center gap-1 ${className}`}>
-      <motion.div
-        animate={speaking ? { scale: [1, 1.08, 1], y: [0, -3, 0] } : { scale: 1, y: 0 }}
-        transition={speaking ? { duration: 0.75, repeat: Infinity, ease: 'easeInOut' } : { duration: 0.2 }}
-        className="relative rounded-full p-0.5"
-        style={{
-          width: size + 8,
-          height: size + 8,
-          backgroundColor: speaking ? member.color : 'transparent',
-          boxShadow: speaking ? `0 0 0 4px ${member.bgSoft}` : undefined,
-        }}
-      >
-        <img
-          src={member.src}
-          alt={`${member.name} (${member.accent})`}
-          width={size}
-          height={size}
-          className="h-full w-full rounded-full object-contain bg-white"
-          draggable={false}
-        />
-        <span
-          className="absolute -bottom-1 -right-1 rounded-full border-2 border-white px-1.5 py-0.5 text-[9px] font-black uppercase leading-none text-white shadow-sm"
-          style={{ backgroundColor: member.color }}
+    <div ref={triggerRef} className={`inline-flex flex-col items-center gap-1 ${className}`}>
+      <ViewportSpeechBubble
+        text={bubble}
+        anchor={anchor}
+        borderColor={member.color}
+        accentLabel={`${member.name} · ${member.city} (${member.accent})`}
+        onDismiss={() => setBubble(null)}
+      />
+
+      {interactive ? (
+        <button
+          type="button"
+          onClick={handleTap}
+          aria-label={`Astuce de ${member.name} (${member.accent})`}
+          className="cursor-pointer rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1CB0F6]"
         >
-          {member.accent}
-        </span>
-      </motion.div>
+          {avatar}
+        </button>
+      ) : (
+        avatar
+      )}
 
       {showLabel && (
         <span className="text-[11px] font-extrabold leading-none text-[#3C3C3C] dark:text-slate-200">

@@ -64,8 +64,6 @@ body,
   min-height: 100dvh;
   overflow-x: clip;
   overscroll-behavior-x: none;
-  overscroll-behavior-y: none;
-  touch-action: pan-y;
   font-family: 'Nunito', system-ui, -apple-system, sans-serif;
   background-color: var(--surface-bg);
   color: var(--text-primary);
@@ -113,4 +111,27 @@ select {
 
 .animate-duo-float {
   animation: duo-float 1.8s ease-in-out infinite;
+}
+
+@keyframes duo-shake {
+  0%,
+  100% {
+    margin-left: 0;
+  }
+  20% {
+    margin-left: -8px;
+  }
+  40% {
+    margin-left: 8px;
+  }
+  60% {
+    margin-left: -5px;
+  }
+  80% {
+    margin-left: 5px;
+  }
+}
+
+.animate-duo-shake {
+  animation: duo-shake 0.32s ease-in-out;
 }

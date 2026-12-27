@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { BookOpen, Check, CheckCircle2, Crown, Flame, Lock, Star, X } from 'lucide-react';
 import { loadPathUnits } from '../services/contentLoader';
@@ -21,7 +22,8 @@ export interface PathPageProps {
   onOpenSettings: () => void;
 }
 
-const S_CURVE_OFFSETS = [0, -34, -46, -20, 26, 44, 14];
+// Bounded S-curve offsets (max ±40px so discs never clip on 375px iPhone SE)
+const S_CURVE_OFFSETS = [0, -30, -40, -16, 22, 38, 12];
 const CAST_CYCLE: ToeicAccent[] = ['US', 'UK', 'CA', 'AU'];
 
 const UNIT_GUIDES: Record<string, string[]> = {
@@ -42,12 +44,26 @@ const UNIT_GUIDES: Record<string, string[]> = {
   ],
 };
 
+interface SelectedNodeState {
+  node: PathNode;
+  unit: PathUnit;
+  indexInUnit: number;
+  anchorRect: {
+    top: number;
+    bottom: number;
+    centerX: number;
+  };
+}
+
 const TreasureChest: React.FC<{ opened: boolean; onOpen: () => void }> = ({ opened, onOpen }) => (
   <button
     type="button"
-    onClick={onOpen}
+    onClick={(e) => {
+      e.stopPropagation();
+      onOpen();
+    }}
     aria-label={opened ? 'Coffre ouvert' : 'Ouvrir le coffre bonus'}
-    className="group relative flex h-[62px] w-[76px] items-center justify-center transition-transform active:scale-95"
+    className="group relative flex h-[58px] w-[72px] items-center justify-center transition-transform active:scale-95"
   >
     <img
       src={opened ? '/assets/icons/chest-open.svg' : '/assets/icons/chest-closed.svg'}
@@ -72,11 +88,7 @@ export const PathPage: React.FC<PathPageProps> = ({
   const [units, setUnits] = useState<PathUnit[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [selectedNode, setSelectedNode] = useState<{
-    node: PathNode;
-    unit: PathUnit;
-    indexInUnit: number;
-  } | null>(null);
+  const [selectedNode, setSelectedNode] = useState<SelectedNodeState | null>(null);
   const [guideUnit, setGuideUnit] = useState<PathUnit | null>(null);
   const [openedChests, setOpenedChests] = useState<Record<string, boolean>>({});
   const [toast, setToast] = useState<string | null>(null);
@@ -101,6 +113,13 @@ export const PathPage: React.FC<PathPageProps> = ({
       active = false;
     };
   }, []);
+
+  useEffect(() => {
+    if (!selectedNode) return undefined;
+    const closeOnScroll = () => setSelectedNode(null);
+    window.addEventListener('scroll', closeOnScroll, { passive: true });
+    return () => window.removeEventListener('scroll', closeOnScroll);
+  }, [selectedNode]);
 
   useEffect(() => {
     if (!focusUnitTheme || loading || units.length === 0) return;
@@ -147,12 +166,77 @@ export const PathPage: React.FC<PathPageProps> = ({
     setShakingNodeId(nodeId);
     setSelectedNode(null);
     showToast(`Milo : valide la leçon précédente à ${PASS_THRESHOLD_PCT} % minimum !`);
-    window.setTimeout(() => setShakingNodeId((prev) => (prev === nodeId ? null : prev)), 450);
+    window.setTimeout(() => setShakingNodeId((prev) => (prev === nodeId ? null : prev)), 400);
+  };
+
+  const renderNodePopover = () => {
+    if (typeof document === 'undefined' || !selectedNode) return null;
+
+    const { node, unit, indexInUnit, anchorRect } = selectedNode;
+    const bestScore = completedNodes[node.id];
+    const vw = typeof window !== 'undefined' ? window.innerWidth : 390;
+    const vh = typeof window !== 'undefined' ? window.innerHeight : 844;
+    const maxWidth = Math.min(360, vw - 32);
+    const leftEdge = (vw - maxWidth) / 2;
+    const arrowLeft = Math.max(24, Math.min(maxWidth - 24, anchorRect.centerX - leftEdge));
+    const placeAbove = anchorRect.bottom + 180 > vh - 80;
+
+    return createPortal(
+      <div
+        className="fixed inset-0 z-[60]"
+        onClick={() => setSelectedNode(null)}
+        aria-hidden="false"
+      >
+        <div
+          data-testid="node-popover"
+          onClick={(e) => e.stopPropagation()}
+          style={{
+            position: 'fixed',
+            left: '16px',
+            right: '16px',
+            maxWidth: '360px',
+            marginInline: 'auto',
+            top: placeAbove ? undefined : `${anchorRect.bottom + 14}px`,
+            bottom: placeAbove ? `${vh - anchorRect.top + 14}px` : undefined,
+            backgroundColor: unit.color,
+            borderBottomColor: unit.shadowColor,
+          }}
+          className="rounded-2xl border-b-[5px] p-4 text-white shadow-xl"
+        >
+          <span
+            aria-hidden="true"
+            style={{
+              left: `${arrowLeft}px`,
+              backgroundColor: unit.color,
+              ...(placeAbove ? { bottom: '-7px' } : { top: '-7px' }),
+            }}
+            className="absolute h-3.5 w-3.5 -translate-x-1/2 rotate-45"
+          />
+          <h3 className="text-base font-black leading-tight">{node.title}</h3>
+          <p className="mt-0.5 text-xs font-bold text-white/90">
+            Leçon {indexInUnit + 1} sur {unit.nodes.length}
+            {bestScore !== undefined ? ` · Record ${bestScore}%` : ''}
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              setSelectedNode(null);
+              onStartNode(node, unit);
+            }}
+            className="mt-3 flex min-h-[44px] w-full items-center justify-center rounded-xl bg-white px-4 text-xs font-black uppercase tracking-wider shadow-[0_4px_0_rgba(0,0,0,0.16)] transition-transform active:translate-y-[3px] active:shadow-[0_1px_0_rgba(0,0,0,0.16)]"
+            style={{ color: unit.color }}
+          >
+            Commencer +20 XP
+          </button>
+        </div>
+      </div>,
+      document.body,
+    );
   };
 
   return (
     <div
-      className="mx-auto flex w-full max-w-md flex-col bg-white pb-28 dark:bg-[#131F24]"
+      className="mx-auto flex w-full max-w-[430px] flex-col bg-white pb-28 dark:bg-[#131F24]"
       onClick={() => {
         if (selectedNode) setSelectedNode(null);
       }}
@@ -171,7 +255,7 @@ export const PathPage: React.FC<PathPageProps> = ({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             role="status"
-            className="fixed left-1/2 top-20 z-50 w-[calc(100%-2rem)] max-w-xs -translate-x-1/2 rounded-2xl border-2 border-[#E5A800] bg-[#FFC800] px-4 py-2.5 text-center text-xs font-black text-[#4A3200] shadow-[0_4px_0_#E5A800]"
+            className="fixed left-4 right-4 top-20 z-50 mx-auto max-w-[360px] rounded-2xl border-2 border-[#E5A800] bg-[#FFC800] px-4 py-2.5 text-center text-xs font-black text-[#4A3200] shadow-[0_4px_0_#E5A800]"
           >
             {toast}
           </motion.div>
@@ -210,8 +294,8 @@ export const PathPage: React.FC<PathPageProps> = ({
         ];
         const doneTotal = items.filter((i) => i.done).length;
         return (
-          <section className="mx-4 mt-3 duo-card p-3.5 bg-[#FFF8DC] border-[#FFC800] space-y-2.5">
-            <div className="flex items-center justify-between gap-2">
+          <section className="mx-4 mt-3 space-y-2.5 border-[#FFC800] bg-[#FFF8DC] p-3.5 duo-card">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-[#7A5200]">
                 <Flame className="h-4 w-4 fill-[#FF9600] text-[#E07B00]" />
                 Routine du Jour (20 min)
@@ -220,7 +304,7 @@ export const PathPage: React.FC<PathPageProps> = ({
                 className={`rounded-full px-2.5 py-0.5 text-[10px] font-black ${
                   dr.bonusClaimed
                     ? 'bg-[#58CC02] text-white'
-                    : 'bg-white text-[#C76C00] border border-[#FFC800]'
+                    : 'border border-[#FFC800] bg-white text-[#C76C00]'
                 }`}
               >
                 {dr.bonusClaimed ? 'Bonus +50 XP reçu !' : `Bonus +50 XP (${doneTotal}/3)`}
@@ -230,7 +314,7 @@ export const PathPage: React.FC<PathPageProps> = ({
               {items.map((item) => (
                 <div
                   key={item.label}
-                  className={`rounded-xl border-2 px-2 py-2 text-center ${
+                  className={`min-w-0 rounded-xl border-2 px-1.5 py-2 text-center ${
                     item.done
                       ? 'border-[#58CC02] bg-[#E8F9D4] text-[#2D6803]'
                       : 'border-[#E5E5E5] bg-white text-[#555555]'
@@ -240,7 +324,7 @@ export const PathPage: React.FC<PathPageProps> = ({
                     {item.done && <CheckCircle2 className="h-3.5 w-3.5 text-[#46A302]" />}
                     {item.progress}
                   </div>
-                  <div className="mt-0.5 text-[9px] font-extrabold leading-tight">
+                  <div className="mt-0.5 break-words text-[9px] font-extrabold leading-tight">
                     {item.label}
                   </div>
                 </div>
@@ -250,7 +334,7 @@ export const PathPage: React.FC<PathPageProps> = ({
               <button
                 type="button"
                 onClick={onStartPlacementTest}
-                className="w-full min-h-[44px] rounded-2xl border-2 border-b-[3px] border-[#84D8FF] bg-[#DDF4FF] px-3 py-2 text-xs font-black text-[#1899D6] transition-transform active:translate-y-[2px] active:border-b-2 dark:border-[#1CB0F6]/50 dark:bg-sky-950/50 dark:text-[#7ED6FF]"
+                className="min-h-[44px] w-full rounded-2xl border-2 border-b-[3px] border-[#84D8FF] bg-[#DDF4FF] px-3 py-2 text-xs font-black text-[#1899D6] transition-transform active:translate-y-[2px] active:border-b-2 dark:border-[#1CB0F6]/50 dark:bg-sky-950/50 dark:text-[#7ED6FF]"
               >
                 Test de placement express (5 min)
               </button>
@@ -259,7 +343,7 @@ export const PathPage: React.FC<PathPageProps> = ({
         );
       })()}
 
-      {/* Winding S-curve units */}
+      {/* All 14 units stacked on a single continuous vertical scroll page (60fps native scroll) */}
       <main className="flex flex-col gap-8 px-4 pt-4">
         {loading && (
           <div className="flex flex-col items-center justify-center gap-3 py-16">
@@ -292,8 +376,12 @@ export const PathPage: React.FC<PathPageProps> = ({
                 key={unit.theme}
                 data-unit-theme={unit.theme}
                 aria-label={unit.titleFr}
-                className={`flex flex-col scroll-mt-20 overflow-x-hidden rounded-3xl transition-all ${
-                  focusUnitTheme === unit.theme ? 'ring-4 ring-[#FFC800]/70 p-2' : ''
+                style={{
+                  contentVisibility: 'auto',
+                  containIntrinsicSize: '1px 520px',
+                }}
+                className={`flex flex-col scroll-mt-20 rounded-3xl transition-shadow ${
+                  focusUnitTheme === unit.theme ? 'p-1 ring-4 ring-[#FFC800]/70' : ''
                 }`}
               >
                 {/* Jump ahead button above locked units */}
@@ -305,71 +393,90 @@ export const PathPage: React.FC<PathPageProps> = ({
                         e.stopPropagation();
                         onJumpToUnit(unit);
                       }}
-                      className="inline-flex min-h-[40px] items-center gap-1.5 rounded-2xl border-2 border-[#84D8FF] border-b-[4px] bg-[#DDF4FF] px-4 py-1.5 text-xs font-black uppercase tracking-wide text-[#1899D6] transition-transform active:translate-y-[2px] active:border-b-2"
+                      className="inline-flex min-h-[40px] items-center gap-1.5 rounded-2xl border-2 border-b-[4px] border-[#84D8FF] bg-[#DDF4FF] px-4 py-1.5 text-xs font-black uppercase tracking-wide text-[#1899D6] transition-transform active:translate-y-[2px] active:border-b-2"
                     >
                       Passer ici ? · Test éclair
                     </button>
                   </div>
                 )}
 
-                {/* Full-width 3D unit banner with GUIDE button */}
+                {/* Compact 3D unit banner with progress bar & GUIDE button */}
                 <div
-                  className={`mb-8 flex items-center justify-between gap-3 rounded-2xl border-b-[5px] px-4 py-3.5 text-white ${
-                    !unitUnlocked ? 'opacity-85' : ''
+                  className={`mb-7 flex flex-col gap-2.5 rounded-2xl border-b-[5px] px-4 py-3 text-white ${
+                    !unitUnlocked ? 'opacity-90' : ''
                   }`}
                   style={{
                     backgroundColor: unitUnlocked ? unit.color : '#94A3B8',
                     borderBottomColor: unitUnlocked ? unit.shadowColor : '#64748B',
                   }}
                 >
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-white/85">
-                      <span>
-                        {unit.theme === 'foundations' ? 'Unité 0 · Départ' : `Unité ${unitIndex}`}
-                      </span>
-                      {unit.cefrTier && (
-                        <span className="rounded-full bg-white/25 px-2 py-0.5 text-[9px] font-black">
-                          {unit.cefrTier}
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-white/90">
+                        <span>
+                          {unit.theme === 'foundations' ? 'Unité 0' : `Unité ${unitIndex}`}
                         </span>
-                      )}
+                        <span className="opacity-60">·</span>
+                        <span className="truncate">{unit.title}</span>
+                        {unit.cefrTier && (
+                          <span className="rounded-full bg-white/25 px-2 py-0.5 text-[9px] font-black">
+                            {unit.cefrTier}
+                          </span>
+                        )}
+                      </div>
+                      <h2 className="truncate text-lg font-black leading-tight">{unit.titleFr}</h2>
                     </div>
-                    <h2 className="truncate text-lg font-black leading-tight">{unit.titleFr}</h2>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setGuideUnit(unit);
+                      }}
+                      className="flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl border-2 border-b-[4px] border-white/35 bg-black/10 px-3 py-1.5 text-xs font-black uppercase tracking-wide text-white transition-transform active:translate-y-[2px] active:border-b-2"
+                      aria-label={`Ouvrir le guide de ${unit.titleFr}`}
+                    >
+                      <BookOpen className="h-4 w-4" />
+                      Guide
+                    </button>
                   </div>
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setGuideUnit(unit);
-                    }}
-                    className="flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl border-2 border-white/35 border-b-[4px] bg-black/10 px-3 py-1.5 text-xs font-black uppercase tracking-wide text-white transition-transform active:translate-y-[2px] active:border-b-2"
-                    aria-label={`Ouvrir le guide de ${unit.titleFr}`}
-                  >
-                    <BookOpen className="h-4 w-4" />
-                    Guide
-                  </button>
+
+                  {/* Integrated unit progress bar */}
+                  <div className="flex items-center gap-2">
+                    <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-black/20">
+                      <div
+                        className="h-full rounded-full bg-white transition-all duration-300"
+                        style={{ width: `${unitPct}%` }}
+                      />
+                    </div>
+                    <span className="shrink-0 font-mono text-[11px] font-black text-white/95">
+                      {doneCount}/{unit.nodes.length}
+                    </span>
+                  </div>
                 </div>
 
-                {/* S-curve 3D discs + treasure chest + Milo & cast characters */}
+                {/* S-curve 3D discs + treasure chest + Milo & cast characters inside safe margins */}
                 <div className="relative flex flex-col items-center gap-7 py-2">
-                  {/* Alternate Milo (unit 0, 2...) and CastCharacter (unit 1, 3...) */}
+                  {/* Alternate Milo (even units) and CastCharacter (odd units) safely inset */}
                   <div
-                    className={`pointer-events-auto absolute top-[116px] z-0 ${
-                      unitIndex % 2 === 0 ? 'right-1' : 'left-1'
+                    className={`pointer-events-auto absolute top-[104px] z-10 ${
+                      unitIndex % 2 === 0 ? 'right-2' : 'left-2'
                     }`}
                   >
                     {unitIndex % 2 === 0 ? (
                       <MiloMascot
                         mood={unitIndex === 0 ? 'idle' : 'celebrate'}
-                        size={104}
+                        size={86}
                         interactive
+                        animateIdle={false}
                       />
                     ) : (
-                      <CastCharacter accent={castAccent} size={74} />
+                      <CastCharacter accent={castAccent} size={66} interactive />
                     )}
                   </div>
 
                   {unit.nodes.map((node, nodeIdx) => {
-                    const offset = S_CURVE_OFFSETS[(unitIndex * 3 + nodeIdx) % S_CURVE_OFFSETS.length];
+                    const offset =
+                      S_CURVE_OFFSETS[(unitIndex * 3 + nodeIdx) % S_CURVE_OFFSETS.length];
                     const bestScore = completedNodes[node.id];
                     const isPassed = bestScore !== undefined && bestScore >= PASS_THRESHOLD_PCT;
                     const isUnlocked = isNodeUnlocked(units, node.id, completedNodes, unlockedUnits);
@@ -379,18 +486,20 @@ export const PathPage: React.FC<PathPageProps> = ({
                     const isShaking = shakingNodeId === node.id;
 
                     const discBg = isPassed ? '#FFC800' : isActive ? unit.color : '#E5E5E5';
-                    const discShadow = isPassed ? '#E5A800' : isActive ? unit.shadowColor : '#AFAFAF';
+                    const discShadow = isPassed
+                      ? '#E5A800'
+                      : isActive
+                        ? unit.shadowColor
+                        : '#AFAFAF';
                     const iconColor = isPassed || isActive ? '#FFFFFF' : '#94A3B8';
 
                     return (
                       <React.Fragment key={node.id}>
-                        <motion.div
+                        <div
                           className={`relative flex flex-col items-center justify-center ${
-                            isSelected ? 'z-40' : 'z-10'
-                          }`}
-                          style={{ x: offset }}
-                          animate={isShaking ? { x: [offset, offset - 8, offset + 8, offset - 5, offset] } : { x: offset }}
-                          transition={{ duration: 0.32 }}
+                            isSelected ? 'z-30' : 'z-10'
+                          } ${isShaking ? 'animate-duo-shake' : ''}`}
+                          style={{ transform: `translateX(${offset}px)` }}
                           onClick={(e) => e.stopPropagation()}
                         >
                           {/* Floating bouncing COMMENCER bubble above active node */}
@@ -417,7 +526,15 @@ export const PathPage: React.FC<PathPageProps> = ({
                                 className="pointer-events-none absolute"
                                 aria-hidden="true"
                               >
-                                <ellipse cx="46" cy="43" rx="40" ry="37" fill="none" stroke="#E5E5E5" strokeWidth="7" />
+                                <ellipse
+                                  cx="46"
+                                  cy="43"
+                                  rx="40"
+                                  ry="37"
+                                  fill="none"
+                                  stroke="#E5E5E5"
+                                  strokeWidth="7"
+                                />
                                 <ellipse
                                   cx="46"
                                   cy="43"
@@ -438,17 +555,30 @@ export const PathPage: React.FC<PathPageProps> = ({
 
                             <button
                               type="button"
-                              onClick={() => {
+                              onClick={(e) => {
+                                e.stopPropagation();
                                 if (!isUnlocked) {
                                   handleTapLockedNode(node.id);
                                   return;
                                 }
+                                const rect = e.currentTarget.getBoundingClientRect();
                                 setSelectedNode((prev) =>
-                                  prev?.node.id === node.id ? null : { node, unit, indexInUnit: nodeIdx },
+                                  prev?.node.id === node.id
+                                    ? null
+                                    : {
+                                        node,
+                                        unit,
+                                        indexInUnit: nodeIdx,
+                                        anchorRect: {
+                                          top: rect.top,
+                                          bottom: rect.bottom,
+                                          centerX: rect.left + rect.width / 2,
+                                        },
+                                      },
                                 );
                               }}
                               aria-label={`${unit.titleFr} — ${node.title}${isUnlocked ? '' : ' (verrouillé)'}`}
-                              className="relative flex h-[64px] w-[70px] items-center justify-center rounded-full transition-all duration-100 active:translate-y-[5px]"
+                              className="relative flex h-[64px] w-[70px] items-center justify-center rounded-full transition-transform duration-100 active:translate-y-[5px]"
                               style={{
                                 backgroundColor: discBg,
                                 color: iconColor,
@@ -466,55 +596,18 @@ export const PathPage: React.FC<PathPageProps> = ({
                               ) : isBoss ? (
                                 <Crown className="h-8 w-8" />
                               ) : (
-                                <Star className={`h-8 w-8 ${isActive ? 'fill-white' : 'fill-[#AFAFAF]/30'}`} />
+                                <Star
+                                  className={`h-8 w-8 ${isActive ? 'fill-white' : 'fill-[#AFAFAF]/30'}`}
+                                />
                               )}
                             </button>
                           </div>
-
-                          {/* Duolingo colored popover when tapped */}
-                          <AnimatePresence>
-                            {isSelected && isUnlocked && (
-                              <motion.div
-                                initial={{ opacity: 0, y: -6, scale: 0.95 }}
-                                animate={{ opacity: 1, y: 0, scale: 1 }}
-                                exit={{ opacity: 0, y: -4, scale: 0.95 }}
-                                transition={{ duration: 0.16 }}
-                                className="absolute top-[80px] z-30 w-[236px] rounded-2xl border-b-[5px] p-4 text-white shadow-xl"
-                                style={{
-                                  backgroundColor: unit.color,
-                                  borderBottomColor: unit.shadowColor,
-                                }}
-                              >
-                                <span
-                                  className="absolute -top-[7px] left-1/2 h-3.5 w-3.5 -translate-x-1/2 rotate-45"
-                                  style={{ backgroundColor: unit.color }}
-                                  aria-hidden="true"
-                                />
-                                <h3 className="text-base font-black leading-tight">{node.title}</h3>
-                                <p className="mt-0.5 text-xs font-bold text-white/90">
-                                  Leçon {nodeIdx + 1} sur {unit.nodes.length}
-                                  {bestScore !== undefined ? ` · Record ${bestScore}%` : ''}
-                                </p>
-                                <button
-                                  type="button"
-                                  onClick={() => {
-                                    setSelectedNode(null);
-                                    onStartNode(node, unit);
-                                  }}
-                                  className="mt-3 flex min-h-[44px] w-full items-center justify-center rounded-xl bg-white px-4 text-xs font-black uppercase tracking-wider shadow-[0_4px_0_rgba(0,0,0,0.16)] transition-transform active:translate-y-[3px] active:shadow-[0_1px_0_rgba(0,0,0,0.16)]"
-                                  style={{ color: unit.color }}
-                                >
-                                  Commencer +20 XP
-                                </button>
-                              </motion.div>
-                            )}
-                          </AnimatePresence>
-                        </motion.div>
+                        </div>
 
                         {nodeIdx === 1 && (
                           <div
-                            className="my-1 flex justify-center"
-                            style={{ transform: `translateX(${unitIndex % 2 === 0 ? -42 : 42}px)` }}
+                            className="my-0.5 flex justify-center"
+                            style={{ transform: `translateX(${unitIndex % 2 === 0 ? -36 : 36}px)` }}
                           >
                             <TreasureChest
                               opened={Boolean(openedChests[unit.theme])}
@@ -531,6 +624,8 @@ export const PathPage: React.FC<PathPageProps> = ({
           })}
       </main>
 
+      {renderNodePopover()}
+
       {/* Unit Guide Sheet */}
       <AnimatePresence>
         {guideUnit && (
@@ -540,17 +635,17 @@ export const PathPage: React.FC<PathPageProps> = ({
               animate={{ y: 0 }}
               exit={{ y: '100%' }}
               transition={{ type: 'spring', damping: 28, stiffness: 320 }}
-              className="w-full max-w-md rounded-t-3xl border-t-2 border-[#E5E5E5] bg-white p-5 pb-safe dark:border-[#2B3E47] dark:bg-[#1B2B33]"
+              className="w-full max-w-[430px] rounded-t-3xl border-t-2 border-[#E5E5E5] bg-white p-5 pb-safe dark:border-[#2B3E47] dark:bg-[#1B2B33]"
             >
               <div className="mb-3 flex items-center justify-between gap-2">
-                <div>
+                <div className="min-w-0">
                   <div
                     className="text-[11px] font-black uppercase tracking-wider"
                     style={{ color: guideUnit.color }}
                   >
                     Guide · {guideUnit.title}
                   </div>
-                  <h3 className="text-xl font-black text-[#3C3C3C] dark:text-white">
+                  <h3 className="truncate text-xl font-black text-[#3C3C3C] dark:text-white">
                     {guideUnit.titleFr}
                   </h3>
                 </div>
@@ -558,7 +653,7 @@ export const PathPage: React.FC<PathPageProps> = ({
                   type="button"
                   onClick={() => setGuideUnit(null)}
                   aria-label="Fermer le guide"
-                  className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-[#E5E5E5] text-[#777777] dark:border-[#2B3E47] dark:text-slate-300"
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border-2 border-[#E5E5E5] text-[#777777] dark:border-[#2B3E47] dark:text-slate-300"
                 >
                   <X className="h-5 w-5" />
                 </button>
