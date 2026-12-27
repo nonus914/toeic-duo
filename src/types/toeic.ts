@@ -68,6 +68,7 @@ export interface BaseInteractiveExercise {
   exerciseType: ExerciseType;
   part: ToeicPart;
   theme: EtsThemeId;
+  unitId?: EtsThemeId;
   grammarTag?: GrammarTag;
   explanationFr: string;
   sourceQuestionId?: string;
@@ -227,6 +228,7 @@ export interface ToeicPassageGroup {
 export interface PathNode {
   id: string;
   theme: EtsThemeId;
+  unitId?: EtsThemeId;
   index: number;
   title: string;
   part: ToeicPart | 'mixed';
@@ -236,6 +238,7 @@ export interface PathNode {
 
 export interface PathUnit {
   theme: EtsThemeId;
+  unitId?: EtsThemeId;
   title: string;
   titleFr: string;
   cefrTier?: 'A2/B1' | 'B1/B2' | 'B2/C1';

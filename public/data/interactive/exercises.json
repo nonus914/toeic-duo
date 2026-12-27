@@ -32,7 +32,8 @@
         "before": "avant"
       },
       "explanationFr": "Formule courante de courrier professionnel : « updated invoice » = facture mise à jour.",
-      "audioUrl": "/audio/interactive/ix-twh-1.mp3"
+      "audioUrl": "/audio/interactive/ix-twh-1.mp3",
+      "unitId": "general-business"
     },
     {
       "id": "ix-twh-2",
@@ -62,7 +63,8 @@
         "rescheduled": "reprogrammée"
       },
       "explanationFr": "Notez la voix passive au passé : « was rescheduled ».",
-      "audioUrl": "/audio/interactive/ix-twh-2.mp3"
+      "audioUrl": "/audio/interactive/ix-twh-2.mp3",
+      "unitId": "offices"
     },
     {
       "id": "ix-twh-3",
@@ -93,7 +95,8 @@
         "gate": "porte d'embarquement"
       },
       "explanationFr": "« Depart from » indique le point de départ d'un vol ou d'un train.",
-      "audioUrl": "/audio/interactive/ix-twh-3.mp3"
+      "audioUrl": "/audio/interactive/ix-twh-3.mp3",
+      "unitId": "travel"
     },
     {
       "id": "ix-twh-4",
@@ -124,7 +127,8 @@
         "signed": "signé"
       },
       "explanationFr": "« Each + nom singulier » entraîne toujours un sens distributif individuel.",
-      "audioUrl": "/audio/interactive/ix-twh-4.mp3"
+      "audioUrl": "/audio/interactive/ix-twh-4.mp3",
+      "unitId": "personnel"
     },
     {
       "id": "ix-story-1",
@@ -195,7 +199,8 @@
           "explanationFr": "Alex dit : « I will bring the quarterly figures »."
         }
       ],
-      "explanationFr": "Dialogue typique Part 3 : problème logistique → solution immédiate → action suivante."
+      "explanationFr": "Dialogue typique Part 3 : problème logistique → solution immédiate → action suivante.",
+      "unitId": "general-business"
     },
     {
       "id": "ix-story-2",
@@ -252,7 +257,8 @@
           "explanationFr": "Liam décale la réunion : « push tomorrow's briefing to ten o'clock »."
         }
       ],
-      "explanationFr": "En Part 3, les expressions « push to » signifient « reporter à »."
+      "explanationFr": "En Part 3, les expressions « push to » signifient « reporter à ».",
+      "unitId": "travel"
     },
     {
       "id": "ix-conv-1",
@@ -275,7 +281,8 @@
       ],
       "correctIndex": 0,
       "explanationFr": "Réponse indirecte réaliste (renvoi à Priya) ; (B) est oui/non, (C) répond à « Where ».",
-      "audioUrl": "/audio/interactive/ix-conv-1.mp3"
+      "audioUrl": "/audio/interactive/ix-conv-1.mp3",
+      "unitId": "general-business"
     },
     {
       "id": "ix-conv-2",
@@ -298,7 +305,8 @@
       ],
       "correctIndex": 1,
       "explanationFr": "Réponse indirecte fréquente en Part 2. (C) répète « sign ».",
-      "audioUrl": "/audio/interactive/ix-conv-2.mp3"
+      "audioUrl": "/audio/interactive/ix-conv-2.mp3",
+      "unitId": "offices"
     },
     {
       "id": "ix-conv-3",
@@ -321,7 +329,8 @@
       ],
       "correctIndex": 1,
       "explanationFr": "Acceptation directe ; piège homophone « check/cheque » en (A).",
-      "audioUrl": "/audio/interactive/ix-conv-3.mp3"
+      "audioUrl": "/audio/interactive/ix-conv-3.mp3",
+      "unitId": "personnel"
     },
     {
       "id": "ix-err-1",
@@ -338,7 +347,8 @@
       ],
       "errorIndex": 2,
       "correctedSegment": "efficiently",
-      "explanationFr": "Après le verbe d'action « worked », il faut l'adverbe « efficiently » (-ly), pas l'adjectif « efficient »."
+      "explanationFr": "Après le verbe d'action « worked », il faut l'adverbe « efficiently » (-ly), pas l'adjectif « efficient ».",
+      "unitId": "general-business"
     },
     {
       "id": "ix-err-2",
@@ -355,7 +365,8 @@
       ],
       "errorIndex": 2,
       "correctedSegment": "is required",
-      "explanationFr": "« Each of + pluriel » exige toujours un verbe au singulier : « is required »."
+      "explanationFr": "« Each of + pluriel » exige toujours un verbe au singulier : « is required ».",
+      "unitId": "personnel"
     },
     {
       "id": "ix-err-3",
@@ -372,7 +383,8 @@
       ],
       "errorIndex": 0,
       "correctedSegment": "Although",
-      "explanationFr": "Suivi d'une proposition complète (sujet + verbe « it was delayed »), il faut « Although », jamais « Despite »."
+      "explanationFr": "Suivi d'une proposition complète (sujet + verbe « it was delayed »), il faut « Although », jamais « Despite ».",
+      "unitId": "purchasing"
     },
     {
       "id": "ix-err-4",
@@ -389,7 +401,8 @@
       ],
       "errorIndex": 1,
       "correctedSegment": "to meeting",
-      "explanationFr": "Dans « look forward to », « to » est une préposition → toujours suivi d'un gérondif (-ing)."
+      "explanationFr": "Dans « look forward to », « to » est une préposition → toujours suivi d'un gérondif (-ing).",
+      "unitId": "finance-budgeting"
     },
     {
       "id": "ix-pair-1",
@@ -424,7 +437,8 @@
           "right": "once a year"
         }
       ],
-      "explanationFr": "Les paraphrases exactes sont la clé des bonnes réponses en Part 7."
+      "explanationFr": "Les paraphrases exactes sont la clé des bonnes réponses en Part 7.",
+      "unitId": "general-business"
     },
     {
       "id": "ix-pair-2",
@@ -459,7 +473,8 @@
           "right": "CV"
         }
       ],
-      "explanationFr": "Cinq mots incontournables du top 40 de la liste officielle TSL 1.2."
+      "explanationFr": "Cinq mots incontournables du top 40 de la liste officielle TSL 1.2.",
+      "unitId": "offices"
     },
     {
       "id": "ix-pair-3",
@@ -494,7 +509,8 @@
           "right": "disponible"
         }
       ],
-      "explanationFr": "Vocabulaire fréquent des annonces aéroport (Part 4) et billets (Part 7)."
+      "explanationFr": "Vocabulaire fréquent des annonces aéroport (Part 4) et billets (Part 7).",
+      "unitId": "travel"
     },
     {
       "id": "ix-ev-1",
@@ -518,7 +534,8 @@
         "confidential": "confidentiel",
         "resume": "reprendre"
       },
-      "explanationFr": "La phrase 4 (« resume by Sunday at 6:00 A.M. ») donne l'heure exacte de reprise."
+      "explanationFr": "La phrase 4 (« resume by Sunday at 6:00 A.M. ») donne l'heure exacte de reprise.",
+      "unitId": "offices"
     },
     {
       "id": "ix-ev-2",
@@ -542,7 +559,8 @@
         "complimentary": "gratuite / offerte",
         "carrier": "transporteur"
       },
-      "explanationFr": "« complimentary express shipping » est la paraphrase exacte de « livraison gratuite »."
+      "explanationFr": "« complimentary express shipping » est la paraphrase exacte de « livraison gratuite ».",
+      "unitId": "purchasing"
     },
     {
       "id": "ix-ord-1",
@@ -565,7 +583,8 @@
         0
       ],
       "translationFr": "Notre équipe doit finaliser le rapport avant l'échéance de vendredi.",
-      "explanationFr": "Ordre anglais strict : Sujet (Our team) + Verbe (must finalize) + Objet (the report) + Complément de temps."
+      "explanationFr": "Ordre anglais strict : Sujet (Our team) + Verbe (must finalize) + Objet (the report) + Complément de temps.",
+      "unitId": "general-business"
     },
     {
       "id": "ix-ord-2",
@@ -586,7 +605,8 @@
         1
       ],
       "translationFr": "Veuillez trouver ci-joint la facture de mai. Le paiement est dû sous 30 jours.",
-      "explanationFr": "En Part 6, les phrases d'action (« Payment is due... ») suivent toujours l'introduction du document."
+      "explanationFr": "En Part 6, les phrases d'action (« Payment is due... ») suivent toujours l'introduction du document.",
+      "unitId": "finance-budgeting"
     },
     {
       "id": "ix-tf-1",
@@ -597,7 +617,8 @@
       "statement": "A woman is typing on a computer near a window.",
       "statementFr": "Une femme tape sur un ordinateur près d'une fenêtre.",
       "isTrue": true,
-      "explanationFr": "Vrai ! On voit bien la femme assise devant l'ordinateur à côté de la grande fenêtre."
+      "explanationFr": "Vrai ! On voit bien la femme assise devant l'ordinateur à côté de la grande fenêtre.",
+      "unitId": "offices"
     },
     {
       "id": "ix-tf-2",
@@ -608,7 +629,8 @@
       "statement": "The conference room is completely empty.",
       "statementFr": "La salle de conférence est complètement vide.",
       "isTrue": false,
-      "explanationFr": "Faux ! Un présentateur pointe le tableau blanc devant trois participants assis."
+      "explanationFr": "Faux ! Un présentateur pointe le tableau blanc devant trois participants assis.",
+      "unitId": "general-business"
     },
     {
       "id": "ix-tf-3",
@@ -619,7 +641,8 @@
       "statement": "Boxes have been arranged on metal shelves.",
       "statementFr": "Des cartons ont été rangés sur des étagères métalliques.",
       "isTrue": true,
-      "explanationFr": "Vrai ! Passif d'état correct : les cartons sont bien alignés sur les étagères."
+      "explanationFr": "Vrai ! Passif d'état correct : les cartons sont bien alignés sur les étagères.",
+      "unitId": "manufacturing"
     },
     {
       "id": "ix-tf-4",
@@ -630,7 +653,8 @@
       "statement": "Chairs have been stacked against the wall.",
       "statementFr": "Les chaises ont été empilées contre le mur.",
       "isTrue": false,
-      "explanationFr": "Faux ! Deux clients sont assis sous un grand parasol bleu ouvert."
+      "explanationFr": "Faux ! Deux clients sont assis sous un grand parasol bleu ouvert.",
+      "unitId": "dining-out"
     },
     {
       "id": "gen-foundations-twh",
@@ -656,7 +680,8 @@
       "translationFr": "En fait nous avons assisté à l'atelier du matin.",
       "accent": "US",
       "explanationFr": "Expression clé du thème foundations (niveau A2/B1).",
-      "audioUrl": "/audio/interactive/gen-foundations-twh.mp3"
+      "audioUrl": "/audio/interactive/gen-foundations-twh.mp3",
+      "unitId": "foundations"
     },
     {
       "id": "gen-foundations-conv",
@@ -674,7 +699,8 @@
       ],
       "correctIndex": 0,
       "explanationFr": "Réponse indirecte (changement de transport). Piège « train/training » en (B).",
-      "audioUrl": "/audio/interactive/gen-foundations-conv.mp3"
+      "audioUrl": "/audio/interactive/gen-foundations-conv.mp3",
+      "unitId": "foundations"
     },
     {
       "id": "gen-foundations-err",
@@ -692,7 +718,8 @@
       ],
       "errorIndex": 2,
       "correctedSegment": "is ready",
-      "explanationFr": "« Each of + pluriel » exige un verbe au singulier : « is ready »."
+      "explanationFr": "« Each of + pluriel » exige un verbe au singulier : « is ready ».",
+      "unitId": "foundations"
     },
     {
       "id": "gen-foundations-pair",
@@ -728,7 +755,8 @@
           "right": "CV"
         }
       ],
-      "explanationFr": "Paires haute fréquence pour le thème foundations (A2/B1)."
+      "explanationFr": "Paires haute fréquence pour le thème foundations (A2/B1).",
+      "unitId": "foundations"
     },
     {
       "id": "gen-foundations-ev",
@@ -746,7 +774,8 @@
         "Please contact reception if you need a printed copy."
       ],
       "correctSentenceIndex": 1,
-      "explanationFr": "La phrase 2 contient l'information clé : « Actually we attended the morning workshop. »"
+      "explanationFr": "La phrase 2 contient l'information clé : « Actually we attended the morning workshop. »",
+      "unitId": "foundations"
     },
     {
       "id": "gen-foundations-ord",
@@ -768,7 +797,8 @@
         3
       ],
       "translationFr": "Veuillez revoir le mémo mis à jour avant la réunion de vendredi.",
-      "explanationFr": "Impératif anglais : Please + verbe + objet + complément de temps."
+      "explanationFr": "Impératif anglais : Please + verbe + objet + complément de temps.",
+      "unitId": "foundations"
     },
     {
       "id": "gen-foundations-tf",
@@ -780,7 +810,8 @@
       "statement": "Actually we attended the morning workshop",
       "statementFr": "En fait nous avons assisté à l'atelier du matin.",
       "isTrue": true,
-      "explanationFr": "Vérifie bien l'action exacte et le vocabulaire clé avant de répondre."
+      "explanationFr": "Vérifie bien l'action exacte et le vocabulaire clé avant de répondre.",
+      "unitId": "foundations"
     },
     {
       "id": "gen-general-business-twh",
@@ -807,7 +838,8 @@
       "translationFr": "Veuillez finaliser le contrat annuel avant vendredi.",
       "accent": "UK",
       "explanationFr": "Expression clé du thème general-business (niveau A2/B1).",
-      "audioUrl": "/audio/interactive/gen-general-business-twh.mp3"
+      "audioUrl": "/audio/interactive/gen-general-business-twh.mp3",
+      "unitId": "general-business"
     },
     {
       "id": "gen-general-business-conv",
@@ -825,7 +857,8 @@
       ],
       "correctIndex": 1,
       "explanationFr": "« Who » attend une personne ; « Probably Marco » est typique ETS.",
-      "audioUrl": "/audio/interactive/gen-general-business-conv.mp3"
+      "audioUrl": "/audio/interactive/gen-general-business-conv.mp3",
+      "unitId": "general-business"
     },
     {
       "id": "gen-general-business-err",
@@ -843,7 +876,8 @@
       ],
       "errorIndex": 2,
       "correctedSegment": "clearly",
-      "explanationFr": "Après le verbe d'action « spoke », il faut un adverbe (-ly) : « clearly »."
+      "explanationFr": "Après le verbe d'action « spoke », il faut un adverbe (-ly) : « clearly ».",
+      "unitId": "general-business"
     },
     {
       "id": "gen-general-business-pair",
@@ -879,7 +913,8 @@
           "right": "check"
         }
       ],
-      "explanationFr": "Paires haute fréquence pour le thème general-business (A2/B1)."
+      "explanationFr": "Paires haute fréquence pour le thème general-business (A2/B1).",
+      "unitId": "general-business"
     },
     {
       "id": "gen-general-business-ev",
@@ -897,7 +932,8 @@
         "Please contact reception if you need a printed copy."
       ],
       "correctSentenceIndex": 1,
-      "explanationFr": "La phrase 2 contient l'information clé : « Please finalize the annual contract before Friday. »"
+      "explanationFr": "La phrase 2 contient l'information clé : « Please finalize the annual contract before Friday. »",
+      "unitId": "general-business"
     },
     {
       "id": "gen-general-business-ord",
@@ -919,7 +955,8 @@
         3
       ],
       "translationFr": "Veuillez revoir le mémo mis à jour avant la réunion de vendredi.",
-      "explanationFr": "Impératif anglais : Please + verbe + objet + complément de temps."
+      "explanationFr": "Impératif anglais : Please + verbe + objet + complément de temps.",
+      "unitId": "general-business"
     },
     {
       "id": "gen-general-business-tf",
@@ -931,7 +968,8 @@
       "statement": "Please finalize the annual contract before Friday",
       "statementFr": "Veuillez finaliser le contrat annuel avant vendredi.",
       "isTrue": false,
-      "explanationFr": "Vérifie bien l'action exacte et le vocabulaire clé avant de répondre."
+      "explanationFr": "Vérifie bien l'action exacte et le vocabulaire clé avant de répondre.",
+      "unitId": "general-business"
     },
     {
       "id": "gen-offices-twh",
@@ -958,7 +996,8 @@
       "translationFr": "La réunion du matin a été reprogrammée à mardi.",
       "accent": "CA",
       "explanationFr": "Expression clé du thème offices (niveau A2/B1).",
-      "audioUrl": "/audio/interactive/gen-offices-twh.mp3"
+      "audioUrl": "/audio/interactive/gen-offices-twh.mp3",
+      "unitId": "offices"
     },
     {
       "id": "gen-offices-conv",
@@ -976,7 +1015,8 @@
       ],
       "correctIndex": 1,
       "explanationFr": "Réponse indirecte (non, pas eu le temps). Piège homophone « coffee/copy » en (A).",
-      "audioUrl": "/audio/interactive/gen-offices-conv.mp3"
+      "audioUrl": "/audio/interactive/gen-offices-conv.mp3",
+      "unitId": "offices"
     },
     {
       "id": "gen-offices-err",
@@ -994,7 +1034,8 @@
       ],
       "errorIndex": 2,
       "correctedSegment": "is ready",
-      "explanationFr": "« Each of + pluriel » exige un verbe au singulier : « is ready »."
+      "explanationFr": "« Each of + pluriel » exige un verbe au singulier : « is ready ».",
+      "unitId": "offices"
     },
     {
       "id": "gen-offices-pair",
@@ -1030,7 +1071,8 @@
           "right": "check"
         }
       ],
-      "explanationFr": "Paires haute fréquence pour le thème offices (A2/B1)."
+      "explanationFr": "Paires haute fréquence pour le thème offices (A2/B1).",
+      "unitId": "offices"
     },
     {
       "id": "gen-offices-ev",
@@ -1048,7 +1090,8 @@
         "Please contact reception if you need a printed copy."
       ],
       "correctSentenceIndex": 1,
-      "explanationFr": "La phrase 2 contient l'information clé : « The morning meeting was rescheduled for Tuesday. »"
+      "explanationFr": "La phrase 2 contient l'information clé : « The morning meeting was rescheduled for Tuesday. »",
+      "unitId": "offices"
     },
     {
       "id": "gen-offices-ord",
@@ -1070,7 +1113,8 @@
         3
       ],
       "translationFr": "Veuillez revoir le mémo mis à jour avant la réunion de vendredi.",
-      "explanationFr": "Impératif anglais : Please + verbe + objet + complément de temps."
+      "explanationFr": "Impératif anglais : Please + verbe + objet + complément de temps.",
+      "unitId": "offices"
     },
     {
       "id": "gen-offices-tf",
@@ -1082,7 +1126,8 @@
       "statement": "The morning meeting was rescheduled for Tuesday",
       "statementFr": "La réunion du matin a été reprogrammée à mardi.",
       "isTrue": true,
-      "explanationFr": "Vérifie bien l'action exacte et le vocabulaire clé avant de répondre."
+      "explanationFr": "Vérifie bien l'action exacte et le vocabulaire clé avant de répondre.",
+      "unitId": "offices"
     },
     {
       "id": "gen-personnel-twh",
@@ -1109,7 +1154,8 @@
       "translationFr": "Chaque candidat doit soumettre un CV signé.",
       "accent": "AU",
       "explanationFr": "Expression clé du thème personnel (niveau A2/B1).",
-      "audioUrl": "/audio/interactive/gen-personnel-twh.mp3"
+      "audioUrl": "/audio/interactive/gen-personnel-twh.mp3",
+      "unitId": "personnel"
     },
     {
       "id": "gen-personnel-conv",
@@ -1127,7 +1173,8 @@
       ],
       "correctIndex": 0,
       "explanationFr": "Réponse logique au mot interrogatif de la question (personnel).",
-      "audioUrl": "/audio/interactive/gen-personnel-conv.mp3"
+      "audioUrl": "/audio/interactive/gen-personnel-conv.mp3",
+      "unitId": "personnel"
     },
     {
       "id": "gen-personnel-err",
@@ -1145,7 +1192,8 @@
       ],
       "errorIndex": 2,
       "correctedSegment": "clearly",
-      "explanationFr": "Après le verbe d'action « spoke », il faut un adverbe (-ly) : « clearly »."
+      "explanationFr": "Après le verbe d'action « spoke », il faut un adverbe (-ly) : « clearly ».",
+      "unitId": "personnel"
     },
     {
       "id": "gen-personnel-pair",
@@ -1181,7 +1229,8 @@
           "right": "check"
         }
       ],
-      "explanationFr": "Paires haute fréquence pour le thème personnel (A2/B1)."
+      "explanationFr": "Paires haute fréquence pour le thème personnel (A2/B1).",
+      "unitId": "personnel"
     },
     {
       "id": "gen-personnel-ev",
@@ -1199,7 +1248,8 @@
         "Please contact reception if you need a printed copy."
       ],
       "correctSentenceIndex": 1,
-      "explanationFr": "La phrase 2 contient l'information clé : « Each applicant must submit a signed résumé. »"
+      "explanationFr": "La phrase 2 contient l'information clé : « Each applicant must submit a signed résumé. »",
+      "unitId": "personnel"
     },
     {
       "id": "gen-personnel-ord",
@@ -1221,7 +1271,8 @@
         3
       ],
       "translationFr": "Veuillez revoir le mémo mis à jour avant la réunion de vendredi.",
-      "explanationFr": "Impératif anglais : Please + verbe + objet + complément de temps."
+      "explanationFr": "Impératif anglais : Please + verbe + objet + complément de temps.",
+      "unitId": "personnel"
     },
     {
       "id": "gen-personnel-tf",
@@ -1233,7 +1284,8 @@
       "statement": "Each applicant must submit a signed résumé",
       "statementFr": "Chaque candidat doit soumettre un CV signé.",
       "isTrue": false,
-      "explanationFr": "Vérifie bien l'action exacte et le vocabulaire clé avant de répondre."
+      "explanationFr": "Vérifie bien l'action exacte et le vocabulaire clé avant de répondre.",
+      "unitId": "personnel"
     },
     {
       "id": "gen-purchasing-twh",
@@ -1260,7 +1312,8 @@
       "translationFr": "Les commandes de plus de 200 $ ont la livraison gratuite.",
       "accent": "US",
       "explanationFr": "Expression clé du thème purchasing (niveau A2/B1).",
-      "audioUrl": "/audio/interactive/gen-purchasing-twh.mp3"
+      "audioUrl": "/audio/interactive/gen-purchasing-twh.mp3",
+      "unitId": "purchasing"
     },
     {
       "id": "gen-purchasing-conv",
@@ -1278,7 +1331,8 @@
       ],
       "correctIndex": 0,
       "explanationFr": "Réponse logique au mot interrogatif de la question (purchasing).",
-      "audioUrl": "/audio/interactive/gen-purchasing-conv.mp3"
+      "audioUrl": "/audio/interactive/gen-purchasing-conv.mp3",
+      "unitId": "purchasing"
     },
     {
       "id": "gen-purchasing-err",
@@ -1296,7 +1350,8 @@
       ],
       "errorIndex": 2,
       "correctedSegment": "is ready",
-      "explanationFr": "« Each of + pluriel » exige un verbe au singulier : « is ready »."
+      "explanationFr": "« Each of + pluriel » exige un verbe au singulier : « is ready ».",
+      "unitId": "purchasing"
     },
     {
       "id": "gen-purchasing-pair",
@@ -1332,7 +1387,8 @@
           "right": "check"
         }
       ],
-      "explanationFr": "Paires haute fréquence pour le thème purchasing (A2/B1)."
+      "explanationFr": "Paires haute fréquence pour le thème purchasing (A2/B1).",
+      "unitId": "purchasing"
     },
     {
       "id": "gen-purchasing-ev",
@@ -1350,7 +1406,8 @@
         "Please contact reception if you need a printed copy."
       ],
       "correctSentenceIndex": 1,
-      "explanationFr": "La phrase 2 contient l'information clé : « Orders over two hundred include free shipping. »"
+      "explanationFr": "La phrase 2 contient l'information clé : « Orders over two hundred include free shipping. »",
+      "unitId": "purchasing"
     },
     {
       "id": "gen-purchasing-ord",
@@ -1372,7 +1429,8 @@
         3
       ],
       "translationFr": "Veuillez revoir le mémo mis à jour avant la réunion de vendredi.",
-      "explanationFr": "Impératif anglais : Please + verbe + objet + complément de temps."
+      "explanationFr": "Impératif anglais : Please + verbe + objet + complément de temps.",
+      "unitId": "purchasing"
     },
     {
       "id": "gen-purchasing-tf",
@@ -1384,7 +1442,8 @@
       "statement": "Orders over two hundred include free shipping",
       "statementFr": "Les commandes de plus de 200 $ ont la livraison gratuite.",
       "isTrue": true,
-      "explanationFr": "Vérifie bien l'action exacte et le vocabulaire clé avant de répondre."
+      "explanationFr": "Vérifie bien l'action exacte et le vocabulaire clé avant de répondre.",
+      "unitId": "purchasing"
     },
     {
       "id": "gen-travel-twh",
@@ -1411,7 +1470,8 @@
       "translationFr": "Notre vol part de la porte douze demain.",
       "accent": "UK",
       "explanationFr": "Expression clé du thème travel (niveau B1/B2).",
-      "audioUrl": "/audio/interactive/gen-travel-twh.mp3"
+      "audioUrl": "/audio/interactive/gen-travel-twh.mp3",
+      "unitId": "travel"
     },
     {
       "id": "gen-travel-conv",
@@ -1429,7 +1489,8 @@
       ],
       "correctIndex": 0,
       "explanationFr": "Réponse logique au mot interrogatif de la question (travel).",
-      "audioUrl": "/audio/interactive/gen-travel-conv.mp3"
+      "audioUrl": "/audio/interactive/gen-travel-conv.mp3",
+      "unitId": "travel"
     },
     {
       "id": "gen-travel-err",
@@ -1447,7 +1508,8 @@
       ],
       "errorIndex": 2,
       "correctedSegment": "clearly",
-      "explanationFr": "Après le verbe d'action « spoke », il faut un adverbe (-ly) : « clearly »."
+      "explanationFr": "Après le verbe d'action « spoke », il faut un adverbe (-ly) : « clearly ».",
+      "unitId": "travel"
     },
     {
       "id": "gen-travel-pair",
@@ -1483,7 +1545,8 @@
           "right": "check"
         }
       ],
-      "explanationFr": "Paires haute fréquence pour le thème travel (B1/B2)."
+      "explanationFr": "Paires haute fréquence pour le thème travel (B1/B2).",
+      "unitId": "travel"
     },
     {
       "id": "gen-travel-ev",
@@ -1501,7 +1564,8 @@
         "Please contact reception if you need a printed copy."
       ],
       "correctSentenceIndex": 1,
-      "explanationFr": "La phrase 2 contient l'information clé : « Our flight departs from gate twelve tomorrow. »"
+      "explanationFr": "La phrase 2 contient l'information clé : « Our flight departs from gate twelve tomorrow. »",
+      "unitId": "travel"
     },
     {
       "id": "gen-travel-ord",
@@ -1523,7 +1587,8 @@
         3
       ],
       "translationFr": "Veuillez revoir le mémo mis à jour avant la réunion de vendredi.",
-      "explanationFr": "Impératif anglais : Please + verbe + objet + complément de temps."
+      "explanationFr": "Impératif anglais : Please + verbe + objet + complément de temps.",
+      "unitId": "travel"
     },
     {
       "id": "gen-travel-tf",
@@ -1535,7 +1600,8 @@
       "statement": "Our flight departs from gate twelve tomorrow",
       "statementFr": "Notre vol part de la porte douze demain.",
       "isTrue": false,
-      "explanationFr": "Vérifie bien l'action exacte et le vocabulaire clé avant de répondre."
+      "explanationFr": "Vérifie bien l'action exacte et le vocabulaire clé avant de répondre.",
+      "unitId": "travel"
     },
     {
       "id": "gen-dining-out-twh",
@@ -1562,7 +1628,8 @@
       "translationFr": "Des boissons gratuites sont servies dans le salon.",
       "accent": "CA",
       "explanationFr": "Expression clé du thème dining-out (niveau B1/B2).",
-      "audioUrl": "/audio/interactive/gen-dining-out-twh.mp3"
+      "audioUrl": "/audio/interactive/gen-dining-out-twh.mp3",
+      "unitId": "dining-out"
     },
     {
       "id": "gen-dining-out-conv",
@@ -1580,7 +1647,8 @@
       ],
       "correctIndex": 0,
       "explanationFr": "Réponse logique au mot interrogatif de la question (dining-out).",
-      "audioUrl": "/audio/interactive/gen-dining-out-conv.mp3"
+      "audioUrl": "/audio/interactive/gen-dining-out-conv.mp3",
+      "unitId": "dining-out"
     },
     {
       "id": "gen-dining-out-err",
@@ -1598,7 +1666,8 @@
       ],
       "errorIndex": 2,
       "correctedSegment": "is ready",
-      "explanationFr": "« Each of + pluriel » exige un verbe au singulier : « is ready »."
+      "explanationFr": "« Each of + pluriel » exige un verbe au singulier : « is ready ».",
+      "unitId": "dining-out"
     },
     {
       "id": "gen-dining-out-pair",
@@ -1634,7 +1703,8 @@
           "right": "check"
         }
       ],
-      "explanationFr": "Paires haute fréquence pour le thème dining-out (B1/B2)."
+      "explanationFr": "Paires haute fréquence pour le thème dining-out (B1/B2).",
+      "unitId": "dining-out"
     },
     {
       "id": "gen-dining-out-ev",
@@ -1652,7 +1722,8 @@
         "Please contact reception if you need a printed copy."
       ],
       "correctSentenceIndex": 1,
-      "explanationFr": "La phrase 2 contient l'information clé : « Complimentary beverages are served in the lounge. »"
+      "explanationFr": "La phrase 2 contient l'information clé : « Complimentary beverages are served in the lounge. »",
+      "unitId": "dining-out"
     },
     {
       "id": "gen-dining-out-ord",
@@ -1674,7 +1745,8 @@
         3
       ],
       "translationFr": "Veuillez revoir le mémo mis à jour avant la réunion de vendredi.",
-      "explanationFr": "Impératif anglais : Please + verbe + objet + complément de temps."
+      "explanationFr": "Impératif anglais : Please + verbe + objet + complément de temps.",
+      "unitId": "dining-out"
     },
     {
       "id": "gen-dining-out-tf",
@@ -1686,7 +1758,8 @@
       "statement": "Complimentary beverages are served in the lounge",
       "statementFr": "Des boissons gratuites sont servies dans le salon.",
       "isTrue": true,
-      "explanationFr": "Vérifie bien l'action exacte et le vocabulaire clé avant de répondre."
+      "explanationFr": "Vérifie bien l'action exacte et le vocabulaire clé avant de répondre.",
+      "unitId": "dining-out"
     },
     {
       "id": "gen-finance-budgeting-twh",
@@ -1713,7 +1786,8 @@
       "translationFr": "Notre comptable a vérifié le total de la facture échue.",
       "accent": "AU",
       "explanationFr": "Expression clé du thème finance-budgeting (niveau B1/B2).",
-      "audioUrl": "/audio/interactive/gen-finance-budgeting-twh.mp3"
+      "audioUrl": "/audio/interactive/gen-finance-budgeting-twh.mp3",
+      "unitId": "finance-budgeting"
     },
     {
       "id": "gen-finance-budgeting-conv",
@@ -1731,7 +1805,8 @@
       ],
       "correctIndex": 0,
       "explanationFr": "Réponse logique au mot interrogatif de la question (finance-budgeting).",
-      "audioUrl": "/audio/interactive/gen-finance-budgeting-conv.mp3"
+      "audioUrl": "/audio/interactive/gen-finance-budgeting-conv.mp3",
+      "unitId": "finance-budgeting"
     },
     {
       "id": "gen-finance-budgeting-err",
@@ -1749,7 +1824,8 @@
       ],
       "errorIndex": 2,
       "correctedSegment": "clearly",
-      "explanationFr": "Après le verbe d'action « spoke », il faut un adverbe (-ly) : « clearly »."
+      "explanationFr": "Après le verbe d'action « spoke », il faut un adverbe (-ly) : « clearly ».",
+      "unitId": "finance-budgeting"
     },
     {
       "id": "gen-finance-budgeting-pair",
@@ -1785,7 +1861,8 @@
           "right": "check"
         }
       ],
-      "explanationFr": "Paires haute fréquence pour le thème finance-budgeting (B1/B2)."
+      "explanationFr": "Paires haute fréquence pour le thème finance-budgeting (B1/B2).",
+      "unitId": "finance-budgeting"
     },
     {
       "id": "gen-finance-budgeting-ev",
@@ -1803,7 +1880,8 @@
         "Please contact reception if you need a printed copy."
       ],
       "correctSentenceIndex": 1,
-      "explanationFr": "La phrase 2 contient l'information clé : « Our accountant verified the overdue invoice total. »"
+      "explanationFr": "La phrase 2 contient l'information clé : « Our accountant verified the overdue invoice total. »",
+      "unitId": "finance-budgeting"
     },
     {
       "id": "gen-finance-budgeting-ord",
@@ -1825,7 +1903,8 @@
         3
       ],
       "translationFr": "Veuillez revoir le mémo mis à jour avant la réunion de vendredi.",
-      "explanationFr": "Impératif anglais : Please + verbe + objet + complément de temps."
+      "explanationFr": "Impératif anglais : Please + verbe + objet + complément de temps.",
+      "unitId": "finance-budgeting"
     },
     {
       "id": "gen-finance-budgeting-tf",
@@ -1837,7 +1916,8 @@
       "statement": "Our accountant verified the overdue invoice total",
       "statementFr": "Notre comptable a vérifié le total de la facture échue.",
       "isTrue": false,
-      "explanationFr": "Vérifie bien l'action exacte et le vocabulaire clé avant de répondre."
+      "explanationFr": "Vérifie bien l'action exacte et le vocabulaire clé avant de répondre.",
+      "unitId": "finance-budgeting"
     },
     {
       "id": "gen-corporate-dev-twh",
@@ -1864,7 +1944,8 @@
       "translationFr": "La fusion stimulera notre expansion européenne.",
       "accent": "US",
       "explanationFr": "Expression clé du thème corporate-dev (niveau B1/B2).",
-      "audioUrl": "/audio/interactive/gen-corporate-dev-twh.mp3"
+      "audioUrl": "/audio/interactive/gen-corporate-dev-twh.mp3",
+      "unitId": "corporate-dev"
     },
     {
       "id": "gen-corporate-dev-conv",
@@ -1882,7 +1963,8 @@
       ],
       "correctIndex": 0,
       "explanationFr": "Réponse logique au mot interrogatif de la question (corporate-dev).",
-      "audioUrl": "/audio/interactive/gen-corporate-dev-conv.mp3"
+      "audioUrl": "/audio/interactive/gen-corporate-dev-conv.mp3",
+      "unitId": "corporate-dev"
     },
     {
       "id": "gen-corporate-dev-err",
@@ -1900,7 +1982,8 @@
       ],
       "errorIndex": 2,
       "correctedSegment": "is ready",
-      "explanationFr": "« Each of + pluriel » exige un verbe au singulier : « is ready »."
+      "explanationFr": "« Each of + pluriel » exige un verbe au singulier : « is ready ».",
+      "unitId": "corporate-dev"
     },
     {
       "id": "gen-corporate-dev-pair",
@@ -1936,7 +2019,8 @@
           "right": "check"
         }
       ],
-      "explanationFr": "Paires haute fréquence pour le thème corporate-dev (B1/B2)."
+      "explanationFr": "Paires haute fréquence pour le thème corporate-dev (B1/B2).",
+      "unitId": "corporate-dev"
     },
     {
       "id": "gen-corporate-dev-ev",
@@ -1954,7 +2038,8 @@
         "Please contact reception if you need a printed copy."
       ],
       "correctSentenceIndex": 1,
-      "explanationFr": "La phrase 2 contient l'information clé : « The merger will boost our European expansion. »"
+      "explanationFr": "La phrase 2 contient l'information clé : « The merger will boost our European expansion. »",
+      "unitId": "corporate-dev"
     },
     {
       "id": "gen-corporate-dev-ord",
@@ -1976,7 +2061,8 @@
         3
       ],
       "translationFr": "Veuillez revoir le mémo mis à jour avant la réunion de vendredi.",
-      "explanationFr": "Impératif anglais : Please + verbe + objet + complément de temps."
+      "explanationFr": "Impératif anglais : Please + verbe + objet + complément de temps.",
+      "unitId": "corporate-dev"
     },
     {
       "id": "gen-corporate-dev-tf",
@@ -1988,7 +2074,8 @@
       "statement": "The merger will boost our European expansion",
       "statementFr": "La fusion stimulera notre expansion européenne.",
       "isTrue": true,
-      "explanationFr": "Vérifie bien l'action exacte et le vocabulaire clé avant de répondre."
+      "explanationFr": "Vérifie bien l'action exacte et le vocabulaire clé avant de répondre.",
+      "unitId": "corporate-dev"
     },
     {
       "id": "gen-manufacturing-twh",
@@ -2015,7 +2102,8 @@
       "translationFr": "Les cartons ont été rangés sur des étagères métalliques.",
       "accent": "UK",
       "explanationFr": "Expression clé du thème manufacturing (niveau B1/B2).",
-      "audioUrl": "/audio/interactive/gen-manufacturing-twh.mp3"
+      "audioUrl": "/audio/interactive/gen-manufacturing-twh.mp3",
+      "unitId": "manufacturing"
     },
     {
       "id": "gen-manufacturing-conv",
@@ -2033,7 +2121,8 @@
       ],
       "correctIndex": 0,
       "explanationFr": "Réponse logique au mot interrogatif de la question (manufacturing).",
-      "audioUrl": "/audio/interactive/gen-manufacturing-conv.mp3"
+      "audioUrl": "/audio/interactive/gen-manufacturing-conv.mp3",
+      "unitId": "manufacturing"
     },
     {
       "id": "gen-manufacturing-err",
@@ -2051,7 +2140,8 @@
       ],
       "errorIndex": 2,
       "correctedSegment": "clearly",
-      "explanationFr": "Après le verbe d'action « spoke », il faut un adverbe (-ly) : « clearly »."
+      "explanationFr": "Après le verbe d'action « spoke », il faut un adverbe (-ly) : « clearly ».",
+      "unitId": "manufacturing"
     },
     {
       "id": "gen-manufacturing-pair",
@@ -2087,7 +2177,8 @@
           "right": "check"
         }
       ],
-      "explanationFr": "Paires haute fréquence pour le thème manufacturing (B1/B2)."
+      "explanationFr": "Paires haute fréquence pour le thème manufacturing (B1/B2).",
+      "unitId": "manufacturing"
     },
     {
       "id": "gen-manufacturing-ev",
@@ -2105,7 +2196,8 @@
         "Please contact reception if you need a printed copy."
       ],
       "correctSentenceIndex": 1,
-      "explanationFr": "La phrase 2 contient l'information clé : « Boxes have been arranged on metal shelves. »"
+      "explanationFr": "La phrase 2 contient l'information clé : « Boxes have been arranged on metal shelves. »",
+      "unitId": "manufacturing"
     },
     {
       "id": "gen-manufacturing-ord",
@@ -2127,7 +2219,8 @@
         3
       ],
       "translationFr": "Veuillez revoir le mémo mis à jour avant la réunion de vendredi.",
-      "explanationFr": "Impératif anglais : Please + verbe + objet + complément de temps."
+      "explanationFr": "Impératif anglais : Please + verbe + objet + complément de temps.",
+      "unitId": "manufacturing"
     },
     {
       "id": "gen-manufacturing-tf",
@@ -2139,7 +2232,8 @@
       "statement": "Boxes have been arranged on metal shelves",
       "statementFr": "Les cartons ont été rangés sur des étagères métalliques.",
       "isTrue": false,
-      "explanationFr": "Vérifie bien l'action exacte et le vocabulaire clé avant de répondre."
+      "explanationFr": "Vérifie bien l'action exacte et le vocabulaire clé avant de répondre.",
+      "unitId": "manufacturing"
     },
     {
       "id": "gen-technical-areas-twh",
@@ -2166,7 +2260,8 @@
       "translationFr": "Les développeurs doivent changer le mot de passe chaque mois.",
       "accent": "CA",
       "explanationFr": "Expression clé du thème technical-areas (niveau B2/C1).",
-      "audioUrl": "/audio/interactive/gen-technical-areas-twh.mp3"
+      "audioUrl": "/audio/interactive/gen-technical-areas-twh.mp3",
+      "unitId": "technical-areas"
     },
     {
       "id": "gen-technical-areas-conv",
@@ -2184,7 +2279,8 @@
       ],
       "correctIndex": 0,
       "explanationFr": "Réponse logique au mot interrogatif de la question (technical-areas).",
-      "audioUrl": "/audio/interactive/gen-technical-areas-conv.mp3"
+      "audioUrl": "/audio/interactive/gen-technical-areas-conv.mp3",
+      "unitId": "technical-areas"
     },
     {
       "id": "gen-technical-areas-err",
@@ -2202,7 +2298,8 @@
       ],
       "errorIndex": 2,
       "correctedSegment": "is ready",
-      "explanationFr": "« Each of + pluriel » exige un verbe au singulier : « is ready »."
+      "explanationFr": "« Each of + pluriel » exige un verbe au singulier : « is ready ».",
+      "unitId": "technical-areas"
     },
     {
       "id": "gen-technical-areas-pair",
@@ -2238,7 +2335,8 @@
           "right": "check"
         }
       ],
-      "explanationFr": "Paires haute fréquence pour le thème technical-areas (B2/C1)."
+      "explanationFr": "Paires haute fréquence pour le thème technical-areas (B2/C1).",
+      "unitId": "technical-areas"
     },
     {
       "id": "gen-technical-areas-ev",
@@ -2256,7 +2354,8 @@
         "Please contact reception if you need a printed copy."
       ],
       "correctSentenceIndex": 1,
-      "explanationFr": "La phrase 2 contient l'information clé : « Developers must update the security password monthly. »"
+      "explanationFr": "La phrase 2 contient l'information clé : « Developers must update the security password monthly. »",
+      "unitId": "technical-areas"
     },
     {
       "id": "gen-technical-areas-ord",
@@ -2278,7 +2377,8 @@
         3
       ],
       "translationFr": "Veuillez revoir le mémo mis à jour avant la réunion de vendredi.",
-      "explanationFr": "Impératif anglais : Please + verbe + objet + complément de temps."
+      "explanationFr": "Impératif anglais : Please + verbe + objet + complément de temps.",
+      "unitId": "technical-areas"
     },
     {
       "id": "gen-technical-areas-tf",
@@ -2290,7 +2390,8 @@
       "statement": "Developers must update the security password monthly",
       "statementFr": "Les développeurs doivent changer le mot de passe chaque mois.",
       "isTrue": true,
-      "explanationFr": "Vérifie bien l'action exacte et le vocabulaire clé avant de répondre."
+      "explanationFr": "Vérifie bien l'action exacte et le vocabulaire clé avant de répondre.",
+      "unitId": "technical-areas"
     },
     {
       "id": "gen-housing-property-twh",
@@ -2317,7 +2418,8 @@
       "translationFr": "Le bail de nos bureaux expire en décembre.",
       "accent": "AU",
       "explanationFr": "Expression clé du thème housing-property (niveau B2/C1).",
-      "audioUrl": "/audio/interactive/gen-housing-property-twh.mp3"
+      "audioUrl": "/audio/interactive/gen-housing-property-twh.mp3",
+      "unitId": "housing-property"
     },
     {
       "id": "gen-housing-property-conv",
@@ -2335,7 +2437,8 @@
       ],
       "correctIndex": 0,
       "explanationFr": "Réponse logique au mot interrogatif de la question (housing-property).",
-      "audioUrl": "/audio/interactive/gen-housing-property-conv.mp3"
+      "audioUrl": "/audio/interactive/gen-housing-property-conv.mp3",
+      "unitId": "housing-property"
     },
     {
       "id": "gen-housing-property-err",
@@ -2353,7 +2456,8 @@
       ],
       "errorIndex": 2,
       "correctedSegment": "clearly",
-      "explanationFr": "Après le verbe d'action « spoke », il faut un adverbe (-ly) : « clearly »."
+      "explanationFr": "Après le verbe d'action « spoke », il faut un adverbe (-ly) : « clearly ».",
+      "unitId": "housing-property"
     },
     {
       "id": "gen-housing-property-pair",
@@ -2389,7 +2493,8 @@
           "right": "check"
         }
       ],
-      "explanationFr": "Paires haute fréquence pour le thème housing-property (B2/C1)."
+      "explanationFr": "Paires haute fréquence pour le thème housing-property (B2/C1).",
+      "unitId": "housing-property"
     },
     {
       "id": "gen-housing-property-ev",
@@ -2407,7 +2512,8 @@
         "Please contact reception if you need a printed copy."
       ],
       "correctSentenceIndex": 1,
-      "explanationFr": "La phrase 2 contient l'information clé : « Our downtown office lease expires in December. »"
+      "explanationFr": "La phrase 2 contient l'information clé : « Our downtown office lease expires in December. »",
+      "unitId": "housing-property"
     },
     {
       "id": "gen-housing-property-ord",
@@ -2429,7 +2535,8 @@
         3
       ],
       "translationFr": "Veuillez revoir le mémo mis à jour avant la réunion de vendredi.",
-      "explanationFr": "Impératif anglais : Please + verbe + objet + complément de temps."
+      "explanationFr": "Impératif anglais : Please + verbe + objet + complément de temps.",
+      "unitId": "housing-property"
     },
     {
       "id": "gen-housing-property-tf",
@@ -2441,7 +2548,8 @@
       "statement": "Our downtown office lease expires in December",
       "statementFr": "Le bail de nos bureaux expire en décembre.",
       "isTrue": false,
-      "explanationFr": "Vérifie bien l'action exacte et le vocabulaire clé avant de répondre."
+      "explanationFr": "Vérifie bien l'action exacte et le vocabulaire clé avant de répondre.",
+      "unitId": "housing-property"
     },
     {
       "id": "gen-health-twh",
@@ -2467,7 +2575,8 @@
       "translationFr": "Les employés à temps plein ont droit au dentaire.",
       "accent": "US",
       "explanationFr": "Expression clé du thème health (niveau B2/C1).",
-      "audioUrl": "/audio/interactive/gen-health-twh.mp3"
+      "audioUrl": "/audio/interactive/gen-health-twh.mp3",
+      "unitId": "health"
     },
     {
       "id": "gen-health-conv",
@@ -2485,7 +2594,8 @@
       ],
       "correctIndex": 0,
       "explanationFr": "Réponse logique au mot interrogatif de la question (health).",
-      "audioUrl": "/audio/interactive/gen-health-conv.mp3"
+      "audioUrl": "/audio/interactive/gen-health-conv.mp3",
+      "unitId": "health"
     },
     {
       "id": "gen-health-err",
@@ -2503,7 +2613,8 @@
       ],
       "errorIndex": 2,
       "correctedSegment": "is ready",
-      "explanationFr": "« Each of + pluriel » exige un verbe au singulier : « is ready »."
+      "explanationFr": "« Each of + pluriel » exige un verbe au singulier : « is ready ».",
+      "unitId": "health"
     },
     {
       "id": "gen-health-pair",
@@ -2539,7 +2650,8 @@
           "right": "check"
         }
       ],
-      "explanationFr": "Paires haute fréquence pour le thème health (B2/C1)."
+      "explanationFr": "Paires haute fréquence pour le thème health (B2/C1).",
+      "unitId": "health"
     },
     {
       "id": "gen-health-ev",
@@ -2557,7 +2669,8 @@
         "Please contact reception if you need a printed copy."
       ],
       "correctSentenceIndex": 1,
-      "explanationFr": "La phrase 2 contient l'information clé : « Full-time employees qualify for dental benefits. »"
+      "explanationFr": "La phrase 2 contient l'information clé : « Full-time employees qualify for dental benefits. »",
+      "unitId": "health"
     },
     {
       "id": "gen-health-ord",
@@ -2579,7 +2692,8 @@
         3
       ],
       "translationFr": "Veuillez revoir le mémo mis à jour avant la réunion de vendredi.",
-      "explanationFr": "Impératif anglais : Please + verbe + objet + complément de temps."
+      "explanationFr": "Impératif anglais : Please + verbe + objet + complément de temps.",
+      "unitId": "health"
     },
     {
       "id": "gen-health-tf",
@@ -2591,7 +2705,8 @@
       "statement": "Full-time employees qualify for dental benefits",
       "statementFr": "Les employés à temps plein ont droit au dentaire.",
       "isTrue": true,
-      "explanationFr": "Vérifie bien l'action exacte et le vocabulaire clé avant de répondre."
+      "explanationFr": "Vérifie bien l'action exacte et le vocabulaire clé avant de répondre.",
+      "unitId": "health"
     },
     {
       "id": "gen-entertainment-twh",
@@ -2618,7 +2733,8 @@
       "translationFr": "Chaque participant reçoit un programme imprimé.",
       "accent": "UK",
       "explanationFr": "Expression clé du thème entertainment (niveau B2/C1).",
-      "audioUrl": "/audio/interactive/gen-entertainment-twh.mp3"
+      "audioUrl": "/audio/interactive/gen-entertainment-twh.mp3",
+      "unitId": "entertainment"
     },
     {
       "id": "gen-entertainment-conv",
@@ -2636,7 +2752,8 @@
       ],
       "correctIndex": 0,
       "explanationFr": "Réponse logique au mot interrogatif de la question (entertainment).",
-      "audioUrl": "/audio/interactive/gen-entertainment-conv.mp3"
+      "audioUrl": "/audio/interactive/gen-entertainment-conv.mp3",
+      "unitId": "entertainment"
     },
     {
       "id": "gen-entertainment-err",
@@ -2654,7 +2771,8 @@
       ],
       "errorIndex": 2,
       "correctedSegment": "clearly",
-      "explanationFr": "Après le verbe d'action « spoke », il faut un adverbe (-ly) : « clearly »."
+      "explanationFr": "Après le verbe d'action « spoke », il faut un adverbe (-ly) : « clearly ».",
+      "unitId": "entertainment"
     },
     {
       "id": "gen-entertainment-pair",
@@ -2690,7 +2808,8 @@
           "right": "check"
         }
       ],
-      "explanationFr": "Paires haute fréquence pour le thème entertainment (B2/C1)."
+      "explanationFr": "Paires haute fréquence pour le thème entertainment (B2/C1).",
+      "unitId": "entertainment"
     },
     {
       "id": "gen-entertainment-ev",
@@ -2708,7 +2827,8 @@
         "Please contact reception if you need a printed copy."
       ],
       "correctSentenceIndex": 1,
-      "explanationFr": "La phrase 2 contient l'information clé : « Every attendee receives a printed event schedule. »"
+      "explanationFr": "La phrase 2 contient l'information clé : « Every attendee receives a printed event schedule. »",
+      "unitId": "entertainment"
     },
     {
       "id": "gen-entertainment-ord",
@@ -2730,7 +2850,8 @@
         3
       ],
       "translationFr": "Veuillez revoir le mémo mis à jour avant la réunion de vendredi.",
-      "explanationFr": "Impératif anglais : Please + verbe + objet + complément de temps."
+      "explanationFr": "Impératif anglais : Please + verbe + objet + complément de temps.",
+      "unitId": "entertainment"
     },
     {
       "id": "gen-entertainment-tf",
@@ -2742,7 +2863,8 @@
       "statement": "Every attendee receives a printed event schedule",
       "statementFr": "Chaque participant reçoit un programme imprimé.",
       "isTrue": false,
-      "explanationFr": "Vérifie bien l'action exacte et le vocabulaire clé avant de répondre."
+      "explanationFr": "Vérifie bien l'action exacte et le vocabulaire clé avant de répondre.",
+      "unitId": "entertainment"
     },
     {
       "id": "g24-foundations-twh-1",
@@ -2769,7 +2891,8 @@
       "translationFr": "En fait nous avons assisté au briefing du matin ensemble.",
       "accent": "US",
       "explanationFr": "Structure fréquente en Fondations (A2/B1).",
-      "audioUrl": "/audio/interactive/g24-foundations-twh-1.mp3"
+      "audioUrl": "/audio/interactive/g24-foundations-twh-1.mp3",
+      "unitId": "foundations"
     },
     {
       "id": "g24-foundations-conv-1",
@@ -2787,7 +2910,8 @@
       ],
       "correctIndex": 0,
       "explanationFr": "Réponse naturelle adaptée au mot interrogatif (Fondations).",
-      "audioUrl": "/audio/interactive/g24-foundations-conv-1.mp3"
+      "audioUrl": "/audio/interactive/g24-foundations-conv-1.mp3",
+      "unitId": "foundations"
     },
     {
       "id": "g24-foundations-err-1",
@@ -2805,7 +2929,8 @@
       ],
       "errorIndex": 2,
       "correctedSegment": "is ready",
-      "explanationFr": "« Each of + pluriel » exige un verbe au singulier : « is ready »."
+      "explanationFr": "« Each of + pluriel » exige un verbe au singulier : « is ready ».",
+      "unitId": "foundations"
     },
     {
       "id": "g24-foundations-pair-1",
@@ -2841,7 +2966,8 @@
           "right": "raisonnable / censé"
         }
       ],
-      "explanationFr": "Vocabulaire haute fréquence du thème Fondations (A2/B1)."
+      "explanationFr": "Vocabulaire haute fréquence du thème Fondations (A2/B1).",
+      "unitId": "foundations"
     },
     {
       "id": "g24-foundations-ev-1",
@@ -2859,7 +2985,8 @@
         "Reach out to the front desk for additional documentation."
       ],
       "correctSentenceIndex": 1,
-      "explanationFr": "La phrase 2 énonce exactement le fait clé : « Actually we attended the morning briefing together. »"
+      "explanationFr": "La phrase 2 énonce exactement le fait clé : « Actually we attended the morning briefing together. »",
+      "unitId": "foundations"
     },
     {
       "id": "g24-foundations-ord-1",
@@ -2881,7 +3008,8 @@
         2
       ],
       "translationFr": "En fait nous avons assisté au briefing du matin ensemble.",
-      "explanationFr": "En anglais pro : Sujet + Verbe + Objet + Complément."
+      "explanationFr": "En anglais pro : Sujet + Verbe + Objet + Complément.",
+      "unitId": "foundations"
     },
     {
       "id": "g24-foundations-tf-1",
@@ -2893,7 +3021,8 @@
       "statement": "Actually we attended the morning briefing together",
       "statementFr": "En fait nous avons assisté au briefing du matin ensemble.",
       "isTrue": true,
-      "explanationFr": "Vérifie l'action exacte et le vocabulaire avant de valider."
+      "explanationFr": "Vérifie l'action exacte et le vocabulaire avant de valider.",
+      "unitId": "foundations"
     },
     {
       "id": "g24-foundations-story-1",
@@ -2951,7 +3080,8 @@
           "explanationFr": "Claire répond directement : « Yesterday at nine o'clock. »."
         }
       ],
-      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents."
+      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents.",
+      "unitId": "foundations"
     },
     {
       "id": "g24-foundations-twh-2",
@@ -2979,7 +3109,8 @@
       "translationFr": "Le contrat a été rédigé par notre équipe juridique.",
       "accent": "UK",
       "explanationFr": "Structure fréquente en Fondations (A2/B1).",
-      "audioUrl": "/audio/interactive/g24-foundations-twh-2.mp3"
+      "audioUrl": "/audio/interactive/g24-foundations-twh-2.mp3",
+      "unitId": "foundations"
     },
     {
       "id": "g24-foundations-conv-2",
@@ -2997,7 +3128,8 @@
       ],
       "correctIndex": 2,
       "explanationFr": "Réponse naturelle adaptée au mot interrogatif (Fondations).",
-      "audioUrl": "/audio/interactive/g24-foundations-conv-2.mp3"
+      "audioUrl": "/audio/interactive/g24-foundations-conv-2.mp3",
+      "unitId": "foundations"
     },
     {
       "id": "g24-foundations-err-2",
@@ -3015,7 +3147,8 @@
       ],
       "errorIndex": 2,
       "correctedSegment": "clearly",
-      "explanationFr": "Après un verbe d'action, il faut un adverbe (-ly) : « clearly »."
+      "explanationFr": "Après un verbe d'action, il faut un adverbe (-ly) : « clearly ».",
+      "unitId": "foundations"
     },
     {
       "id": "g24-foundations-pair-2",
@@ -3051,7 +3184,8 @@
           "right": "lieu / emplacement"
         }
       ],
-      "explanationFr": "Vocabulaire haute fréquence du thème Fondations (A2/B1)."
+      "explanationFr": "Vocabulaire haute fréquence du thème Fondations (A2/B1).",
+      "unitId": "foundations"
     },
     {
       "id": "g24-foundations-ev-2",
@@ -3069,7 +3203,8 @@
         "Reach out to the front desk for additional documentation."
       ],
       "correctSentenceIndex": 1,
-      "explanationFr": "La phrase 2 énonce exactement le fait clé : « The contract was written by our legal team. »"
+      "explanationFr": "La phrase 2 énonce exactement le fait clé : « The contract was written by our legal team. »",
+      "unitId": "foundations"
     },
     {
       "id": "g24-foundations-ord-2",
@@ -3091,7 +3226,8 @@
         2
       ],
       "translationFr": "Le contrat a été rédigé par notre équipe juridique.",
-      "explanationFr": "En anglais pro : Sujet + Verbe + Objet + Complément."
+      "explanationFr": "En anglais pro : Sujet + Verbe + Objet + Complément.",
+      "unitId": "foundations"
     },
     {
       "id": "g24-foundations-tf-2",
@@ -3103,7 +3239,8 @@
       "statement": "The contract was written by our legal team",
       "statementFr": "Le contrat a été rédigé par notre équipe juridique.",
       "isTrue": false,
-      "explanationFr": "Vérifie l'action exacte et le vocabulaire avant de valider."
+      "explanationFr": "Vérifie l'action exacte et le vocabulaire avant de valider.",
+      "unitId": "foundations"
     },
     {
       "id": "g24-foundations-story-2",
@@ -3161,7 +3298,8 @@
           "explanationFr": "Liam répond directement : « On the desk near reception. »."
         }
       ],
-      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents."
+      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents.",
+      "unitId": "foundations"
     },
     {
       "id": "g24-foundations-twh-3",
@@ -3188,7 +3326,8 @@
       "translationFr": "Veuillez envoyer votre CV à jour avant midi.",
       "accent": "CA",
       "explanationFr": "Structure fréquente en Fondations (A2/B1).",
-      "audioUrl": "/audio/interactive/g24-foundations-twh-3.mp3"
+      "audioUrl": "/audio/interactive/g24-foundations-twh-3.mp3",
+      "unitId": "foundations"
     },
     {
       "id": "g24-foundations-story-3",
@@ -3246,7 +3385,8 @@
           "explanationFr": "Maya répond directement : « All the new interns. »."
         }
       ],
-      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents."
+      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents.",
+      "unitId": "foundations"
     },
     {
       "id": "g24-general-business-twh-1",
@@ -3273,7 +3413,8 @@
       "translationFr": "Veuillez finaliser le contrat annuel avant vendredi.",
       "accent": "UK",
       "explanationFr": "Structure fréquente en Affaires générales (A2/B1).",
-      "audioUrl": "/audio/interactive/g24-general-business-twh-1.mp3"
+      "audioUrl": "/audio/interactive/g24-general-business-twh-1.mp3",
+      "unitId": "general-business"
     },
     {
       "id": "g24-general-business-conv-1",
@@ -3291,7 +3432,8 @@
       ],
       "correctIndex": 2,
       "explanationFr": "Réponse naturelle adaptée au mot interrogatif (Affaires générales).",
-      "audioUrl": "/audio/interactive/g24-general-business-conv-1.mp3"
+      "audioUrl": "/audio/interactive/g24-general-business-conv-1.mp3",
+      "unitId": "general-business"
     },
     {
       "id": "g24-general-business-err-1",
@@ -3309,7 +3451,8 @@
       ],
       "errorIndex": 1,
       "correctedSegment": "to meeting",
-      "explanationFr": "« look forward to » est suivi du gérondif (-ing) : « to meeting »."
+      "explanationFr": "« look forward to » est suivi du gérondif (-ing) : « to meeting ».",
+      "unitId": "general-business"
     },
     {
       "id": "g24-general-business-pair-1",
@@ -3345,7 +3488,8 @@
           "right": "échéance / date limite"
         }
       ],
-      "explanationFr": "Vocabulaire haute fréquence du thème Affaires générales (A2/B1)."
+      "explanationFr": "Vocabulaire haute fréquence du thème Affaires générales (A2/B1).",
+      "unitId": "general-business"
     },
     {
       "id": "g24-general-business-ev-1",
@@ -3363,7 +3507,8 @@
         "Reach out to the front desk for additional documentation."
       ],
       "correctSentenceIndex": 1,
-      "explanationFr": "La phrase 2 énonce exactement le fait clé : « Please finalize the annual contract before Friday. »"
+      "explanationFr": "La phrase 2 énonce exactement le fait clé : « Please finalize the annual contract before Friday. »",
+      "unitId": "general-business"
     },
     {
       "id": "g24-general-business-ord-1",
@@ -3385,7 +3530,8 @@
         2
       ],
       "translationFr": "Veuillez finaliser le contrat annuel avant vendredi.",
-      "explanationFr": "En anglais pro : Sujet + Verbe + Objet + Complément."
+      "explanationFr": "En anglais pro : Sujet + Verbe + Objet + Complément.",
+      "unitId": "general-business"
     },
     {
       "id": "g24-general-business-tf-1",
@@ -3397,7 +3543,8 @@
       "statement": "Please finalize the annual contract before Friday",
       "statementFr": "Veuillez finaliser le contrat annuel avant vendredi.",
       "isTrue": false,
-      "explanationFr": "Vérifie l'action exacte et le vocabulaire avant de valider."
+      "explanationFr": "Vérifie l'action exacte et le vocabulaire avant de valider.",
+      "unitId": "general-business"
     },
     {
       "id": "g24-general-business-story-1",
@@ -3455,7 +3602,8 @@
           "explanationFr": "Liam répond directement : « By five o'clock Friday. »."
         }
       ],
-      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents."
+      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents.",
+      "unitId": "general-business"
     },
     {
       "id": "g24-general-business-twh-2",
@@ -3482,7 +3630,8 @@
       "translationFr": "Notre client a renouvelé l'accord de service aujourd'hui.",
       "accent": "CA",
       "explanationFr": "Structure fréquente en Affaires générales (A2/B1).",
-      "audioUrl": "/audio/interactive/g24-general-business-twh-2.mp3"
+      "audioUrl": "/audio/interactive/g24-general-business-twh-2.mp3",
+      "unitId": "general-business"
     },
     {
       "id": "g24-general-business-conv-2",
@@ -3500,7 +3649,8 @@
       ],
       "correctIndex": 1,
       "explanationFr": "Réponse naturelle adaptée au mot interrogatif (Affaires générales).",
-      "audioUrl": "/audio/interactive/g24-general-business-conv-2.mp3"
+      "audioUrl": "/audio/interactive/g24-general-business-conv-2.mp3",
+      "unitId": "general-business"
     },
     {
       "id": "g24-general-business-ev-2",
@@ -3518,7 +3668,8 @@
         "Reach out to the front desk for additional documentation."
       ],
       "correctSentenceIndex": 1,
-      "explanationFr": "La phrase 2 énonce exactement le fait clé : « Our client renewed the service agreement today. »"
+      "explanationFr": "La phrase 2 énonce exactement le fait clé : « Our client renewed the service agreement today. »",
+      "unitId": "general-business"
     },
     {
       "id": "g24-general-business-story-2",
@@ -3576,7 +3727,8 @@
           "explanationFr": "Maya répond directement : « Our operations director. »."
         }
       ],
-      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents."
+      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents.",
+      "unitId": "general-business"
     },
     {
       "id": "g24-offices-twh-1",
@@ -3603,7 +3755,8 @@
       "translationFr": "La réunion du matin a été reprogrammée à mardi.",
       "accent": "CA",
       "explanationFr": "Structure fréquente en Vie de bureau (A2/B1).",
-      "audioUrl": "/audio/interactive/g24-offices-twh-1.mp3"
+      "audioUrl": "/audio/interactive/g24-offices-twh-1.mp3",
+      "unitId": "offices"
     },
     {
       "id": "g24-offices-conv-1",
@@ -3621,7 +3774,8 @@
       ],
       "correctIndex": 1,
       "explanationFr": "Réponse naturelle adaptée au mot interrogatif (Vie de bureau).",
-      "audioUrl": "/audio/interactive/g24-offices-conv-1.mp3"
+      "audioUrl": "/audio/interactive/g24-offices-conv-1.mp3",
+      "unitId": "offices"
     },
     {
       "id": "g24-offices-err-1",
@@ -3639,7 +3793,8 @@
       ],
       "errorIndex": 1,
       "correctedSegment": "on Monday",
-      "explanationFr": "Devant un jour de la semaine, la préposition est « on »."
+      "explanationFr": "Devant un jour de la semaine, la préposition est « on ».",
+      "unitId": "offices"
     },
     {
       "id": "g24-offices-pair-1",
@@ -3675,7 +3830,8 @@
           "right": "midi"
         }
       ],
-      "explanationFr": "Vocabulaire haute fréquence du thème Vie de bureau (A2/B1)."
+      "explanationFr": "Vocabulaire haute fréquence du thème Vie de bureau (A2/B1).",
+      "unitId": "offices"
     },
     {
       "id": "g24-offices-ev-1",
@@ -3693,7 +3849,8 @@
         "Reach out to the front desk for additional documentation."
       ],
       "correctSentenceIndex": 1,
-      "explanationFr": "La phrase 2 énonce exactement le fait clé : « The morning meeting was rescheduled for Tuesday. »"
+      "explanationFr": "La phrase 2 énonce exactement le fait clé : « The morning meeting was rescheduled for Tuesday. »",
+      "unitId": "offices"
     },
     {
       "id": "g24-offices-ord-1",
@@ -3715,7 +3872,8 @@
         2
       ],
       "translationFr": "La réunion du matin a été reprogrammée à mardi.",
-      "explanationFr": "En anglais pro : Sujet + Verbe + Objet + Complément."
+      "explanationFr": "En anglais pro : Sujet + Verbe + Objet + Complément.",
+      "unitId": "offices"
     },
     {
       "id": "g24-offices-tf-1",
@@ -3727,7 +3885,8 @@
       "statement": "The morning meeting was rescheduled for Tuesday",
       "statementFr": "La réunion du matin a été reprogrammée à mardi.",
       "isTrue": true,
-      "explanationFr": "Vérifie l'action exacte et le vocabulaire avant de valider."
+      "explanationFr": "Vérifie l'action exacte et le vocabulaire avant de valider.",
+      "unitId": "offices"
     },
     {
       "id": "g24-offices-story-1",
@@ -3785,7 +3944,8 @@
           "explanationFr": "Maya répond directement : « On your desk in a blue folder. »."
         }
       ],
-      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents."
+      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents.",
+      "unitId": "offices"
     },
     {
       "id": "g24-offices-twh-2",
@@ -3812,7 +3972,8 @@
       "translationFr": "Veuillez recycler le papier près du photocopieur.",
       "accent": "AU",
       "explanationFr": "Structure fréquente en Vie de bureau (A2/B1).",
-      "audioUrl": "/audio/interactive/g24-offices-twh-2.mp3"
+      "audioUrl": "/audio/interactive/g24-offices-twh-2.mp3",
+      "unitId": "offices"
     },
     {
       "id": "g24-offices-conv-2",
@@ -3830,7 +3991,8 @@
       ],
       "correctIndex": 0,
       "explanationFr": "Réponse naturelle adaptée au mot interrogatif (Vie de bureau).",
-      "audioUrl": "/audio/interactive/g24-offices-conv-2.mp3"
+      "audioUrl": "/audio/interactive/g24-offices-conv-2.mp3",
+      "unitId": "offices"
     },
     {
       "id": "g24-offices-err-2",
@@ -3848,7 +4010,8 @@
       ],
       "errorIndex": 2,
       "correctedSegment": "himself",
-      "explanationFr": "Pronom réfléchi d'emphase : « himself »."
+      "explanationFr": "Pronom réfléchi d'emphase : « himself ».",
+      "unitId": "offices"
     },
     {
       "id": "g24-offices-pair-2",
@@ -3884,7 +4047,8 @@
           "right": "accueil / réception"
         }
       ],
-      "explanationFr": "Vocabulaire haute fréquence du thème Vie de bureau (A2/B1)."
+      "explanationFr": "Vocabulaire haute fréquence du thème Vie de bureau (A2/B1).",
+      "unitId": "offices"
     },
     {
       "id": "g24-offices-ord-2",
@@ -3906,7 +4070,8 @@
         2
       ],
       "translationFr": "Veuillez recycler le papier près du photocopieur.",
-      "explanationFr": "En anglais pro : Sujet + Verbe + Objet + Complément."
+      "explanationFr": "En anglais pro : Sujet + Verbe + Objet + Complément.",
+      "unitId": "offices"
     },
     {
       "id": "g24-offices-story-2",
@@ -3964,7 +4129,8 @@
           "explanationFr": "Alex répond directement : « Later this afternoon. »."
         }
       ],
-      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents."
+      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents.",
+      "unitId": "offices"
     },
     {
       "id": "g24-offices-story-3",
@@ -4022,7 +4188,8 @@
           "explanationFr": "Claire répond directement : « Yes, it arrives on Thursday. »."
         }
       ],
-      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents."
+      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents.",
+      "unitId": "offices"
     },
     {
       "id": "g24-personnel-twh-1",
@@ -4049,7 +4216,8 @@
       "translationFr": "Chaque candidat doit soumettre un CV signé.",
       "accent": "AU",
       "explanationFr": "Structure fréquente en Ressources humaines (A2/B1).",
-      "audioUrl": "/audio/interactive/g24-personnel-twh-1.mp3"
+      "audioUrl": "/audio/interactive/g24-personnel-twh-1.mp3",
+      "unitId": "personnel"
     },
     {
       "id": "g24-personnel-conv-1",
@@ -4067,7 +4235,8 @@
       ],
       "correctIndex": 0,
       "explanationFr": "Réponse naturelle adaptée au mot interrogatif (Ressources humaines).",
-      "audioUrl": "/audio/interactive/g24-personnel-conv-1.mp3"
+      "audioUrl": "/audio/interactive/g24-personnel-conv-1.mp3",
+      "unitId": "personnel"
     },
     {
       "id": "g24-personnel-err-1",
@@ -4085,7 +4254,8 @@
       ],
       "errorIndex": 1,
       "correctedSegment": "very pleased",
-      "explanationFr": "Le ressenti d'une personne utilise le participe passé (-ed)."
+      "explanationFr": "Le ressenti d'une personne utilise le participe passé (-ed).",
+      "unitId": "personnel"
     },
     {
       "id": "g24-personnel-pair-1",
@@ -4121,7 +4291,8 @@
           "right": "séminaire"
         }
       ],
-      "explanationFr": "Vocabulaire haute fréquence du thème Ressources humaines (A2/B1)."
+      "explanationFr": "Vocabulaire haute fréquence du thème Ressources humaines (A2/B1).",
+      "unitId": "personnel"
     },
     {
       "id": "g24-personnel-ev-1",
@@ -4139,7 +4310,8 @@
         "Reach out to the front desk for additional documentation."
       ],
       "correctSentenceIndex": 1,
-      "explanationFr": "La phrase 2 énonce exactement le fait clé : « Each applicant must submit a signed résumé. »"
+      "explanationFr": "La phrase 2 énonce exactement le fait clé : « Each applicant must submit a signed résumé. »",
+      "unitId": "personnel"
     },
     {
       "id": "g24-personnel-ord-1",
@@ -4161,7 +4333,8 @@
         2
       ],
       "translationFr": "Chaque candidat doit soumettre un CV signé.",
-      "explanationFr": "En anglais pro : Sujet + Verbe + Objet + Complément."
+      "explanationFr": "En anglais pro : Sujet + Verbe + Objet + Complément.",
+      "unitId": "personnel"
     },
     {
       "id": "g24-personnel-tf-1",
@@ -4173,7 +4346,8 @@
       "statement": "Each applicant must submit a signed résumé",
       "statementFr": "Chaque candidat doit soumettre un CV signé.",
       "isTrue": false,
-      "explanationFr": "Vérifie l'action exacte et le vocabulaire avant de valider."
+      "explanationFr": "Vérifie l'action exacte et le vocabulaire avant de valider.",
+      "unitId": "personnel"
     },
     {
       "id": "g24-personnel-story-1",
@@ -4231,7 +4405,8 @@
           "explanationFr": "Alex répond directement : « Ms. Sato from Human Resources. »."
         }
       ],
-      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents."
+      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents.",
+      "unitId": "personnel"
     },
     {
       "id": "g24-personnel-twh-2",
@@ -4258,7 +4433,8 @@
       "translationFr": "Les nouveaux employés suivent l'intégration chaque lundi matin.",
       "accent": "US",
       "explanationFr": "Structure fréquente en Ressources humaines (A2/B1).",
-      "audioUrl": "/audio/interactive/g24-personnel-twh-2.mp3"
+      "audioUrl": "/audio/interactive/g24-personnel-twh-2.mp3",
+      "unitId": "personnel"
     },
     {
       "id": "g24-personnel-conv-2",
@@ -4276,7 +4452,8 @@
       ],
       "correctIndex": 2,
       "explanationFr": "Réponse naturelle adaptée au mot interrogatif (Ressources humaines).",
-      "audioUrl": "/audio/interactive/g24-personnel-conv-2.mp3"
+      "audioUrl": "/audio/interactive/g24-personnel-conv-2.mp3",
+      "unitId": "personnel"
     },
     {
       "id": "g24-personnel-err-2",
@@ -4294,7 +4471,8 @@
       ],
       "errorIndex": 1,
       "correctedSegment": "meet the deadline",
-      "explanationFr": "Collocation figée ETS : « meet a deadline »."
+      "explanationFr": "Collocation figée ETS : « meet a deadline ».",
+      "unitId": "personnel"
     },
     {
       "id": "g24-personnel-pair-2",
@@ -4330,7 +4508,8 @@
           "right": "compréhension"
         }
       ],
-      "explanationFr": "Vocabulaire haute fréquence du thème Ressources humaines (A2/B1)."
+      "explanationFr": "Vocabulaire haute fréquence du thème Ressources humaines (A2/B1).",
+      "unitId": "personnel"
     },
     {
       "id": "g24-personnel-ev-2",
@@ -4348,7 +4527,8 @@
         "Reach out to the front desk for additional documentation."
       ],
       "correctSentenceIndex": 1,
-      "explanationFr": "La phrase 2 énonce exactement le fait clé : « New hires attend orientation every Monday morning. »"
+      "explanationFr": "La phrase 2 énonce exactement le fait clé : « New hires attend orientation every Monday morning. »",
+      "unitId": "personnel"
     },
     {
       "id": "g24-personnel-ord-2",
@@ -4370,7 +4550,8 @@
         2
       ],
       "translationFr": "Les nouveaux employés suivent l'intégration chaque lundi matin.",
-      "explanationFr": "En anglais pro : Sujet + Verbe + Objet + Complément."
+      "explanationFr": "En anglais pro : Sujet + Verbe + Objet + Complément.",
+      "unitId": "personnel"
     },
     {
       "id": "g24-personnel-tf-2",
@@ -4382,7 +4563,8 @@
       "statement": "New hires attend orientation every Monday morning",
       "statementFr": "Les nouveaux employés suivent l'intégration chaque lundi matin.",
       "isTrue": true,
-      "explanationFr": "Vérifie l'action exacte et le vocabulaire avant de valider."
+      "explanationFr": "Vérifie l'action exacte et le vocabulaire avant de valider.",
+      "unitId": "personnel"
     },
     {
       "id": "g24-personnel-story-2",
@@ -4440,7 +4622,8 @@
           "explanationFr": "Claire répond directement : « Four experienced engineers. »."
         }
       ],
-      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents."
+      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents.",
+      "unitId": "personnel"
     },
     {
       "id": "g24-personnel-story-3",
@@ -4498,7 +4681,8 @@
           "explanationFr": "Liam répond directement : « After the first thirty days. »."
         }
       ],
-      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents."
+      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents.",
+      "unitId": "personnel"
     },
     {
       "id": "g24-purchasing-twh-1",
@@ -4525,7 +4709,8 @@
       "translationFr": "Les commandes de plus de 200 $ ont la livraison gratuite.",
       "accent": "US",
       "explanationFr": "Structure fréquente en Achats & commandes (A2/B1).",
-      "audioUrl": "/audio/interactive/g24-purchasing-twh-1.mp3"
+      "audioUrl": "/audio/interactive/g24-purchasing-twh-1.mp3",
+      "unitId": "purchasing"
     },
     {
       "id": "g24-purchasing-conv-1",
@@ -4543,7 +4728,8 @@
       ],
       "correctIndex": 2,
       "explanationFr": "Réponse naturelle adaptée au mot interrogatif (Achats & commandes).",
-      "audioUrl": "/audio/interactive/g24-purchasing-conv-1.mp3"
+      "audioUrl": "/audio/interactive/g24-purchasing-conv-1.mp3",
+      "unitId": "purchasing"
     },
     {
       "id": "g24-purchasing-err-1",
@@ -4561,7 +4747,8 @@
       ],
       "errorIndex": 2,
       "correctedSegment": "is ready",
-      "explanationFr": "« Each of + pluriel » exige un verbe au singulier : « is ready »."
+      "explanationFr": "« Each of + pluriel » exige un verbe au singulier : « is ready ».",
+      "unitId": "purchasing"
     },
     {
       "id": "g24-purchasing-pair-1",
@@ -4597,7 +4784,8 @@
           "right": "abonnement"
         }
       ],
-      "explanationFr": "Vocabulaire haute fréquence du thème Achats & commandes (A2/B1)."
+      "explanationFr": "Vocabulaire haute fréquence du thème Achats & commandes (A2/B1).",
+      "unitId": "purchasing"
     },
     {
       "id": "g24-purchasing-ev-1",
@@ -4615,7 +4803,8 @@
         "Reach out to the front desk for additional documentation."
       ],
       "correctSentenceIndex": 1,
-      "explanationFr": "La phrase 2 énonce exactement le fait clé : « Orders over two hundred include free shipping. »"
+      "explanationFr": "La phrase 2 énonce exactement le fait clé : « Orders over two hundred include free shipping. »",
+      "unitId": "purchasing"
     },
     {
       "id": "g24-purchasing-ord-1",
@@ -4637,7 +4826,8 @@
         2
       ],
       "translationFr": "Les commandes de plus de 200 $ ont la livraison gratuite.",
-      "explanationFr": "En anglais pro : Sujet + Verbe + Objet + Complément."
+      "explanationFr": "En anglais pro : Sujet + Verbe + Objet + Complément.",
+      "unitId": "purchasing"
     },
     {
       "id": "g24-purchasing-tf-1",
@@ -4649,7 +4839,8 @@
       "statement": "Orders over two hundred include free shipping",
       "statementFr": "Les commandes de plus de 200 $ ont la livraison gratuite.",
       "isTrue": true,
-      "explanationFr": "Vérifie l'action exacte et le vocabulaire avant de valider."
+      "explanationFr": "Vérifie l'action exacte et le vocabulaire avant de valider.",
+      "unitId": "purchasing"
     },
     {
       "id": "g24-purchasing-story-1",
@@ -4707,7 +4898,8 @@
           "explanationFr": "Claire répond directement : « Because the receipt was missing. »."
         }
       ],
-      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents."
+      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents.",
+      "unitId": "purchasing"
     },
     {
       "id": "g24-purchasing-twh-2",
@@ -4735,7 +4927,8 @@
       "translationFr": "Les marchandises endommagées peuvent être retournées sous 30 jours.",
       "accent": "UK",
       "explanationFr": "Structure fréquente en Achats & commandes (A2/B1).",
-      "audioUrl": "/audio/interactive/g24-purchasing-twh-2.mp3"
+      "audioUrl": "/audio/interactive/g24-purchasing-twh-2.mp3",
+      "unitId": "purchasing"
     },
     {
       "id": "g24-purchasing-conv-2",
@@ -4753,7 +4946,8 @@
       ],
       "correctIndex": 1,
       "explanationFr": "Réponse naturelle adaptée au mot interrogatif (Achats & commandes).",
-      "audioUrl": "/audio/interactive/g24-purchasing-conv-2.mp3"
+      "audioUrl": "/audio/interactive/g24-purchasing-conv-2.mp3",
+      "unitId": "purchasing"
     },
     {
       "id": "g24-purchasing-err-2",
@@ -4771,7 +4965,8 @@
       ],
       "errorIndex": 2,
       "correctedSegment": "clearly",
-      "explanationFr": "Après un verbe d'action, il faut un adverbe (-ly) : « clearly »."
+      "explanationFr": "Après un verbe d'action, il faut un adverbe (-ly) : « clearly ».",
+      "unitId": "purchasing"
     },
     {
       "id": "g24-purchasing-pair-2",
@@ -4807,7 +5002,8 @@
           "right": "supermarché"
         }
       ],
-      "explanationFr": "Vocabulaire haute fréquence du thème Achats & commandes (A2/B1)."
+      "explanationFr": "Vocabulaire haute fréquence du thème Achats & commandes (A2/B1).",
+      "unitId": "purchasing"
     },
     {
       "id": "g24-purchasing-ev-2",
@@ -4825,7 +5021,8 @@
         "Reach out to the front desk for additional documentation."
       ],
       "correctSentenceIndex": 1,
-      "explanationFr": "La phrase 2 énonce exactement le fait clé : « Damaged goods may be returned within thirty days. »"
+      "explanationFr": "La phrase 2 énonce exactement le fait clé : « Damaged goods may be returned within thirty days. »",
+      "unitId": "purchasing"
     },
     {
       "id": "g24-purchasing-ord-2",
@@ -4847,7 +5044,8 @@
         2
       ],
       "translationFr": "Les marchandises endommagées peuvent être retournées sous 30 jours.",
-      "explanationFr": "En anglais pro : Sujet + Verbe + Objet + Complément."
+      "explanationFr": "En anglais pro : Sujet + Verbe + Objet + Complément.",
+      "unitId": "purchasing"
     },
     {
       "id": "g24-purchasing-tf-2",
@@ -4859,7 +5057,8 @@
       "statement": "Damaged goods may be returned within thirty days",
       "statementFr": "Les marchandises endommagées peuvent être retournées sous 30 jours.",
       "isTrue": false,
-      "explanationFr": "Vérifie l'action exacte et le vocabulaire avant de valider."
+      "explanationFr": "Vérifie l'action exacte et le vocabulaire avant de valider.",
+      "unitId": "purchasing"
     },
     {
       "id": "g24-purchasing-story-2",
@@ -4917,7 +5116,8 @@
           "explanationFr": "Liam répond directement : « Summit Office Supplies. »."
         }
       ],
-      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents."
+      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents.",
+      "unitId": "purchasing"
     },
     {
       "id": "g24-purchasing-story-3",
@@ -4975,7 +5175,8 @@
           "explanationFr": "Maya répond directement : « Fifteen percent off. »."
         }
       ],
-      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents."
+      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents.",
+      "unitId": "purchasing"
     },
     {
       "id": "g24-travel-twh-1",
@@ -5002,7 +5203,8 @@
       "translationFr": "Notre vol part de la porte douze demain.",
       "accent": "UK",
       "explanationFr": "Structure fréquente en Voyages d'affaires (B1/B2).",
-      "audioUrl": "/audio/interactive/g24-travel-twh-1.mp3"
+      "audioUrl": "/audio/interactive/g24-travel-twh-1.mp3",
+      "unitId": "travel"
     },
     {
       "id": "g24-travel-conv-1",
@@ -5020,7 +5222,8 @@
       ],
       "correctIndex": 1,
       "explanationFr": "Réponse naturelle adaptée au mot interrogatif (Voyages d'affaires).",
-      "audioUrl": "/audio/interactive/g24-travel-conv-1.mp3"
+      "audioUrl": "/audio/interactive/g24-travel-conv-1.mp3",
+      "unitId": "travel"
     },
     {
       "id": "g24-travel-err-1",
@@ -5038,7 +5241,8 @@
       ],
       "errorIndex": 1,
       "correctedSegment": "to meeting",
-      "explanationFr": "« look forward to » est suivi du gérondif (-ing) : « to meeting »."
+      "explanationFr": "« look forward to » est suivi du gérondif (-ing) : « to meeting ».",
+      "unitId": "travel"
     },
     {
       "id": "g24-travel-pair-1",
@@ -5074,7 +5278,8 @@
           "right": "tarif / prix du billet"
         }
       ],
-      "explanationFr": "Vocabulaire haute fréquence du thème Voyages d'affaires (B1/B2)."
+      "explanationFr": "Vocabulaire haute fréquence du thème Voyages d'affaires (B1/B2).",
+      "unitId": "travel"
     },
     {
       "id": "g24-travel-ev-1",
@@ -5092,7 +5297,8 @@
         "Reach out to the front desk for additional documentation."
       ],
       "correctSentenceIndex": 1,
-      "explanationFr": "La phrase 2 énonce exactement le fait clé : « Our flight departs from gate twelve tomorrow. »"
+      "explanationFr": "La phrase 2 énonce exactement le fait clé : « Our flight departs from gate twelve tomorrow. »",
+      "unitId": "travel"
     },
     {
       "id": "g24-travel-ord-1",
@@ -5114,7 +5320,8 @@
         2
       ],
       "translationFr": "Notre vol part de la porte douze demain.",
-      "explanationFr": "En anglais pro : Sujet + Verbe + Objet + Complément."
+      "explanationFr": "En anglais pro : Sujet + Verbe + Objet + Complément.",
+      "unitId": "travel"
     },
     {
       "id": "g24-travel-tf-1",
@@ -5126,7 +5333,8 @@
       "statement": "Our flight departs from gate twelve tomorrow",
       "statementFr": "Notre vol part de la porte douze demain.",
       "isTrue": false,
-      "explanationFr": "Vérifie l'action exacte et le vocabulaire avant de valider."
+      "explanationFr": "Vérifie l'action exacte et le vocabulaire avant de valider.",
+      "unitId": "travel"
     },
     {
       "id": "g24-travel-story-1",
@@ -5184,7 +5392,8 @@
           "explanationFr": "Liam répond directement : « By the free airport shuttle. »."
         }
       ],
-      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents."
+      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents.",
+      "unitId": "travel"
     },
     {
       "id": "g24-travel-twh-2",
@@ -5211,7 +5420,8 @@
       "translationFr": "Une navette d'hôtel gratuite passe toutes les heures.",
       "accent": "CA",
       "explanationFr": "Structure fréquente en Voyages d'affaires (B1/B2).",
-      "audioUrl": "/audio/interactive/g24-travel-twh-2.mp3"
+      "audioUrl": "/audio/interactive/g24-travel-twh-2.mp3",
+      "unitId": "travel"
     },
     {
       "id": "g24-travel-conv-2",
@@ -5229,7 +5439,8 @@
       ],
       "correctIndex": 0,
       "explanationFr": "Réponse naturelle adaptée au mot interrogatif (Voyages d'affaires).",
-      "audioUrl": "/audio/interactive/g24-travel-conv-2.mp3"
+      "audioUrl": "/audio/interactive/g24-travel-conv-2.mp3",
+      "unitId": "travel"
     },
     {
       "id": "g24-travel-err-2",
@@ -5247,7 +5458,8 @@
       ],
       "errorIndex": 2,
       "correctedSegment": "will have finalized",
-      "explanationFr": "« By + date future » déclenche le future perfect."
+      "explanationFr": "« By + date future » déclenche le future perfect.",
+      "unitId": "travel"
     },
     {
       "id": "g24-travel-pair-2",
@@ -5283,7 +5495,8 @@
           "right": "vélo"
         }
       ],
-      "explanationFr": "Vocabulaire haute fréquence du thème Voyages d'affaires (B1/B2)."
+      "explanationFr": "Vocabulaire haute fréquence du thème Voyages d'affaires (B1/B2).",
+      "unitId": "travel"
     },
     {
       "id": "g24-travel-ev-2",
@@ -5301,7 +5514,8 @@
         "Reach out to the front desk for additional documentation."
       ],
       "correctSentenceIndex": 1,
-      "explanationFr": "La phrase 2 énonce exactement le fait clé : « A complimentary hotel shuttle runs every hour. »"
+      "explanationFr": "La phrase 2 énonce exactement le fait clé : « A complimentary hotel shuttle runs every hour. »",
+      "unitId": "travel"
     },
     {
       "id": "g24-travel-ord-2",
@@ -5323,7 +5537,8 @@
         2
       ],
       "translationFr": "Une navette d'hôtel gratuite passe toutes les heures.",
-      "explanationFr": "En anglais pro : Sujet + Verbe + Objet + Complément."
+      "explanationFr": "En anglais pro : Sujet + Verbe + Objet + Complément.",
+      "unitId": "travel"
     },
     {
       "id": "g24-travel-tf-2",
@@ -5335,7 +5550,8 @@
       "statement": "A complimentary hotel shuttle runs every hour",
       "statementFr": "Une navette d'hôtel gratuite passe toutes les heures.",
       "isTrue": true,
-      "explanationFr": "Vérifie l'action exacte et le vocabulaire avant de valider."
+      "explanationFr": "Vérifie l'action exacte et le vocabulaire avant de valider.",
+      "unitId": "travel"
     },
     {
       "id": "g24-travel-story-2",
@@ -5393,7 +5609,8 @@
           "explanationFr": "Maya répond directement : « At carousel number four. »."
         }
       ],
-      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents."
+      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents.",
+      "unitId": "travel"
     },
     {
       "id": "g24-dining-out-twh-1",
@@ -5420,7 +5637,8 @@
       "translationFr": "Des boissons gratuites sont servies dans le salon.",
       "accent": "CA",
       "explanationFr": "Structure fréquente en Restauration (B1/B2).",
-      "audioUrl": "/audio/interactive/g24-dining-out-twh-1.mp3"
+      "audioUrl": "/audio/interactive/g24-dining-out-twh-1.mp3",
+      "unitId": "dining-out"
     },
     {
       "id": "g24-dining-out-conv-1",
@@ -5438,7 +5656,8 @@
       ],
       "correctIndex": 0,
       "explanationFr": "Réponse naturelle adaptée au mot interrogatif (Restauration).",
-      "audioUrl": "/audio/interactive/g24-dining-out-conv-1.mp3"
+      "audioUrl": "/audio/interactive/g24-dining-out-conv-1.mp3",
+      "unitId": "dining-out"
     },
     {
       "id": "g24-dining-out-err-1",
@@ -5456,7 +5675,8 @@
       ],
       "errorIndex": 1,
       "correctedSegment": "on Monday",
-      "explanationFr": "Devant un jour de la semaine, la préposition est « on »."
+      "explanationFr": "Devant un jour de la semaine, la préposition est « on ».",
+      "unitId": "dining-out"
     },
     {
       "id": "g24-dining-out-pair-1",
@@ -5492,7 +5712,8 @@
           "right": "dîner"
         }
       ],
-      "explanationFr": "Vocabulaire haute fréquence du thème Restauration (B1/B2)."
+      "explanationFr": "Vocabulaire haute fréquence du thème Restauration (B1/B2).",
+      "unitId": "dining-out"
     },
     {
       "id": "g24-dining-out-ev-1",
@@ -5510,7 +5731,8 @@
         "Reach out to the front desk for additional documentation."
       ],
       "correctSentenceIndex": 1,
-      "explanationFr": "La phrase 2 énonce exactement le fait clé : « Complimentary beverages are served in the lounge. »"
+      "explanationFr": "La phrase 2 énonce exactement le fait clé : « Complimentary beverages are served in the lounge. »",
+      "unitId": "dining-out"
     },
     {
       "id": "g24-dining-out-ord-1",
@@ -5532,7 +5754,8 @@
         2
       ],
       "translationFr": "Des boissons gratuites sont servies dans le salon.",
-      "explanationFr": "En anglais pro : Sujet + Verbe + Objet + Complément."
+      "explanationFr": "En anglais pro : Sujet + Verbe + Objet + Complément.",
+      "unitId": "dining-out"
     },
     {
       "id": "g24-dining-out-tf-1",
@@ -5544,7 +5767,8 @@
       "statement": "Complimentary beverages are served in the lounge",
       "statementFr": "Des boissons gratuites sont servies dans le salon.",
       "isTrue": true,
-      "explanationFr": "Vérifie l'action exacte et le vocabulaire avant de valider."
+      "explanationFr": "Vérifie l'action exacte et le vocabulaire avant de valider.",
+      "unitId": "dining-out"
     },
     {
       "id": "g24-dining-out-story-1",
@@ -5602,7 +5826,8 @@
           "explanationFr": "Maya répond directement : « Bella Bistro downtown. »."
         }
       ],
-      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents."
+      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents.",
+      "unitId": "dining-out"
     },
     {
       "id": "g24-dining-out-twh-2",
@@ -5629,7 +5854,8 @@
       "translationFr": "Le chef a préparé un menu de banquet de saison.",
       "accent": "AU",
       "explanationFr": "Structure fréquente en Restauration (B1/B2).",
-      "audioUrl": "/audio/interactive/g24-dining-out-twh-2.mp3"
+      "audioUrl": "/audio/interactive/g24-dining-out-twh-2.mp3",
+      "unitId": "dining-out"
     },
     {
       "id": "g24-dining-out-conv-2",
@@ -5647,7 +5873,8 @@
       ],
       "correctIndex": 2,
       "explanationFr": "Réponse naturelle adaptée au mot interrogatif (Restauration).",
-      "audioUrl": "/audio/interactive/g24-dining-out-conv-2.mp3"
+      "audioUrl": "/audio/interactive/g24-dining-out-conv-2.mp3",
+      "unitId": "dining-out"
     },
     {
       "id": "g24-dining-out-err-2",
@@ -5665,7 +5892,8 @@
       ],
       "errorIndex": 2,
       "correctedSegment": "himself",
-      "explanationFr": "Pronom réfléchi d'emphase : « himself »."
+      "explanationFr": "Pronom réfléchi d'emphase : « himself ».",
+      "unitId": "dining-out"
     },
     {
       "id": "g24-dining-out-pair-2",
@@ -5701,7 +5929,8 @@
           "right": "boisson"
         }
       ],
-      "explanationFr": "Vocabulaire haute fréquence du thème Restauration (B1/B2)."
+      "explanationFr": "Vocabulaire haute fréquence du thème Restauration (B1/B2).",
+      "unitId": "dining-out"
     },
     {
       "id": "g24-dining-out-ev-2",
@@ -5719,7 +5948,8 @@
         "Reach out to the front desk for additional documentation."
       ],
       "correctSentenceIndex": 1,
-      "explanationFr": "La phrase 2 énonce exactement le fait clé : « The chef prepared a seasonal banquet menu. »"
+      "explanationFr": "La phrase 2 énonce exactement le fait clé : « The chef prepared a seasonal banquet menu. »",
+      "unitId": "dining-out"
     },
     {
       "id": "g24-dining-out-ord-2",
@@ -5741,7 +5971,8 @@
         2
       ],
       "translationFr": "Le chef a préparé un menu de banquet de saison.",
-      "explanationFr": "En anglais pro : Sujet + Verbe + Objet + Complément."
+      "explanationFr": "En anglais pro : Sujet + Verbe + Objet + Complément.",
+      "unitId": "dining-out"
     },
     {
       "id": "g24-dining-out-tf-2",
@@ -5753,7 +5984,8 @@
       "statement": "The chef prepared a seasonal banquet menu",
       "statementFr": "Le chef a préparé un menu de banquet de saison.",
       "isTrue": false,
-      "explanationFr": "Vérifie l'action exacte et le vocabulaire avant de valider."
+      "explanationFr": "Vérifie l'action exacte et le vocabulaire avant de valider.",
+      "unitId": "dining-out"
     },
     {
       "id": "g24-dining-out-story-2",
@@ -5811,7 +6043,8 @@
           "explanationFr": "Alex répond directement : « At eleven thirty daily. »."
         }
       ],
-      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents."
+      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents.",
+      "unitId": "dining-out"
     },
     {
       "id": "g24-dining-out-story-3",
@@ -5869,7 +6102,8 @@
           "explanationFr": "Claire répond directement : « Yes, three dishes are marked. »."
         }
       ],
-      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents."
+      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents.",
+      "unitId": "dining-out"
     },
     {
       "id": "g24-finance-budgeting-twh-1",
@@ -5896,7 +6130,8 @@
       "translationFr": "Notre comptable a vérifié le total de la facture échue.",
       "accent": "AU",
       "explanationFr": "Structure fréquente en Finance & budget (B1/B2).",
-      "audioUrl": "/audio/interactive/g24-finance-budgeting-twh-1.mp3"
+      "audioUrl": "/audio/interactive/g24-finance-budgeting-twh-1.mp3",
+      "unitId": "finance-budgeting"
     },
     {
       "id": "g24-finance-budgeting-conv-1",
@@ -5914,7 +6149,8 @@
       ],
       "correctIndex": 2,
       "explanationFr": "Réponse naturelle adaptée au mot interrogatif (Finance & budget).",
-      "audioUrl": "/audio/interactive/g24-finance-budgeting-conv-1.mp3"
+      "audioUrl": "/audio/interactive/g24-finance-budgeting-conv-1.mp3",
+      "unitId": "finance-budgeting"
     },
     {
       "id": "g24-finance-budgeting-err-1",
@@ -5932,7 +6168,8 @@
       ],
       "errorIndex": 1,
       "correctedSegment": "very pleased",
-      "explanationFr": "Le ressenti d'une personne utilise le participe passé (-ed)."
+      "explanationFr": "Le ressenti d'une personne utilise le participe passé (-ed).",
+      "unitId": "finance-budgeting"
     },
     {
       "id": "g24-finance-budgeting-pair-1",
@@ -5968,7 +6205,8 @@
           "right": "conseiller"
         }
       ],
-      "explanationFr": "Vocabulaire haute fréquence du thème Finance & budget (B1/B2)."
+      "explanationFr": "Vocabulaire haute fréquence du thème Finance & budget (B1/B2).",
+      "unitId": "finance-budgeting"
     },
     {
       "id": "g24-finance-budgeting-ev-1",
@@ -5986,7 +6224,8 @@
         "Reach out to the front desk for additional documentation."
       ],
       "correctSentenceIndex": 1,
-      "explanationFr": "La phrase 2 énonce exactement le fait clé : « Our accountant verified the overdue invoice total. »"
+      "explanationFr": "La phrase 2 énonce exactement le fait clé : « Our accountant verified the overdue invoice total. »",
+      "unitId": "finance-budgeting"
     },
     {
       "id": "g24-finance-budgeting-ord-1",
@@ -6008,7 +6247,8 @@
         2
       ],
       "translationFr": "Notre comptable a vérifié le total de la facture échue.",
-      "explanationFr": "En anglais pro : Sujet + Verbe + Objet + Complément."
+      "explanationFr": "En anglais pro : Sujet + Verbe + Objet + Complément.",
+      "unitId": "finance-budgeting"
     },
     {
       "id": "g24-finance-budgeting-tf-1",
@@ -6020,7 +6260,8 @@
       "statement": "Our accountant verified the overdue invoice total",
       "statementFr": "Notre comptable a vérifié le total de la facture échue.",
       "isTrue": false,
-      "explanationFr": "Vérifie l'action exacte et le vocabulaire avant de valider."
+      "explanationFr": "Vérifie l'action exacte et le vocabulaire avant de valider.",
+      "unitId": "finance-budgeting"
     },
     {
       "id": "g24-finance-budgeting-story-1",
@@ -6078,7 +6319,8 @@
           "explanationFr": "Alex répond directement : « Twenty percent off the standard rate. »."
         }
       ],
-      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents."
+      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents.",
+      "unitId": "finance-budgeting"
     },
     {
       "id": "g24-finance-budgeting-twh-2",
@@ -6104,7 +6346,8 @@
       "translationFr": "Les salaires sont révisés chaque année en janvier.",
       "accent": "US",
       "explanationFr": "Structure fréquente en Finance & budget (B1/B2).",
-      "audioUrl": "/audio/interactive/g24-finance-budgeting-twh-2.mp3"
+      "audioUrl": "/audio/interactive/g24-finance-budgeting-twh-2.mp3",
+      "unitId": "finance-budgeting"
     },
     {
       "id": "g24-finance-budgeting-conv-2",
@@ -6122,7 +6365,8 @@
       ],
       "correctIndex": 1,
       "explanationFr": "Réponse naturelle adaptée au mot interrogatif (Finance & budget).",
-      "audioUrl": "/audio/interactive/g24-finance-budgeting-conv-2.mp3"
+      "audioUrl": "/audio/interactive/g24-finance-budgeting-conv-2.mp3",
+      "unitId": "finance-budgeting"
     },
     {
       "id": "g24-finance-budgeting-err-2",
@@ -6140,7 +6384,8 @@
       ],
       "errorIndex": 1,
       "correctedSegment": "meet the deadline",
-      "explanationFr": "Collocation figée ETS : « meet a deadline »."
+      "explanationFr": "Collocation figée ETS : « meet a deadline ».",
+      "unitId": "finance-budgeting"
     },
     {
       "id": "g24-finance-budgeting-pair-2",
@@ -6176,7 +6421,8 @@
           "right": "vérifier"
         }
       ],
-      "explanationFr": "Vocabulaire haute fréquence du thème Finance & budget (B1/B2)."
+      "explanationFr": "Vocabulaire haute fréquence du thème Finance & budget (B1/B2).",
+      "unitId": "finance-budgeting"
     },
     {
       "id": "g24-finance-budgeting-ev-2",
@@ -6194,7 +6440,8 @@
         "Reach out to the front desk for additional documentation."
       ],
       "correctSentenceIndex": 1,
-      "explanationFr": "La phrase 2 énonce exactement le fait clé : « Salaries are reviewed annually every January. »"
+      "explanationFr": "La phrase 2 énonce exactement le fait clé : « Salaries are reviewed annually every January. »",
+      "unitId": "finance-budgeting"
     },
     {
       "id": "g24-finance-budgeting-ord-2",
@@ -6216,7 +6463,8 @@
         2
       ],
       "translationFr": "Les salaires sont révisés chaque année en janvier.",
-      "explanationFr": "En anglais pro : Sujet + Verbe + Objet + Complément."
+      "explanationFr": "En anglais pro : Sujet + Verbe + Objet + Complément.",
+      "unitId": "finance-budgeting"
     },
     {
       "id": "g24-finance-budgeting-tf-2",
@@ -6228,7 +6476,8 @@
       "statement": "Salaries are reviewed annually every January",
       "statementFr": "Les salaires sont révisés chaque année en janvier.",
       "isTrue": true,
-      "explanationFr": "Vérifie l'action exacte et le vocabulaire avant de valider."
+      "explanationFr": "Vérifie l'action exacte et le vocabulaire avant de valider.",
+      "unitId": "finance-budgeting"
     },
     {
       "id": "g24-finance-budgeting-story-2",
@@ -6286,7 +6535,8 @@
           "explanationFr": "Claire répond directement : « Before the end of April. »."
         }
       ],
-      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents."
+      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents.",
+      "unitId": "finance-budgeting"
     },
     {
       "id": "g24-finance-budgeting-story-3",
@@ -6344,7 +6594,8 @@
           "explanationFr": "Liam répond directement : « Only the finance director. »."
         }
       ],
-      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents."
+      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents.",
+      "unitId": "finance-budgeting"
     },
     {
       "id": "g24-corporate-dev-twh-1",
@@ -6371,7 +6622,8 @@
       "translationFr": "La fusion stimulera notre expansion européenne.",
       "accent": "US",
       "explanationFr": "Structure fréquente en Développement (B1/B2).",
-      "audioUrl": "/audio/interactive/g24-corporate-dev-twh-1.mp3"
+      "audioUrl": "/audio/interactive/g24-corporate-dev-twh-1.mp3",
+      "unitId": "corporate-dev"
     },
     {
       "id": "g24-corporate-dev-conv-1",
@@ -6389,7 +6641,8 @@
       ],
       "correctIndex": 1,
       "explanationFr": "Réponse naturelle adaptée au mot interrogatif (Développement).",
-      "audioUrl": "/audio/interactive/g24-corporate-dev-conv-1.mp3"
+      "audioUrl": "/audio/interactive/g24-corporate-dev-conv-1.mp3",
+      "unitId": "corporate-dev"
     },
     {
       "id": "g24-corporate-dev-err-1",
@@ -6407,7 +6660,8 @@
       ],
       "errorIndex": 2,
       "correctedSegment": "is ready",
-      "explanationFr": "« Each of + pluriel » exige un verbe au singulier : « is ready »."
+      "explanationFr": "« Each of + pluriel » exige un verbe au singulier : « is ready ».",
+      "unitId": "corporate-dev"
     },
     {
       "id": "g24-corporate-dev-pair-1",
@@ -6443,7 +6697,8 @@
           "right": "impact"
         }
       ],
-      "explanationFr": "Vocabulaire haute fréquence du thème Développement (B1/B2)."
+      "explanationFr": "Vocabulaire haute fréquence du thème Développement (B1/B2).",
+      "unitId": "corporate-dev"
     },
     {
       "id": "g24-corporate-dev-ev-1",
@@ -6461,7 +6716,8 @@
         "Reach out to the front desk for additional documentation."
       ],
       "correctSentenceIndex": 1,
-      "explanationFr": "La phrase 2 énonce exactement le fait clé : « The merger will boost our European expansion. »"
+      "explanationFr": "La phrase 2 énonce exactement le fait clé : « The merger will boost our European expansion. »",
+      "unitId": "corporate-dev"
     },
     {
       "id": "g24-corporate-dev-ord-1",
@@ -6483,7 +6739,8 @@
         2
       ],
       "translationFr": "La fusion stimulera notre expansion européenne.",
-      "explanationFr": "En anglais pro : Sujet + Verbe + Objet + Complément."
+      "explanationFr": "En anglais pro : Sujet + Verbe + Objet + Complément.",
+      "unitId": "corporate-dev"
     },
     {
       "id": "g24-corporate-dev-tf-1",
@@ -6495,7 +6752,8 @@
       "statement": "The merger will boost our European expansion",
       "statementFr": "La fusion stimulera notre expansion européenne.",
       "isTrue": true,
-      "explanationFr": "Vérifie l'action exacte et le vocabulaire avant de valider."
+      "explanationFr": "Vérifie l'action exacte et le vocabulaire avant de valider.",
+      "unitId": "corporate-dev"
     },
     {
       "id": "g24-corporate-dev-story-1",
@@ -6553,7 +6811,8 @@
           "explanationFr": "Claire répond directement : « Early next quarter. »."
         }
       ],
-      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents."
+      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents.",
+      "unitId": "corporate-dev"
     },
     {
       "id": "g24-corporate-dev-twh-2",
@@ -6580,7 +6839,8 @@
       "translationFr": "Notre entreprise a dévoilé un logo moderne hier.",
       "accent": "UK",
       "explanationFr": "Structure fréquente en Développement (B1/B2).",
-      "audioUrl": "/audio/interactive/g24-corporate-dev-twh-2.mp3"
+      "audioUrl": "/audio/interactive/g24-corporate-dev-twh-2.mp3",
+      "unitId": "corporate-dev"
     },
     {
       "id": "g24-corporate-dev-conv-2",
@@ -6598,7 +6858,8 @@
       ],
       "correctIndex": 0,
       "explanationFr": "Réponse naturelle adaptée au mot interrogatif (Développement).",
-      "audioUrl": "/audio/interactive/g24-corporate-dev-conv-2.mp3"
+      "audioUrl": "/audio/interactive/g24-corporate-dev-conv-2.mp3",
+      "unitId": "corporate-dev"
     },
     {
       "id": "g24-corporate-dev-err-2",
@@ -6616,7 +6877,8 @@
       ],
       "errorIndex": 2,
       "correctedSegment": "clearly",
-      "explanationFr": "Après un verbe d'action, il faut un adverbe (-ly) : « clearly »."
+      "explanationFr": "Après un verbe d'action, il faut un adverbe (-ly) : « clearly ».",
+      "unitId": "corporate-dev"
     },
     {
       "id": "g24-corporate-dev-pair-2",
@@ -6652,7 +6914,8 @@
           "right": "anniversaire (d'entreprise)"
         }
       ],
-      "explanationFr": "Vocabulaire haute fréquence du thème Développement (B1/B2)."
+      "explanationFr": "Vocabulaire haute fréquence du thème Développement (B1/B2).",
+      "unitId": "corporate-dev"
     },
     {
       "id": "g24-corporate-dev-ev-2",
@@ -6670,7 +6933,8 @@
         "Reach out to the front desk for additional documentation."
       ],
       "correctSentenceIndex": 1,
-      "explanationFr": "La phrase 2 énonce exactement le fait clé : « Our firm unveiled a modern logo yesterday. »"
+      "explanationFr": "La phrase 2 énonce exactement le fait clé : « Our firm unveiled a modern logo yesterday. »",
+      "unitId": "corporate-dev"
     },
     {
       "id": "g24-corporate-dev-ord-2",
@@ -6692,7 +6956,8 @@
         2
       ],
       "translationFr": "Notre entreprise a dévoilé un logo moderne hier.",
-      "explanationFr": "En anglais pro : Sujet + Verbe + Objet + Complément."
+      "explanationFr": "En anglais pro : Sujet + Verbe + Objet + Complément.",
+      "unitId": "corporate-dev"
     },
     {
       "id": "g24-corporate-dev-tf-2",
@@ -6704,7 +6969,8 @@
       "statement": "Our firm unveiled a modern logo yesterday",
       "statementFr": "Notre entreprise a dévoilé un logo moderne hier.",
       "isTrue": false,
-      "explanationFr": "Vérifie l'action exacte et le vocabulaire avant de valider."
+      "explanationFr": "Vérifie l'action exacte et le vocabulaire avant de valider.",
+      "unitId": "corporate-dev"
     },
     {
       "id": "g24-corporate-dev-story-2",
@@ -6762,7 +7028,8 @@
           "explanationFr": "Liam répond directement : « To stay closer to clients. »."
         }
       ],
-      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents."
+      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents.",
+      "unitId": "corporate-dev"
     },
     {
       "id": "g24-corporate-dev-twh-3",
@@ -6788,7 +7055,8 @@
       "translationFr": "Les analystes ont salué notre croissance régulière.",
       "accent": "CA",
       "explanationFr": "Structure fréquente en Développement (B1/B2).",
-      "audioUrl": "/audio/interactive/g24-corporate-dev-twh-3.mp3"
+      "audioUrl": "/audio/interactive/g24-corporate-dev-twh-3.mp3",
+      "unitId": "corporate-dev"
     },
     {
       "id": "g24-corporate-dev-story-3",
@@ -6846,7 +7114,8 @@
           "explanationFr": "Maya répond directement : « Our strategy advisor. »."
         }
       ],
-      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents."
+      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents.",
+      "unitId": "corporate-dev"
     },
     {
       "id": "g24-manufacturing-twh-1",
@@ -6873,7 +7142,8 @@
       "translationFr": "Les cartons ont été rangés sur des étagères métalliques.",
       "accent": "UK",
       "explanationFr": "Structure fréquente en Production & industrie (B1/B2).",
-      "audioUrl": "/audio/interactive/g24-manufacturing-twh-1.mp3"
+      "audioUrl": "/audio/interactive/g24-manufacturing-twh-1.mp3",
+      "unitId": "manufacturing"
     },
     {
       "id": "g24-manufacturing-conv-1",
@@ -6891,7 +7161,8 @@
       ],
       "correctIndex": 0,
       "explanationFr": "Réponse naturelle adaptée au mot interrogatif (Production & industrie).",
-      "audioUrl": "/audio/interactive/g24-manufacturing-conv-1.mp3"
+      "audioUrl": "/audio/interactive/g24-manufacturing-conv-1.mp3",
+      "unitId": "manufacturing"
     },
     {
       "id": "g24-manufacturing-err-1",
@@ -6909,7 +7180,8 @@
       ],
       "errorIndex": 1,
       "correctedSegment": "to meeting",
-      "explanationFr": "« look forward to » est suivi du gérondif (-ing) : « to meeting »."
+      "explanationFr": "« look forward to » est suivi du gérondif (-ing) : « to meeting ».",
+      "unitId": "manufacturing"
     },
     {
       "id": "g24-manufacturing-pair-1",
@@ -6945,7 +7217,8 @@
           "right": "entrepôt"
         }
       ],
-      "explanationFr": "Vocabulaire haute fréquence du thème Production & industrie (B1/B2)."
+      "explanationFr": "Vocabulaire haute fréquence du thème Production & industrie (B1/B2).",
+      "unitId": "manufacturing"
     },
     {
       "id": "g24-manufacturing-ev-1",
@@ -6963,7 +7236,8 @@
         "Reach out to the front desk for additional documentation."
       ],
       "correctSentenceIndex": 1,
-      "explanationFr": "La phrase 2 énonce exactement le fait clé : « Boxes have been arranged on metal shelves. »"
+      "explanationFr": "La phrase 2 énonce exactement le fait clé : « Boxes have been arranged on metal shelves. »",
+      "unitId": "manufacturing"
     },
     {
       "id": "g24-manufacturing-ord-1",
@@ -6985,7 +7259,8 @@
         2
       ],
       "translationFr": "Les cartons ont été rangés sur des étagères métalliques.",
-      "explanationFr": "En anglais pro : Sujet + Verbe + Objet + Complément."
+      "explanationFr": "En anglais pro : Sujet + Verbe + Objet + Complément.",
+      "unitId": "manufacturing"
     },
     {
       "id": "g24-manufacturing-tf-1",
@@ -6997,7 +7272,8 @@
       "statement": "Boxes have been arranged on metal shelves",
       "statementFr": "Les cartons ont été rangés sur des étagères métalliques.",
       "isTrue": false,
-      "explanationFr": "Vérifie l'action exacte et le vocabulaire avant de valider."
+      "explanationFr": "Vérifie l'action exacte et le vocabulaire avant de valider.",
+      "unitId": "manufacturing"
     },
     {
       "id": "g24-manufacturing-story-1",
@@ -7055,7 +7331,8 @@
           "explanationFr": "Liam répond directement : « In loading dock three. »."
         }
       ],
-      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents."
+      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents.",
+      "unitId": "manufacturing"
     },
     {
       "id": "g24-manufacturing-twh-2",
@@ -7082,7 +7359,8 @@
       "translationFr": "Chaque lot passe un contrôle qualité strict.",
       "accent": "CA",
       "explanationFr": "Structure fréquente en Production & industrie (B1/B2).",
-      "audioUrl": "/audio/interactive/g24-manufacturing-twh-2.mp3"
+      "audioUrl": "/audio/interactive/g24-manufacturing-twh-2.mp3",
+      "unitId": "manufacturing"
     },
     {
       "id": "g24-manufacturing-conv-2",
@@ -7100,7 +7378,8 @@
       ],
       "correctIndex": 2,
       "explanationFr": "Réponse naturelle adaptée au mot interrogatif (Production & industrie).",
-      "audioUrl": "/audio/interactive/g24-manufacturing-conv-2.mp3"
+      "audioUrl": "/audio/interactive/g24-manufacturing-conv-2.mp3",
+      "unitId": "manufacturing"
     },
     {
       "id": "g24-manufacturing-err-2",
@@ -7118,7 +7397,8 @@
       ],
       "errorIndex": 2,
       "correctedSegment": "will have finalized",
-      "explanationFr": "« By + date future » déclenche le future perfect."
+      "explanationFr": "« By + date future » déclenche le future perfect.",
+      "unitId": "manufacturing"
     },
     {
       "id": "g24-manufacturing-pair-2",
@@ -7154,7 +7434,8 @@
           "right": "distribution"
         }
       ],
-      "explanationFr": "Vocabulaire haute fréquence du thème Production & industrie (B1/B2)."
+      "explanationFr": "Vocabulaire haute fréquence du thème Production & industrie (B1/B2).",
+      "unitId": "manufacturing"
     },
     {
       "id": "g24-manufacturing-ev-2",
@@ -7172,7 +7453,8 @@
         "Reach out to the front desk for additional documentation."
       ],
       "correctSentenceIndex": 1,
-      "explanationFr": "La phrase 2 énonce exactement le fait clé : « Every batch passes a strict quality inspection. »"
+      "explanationFr": "La phrase 2 énonce exactement le fait clé : « Every batch passes a strict quality inspection. »",
+      "unitId": "manufacturing"
     },
     {
       "id": "g24-manufacturing-ord-2",
@@ -7194,7 +7476,8 @@
         2
       ],
       "translationFr": "Chaque lot passe un contrôle qualité strict.",
-      "explanationFr": "En anglais pro : Sujet + Verbe + Objet + Complément."
+      "explanationFr": "En anglais pro : Sujet + Verbe + Objet + Complément.",
+      "unitId": "manufacturing"
     },
     {
       "id": "g24-manufacturing-tf-2",
@@ -7206,7 +7489,8 @@
       "statement": "Every batch passes a strict quality inspection",
       "statementFr": "Chaque lot passe un contrôle qualité strict.",
       "isTrue": true,
-      "explanationFr": "Vérifie l'action exacte et le vocabulaire avant de valider."
+      "explanationFr": "Vérifie l'action exacte et le vocabulaire avant de valider.",
+      "unitId": "manufacturing"
     },
     {
       "id": "g24-manufacturing-story-2",
@@ -7264,7 +7548,8 @@
           "explanationFr": "Maya répond directement : « The senior safety engineer. »."
         }
       ],
-      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents."
+      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents.",
+      "unitId": "manufacturing"
     },
     {
       "id": "g24-manufacturing-story-3",
@@ -7322,7 +7607,8 @@
           "explanationFr": "Alex répond directement : « A minor chip shortage occurred. »."
         }
       ],
-      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents."
+      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents.",
+      "unitId": "manufacturing"
     },
     {
       "id": "g24-technical-areas-twh-1",
@@ -7349,7 +7635,8 @@
       "translationFr": "Les développeurs doivent changer le mot de passe chaque mois.",
       "accent": "CA",
       "explanationFr": "Structure fréquente en Technologies & IT (B2/C1).",
-      "audioUrl": "/audio/interactive/g24-technical-areas-twh-1.mp3"
+      "audioUrl": "/audio/interactive/g24-technical-areas-twh-1.mp3",
+      "unitId": "technical-areas"
     },
     {
       "id": "g24-technical-areas-conv-1",
@@ -7367,7 +7654,8 @@
       ],
       "correctIndex": 2,
       "explanationFr": "Réponse naturelle adaptée au mot interrogatif (Technologies & IT).",
-      "audioUrl": "/audio/interactive/g24-technical-areas-conv-1.mp3"
+      "audioUrl": "/audio/interactive/g24-technical-areas-conv-1.mp3",
+      "unitId": "technical-areas"
     },
     {
       "id": "g24-technical-areas-err-1",
@@ -7385,7 +7673,8 @@
       ],
       "errorIndex": 1,
       "correctedSegment": "on Monday",
-      "explanationFr": "Devant un jour de la semaine, la préposition est « on »."
+      "explanationFr": "Devant un jour de la semaine, la préposition est « on ».",
+      "unitId": "technical-areas"
     },
     {
       "id": "g24-technical-areas-pair-1",
@@ -7421,7 +7710,8 @@
           "right": "mettre à niveau / surclasser"
         }
       ],
-      "explanationFr": "Vocabulaire haute fréquence du thème Technologies & IT (B2/C1)."
+      "explanationFr": "Vocabulaire haute fréquence du thème Technologies & IT (B2/C1).",
+      "unitId": "technical-areas"
     },
     {
       "id": "g24-technical-areas-ev-1",
@@ -7439,7 +7729,8 @@
         "Reach out to the front desk for additional documentation."
       ],
       "correctSentenceIndex": 1,
-      "explanationFr": "La phrase 2 énonce exactement le fait clé : « Developers must update the security password monthly. »"
+      "explanationFr": "La phrase 2 énonce exactement le fait clé : « Developers must update the security password monthly. »",
+      "unitId": "technical-areas"
     },
     {
       "id": "g24-technical-areas-ord-1",
@@ -7461,7 +7752,8 @@
         2
       ],
       "translationFr": "Les développeurs doivent changer le mot de passe chaque mois.",
-      "explanationFr": "En anglais pro : Sujet + Verbe + Objet + Complément."
+      "explanationFr": "En anglais pro : Sujet + Verbe + Objet + Complément.",
+      "unitId": "technical-areas"
     },
     {
       "id": "g24-technical-areas-tf-1",
@@ -7473,7 +7765,8 @@
       "statement": "Developers must update the security password monthly",
       "statementFr": "Les développeurs doivent changer le mot de passe chaque mois.",
       "isTrue": true,
-      "explanationFr": "Vérifie l'action exacte et le vocabulaire avant de valider."
+      "explanationFr": "Vérifie l'action exacte et le vocabulaire avant de valider.",
+      "unitId": "technical-areas"
     },
     {
       "id": "g24-technical-areas-story-1",
@@ -7531,7 +7824,8 @@
           "explanationFr": "Maya répond directement : « The system administrator. »."
         }
       ],
-      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents."
+      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents.",
+      "unitId": "technical-areas"
     },
     {
       "id": "g24-technical-areas-twh-2",
@@ -7558,7 +7852,8 @@
       "translationFr": "Les sauvegardes automatiques tournent chaque soir à minuit.",
       "accent": "AU",
       "explanationFr": "Structure fréquente en Technologies & IT (B2/C1).",
-      "audioUrl": "/audio/interactive/g24-technical-areas-twh-2.mp3"
+      "audioUrl": "/audio/interactive/g24-technical-areas-twh-2.mp3",
+      "unitId": "technical-areas"
     },
     {
       "id": "g24-technical-areas-conv-2",
@@ -7576,7 +7871,8 @@
       ],
       "correctIndex": 1,
       "explanationFr": "Réponse naturelle adaptée au mot interrogatif (Technologies & IT).",
-      "audioUrl": "/audio/interactive/g24-technical-areas-conv-2.mp3"
+      "audioUrl": "/audio/interactive/g24-technical-areas-conv-2.mp3",
+      "unitId": "technical-areas"
     },
     {
       "id": "g24-technical-areas-err-2",
@@ -7594,7 +7890,8 @@
       ],
       "errorIndex": 2,
       "correctedSegment": "himself",
-      "explanationFr": "Pronom réfléchi d'emphase : « himself »."
+      "explanationFr": "Pronom réfléchi d'emphase : « himself ».",
+      "unitId": "technical-areas"
     },
     {
       "id": "g24-technical-areas-pair-2",
@@ -7630,7 +7927,8 @@
           "right": "innovant"
         }
       ],
-      "explanationFr": "Vocabulaire haute fréquence du thème Technologies & IT (B2/C1)."
+      "explanationFr": "Vocabulaire haute fréquence du thème Technologies & IT (B2/C1).",
+      "unitId": "technical-areas"
     },
     {
       "id": "g24-technical-areas-ev-2",
@@ -7648,7 +7946,8 @@
         "Reach out to the front desk for additional documentation."
       ],
       "correctSentenceIndex": 1,
-      "explanationFr": "La phrase 2 énonce exactement le fait clé : « Automated backups run every evening at midnight. »"
+      "explanationFr": "La phrase 2 énonce exactement le fait clé : « Automated backups run every evening at midnight. »",
+      "unitId": "technical-areas"
     },
     {
       "id": "g24-technical-areas-ord-2",
@@ -7670,7 +7969,8 @@
         2
       ],
       "translationFr": "Les sauvegardes automatiques tournent chaque soir à minuit.",
-      "explanationFr": "En anglais pro : Sujet + Verbe + Objet + Complément."
+      "explanationFr": "En anglais pro : Sujet + Verbe + Objet + Complément.",
+      "unitId": "technical-areas"
     },
     {
       "id": "g24-technical-areas-tf-2",
@@ -7682,7 +7982,8 @@
       "statement": "Automated backups run every evening at midnight",
       "statementFr": "Les sauvegardes automatiques tournent chaque soir à minuit.",
       "isTrue": false,
-      "explanationFr": "Vérifie l'action exacte et le vocabulaire avant de valider."
+      "explanationFr": "Vérifie l'action exacte et le vocabulaire avant de valider.",
+      "unitId": "technical-areas"
     },
     {
       "id": "g24-technical-areas-story-2",
@@ -7740,7 +8041,8 @@
           "explanationFr": "Alex répond directement : « Roughly ten minutes. »."
         }
       ],
-      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents."
+      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents.",
+      "unitId": "technical-areas"
     },
     {
       "id": "g24-technical-areas-twh-3",
@@ -7767,7 +8069,8 @@
       "translationFr": "Téléchargez le dernier correctif depuis notre portail.",
       "accent": "US",
       "explanationFr": "Structure fréquente en Technologies & IT (B2/C1).",
-      "audioUrl": "/audio/interactive/g24-technical-areas-twh-3.mp3"
+      "audioUrl": "/audio/interactive/g24-technical-areas-twh-3.mp3",
+      "unitId": "technical-areas"
     },
     {
       "id": "g24-technical-areas-story-3",
@@ -7825,7 +8128,8 @@
           "explanationFr": "Claire répond directement : « Every ninety days. »."
         }
       ],
-      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents."
+      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents.",
+      "unitId": "technical-areas"
     },
     {
       "id": "g24-housing-property-twh-1",
@@ -7852,7 +8156,8 @@
       "translationFr": "Le bail de nos bureaux expire en décembre.",
       "accent": "AU",
       "explanationFr": "Structure fréquente en Immobilier & locaux (B2/C1).",
-      "audioUrl": "/audio/interactive/g24-housing-property-twh-1.mp3"
+      "audioUrl": "/audio/interactive/g24-housing-property-twh-1.mp3",
+      "unitId": "housing-property"
     },
     {
       "id": "g24-housing-property-conv-1",
@@ -7870,7 +8175,8 @@
       ],
       "correctIndex": 1,
       "explanationFr": "Réponse naturelle adaptée au mot interrogatif (Immobilier & locaux).",
-      "audioUrl": "/audio/interactive/g24-housing-property-conv-1.mp3"
+      "audioUrl": "/audio/interactive/g24-housing-property-conv-1.mp3",
+      "unitId": "housing-property"
     },
     {
       "id": "g24-housing-property-err-1",
@@ -7888,7 +8194,8 @@
       ],
       "errorIndex": 1,
       "correctedSegment": "very pleased",
-      "explanationFr": "Le ressenti d'une personne utilise le participe passé (-ed)."
+      "explanationFr": "Le ressenti d'une personne utilise le participe passé (-ed).",
+      "unitId": "housing-property"
     },
     {
       "id": "g24-housing-property-pair-1",
@@ -7924,7 +8231,8 @@
           "right": "appareil ménager"
         }
       ],
-      "explanationFr": "Vocabulaire haute fréquence du thème Immobilier & locaux (B2/C1)."
+      "explanationFr": "Vocabulaire haute fréquence du thème Immobilier & locaux (B2/C1).",
+      "unitId": "housing-property"
     },
     {
       "id": "g24-housing-property-ev-1",
@@ -7942,7 +8250,8 @@
         "Reach out to the front desk for additional documentation."
       ],
       "correctSentenceIndex": 1,
-      "explanationFr": "La phrase 2 énonce exactement le fait clé : « Our downtown office lease expires in December. »"
+      "explanationFr": "La phrase 2 énonce exactement le fait clé : « Our downtown office lease expires in December. »",
+      "unitId": "housing-property"
     },
     {
       "id": "g24-housing-property-ord-1",
@@ -7964,7 +8273,8 @@
         2
       ],
       "translationFr": "Le bail de nos bureaux expire en décembre.",
-      "explanationFr": "En anglais pro : Sujet + Verbe + Objet + Complément."
+      "explanationFr": "En anglais pro : Sujet + Verbe + Objet + Complément.",
+      "unitId": "housing-property"
     },
     {
       "id": "g24-housing-property-tf-1",
@@ -7976,7 +8286,8 @@
       "statement": "Our downtown office lease expires in December",
       "statementFr": "Le bail de nos bureaux expire en décembre.",
       "isTrue": false,
-      "explanationFr": "Vérifie l'action exacte et le vocabulaire avant de valider."
+      "explanationFr": "Vérifie l'action exacte et le vocabulaire avant de valider.",
+      "unitId": "housing-property"
     },
     {
       "id": "g24-housing-property-story-1",
@@ -8034,7 +8345,8 @@
           "explanationFr": "Alex répond directement : « For scheduled renovation work. »."
         }
       ],
-      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents."
+      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents.",
+      "unitId": "housing-property"
     },
     {
       "id": "g24-housing-property-twh-2",
@@ -8060,7 +8372,8 @@
       "translationFr": "La maintenance a réparé la fuite d'eau rapidement.",
       "accent": "US",
       "explanationFr": "Structure fréquente en Immobilier & locaux (B2/C1).",
-      "audioUrl": "/audio/interactive/g24-housing-property-twh-2.mp3"
+      "audioUrl": "/audio/interactive/g24-housing-property-twh-2.mp3",
+      "unitId": "housing-property"
     },
     {
       "id": "g24-housing-property-conv-2",
@@ -8078,7 +8391,8 @@
       ],
       "correctIndex": 0,
       "explanationFr": "Réponse naturelle adaptée au mot interrogatif (Immobilier & locaux).",
-      "audioUrl": "/audio/interactive/g24-housing-property-conv-2.mp3"
+      "audioUrl": "/audio/interactive/g24-housing-property-conv-2.mp3",
+      "unitId": "housing-property"
     },
     {
       "id": "g24-housing-property-err-2",
@@ -8096,7 +8410,8 @@
       ],
       "errorIndex": 1,
       "correctedSegment": "meet the deadline",
-      "explanationFr": "Collocation figée ETS : « meet a deadline »."
+      "explanationFr": "Collocation figée ETS : « meet a deadline ».",
+      "unitId": "housing-property"
     },
     {
       "id": "g24-housing-property-pair-2",
@@ -8132,7 +8447,8 @@
           "right": "entrepreneur / prestataire"
         }
       ],
-      "explanationFr": "Vocabulaire haute fréquence du thème Immobilier & locaux (B2/C1)."
+      "explanationFr": "Vocabulaire haute fréquence du thème Immobilier & locaux (B2/C1).",
+      "unitId": "housing-property"
     },
     {
       "id": "g24-housing-property-ev-2",
@@ -8150,7 +8466,8 @@
         "Reach out to the front desk for additional documentation."
       ],
       "correctSentenceIndex": 1,
-      "explanationFr": "La phrase 2 énonce exactement le fait clé : « Maintenance repaired the water leak quickly. »"
+      "explanationFr": "La phrase 2 énonce exactement le fait clé : « Maintenance repaired the water leak quickly. »",
+      "unitId": "housing-property"
     },
     {
       "id": "g24-housing-property-ord-2",
@@ -8172,7 +8489,8 @@
         2
       ],
       "translationFr": "La maintenance a réparé la fuite d'eau rapidement.",
-      "explanationFr": "En anglais pro : Sujet + Verbe + Objet + Complément."
+      "explanationFr": "En anglais pro : Sujet + Verbe + Objet + Complément.",
+      "unitId": "housing-property"
     },
     {
       "id": "g24-housing-property-tf-2",
@@ -8184,7 +8502,8 @@
       "statement": "Maintenance repaired the water leak quickly",
       "statementFr": "La maintenance a réparé la fuite d'eau rapidement.",
       "isTrue": true,
-      "explanationFr": "Vérifie l'action exacte et le vocabulaire avant de valider."
+      "explanationFr": "Vérifie l'action exacte et le vocabulaire avant de valider.",
+      "unitId": "housing-property"
     },
     {
       "id": "g24-housing-property-story-2",
@@ -8242,7 +8561,8 @@
           "explanationFr": "Claire répond directement : « Just behind the atrium. »."
         }
       ],
-      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents."
+      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents.",
+      "unitId": "housing-property"
     },
     {
       "id": "g24-housing-property-twh-3",
@@ -8269,7 +8589,8 @@
       "translationFr": "Veuillez garder la sortie de secours dégagée.",
       "accent": "UK",
       "explanationFr": "Structure fréquente en Immobilier & locaux (B2/C1).",
-      "audioUrl": "/audio/interactive/g24-housing-property-twh-3.mp3"
+      "audioUrl": "/audio/interactive/g24-housing-property-twh-3.mp3",
+      "unitId": "housing-property"
     },
     {
       "id": "g24-housing-property-story-3",
@@ -8327,7 +8648,8 @@
           "explanationFr": "Liam répond directement : « A licensed local plumber. »."
         }
       ],
-      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents."
+      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents.",
+      "unitId": "housing-property"
     },
     {
       "id": "g24-health-twh-1",
@@ -8353,7 +8675,8 @@
       "translationFr": "Les employés à temps plein ont droit au dentaire.",
       "accent": "US",
       "explanationFr": "Structure fréquente en Santé & bien-être (B2/C1).",
-      "audioUrl": "/audio/interactive/g24-health-twh-1.mp3"
+      "audioUrl": "/audio/interactive/g24-health-twh-1.mp3",
+      "unitId": "health"
     },
     {
       "id": "g24-health-conv-1",
@@ -8371,7 +8694,8 @@
       ],
       "correctIndex": 0,
       "explanationFr": "Réponse naturelle adaptée au mot interrogatif (Santé & bien-être).",
-      "audioUrl": "/audio/interactive/g24-health-conv-1.mp3"
+      "audioUrl": "/audio/interactive/g24-health-conv-1.mp3",
+      "unitId": "health"
     },
     {
       "id": "g24-health-err-1",
@@ -8389,7 +8713,8 @@
       ],
       "errorIndex": 2,
       "correctedSegment": "is ready",
-      "explanationFr": "« Each of + pluriel » exige un verbe au singulier : « is ready »."
+      "explanationFr": "« Each of + pluriel » exige un verbe au singulier : « is ready ».",
+      "unitId": "health"
     },
     {
       "id": "g24-health-pair-1",
@@ -8425,7 +8750,8 @@
           "right": "grippe"
         }
       ],
-      "explanationFr": "Vocabulaire haute fréquence du thème Santé & bien-être (B2/C1)."
+      "explanationFr": "Vocabulaire haute fréquence du thème Santé & bien-être (B2/C1).",
+      "unitId": "health"
     },
     {
       "id": "g24-health-ev-1",
@@ -8443,7 +8769,8 @@
         "Reach out to the front desk for additional documentation."
       ],
       "correctSentenceIndex": 1,
-      "explanationFr": "La phrase 2 énonce exactement le fait clé : « Full-time employees qualify for dental benefits. »"
+      "explanationFr": "La phrase 2 énonce exactement le fait clé : « Full-time employees qualify for dental benefits. »",
+      "unitId": "health"
     },
     {
       "id": "g24-health-ord-1",
@@ -8465,7 +8792,8 @@
         2
       ],
       "translationFr": "Les employés à temps plein ont droit au dentaire.",
-      "explanationFr": "En anglais pro : Sujet + Verbe + Objet + Complément."
+      "explanationFr": "En anglais pro : Sujet + Verbe + Objet + Complément.",
+      "unitId": "health"
     },
     {
       "id": "g24-health-tf-1",
@@ -8477,7 +8805,8 @@
       "statement": "Full-time employees qualify for dental benefits",
       "statementFr": "Les employés à temps plein ont droit au dentaire.",
       "isTrue": true,
-      "explanationFr": "Vérifie l'action exacte et le vocabulaire avant de valider."
+      "explanationFr": "Vérifie l'action exacte et le vocabulaire avant de valider.",
+      "unitId": "health"
     },
     {
       "id": "g24-health-story-1",
@@ -8535,7 +8864,8 @@
           "explanationFr": "Claire répond directement : « At eight thirty every weekday. »."
         }
       ],
-      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents."
+      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents.",
+      "unitId": "health"
     },
     {
       "id": "g24-health-twh-2",
@@ -8563,7 +8893,8 @@
       "translationFr": "La salle de sport ouvre à 6h30 chaque jour.",
       "accent": "UK",
       "explanationFr": "Structure fréquente en Santé & bien-être (B2/C1).",
-      "audioUrl": "/audio/interactive/g24-health-twh-2.mp3"
+      "audioUrl": "/audio/interactive/g24-health-twh-2.mp3",
+      "unitId": "health"
     },
     {
       "id": "g24-health-conv-2",
@@ -8581,7 +8912,8 @@
       ],
       "correctIndex": 2,
       "explanationFr": "Réponse naturelle adaptée au mot interrogatif (Santé & bien-être).",
-      "audioUrl": "/audio/interactive/g24-health-conv-2.mp3"
+      "audioUrl": "/audio/interactive/g24-health-conv-2.mp3",
+      "unitId": "health"
     },
     {
       "id": "g24-health-err-2",
@@ -8599,7 +8931,8 @@
       ],
       "errorIndex": 2,
       "correctedSegment": "clearly",
-      "explanationFr": "Après un verbe d'action, il faut un adverbe (-ly) : « clearly »."
+      "explanationFr": "Après un verbe d'action, il faut un adverbe (-ly) : « clearly ».",
+      "unitId": "health"
     },
     {
       "id": "g24-health-pair-2",
@@ -8635,7 +8968,8 @@
           "right": "send in"
         }
       ],
-      "explanationFr": "Vocabulaire haute fréquence du thème Santé & bien-être (B2/C1)."
+      "explanationFr": "Vocabulaire haute fréquence du thème Santé & bien-être (B2/C1).",
+      "unitId": "health"
     },
     {
       "id": "g24-health-ev-2",
@@ -8653,7 +8987,8 @@
         "Reach out to the front desk for additional documentation."
       ],
       "correctSentenceIndex": 1,
-      "explanationFr": "La phrase 2 énonce exactement le fait clé : « The building gym opens at six thirty daily. »"
+      "explanationFr": "La phrase 2 énonce exactement le fait clé : « The building gym opens at six thirty daily. »",
+      "unitId": "health"
     },
     {
       "id": "g24-health-ord-2",
@@ -8675,7 +9010,8 @@
         2
       ],
       "translationFr": "La salle de sport ouvre à 6h30 chaque jour.",
-      "explanationFr": "En anglais pro : Sujet + Verbe + Objet + Complément."
+      "explanationFr": "En anglais pro : Sujet + Verbe + Objet + Complément.",
+      "unitId": "health"
     },
     {
       "id": "g24-health-tf-2",
@@ -8687,7 +9023,8 @@
       "statement": "The building gym opens at six thirty daily",
       "statementFr": "La salle de sport ouvre à 6h30 chaque jour.",
       "isTrue": false,
-      "explanationFr": "Vérifie l'action exacte et le vocabulaire avant de valider."
+      "explanationFr": "Vérifie l'action exacte et le vocabulaire avant de valider.",
+      "unitId": "health"
     },
     {
       "id": "g24-health-story-2",
@@ -8745,7 +9082,8 @@
           "explanationFr": "Liam répond directement : « At the HR reception desk. »."
         }
       ],
-      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents."
+      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents.",
+      "unitId": "health"
     },
     {
       "id": "g24-health-twh-3",
@@ -8773,7 +9111,8 @@
       "translationFr": "Des vaccins gratuits sont proposés dans le hall.",
       "accent": "CA",
       "explanationFr": "Structure fréquente en Santé & bien-être (B2/C1).",
-      "audioUrl": "/audio/interactive/g24-health-twh-3.mp3"
+      "audioUrl": "/audio/interactive/g24-health-twh-3.mp3",
+      "unitId": "health"
     },
     {
       "id": "g24-health-story-3",
@@ -8831,7 +9170,8 @@
           "explanationFr": "Maya répond directement : « A certified specialist. »."
         }
       ],
-      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents."
+      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents.",
+      "unitId": "health"
     },
     {
       "id": "g24-entertainment-twh-1",
@@ -8858,7 +9198,8 @@
       "translationFr": "Chaque participant reçoit un programme imprimé.",
       "accent": "UK",
       "explanationFr": "Structure fréquente en Événements & culture (B2/C1).",
-      "audioUrl": "/audio/interactive/g24-entertainment-twh-1.mp3"
+      "audioUrl": "/audio/interactive/g24-entertainment-twh-1.mp3",
+      "unitId": "entertainment"
     },
     {
       "id": "g24-entertainment-conv-1",
@@ -8876,7 +9217,8 @@
       ],
       "correctIndex": 2,
       "explanationFr": "Réponse naturelle adaptée au mot interrogatif (Événements & culture).",
-      "audioUrl": "/audio/interactive/g24-entertainment-conv-1.mp3"
+      "audioUrl": "/audio/interactive/g24-entertainment-conv-1.mp3",
+      "unitId": "entertainment"
     },
     {
       "id": "g24-entertainment-err-1",
@@ -8894,7 +9236,8 @@
       ],
       "errorIndex": 1,
       "correctedSegment": "to meeting",
-      "explanationFr": "« look forward to » est suivi du gérondif (-ing) : « to meeting »."
+      "explanationFr": "« look forward to » est suivi du gérondif (-ing) : « to meeting ».",
+      "unitId": "entertainment"
     },
     {
       "id": "g24-entertainment-pair-1",
@@ -8930,7 +9273,8 @@
           "right": "football"
         }
       ],
-      "explanationFr": "Vocabulaire haute fréquence du thème Événements & culture (B2/C1)."
+      "explanationFr": "Vocabulaire haute fréquence du thème Événements & culture (B2/C1).",
+      "unitId": "entertainment"
     },
     {
       "id": "g24-entertainment-ev-1",
@@ -8948,7 +9292,8 @@
         "Reach out to the front desk for additional documentation."
       ],
       "correctSentenceIndex": 1,
-      "explanationFr": "La phrase 2 énonce exactement le fait clé : « Every attendee receives a printed event schedule. »"
+      "explanationFr": "La phrase 2 énonce exactement le fait clé : « Every attendee receives a printed event schedule. »",
+      "unitId": "entertainment"
     },
     {
       "id": "g24-entertainment-ord-1",
@@ -8970,7 +9315,8 @@
         2
       ],
       "translationFr": "Chaque participant reçoit un programme imprimé.",
-      "explanationFr": "En anglais pro : Sujet + Verbe + Objet + Complément."
+      "explanationFr": "En anglais pro : Sujet + Verbe + Objet + Complément.",
+      "unitId": "entertainment"
     },
     {
       "id": "g24-entertainment-tf-1",
@@ -8982,7 +9328,8 @@
       "statement": "Every attendee receives a printed event schedule",
       "statementFr": "Chaque participant reçoit un programme imprimé.",
       "isTrue": false,
-      "explanationFr": "Vérifie l'action exacte et le vocabulaire avant de valider."
+      "explanationFr": "Vérifie l'action exacte et le vocabulaire avant de valider.",
+      "unitId": "entertainment"
     },
     {
       "id": "g24-entertainment-story-1",
@@ -9040,7 +9387,8 @@
           "explanationFr": "Liam répond directement : « On the ground floor left. »."
         }
       ],
-      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents."
+      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents.",
+      "unitId": "entertainment"
     },
     {
       "id": "g24-entertainment-twh-2",
@@ -9067,7 +9415,8 @@
       "translationFr": "Les photos au flash sont interdites dans la galerie.",
       "accent": "CA",
       "explanationFr": "Structure fréquente en Événements & culture (B2/C1).",
-      "audioUrl": "/audio/interactive/g24-entertainment-twh-2.mp3"
+      "audioUrl": "/audio/interactive/g24-entertainment-twh-2.mp3",
+      "unitId": "entertainment"
     },
     {
       "id": "g24-entertainment-conv-2",
@@ -9085,7 +9434,8 @@
       ],
       "correctIndex": 1,
       "explanationFr": "Réponse naturelle adaptée au mot interrogatif (Événements & culture).",
-      "audioUrl": "/audio/interactive/g24-entertainment-conv-2.mp3"
+      "audioUrl": "/audio/interactive/g24-entertainment-conv-2.mp3",
+      "unitId": "entertainment"
     },
     {
       "id": "g24-entertainment-err-2",
@@ -9103,7 +9453,8 @@
       ],
       "errorIndex": 2,
       "correctedSegment": "will have finalized",
-      "explanationFr": "« By + date future » déclenche le future perfect."
+      "explanationFr": "« By + date future » déclenche le future perfect.",
+      "unitId": "entertainment"
     },
     {
       "id": "g24-entertainment-pair-2",
@@ -9139,7 +9490,8 @@
           "right": "stade"
         }
       ],
-      "explanationFr": "Vocabulaire haute fréquence du thème Événements & culture (B2/C1)."
+      "explanationFr": "Vocabulaire haute fréquence du thème Événements & culture (B2/C1).",
+      "unitId": "entertainment"
     },
     {
       "id": "g24-entertainment-ev-2",
@@ -9157,7 +9509,8 @@
         "Reach out to the front desk for additional documentation."
       ],
       "correctSentenceIndex": 1,
-      "explanationFr": "La phrase 2 énonce exactement le fait clé : « Flash photography is prohibited inside the gallery. »"
+      "explanationFr": "La phrase 2 énonce exactement le fait clé : « Flash photography is prohibited inside the gallery. »",
+      "unitId": "entertainment"
     },
     {
       "id": "g24-entertainment-ord-2",
@@ -9179,7 +9532,8 @@
         2
       ],
       "translationFr": "Les photos au flash sont interdites dans la galerie.",
-      "explanationFr": "En anglais pro : Sujet + Verbe + Objet + Complément."
+      "explanationFr": "En anglais pro : Sujet + Verbe + Objet + Complément.",
+      "unitId": "entertainment"
     },
     {
       "id": "g24-entertainment-tf-2",
@@ -9191,7 +9545,8 @@
       "statement": "Flash photography is prohibited inside the gallery",
       "statementFr": "Les photos au flash sont interdites dans la galerie.",
       "isTrue": true,
-      "explanationFr": "Vérifie l'action exacte et le vocabulaire avant de valider."
+      "explanationFr": "Vérifie l'action exacte et le vocabulaire avant de valider.",
+      "unitId": "entertainment"
     },
     {
       "id": "g24-entertainment-story-2",
@@ -9249,7 +9604,8 @@
           "explanationFr": "Maya répond directement : « The event organizer. »."
         }
       ],
-      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents."
+      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents.",
+      "unitId": "entertainment"
     },
     {
       "id": "g24-entertainment-twh-3",
@@ -9276,7 +9632,8 @@
       "translationFr": "Le banquet de remise des prix commence à 19h précises.",
       "accent": "AU",
       "explanationFr": "Structure fréquente en Événements & culture (B2/C1).",
-      "audioUrl": "/audio/interactive/g24-entertainment-twh-3.mp3"
+      "audioUrl": "/audio/interactive/g24-entertainment-twh-3.mp3",
+      "unitId": "entertainment"
     },
     {
       "id": "g24-entertainment-story-3",
@@ -9334,7 +9691,8 @@
           "explanationFr": "Alex répond directement : « At six o'clock on Sunday. »."
         }
       ],
-      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents."
+      "explanationFr": "Dialogue court Part 3 entraînant la compréhension rapide multi-accents.",
+      "unitId": "entertainment"
     }
   ]
 }

@@ -6,9 +6,11 @@ import { sfx } from './engine/sfx';
 import {
   getDailyMixQuestions,
   getDrillQuestions,
+  getPathLessonSteps,
   getPlacementTestQuestions,
   getQuestionsByIds,
 } from './services/contentLoader';
+import type { MixedLessonStep } from './engine/lessonMixer';
 import { loadFoundationDeck } from './services/vocabLoader';
 import type {
   AppTab,
@@ -33,9 +35,11 @@ import { StatsPage } from './pages/StatsPage';
 import { SettingsPage } from './pages/SettingsPage';
 
 interface ActiveSession {
+  sessionKey: string;
   title: string;
   mode: SessionMode;
   questions: ToeicQuestion[];
+  preloadedSteps?: MixedLessonStep[];
   nodeId?: string;
   jumpToUnitTheme?: EtsThemeId;
   blitzSecondsPerQuestion?: number;
@@ -113,17 +117,28 @@ export const App: React.FC = () => {
   const handleStartNode = useCallback(
     async (node: PathNode, unit: PathUnit) => {
       sfx.unlock();
-      const questions = await getQuestionsByIds(node.questionIds);
-      if (questions.length === 0) {
-        showTempNotice('Aucune question trouvée pour cette leçon.');
-        return;
+      try {
+        const [preloadedSteps, questions] = await Promise.all([
+          getPathLessonSteps(unit, node),
+          getQuestionsByIds(node.questionIds),
+        ]);
+        if (preloadedSteps.length === 0) {
+          showTempNotice('Aucun exercice trouvé pour cette leçon.');
+          return;
+        }
+        const unitId = unit.unitId ?? unit.theme;
+        setActiveSession({
+          sessionKey: `path-${unitId}-${node.id}`,
+          title: `${unit.titleFr} · ${node.title}`,
+          mode: 'path',
+          questions,
+          preloadedSteps,
+          nodeId: node.id,
+        });
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : 'Erreur de chargement de la leçon.';
+        showTempNotice(msg);
       }
-      setActiveSession({
-        title: `${unit.titleFr} · ${node.title}`,
-        mode: 'path',
-        questions,
-        nodeId: node.id,
-      });
     },
     [showTempNotice],
   );
@@ -141,6 +156,7 @@ export const App: React.FC = () => {
         return;
       }
       setActiveSession({
+        sessionKey: `jump-${unit.theme}-${Date.now()}`,
         title: `Test éclair · ${unit.titleFr}`,
         mode: 'drill',
         questions: questions.slice(0, 5),
@@ -159,6 +175,7 @@ export const App: React.FC = () => {
         return;
       }
       setActiveSession({
+        sessionKey: `drill-p${part}-${Date.now()}`,
         title: `Micro-drill · Part ${part}`,
         mode: 'drill',
         questions,
@@ -176,6 +193,7 @@ export const App: React.FC = () => {
         return;
       }
       setActiveSession({
+        sessionKey: `hub-due-${Date.now()}`,
         title: 'Révision FSRS',
         mode: 'hub',
         questions,
@@ -193,6 +211,7 @@ export const App: React.FC = () => {
         return;
       }
       setActiveSession({
+        sessionKey: `hub-leech-${Date.now()}`,
         title: 'Pièges fréquents',
         mode: 'hub',
         questions,
@@ -210,6 +229,7 @@ export const App: React.FC = () => {
         return;
       }
       setActiveSession({
+        sessionKey: `hub-grammar-${tag}-${Date.now()}`,
         title: `Grammaire · ${labelFr}`,
         mode: 'hub',
         questions,
@@ -226,6 +246,7 @@ export const App: React.FC = () => {
       return;
     }
     setActiveSession({
+      sessionKey: `hub-mix-${Date.now()}`,
       title: 'Mix Quotidien (10 Q)',
       mode: 'hub',
       questions,
@@ -265,6 +286,7 @@ export const App: React.FC = () => {
       };
     });
     setActiveSession({
+      sessionKey: `drill-foundations-blitz-${Date.now()}`,
       title: 'Blitz Faux Amis & Verbes Irréguliers',
       mode: 'drill',
       questions,
@@ -279,6 +301,7 @@ export const App: React.FC = () => {
       return;
     }
     setActiveSession({
+      sessionKey: `drill-blitz-p5-${Date.now()}`,
       title: 'Blitz Part 5 (20 s / Q)',
       mode: 'drill',
       questions,
@@ -294,6 +317,7 @@ export const App: React.FC = () => {
       return;
     }
     setActiveSession({
+      sessionKey: `drill-preread-${Date.now()}`,
       title: 'Simulateur Pre-reading (8 s)',
       mode: 'drill',
       questions,
@@ -312,6 +336,7 @@ export const App: React.FC = () => {
     setSettingsOpen(false);
     setStatsOpen(false);
     setActiveSession({
+      sessionKey: `hub-placement-${Date.now()}`,
       title: 'Test de placement (5 min)',
       mode: 'hub',
       questions,
@@ -349,9 +374,11 @@ export const App: React.FC = () => {
     return (
       <div className="min-h-[100dvh] bg-white dark:bg-surface-dark">
         <ExerciseRunner
+          key={activeSession.sessionKey}
           title={activeSession.title}
           mode={activeSession.mode}
           questions={activeSession.questions}
+          preloadedSteps={activeSession.preloadedSteps}
           nodeId={activeSession.nodeId}
           blitzSecondsPerQuestion={activeSession.blitzSecondsPerQuestion}
           preReadOverrideSeconds={activeSession.preReadOverrideSeconds}

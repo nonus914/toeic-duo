@@ -1,12 +1,14 @@
 import type {
   EtsThemeId,
   GrammarTag,
+  PathNode,
   PathUnit,
   PolymorphicExercise,
   ToeicPart,
   ToeicPassageGroup,
   ToeicQuestion,
 } from '../types/toeic';
+import { getPathLessonExercises, type MixedLessonStep } from '../engine/lessonMixer';
 
 export interface ListeningExamPayload {
   examId: string;
@@ -368,6 +370,15 @@ export async function loadInteractiveExercises(): Promise<PolymorphicExercise[]>
   } catch {
     return [];
   }
+}
+
+export async function getPathLessonSteps(
+  unit: PathUnit,
+  node: PathNode,
+): Promise<MixedLessonStep[]> {
+  const interactiveBank = await loadInteractiveExercises();
+  const unitId = unit.unitId ?? unit.theme;
+  return getPathLessonExercises(unitId, node.index, interactiveBank, unit.nodes.length);
 }
 
 /** Clear in-memory cache (useful in unit tests). */

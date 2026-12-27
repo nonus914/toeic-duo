@@ -9,7 +9,7 @@ import type {
   ToeicQuestion,
 } from '../../types/toeic';
 import { getGroupForQuestion, loadInteractiveExercises } from '../../services/contentLoader';
-import { buildMixedLessonSteps } from '../../engine/lessonMixer';
+import { buildMixedLessonSteps, type MixedLessonStep } from '../../engine/lessonMixer';
 import { reviewQuestion } from '../../engine/fsrs';
 import { PASS_THRESHOLD_PCT } from '../../engine/pathLock';
 import { db, incrementDailyRoutine, recordXpAndStreak, saveNodeCompletion } from '../../db/database';
@@ -38,6 +38,7 @@ export interface ExerciseRunnerProps {
   title: string;
   mode: SessionMode;
   questions: ToeicQuestion[];
+  preloadedSteps?: MixedLessonStep[];
   nodeId?: string;
   blitzSecondsPerQuestion?: number;
   preReadOverrideSeconds?: number;
@@ -58,6 +59,7 @@ export const ExerciseRunner: React.FC<ExerciseRunnerProps> = ({
   title,
   mode,
   questions,
+  preloadedSteps,
   nodeId,
   blitzSecondsPerQuestion,
   preReadOverrideSeconds,
@@ -98,12 +100,38 @@ export const ExerciseRunner: React.FC<ExerciseRunnerProps> = ({
       setLoadingGroups(true);
       const nextSteps: RunnerStep[] = [];
 
-      // Keep Part 3/4/6/7 long group passages intact with scrubbable audio player
+      // If the caller supplied disjoint preloaded steps (Path mode), use them directly
+      // without ever bypassing to exam questions or falling back to global items.
+      if (preloadedSteps && preloadedSteps.length > 0) {
+        for (const m of preloadedSteps) {
+          if (m.interactive) {
+            nextSteps.push({
+              kind: 'interactive',
+              key: m.key,
+              exercise: m.interactive,
+            });
+          } else if (m.question) {
+            nextSteps.push({
+              kind: 'single',
+              key: m.key,
+              question: m.question,
+              mechanic: m.question.part === 5 ? 'wordbank' : 'standard',
+            });
+          }
+        }
+      }
+
+      // Keep Part 3/4/6/7 long group passages intact with scrubbable audio player for drills
       const hasLongGroup = questions.some(
         (q) => q.part === 3 || q.part === 4 || q.part === 6 || q.part === 7,
       );
 
-      if ((mode === 'path' || mode === 'drill') && !hasLongGroup && !blitzSecondsPerQuestion) {
+      if (
+        nextSteps.length === 0 &&
+        (mode === 'path' || mode === 'drill') &&
+        !hasLongGroup &&
+        !blitzSecondsPerQuestion
+      ) {
         const interactiveBank = await loadInteractiveExercises();
         if (interactiveBank.length >= 6) {
           const mixed = buildMixedLessonSteps(questions, interactiveBank, {
@@ -205,7 +233,7 @@ export const ExerciseRunner: React.FC<ExerciseRunnerProps> = ({
     return () => {
       active = false;
     };
-  }, [questions, mode, nodeId, blitzSecondsPerQuestion]);
+  }, [questions, preloadedSteps, mode, nodeId, blitzSecondsPerQuestion]);
 
   useEffect(() => {
     if (!finished) return;

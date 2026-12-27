@@ -20,7 +20,8 @@
             "p2-q8",
             "p2-q22",
             "p1-q1"
-          ]
+          ],
+          "unitId": "general-business"
         },
         {
           "id": "general-business-n2",
@@ -36,7 +37,8 @@
             "p4-g2-q1",
             "p4-g2-q2",
             "p4-g2-q3"
-          ]
+          ],
+          "unitId": "general-business"
         },
         {
           "id": "general-business-n3",
@@ -51,7 +53,8 @@
             "p5-q27",
             "p5-q2",
             "p5-q3"
-          ]
+          ],
+          "unitId": "general-business"
         },
         {
           "id": "general-business-n4",
@@ -59,32 +62,18 @@
           "index": 3,
           "title": "Lecture P7",
           "part": 7,
-          "kind": "drill",
+          "kind": "boss",
           "questionIds": [
             "p7-s1-q1",
             "p7-s1-q2",
             "p7-s1-q3",
             "p7-s2-q1",
             "p7-s2-q2"
-          ]
-        },
-        {
-          "id": "general-business-boss",
-          "theme": "general-business",
-          "index": 4,
-          "title": "Défi Boss",
-          "part": "mixed",
-          "kind": "boss",
-          "questionIds": [
-            "p1-q2",
-            "p2-q8",
-            "p2-q22",
-            "p3-g1-q1",
-            "p3-g1-q2",
-            "p3-g1-q3"
-          ]
+          ],
+          "unitId": "general-business"
         }
-      ]
+      ],
+      "unitId": "general-business"
     },
     {
       "theme": "offices",
@@ -106,7 +95,8 @@
             "p2-q1",
             "p2-q13",
             "p1-q2"
-          ]
+          ],
+          "unitId": "offices"
         },
         {
           "id": "offices-n2",
@@ -122,7 +112,8 @@
             "p4-g4-q1",
             "p4-g4-q2",
             "p4-g4-q3"
-          ]
+          ],
+          "unitId": "offices"
         },
         {
           "id": "offices-n3",
@@ -137,7 +128,8 @@
             "p5-q28",
             "p6-g1-q1",
             "p6-g1-q2"
-          ]
+          ],
+          "unitId": "offices"
         },
         {
           "id": "offices-n4",
@@ -145,32 +137,18 @@
           "index": 3,
           "title": "Lecture P7",
           "part": 7,
-          "kind": "drill",
+          "kind": "boss",
           "questionIds": [
             "p7-s1-q1",
             "p7-s1-q2",
             "p7-s1-q3",
             "p7-m4-q1",
             "p7-m4-q2"
-          ]
-        },
-        {
-          "id": "offices-boss",
-          "theme": "offices",
-          "index": 4,
-          "title": "Défi Boss",
-          "part": "mixed",
-          "kind": "boss",
-          "questionIds": [
-            "p1-q1",
-            "p2-q1",
-            "p2-q13",
-            "p3-g2-q1",
-            "p3-g2-q2",
-            "p3-g2-q3"
-          ]
+          ],
+          "unitId": "offices"
         }
-      ]
+      ],
+      "unitId": "offices"
     },
     {
       "theme": "personnel",
@@ -192,7 +170,8 @@
             "p2-q17",
             "p1-q1",
             "p1-q2"
-          ]
+          ],
+          "unitId": "personnel"
         },
         {
           "id": "personnel-n2",
@@ -208,7 +187,8 @@
             "p4-g5-q1",
             "p4-g5-q2",
             "p4-g5-q3"
-          ]
+          ],
+          "unitId": "personnel"
         },
         {
           "id": "personnel-n3",
@@ -223,7 +203,8 @@
             "p5-q29",
             "p6-g3-q1",
             "p6-g3-q2"
-          ]
+          ],
+          "unitId": "personnel"
         },
         {
           "id": "personnel-n4",
@@ -231,32 +212,18 @@
           "index": 3,
           "title": "Lecture P7",
           "part": 7,
-          "kind": "drill",
+          "kind": "boss",
           "questionIds": [
             "p7-s4-q1",
             "p7-s4-q2",
             "p7-s4-q3",
             "p7-s1-q1",
             "p7-s1-q2"
-          ]
-        },
-        {
-          "id": "personnel-boss",
-          "theme": "personnel",
-          "index": 4,
-          "title": "Défi Boss",
-          "part": "mixed",
-          "kind": "boss",
-          "questionIds": [
-            "p2-q3",
-            "p2-q17",
-            "p3-g4-q1",
-            "p3-g4-q2",
-            "p3-g4-q3",
-            "p4-g5-q1"
-          ]
+          ],
+          "unitId": "personnel"
         }
-      ]
+      ],
+      "unitId": "personnel"
     },
     {
       "theme": "purchasing",
@@ -278,7 +245,8 @@
             "p2-q15",
             "p1-q1",
             "p1-q2"
-          ]
+          ],
+          "unitId": "purchasing"
         },
         {
           "id": "purchasing-n2",
@@ -294,7 +262,8 @@
             "p4-g6-q1",
             "p4-g6-q2",
             "p4-g6-q3"
-          ]
+          ],
+          "unitId": "purchasing"
         },
         {
           "id": "purchasing-n3",
@@ -309,7 +278,8 @@
             "p5-q30",
             "p6-g2-q1",
             "p6-g2-q2"
-          ]
+          ],
+          "unitId": "purchasing"
         },
         {
           "id": "purchasing-n4",
@@ -317,32 +287,18 @@
           "index": 3,
           "title": "Lecture P7",
           "part": 7,
-          "kind": "drill",
+          "kind": "boss",
           "questionIds": [
             "p7-m1-q1",
             "p7-m1-q2",
             "p7-m1-q3",
             "p7-m1-q4",
             "p7-m1-q5"
-          ]
-        },
-        {
-          "id": "purchasing-boss",
-          "theme": "purchasing",
-          "index": 4,
-          "title": "Défi Boss",
-          "part": "mixed",
-          "kind": "boss",
-          "questionIds": [
-            "p2-q4",
-            "p2-q15",
-            "p3-g5-q1",
-            "p3-g5-q2",
-            "p3-g5-q3",
-            "p4-g6-q1"
-          ]
+          ],
+          "unitId": "purchasing"
         }
-      ]
+      ],
+      "unitId": "purchasing"
     },
     {
       "theme": "travel",
@@ -364,7 +320,8 @@
             "p2-q2",
             "p2-q16",
             "p1-q1"
-          ]
+          ],
+          "unitId": "travel"
         },
         {
           "id": "travel-n2",
@@ -380,7 +337,8 @@
             "p4-g3-q1",
             "p4-g3-q2",
             "p4-g3-q3"
-          ]
+          ],
+          "unitId": "travel"
         },
         {
           "id": "travel-n3",
@@ -395,7 +353,8 @@
             "p5-q1",
             "p5-q2",
             "p5-q3"
-          ]
+          ],
+          "unitId": "travel"
         },
         {
           "id": "travel-n4",
@@ -403,32 +362,18 @@
           "index": 3,
           "title": "Lecture P7",
           "part": 7,
-          "kind": "drill",
+          "kind": "boss",
           "questionIds": [
             "p7-s2-q1",
             "p7-s2-q2",
             "p7-s2-q3",
             "p7-m2-q1",
             "p7-m2-q2"
-          ]
-        },
-        {
-          "id": "travel-boss",
-          "theme": "travel",
-          "index": 4,
-          "title": "Défi Boss",
-          "part": "mixed",
-          "kind": "boss",
-          "questionIds": [
-            "p1-q5",
-            "p2-q2",
-            "p2-q16",
-            "p3-g3-q1",
-            "p3-g3-q2",
-            "p3-g3-q3"
-          ]
+          ],
+          "unitId": "travel"
         }
-      ]
+      ],
+      "unitId": "travel"
     },
     {
       "theme": "dining-out",
@@ -450,7 +395,8 @@
             "p2-q5",
             "p2-q19",
             "p1-q1"
-          ]
+          ],
+          "unitId": "dining-out"
         },
         {
           "id": "dining-out-n2",
@@ -466,7 +412,8 @@
             "p3-g1-q1",
             "p3-g1-q2",
             "p3-g1-q3"
-          ]
+          ],
+          "unitId": "dining-out"
         },
         {
           "id": "dining-out-n3",
@@ -481,7 +428,8 @@
             "p5-q1",
             "p5-q2",
             "p5-q3"
-          ]
+          ],
+          "unitId": "dining-out"
         },
         {
           "id": "dining-out-n4",
@@ -489,32 +437,18 @@
           "index": 3,
           "title": "Lecture P7",
           "part": 7,
-          "kind": "drill",
+          "kind": "boss",
           "questionIds": [
             "p7-s3-q1",
             "p7-s3-q2",
             "p7-s3-q3",
             "p7-s1-q1",
             "p7-s1-q2"
-          ]
-        },
-        {
-          "id": "dining-out-boss",
-          "theme": "dining-out",
-          "index": 4,
-          "title": "Défi Boss",
-          "part": "mixed",
-          "kind": "boss",
-          "questionIds": [
-            "p1-q4",
-            "p2-q5",
-            "p2-q19",
-            "p3-g6-q1",
-            "p3-g6-q2",
-            "p3-g6-q3"
-          ]
+          ],
+          "unitId": "dining-out"
         }
-      ]
+      ],
+      "unitId": "dining-out"
     },
     {
       "theme": "finance-budgeting",
@@ -536,7 +470,8 @@
             "p2-q20",
             "p1-q1",
             "p1-q2"
-          ]
+          ],
+          "unitId": "finance-budgeting"
         },
         {
           "id": "finance-budgeting-n2",
@@ -552,7 +487,8 @@
             "p4-g7-q1",
             "p4-g7-q2",
             "p4-g7-q3"
-          ]
+          ],
+          "unitId": "finance-budgeting"
         },
         {
           "id": "finance-budgeting-n3",
@@ -567,7 +503,8 @@
             "p5-q1",
             "p5-q2",
             "p5-q3"
-          ]
+          ],
+          "unitId": "finance-budgeting"
         },
         {
           "id": "finance-budgeting-n4",
@@ -575,32 +512,18 @@
           "index": 3,
           "title": "Lecture P7",
           "part": 7,
-          "kind": "drill",
+          "kind": "boss",
           "questionIds": [
             "p7-s7-q1",
             "p7-s7-q2",
             "p7-s7-q3",
             "p7-s1-q1",
             "p7-s1-q2"
-          ]
-        },
-        {
-          "id": "finance-budgeting-boss",
-          "theme": "finance-budgeting",
-          "index": 4,
-          "title": "Défi Boss",
-          "part": "mixed",
-          "kind": "boss",
-          "questionIds": [
-            "p2-q7",
-            "p2-q20",
-            "p3-g7-q1",
-            "p3-g7-q2",
-            "p3-g7-q3",
-            "p4-g7-q1"
-          ]
+          ],
+          "unitId": "finance-budgeting"
         }
-      ]
+      ],
+      "unitId": "finance-budgeting"
     },
     {
       "theme": "corporate-dev",
@@ -622,7 +545,8 @@
             "p1-q1",
             "p1-q2",
             "p1-q3"
-          ]
+          ],
+          "unitId": "corporate-dev"
         },
         {
           "id": "corporate-dev-n2",
@@ -638,7 +562,8 @@
             "p3-g1-q1",
             "p3-g1-q2",
             "p3-g1-q3"
-          ]
+          ],
+          "unitId": "corporate-dev"
         },
         {
           "id": "corporate-dev-n3",
@@ -653,7 +578,8 @@
             "p5-q1",
             "p5-q2",
             "p5-q3"
-          ]
+          ],
+          "unitId": "corporate-dev"
         },
         {
           "id": "corporate-dev-n4",
@@ -661,32 +587,18 @@
           "index": 3,
           "title": "Lecture P7",
           "part": 7,
-          "kind": "drill",
+          "kind": "boss",
           "questionIds": [
             "p7-s9-q1",
             "p7-s9-q2",
             "p7-s9-q3",
             "p7-s9-q4",
             "p7-s9-q5"
-          ]
-        },
-        {
-          "id": "corporate-dev-boss",
-          "theme": "corporate-dev",
-          "index": 4,
-          "title": "Défi Boss",
-          "part": "mixed",
-          "kind": "boss",
-          "questionIds": [
-            "p2-q14",
-            "p3-g8-q1",
-            "p3-g8-q2",
-            "p3-g8-q3",
-            "p5-q7",
-            "p5-q20"
-          ]
+          ],
+          "unitId": "corporate-dev"
         }
-      ]
+      ],
+      "unitId": "corporate-dev"
     },
     {
       "theme": "manufacturing",
@@ -708,7 +620,8 @@
             "p2-q9",
             "p2-q21",
             "p1-q1"
-          ]
+          ],
+          "unitId": "manufacturing"
         },
         {
           "id": "manufacturing-n2",
@@ -724,7 +637,8 @@
             "p4-g8-q1",
             "p4-g8-q2",
             "p4-g8-q3"
-          ]
+          ],
+          "unitId": "manufacturing"
         },
         {
           "id": "manufacturing-n3",
@@ -739,7 +653,8 @@
             "p5-q1",
             "p5-q2",
             "p5-q3"
-          ]
+          ],
+          "unitId": "manufacturing"
         },
         {
           "id": "manufacturing-n4",
@@ -747,32 +662,18 @@
           "index": 3,
           "title": "Lecture P7",
           "part": 7,
-          "kind": "drill",
+          "kind": "boss",
           "questionIds": [
             "p7-s5-q1",
             "p7-s5-q2",
             "p7-s5-q3",
             "p7-s1-q1",
             "p7-s1-q2"
-          ]
-        },
-        {
-          "id": "manufacturing-boss",
-          "theme": "manufacturing",
-          "index": 4,
-          "title": "Défi Boss",
-          "part": "mixed",
-          "kind": "boss",
-          "questionIds": [
-            "p1-q3",
-            "p2-q9",
-            "p2-q21",
-            "p3-g9-q1",
-            "p3-g9-q2",
-            "p3-g9-q3"
-          ]
+          ],
+          "unitId": "manufacturing"
         }
-      ]
+      ],
+      "unitId": "manufacturing"
     },
     {
       "theme": "technical-areas",
@@ -794,7 +695,8 @@
             "p2-q18",
             "p1-q1",
             "p1-q2"
-          ]
+          ],
+          "unitId": "technical-areas"
         },
         {
           "id": "technical-areas-n2",
@@ -810,7 +712,8 @@
             "p4-g9-q1",
             "p4-g9-q2",
             "p4-g9-q3"
-          ]
+          ],
+          "unitId": "technical-areas"
         },
         {
           "id": "technical-areas-n3",
@@ -825,7 +728,8 @@
             "p6-g4-q1",
             "p6-g4-q2",
             "p6-g4-q3"
-          ]
+          ],
+          "unitId": "technical-areas"
         },
         {
           "id": "technical-areas-n4",
@@ -833,32 +737,18 @@
           "index": 3,
           "title": "Lecture P7",
           "part": 7,
-          "kind": "drill",
+          "kind": "boss",
           "questionIds": [
             "p7-s6-q1",
             "p7-s6-q2",
             "p7-s6-q3",
             "p7-s1-q1",
             "p7-s1-q2"
-          ]
-        },
-        {
-          "id": "technical-areas-boss",
-          "theme": "technical-areas",
-          "index": 4,
-          "title": "Défi Boss",
-          "part": "mixed",
-          "kind": "boss",
-          "questionIds": [
-            "p2-q6",
-            "p2-q18",
-            "p3-g10-q1",
-            "p3-g10-q2",
-            "p3-g10-q3",
-            "p4-g9-q1"
-          ]
+          ],
+          "unitId": "technical-areas"
         }
-      ]
+      ],
+      "unitId": "technical-areas"
     },
     {
       "theme": "housing-property",
@@ -880,7 +770,8 @@
             "p2-q12",
             "p2-q25",
             "p1-q1"
-          ]
+          ],
+          "unitId": "housing-property"
         },
         {
           "id": "housing-property-n2",
@@ -896,7 +787,8 @@
             "p3-g1-q1",
             "p3-g1-q2",
             "p3-g1-q3"
-          ]
+          ],
+          "unitId": "housing-property"
         },
         {
           "id": "housing-property-n3",
@@ -911,7 +803,8 @@
             "p5-q1",
             "p5-q2",
             "p5-q3"
-          ]
+          ],
+          "unitId": "housing-property"
         },
         {
           "id": "housing-property-n4",
@@ -919,32 +812,18 @@
           "index": 3,
           "title": "Lecture P7",
           "part": 7,
-          "kind": "drill",
+          "kind": "boss",
           "questionIds": [
             "p7-m5-q1",
             "p7-m5-q2",
             "p7-m5-q3",
             "p7-m5-q4",
             "p7-m5-q5"
-          ]
-        },
-        {
-          "id": "housing-property-boss",
-          "theme": "housing-property",
-          "index": 4,
-          "title": "Défi Boss",
-          "part": "mixed",
-          "kind": "boss",
-          "questionIds": [
-            "p1-q6",
-            "p2-q12",
-            "p2-q25",
-            "p3-g11-q1",
-            "p3-g11-q2",
-            "p3-g11-q3"
-          ]
+          ],
+          "unitId": "housing-property"
         }
-      ]
+      ],
+      "unitId": "housing-property"
     },
     {
       "theme": "health",
@@ -966,7 +845,8 @@
             "p2-q24",
             "p1-q1",
             "p1-q2"
-          ]
+          ],
+          "unitId": "health"
         },
         {
           "id": "health-n2",
@@ -982,7 +862,8 @@
             "p4-g10-q1",
             "p4-g10-q2",
             "p4-g10-q3"
-          ]
+          ],
+          "unitId": "health"
         },
         {
           "id": "health-n3",
@@ -997,7 +878,8 @@
             "p5-q1",
             "p5-q2",
             "p5-q3"
-          ]
+          ],
+          "unitId": "health"
         },
         {
           "id": "health-n4",
@@ -1005,32 +887,18 @@
           "index": 3,
           "title": "Lecture P7",
           "part": 7,
-          "kind": "drill",
+          "kind": "boss",
           "questionIds": [
             "p7-s8-q1",
             "p7-s8-q2",
             "p7-s8-q3",
             "p7-s1-q1",
             "p7-s1-q2"
-          ]
-        },
-        {
-          "id": "health-boss",
-          "theme": "health",
-          "index": 4,
-          "title": "Défi Boss",
-          "part": "mixed",
-          "kind": "boss",
-          "questionIds": [
-            "p2-q10",
-            "p2-q24",
-            "p3-g12-q1",
-            "p3-g12-q2",
-            "p3-g12-q3",
-            "p4-g10-q1"
-          ]
+          ],
+          "unitId": "health"
         }
-      ]
+      ],
+      "unitId": "health"
     },
     {
       "theme": "entertainment",
@@ -1052,7 +920,8 @@
             "p2-q23",
             "p1-q1",
             "p1-q2"
-          ]
+          ],
+          "unitId": "entertainment"
         },
         {
           "id": "entertainment-n2",
@@ -1068,7 +937,8 @@
             "p4-g1-q1",
             "p4-g1-q2",
             "p4-g1-q3"
-          ]
+          ],
+          "unitId": "entertainment"
         },
         {
           "id": "entertainment-n3",
@@ -1083,7 +953,8 @@
             "p5-q1",
             "p5-q2",
             "p5-q3"
-          ]
+          ],
+          "unitId": "entertainment"
         },
         {
           "id": "entertainment-n4",
@@ -1091,32 +962,18 @@
           "index": 3,
           "title": "Lecture P7",
           "part": 7,
-          "kind": "drill",
+          "kind": "boss",
           "questionIds": [
             "p7-m3-q1",
             "p7-m3-q2",
             "p7-m3-q3",
             "p7-m3-q4",
             "p7-m3-q5"
-          ]
-        },
-        {
-          "id": "entertainment-boss",
-          "theme": "entertainment",
-          "index": 4,
-          "title": "Défi Boss",
-          "part": "mixed",
-          "kind": "boss",
-          "questionIds": [
-            "p2-q11",
-            "p2-q23",
-            "p3-g13-q1",
-            "p3-g13-q2",
-            "p3-g13-q3",
-            "p4-g1-q1"
-          ]
+          ],
+          "unitId": "entertainment"
         }
-      ]
+      ],
+      "unitId": "entertainment"
     }
   ]
 }
