@@ -15375,6 +15375,1059 @@
         "tomorrow"
       ],
       "audioUrl": "/audio/interactive/entertainment-speak-1.mp3"
+    },
+    {
+      "id": "vm-foundations-1",
+      "exerciseType": "visual-match",
+      "part": 1,
+      "theme": "foundations",
+      "unitId": "foundations",
+      "characterId": "alex-us",
+      "accent": "US",
+      "voice": "en-US-AndrewNeural",
+      "promptFr": "Choisis l’illustration correspondante",
+      "targetWord": "appointment calendar",
+      "audioUrl": "/audio/interactive/vm-foundations-1.mp3",
+      "choices": [
+        {
+          "label": "Calendar",
+          "illustration": "calendar"
+        },
+        {
+          "label": "Laptop",
+          "illustration": "laptop"
+        },
+        {
+          "label": "Suitcase",
+          "illustration": "suitcase"
+        },
+        {
+          "label": "Receipt",
+          "illustration": "receipt"
+        }
+      ],
+      "correctIndex": 0,
+      "translationFr": "calendrier de rendez-vous",
+      "explanationFr": "« Calendar » désigne le calendrier ou l’agenda professionnel.",
+      "glossary": {
+        "appointment": "rendez-vous",
+        "calendar": "calendrier"
+      }
+    },
+    {
+      "id": "vm-foundations-2",
+      "exerciseType": "visual-match",
+      "part": 2,
+      "theme": "foundations",
+      "unitId": "foundations",
+      "characterId": "claire-uk",
+      "accent": "UK",
+      "voice": "en-GB-SoniaNeural",
+      "promptFr": "Choisis l’illustration correspondante",
+      "targetWord": "job resume",
+      "audioUrl": "/audio/interactive/vm-foundations-2.mp3",
+      "choices": [
+        {
+          "label": "Passport",
+          "illustration": "passport"
+        },
+        {
+          "label": "Resume",
+          "illustration": "resume"
+        },
+        {
+          "label": "Menu",
+          "illustration": "restaurant-menu"
+        },
+        {
+          "label": "Wrench",
+          "illustration": "wrench"
+        }
+      ],
+      "correctIndex": 1,
+      "translationFr": "CV professionnel",
+      "explanationFr": "« Resume » (ou CV) correspond au document présentant votre parcours.",
+      "glossary": {
+        "resume": "CV"
+      }
+    },
+    {
+      "id": "vm-general-business-1",
+      "exerciseType": "visual-match",
+      "part": 1,
+      "theme": "general-business",
+      "unitId": "general-business",
+      "characterId": "liam-ca",
+      "accent": "CA",
+      "voice": "en-CA-LiamNeural",
+      "promptFr": "Choisis l’illustration correspondante",
+      "targetWord": "signed contract",
+      "audioUrl": "/audio/interactive/vm-general-business-1.mp3",
+      "choices": [
+        {
+          "label": "Coffee cup",
+          "illustration": "coffee-cup"
+        },
+        {
+          "label": "Building",
+          "illustration": "building"
+        },
+        {
+          "label": "Contract",
+          "illustration": "contract"
+        },
+        {
+          "label": "Train",
+          "illustration": "train"
+        }
+      ],
+      "correctIndex": 2,
+      "translationFr": "contrat signé",
+      "explanationFr": "« Contract » désigne l’accord écrit signé entre deux parties.",
+      "glossary": {
+        "signed": "signé",
+        "contract": "contrat"
+      }
+    },
+    {
+      "id": "vm-general-business-2",
+      "exerciseType": "visual-match",
+      "part": 2,
+      "theme": "general-business",
+      "unitId": "general-business",
+      "characterId": "maya-au",
+      "accent": "AU",
+      "voice": "en-AU-NatashaNeural",
+      "promptFr": "Choisis l’illustration correspondante",
+      "targetWord": "quarterly presentation",
+      "audioUrl": "/audio/interactive/vm-general-business-2.mp3",
+      "choices": [
+        {
+          "label": "Helmet",
+          "illustration": "safety-helmet"
+        },
+        {
+          "label": "Delivery box",
+          "illustration": "delivery-box"
+        },
+        {
+          "label": "Credit card",
+          "illustration": "credit-card"
+        },
+        {
+          "label": "Presentation",
+          "illustration": "presentation"
+        }
+      ],
+      "correctIndex": 3,
+      "translationFr": "présentation trimestrielle",
+      "explanationFr": "« Presentation » renvoie au support visuel de réunion.",
+      "glossary": {
+        "quarterly": "trimestriel",
+        "presentation": "présentation"
+      }
+    },
+    {
+      "id": "vm-offices-1",
+      "exerciseType": "visual-match",
+      "part": 1,
+      "theme": "offices",
+      "unitId": "offices",
+      "characterId": "kenji-us",
+      "accent": "US",
+      "voice": "en-US-ChristopherNeural",
+      "promptFr": "Choisis l’illustration correspondante",
+      "targetWord": "office laptop",
+      "audioUrl": "/audio/interactive/vm-offices-1.mp3",
+      "choices": [
+        {
+          "label": "Laptop",
+          "illustration": "laptop"
+        },
+        {
+          "label": "Hotel",
+          "illustration": "hotel"
+        },
+        {
+          "label": "Warehouse",
+          "illustration": "warehouse"
+        },
+        {
+          "label": "Discount tag",
+          "illustration": "discount-tag"
+        }
+      ],
+      "correctIndex": 0,
+      "translationFr": "ordinateur portable de bureau",
+      "explanationFr": "« Laptop » signifie ordinateur portable.",
+      "glossary": {
+        "laptop": "ordinateur portable"
+      }
+    },
+    {
+      "id": "vm-offices-2",
+      "exerciseType": "visual-match",
+      "part": 2,
+      "theme": "offices",
+      "unitId": "offices",
+      "characterId": "sofia-uk",
+      "accent": "UK",
+      "voice": "en-GB-LibbyNeural",
+      "promptFr": "Choisis l’illustration correspondante",
+      "targetWord": "team meeting",
+      "audioUrl": "/audio/interactive/vm-offices-2.mp3",
+      "choices": [
+        {
+          "label": "Map pin",
+          "illustration": "map-pin"
+        },
+        {
+          "label": "Meeting",
+          "illustration": "meeting"
+        },
+        {
+          "label": "Calculator",
+          "illustration": "calculator"
+        },
+        {
+          "label": "Airplane",
+          "illustration": "airplane"
+        }
+      ],
+      "correctIndex": 1,
+      "translationFr": "réunion d’équipe",
+      "explanationFr": "« Meeting » correspond à une réunion autour d’une table.",
+      "glossary": {
+        "meeting": "réunion",
+        "team": "équipe"
+      }
+    },
+    {
+      "id": "vm-personnel-1",
+      "exerciseType": "visual-match",
+      "part": 1,
+      "theme": "personnel",
+      "unitId": "personnel",
+      "characterId": "claire-uk",
+      "accent": "UK",
+      "voice": "en-GB-SoniaNeural",
+      "promptFr": "Choisis l’illustration correspondante",
+      "targetWord": "employee badge",
+      "audioUrl": "/audio/interactive/vm-personnel-1.mp3",
+      "choices": [
+        {
+          "label": "Shopping bag",
+          "illustration": "shopping-bag"
+        },
+        {
+          "label": "Server",
+          "illustration": "server"
+        },
+        {
+          "label": "ID Badge",
+          "illustration": "badge"
+        },
+        {
+          "label": "Piggy bank",
+          "illustration": "piggy-bank"
+        }
+      ],
+      "correctIndex": 2,
+      "translationFr": "badge employé",
+      "explanationFr": "« Badge » est le titre d’accès nominatif porté par le personnel.",
+      "glossary": {
+        "employee": "employé",
+        "badge": "badge"
+      }
+    },
+    {
+      "id": "vm-personnel-2",
+      "exerciseType": "visual-match",
+      "part": 2,
+      "theme": "personnel",
+      "unitId": "personnel",
+      "characterId": "alex-us",
+      "accent": "US",
+      "voice": "en-US-AndrewNeural",
+      "promptFr": "Choisis l’illustration correspondante",
+      "targetWord": "leather briefcase",
+      "audioUrl": "/audio/interactive/vm-personnel-2.mp3",
+      "choices": [
+        {
+          "label": "Invoice",
+          "illustration": "invoice"
+        },
+        {
+          "label": "Coffee cup",
+          "illustration": "coffee-cup"
+        },
+        {
+          "label": "Train",
+          "illustration": "train"
+        },
+        {
+          "label": "Briefcase",
+          "illustration": "briefcase"
+        }
+      ],
+      "correctIndex": 3,
+      "translationFr": "mallette professionnelle",
+      "explanationFr": "« Briefcase » est la mallette ou serviette de travail.",
+      "glossary": {
+        "briefcase": "mallette"
+      }
+    },
+    {
+      "id": "vm-purchasing-1",
+      "exerciseType": "visual-match",
+      "part": 1,
+      "theme": "purchasing",
+      "unitId": "purchasing",
+      "characterId": "liam-ca",
+      "accent": "CA",
+      "voice": "en-CA-LiamNeural",
+      "promptFr": "Choisis l’illustration correspondante",
+      "targetWord": "delivery box",
+      "audioUrl": "/audio/interactive/vm-purchasing-1.mp3",
+      "choices": [
+        {
+          "label": "Delivery box",
+          "illustration": "delivery-box"
+        },
+        {
+          "label": "Headphones",
+          "illustration": "headphones-desk"
+        },
+        {
+          "label": "Passport",
+          "illustration": "passport"
+        },
+        {
+          "label": "Calendar",
+          "illustration": "calendar"
+        }
+      ],
+      "correctIndex": 0,
+      "translationFr": "colis de livraison",
+      "explanationFr": "« Delivery box » désigne le carton ou colis expédié.",
+      "glossary": {
+        "delivery": "livraison",
+        "box": "colis / carton"
+      }
+    },
+    {
+      "id": "vm-purchasing-2",
+      "exerciseType": "visual-match",
+      "part": 2,
+      "theme": "purchasing",
+      "unitId": "purchasing",
+      "characterId": "maya-au",
+      "accent": "AU",
+      "voice": "en-AU-NatashaNeural",
+      "promptFr": "Choisis l’illustration correspondante",
+      "targetWord": "discount tag",
+      "audioUrl": "/audio/interactive/vm-purchasing-2.mp3",
+      "choices": [
+        {
+          "label": "Building",
+          "illustration": "building"
+        },
+        {
+          "label": "Discount tag",
+          "illustration": "discount-tag"
+        },
+        {
+          "label": "Wrench",
+          "illustration": "wrench"
+        },
+        {
+          "label": "Meeting",
+          "illustration": "meeting"
+        }
+      ],
+      "correctIndex": 1,
+      "translationFr": "étiquette de remise",
+      "explanationFr": "« Discount tag » indique une promotion ou réduction de prix.",
+      "glossary": {
+        "discount": "remise"
+      }
+    },
+    {
+      "id": "vm-travel-1",
+      "exerciseType": "visual-match",
+      "part": 1,
+      "theme": "travel",
+      "unitId": "travel",
+      "characterId": "sofia-uk",
+      "accent": "UK",
+      "voice": "en-GB-LibbyNeural",
+      "promptFr": "Choisis l’illustration correspondante",
+      "targetWord": "direct flight",
+      "audioUrl": "/audio/interactive/vm-travel-1.mp3",
+      "choices": [
+        {
+          "label": "Laptop",
+          "illustration": "laptop"
+        },
+        {
+          "label": "Chart up",
+          "illustration": "chart-up"
+        },
+        {
+          "label": "Airplane",
+          "illustration": "airplane"
+        },
+        {
+          "label": "Receipt",
+          "illustration": "receipt"
+        }
+      ],
+      "correctIndex": 2,
+      "translationFr": "vol direct",
+      "explanationFr": "« Flight » correspond au trajet en avion.",
+      "glossary": {
+        "direct": "direct",
+        "flight": "vol"
+      }
+    },
+    {
+      "id": "vm-travel-2",
+      "exerciseType": "visual-match",
+      "part": 2,
+      "theme": "travel",
+      "unitId": "travel",
+      "characterId": "kenji-us",
+      "accent": "US",
+      "voice": "en-US-ChristopherNeural",
+      "promptFr": "Choisis l’illustration correspondante",
+      "targetWord": "rolling suitcase",
+      "audioUrl": "/audio/interactive/vm-travel-2.mp3",
+      "choices": [
+        {
+          "label": "Server",
+          "illustration": "server"
+        },
+        {
+          "label": "Contract",
+          "illustration": "contract"
+        },
+        {
+          "label": "Megaphone",
+          "illustration": "megaphone"
+        },
+        {
+          "label": "Suitcase",
+          "illustration": "suitcase"
+        }
+      ],
+      "correctIndex": 3,
+      "translationFr": "valise à roulettes",
+      "explanationFr": "« Suitcase » signifie valise ou bagage de voyage.",
+      "glossary": {
+        "suitcase": "valise"
+      }
+    },
+    {
+      "id": "vm-dining-out-1",
+      "exerciseType": "visual-match",
+      "part": 1,
+      "theme": "dining-out",
+      "unitId": "dining-out",
+      "characterId": "maya-au",
+      "accent": "AU",
+      "voice": "en-AU-NatashaNeural",
+      "promptFr": "Choisis l’illustration correspondante",
+      "targetWord": "morning coffee",
+      "audioUrl": "/audio/interactive/vm-dining-out-1.mp3",
+      "choices": [
+        {
+          "label": "Coffee cup",
+          "illustration": "coffee-cup"
+        },
+        {
+          "label": "Invoice",
+          "illustration": "invoice"
+        },
+        {
+          "label": "Safety helmet",
+          "illustration": "safety-helmet"
+        },
+        {
+          "label": "Warehouse",
+          "illustration": "warehouse"
+        }
+      ],
+      "correctIndex": 0,
+      "translationFr": "café du matin",
+      "explanationFr": "« Coffee » correspond à la tasse de café de la pause.",
+      "glossary": {
+        "morning": "matin",
+        "coffee": "café"
+      }
+    },
+    {
+      "id": "vm-dining-out-2",
+      "exerciseType": "visual-match",
+      "part": 2,
+      "theme": "dining-out",
+      "unitId": "dining-out",
+      "characterId": "alex-us",
+      "accent": "US",
+      "voice": "en-US-AndrewNeural",
+      "promptFr": "Choisis l’illustration correspondante",
+      "targetWord": "restaurant menu",
+      "audioUrl": "/audio/interactive/vm-dining-out-2.mp3",
+      "choices": [
+        {
+          "label": "Passport",
+          "illustration": "passport"
+        },
+        {
+          "label": "Menu",
+          "illustration": "restaurant-menu"
+        },
+        {
+          "label": "Calculator",
+          "illustration": "calculator"
+        },
+        {
+          "label": "Briefcase",
+          "illustration": "briefcase"
+        }
+      ],
+      "correctIndex": 1,
+      "translationFr": "carte du restaurant",
+      "explanationFr": "« Menu » présente les plats proposés au restaurant.",
+      "glossary": {
+        "menu": "menu / carte"
+      }
+    },
+    {
+      "id": "vm-finance-budgeting-1",
+      "exerciseType": "visual-match",
+      "part": 1,
+      "theme": "finance-budgeting",
+      "unitId": "finance-budgeting",
+      "characterId": "liam-ca",
+      "accent": "CA",
+      "voice": "en-CA-LiamNeural",
+      "promptFr": "Choisis l’illustration correspondante",
+      "targetWord": "monthly invoice",
+      "audioUrl": "/audio/interactive/vm-finance-budgeting-1.mp3",
+      "choices": [
+        {
+          "label": "Suitcase",
+          "illustration": "suitcase"
+        },
+        {
+          "label": "Train",
+          "illustration": "train"
+        },
+        {
+          "label": "Invoice",
+          "illustration": "invoice"
+        },
+        {
+          "label": "Meeting",
+          "illustration": "meeting"
+        }
+      ],
+      "correctIndex": 2,
+      "translationFr": "facture mensuelle",
+      "explanationFr": "« Invoice » est la facture envoyée au client pour paiement.",
+      "glossary": {
+        "monthly": "mensuel",
+        "invoice": "facture"
+      }
+    },
+    {
+      "id": "vm-finance-budgeting-2",
+      "exerciseType": "visual-match",
+      "part": 2,
+      "theme": "finance-budgeting",
+      "unitId": "finance-budgeting",
+      "characterId": "claire-uk",
+      "accent": "UK",
+      "voice": "en-GB-SoniaNeural",
+      "promptFr": "Choisis l’illustration correspondante",
+      "targetWord": "revenue chart",
+      "audioUrl": "/audio/interactive/vm-finance-budgeting-2.mp3",
+      "choices": [
+        {
+          "label": "Wrench",
+          "illustration": "wrench"
+        },
+        {
+          "label": "Hotel",
+          "illustration": "hotel"
+        },
+        {
+          "label": "Badge",
+          "illustration": "badge"
+        },
+        {
+          "label": "Chart up",
+          "illustration": "chart-up"
+        }
+      ],
+      "correctIndex": 3,
+      "translationFr": "graphique du chiffre d’affaires",
+      "explanationFr": "« Chart » représente visuellement la hausse du chiffre d’affaires.",
+      "glossary": {
+        "revenue": "chiffre d’affaires",
+        "chart": "graphique"
+      }
+    },
+    {
+      "id": "vm-corporate-dev-1",
+      "exerciseType": "visual-match",
+      "part": 1,
+      "theme": "corporate-dev",
+      "unitId": "corporate-dev",
+      "characterId": "sofia-uk",
+      "accent": "UK",
+      "voice": "en-GB-LibbyNeural",
+      "promptFr": "Choisis l’illustration correspondante",
+      "targetWord": "company headquarters",
+      "audioUrl": "/audio/interactive/vm-corporate-dev-1.mp3",
+      "choices": [
+        {
+          "label": "Building",
+          "illustration": "building"
+        },
+        {
+          "label": "Receipt",
+          "illustration": "receipt"
+        },
+        {
+          "label": "Coffee cup",
+          "illustration": "coffee-cup"
+        },
+        {
+          "label": "Airplane",
+          "illustration": "airplane"
+        }
+      ],
+      "correctIndex": 0,
+      "translationFr": "siège social de l’entreprise",
+      "explanationFr": "« Headquarters » désigne le bâtiment principal de l’entreprise.",
+      "glossary": {
+        "headquarters": "siège social"
+      }
+    },
+    {
+      "id": "vm-corporate-dev-2",
+      "exerciseType": "visual-match",
+      "part": 2,
+      "theme": "corporate-dev",
+      "unitId": "corporate-dev",
+      "characterId": "alex-us",
+      "accent": "US",
+      "voice": "en-US-AndrewNeural",
+      "promptFr": "Choisis l’illustration correspondante",
+      "targetWord": "product launch",
+      "audioUrl": "/audio/interactive/vm-corporate-dev-2.mp3",
+      "choices": [
+        {
+          "label": "Piggy bank",
+          "illustration": "piggy-bank"
+        },
+        {
+          "label": "Megaphone",
+          "illustration": "megaphone"
+        },
+        {
+          "label": "Calendar",
+          "illustration": "calendar"
+        },
+        {
+          "label": "Suitcase",
+          "illustration": "suitcase"
+        }
+      ],
+      "correctIndex": 1,
+      "translationFr": "lancement de produit",
+      "explanationFr": "« Megaphone » symbolise l’annonce publique d’un lancement.",
+      "glossary": {
+        "launch": "lancement"
+      }
+    },
+    {
+      "id": "vm-manufacturing-1",
+      "exerciseType": "visual-match",
+      "part": 1,
+      "theme": "manufacturing",
+      "unitId": "manufacturing",
+      "characterId": "liam-ca",
+      "accent": "CA",
+      "voice": "en-CA-LiamNeural",
+      "promptFr": "Choisis l’illustration correspondante",
+      "targetWord": "safety helmet",
+      "audioUrl": "/audio/interactive/vm-manufacturing-1.mp3",
+      "choices": [
+        {
+          "label": "Laptop",
+          "illustration": "laptop"
+        },
+        {
+          "label": "Menu",
+          "illustration": "restaurant-menu"
+        },
+        {
+          "label": "Safety helmet",
+          "illustration": "safety-helmet"
+        },
+        {
+          "label": "Credit card",
+          "illustration": "credit-card"
+        }
+      ],
+      "correctIndex": 2,
+      "translationFr": "casque de sécurité",
+      "explanationFr": "« Safety helmet » est le casque de protection obligatoire sur chantier ou en usine.",
+      "glossary": {
+        "safety": "sécurité",
+        "helmet": "casque"
+      }
+    },
+    {
+      "id": "vm-manufacturing-2",
+      "exerciseType": "visual-match",
+      "part": 2,
+      "theme": "manufacturing",
+      "unitId": "manufacturing",
+      "characterId": "kenji-us",
+      "accent": "US",
+      "voice": "en-US-ChristopherNeural",
+      "promptFr": "Choisis l’illustration correspondante",
+      "targetWord": "storage warehouse",
+      "audioUrl": "/audio/interactive/vm-manufacturing-2.mp3",
+      "choices": [
+        {
+          "label": "Resume",
+          "illustration": "resume"
+        },
+        {
+          "label": "Map pin",
+          "illustration": "map-pin"
+        },
+        {
+          "label": "Discount tag",
+          "illustration": "discount-tag"
+        },
+        {
+          "label": "Warehouse",
+          "illustration": "warehouse"
+        }
+      ],
+      "correctIndex": 3,
+      "translationFr": "entrepôt de stockage",
+      "explanationFr": "« Warehouse » désigne l’entrepôt où sont stockées les marchandises.",
+      "glossary": {
+        "storage": "stockage",
+        "warehouse": "entrepôt"
+      }
+    },
+    {
+      "id": "vm-technical-areas-1",
+      "exerciseType": "visual-match",
+      "part": 1,
+      "theme": "technical-areas",
+      "unitId": "technical-areas",
+      "characterId": "kenji-us",
+      "accent": "US",
+      "voice": "en-US-ChristopherNeural",
+      "promptFr": "Choisis l’illustration correspondante",
+      "targetWord": "backup server",
+      "audioUrl": "/audio/interactive/vm-technical-areas-1.mp3",
+      "choices": [
+        {
+          "label": "Server",
+          "illustration": "server"
+        },
+        {
+          "label": "Shopping bag",
+          "illustration": "shopping-bag"
+        },
+        {
+          "label": "Hotel",
+          "illustration": "hotel"
+        },
+        {
+          "label": "Passport",
+          "illustration": "passport"
+        }
+      ],
+      "correctIndex": 0,
+      "translationFr": "serveur de sauvegarde",
+      "explanationFr": "« Server » représente l’unité informatique hébergeant les données.",
+      "glossary": {
+        "backup": "sauvegarde",
+        "server": "serveur"
+      }
+    },
+    {
+      "id": "vm-technical-areas-2",
+      "exerciseType": "visual-match",
+      "part": 2,
+      "theme": "technical-areas",
+      "unitId": "technical-areas",
+      "characterId": "maya-au",
+      "accent": "AU",
+      "voice": "en-AU-NatashaNeural",
+      "promptFr": "Choisis l’illustration correspondante",
+      "targetWord": "repair wrench",
+      "audioUrl": "/audio/interactive/vm-technical-areas-2.mp3",
+      "choices": [
+        {
+          "label": "Presentation",
+          "illustration": "presentation"
+        },
+        {
+          "label": "Wrench",
+          "illustration": "wrench"
+        },
+        {
+          "label": "Briefcase",
+          "illustration": "briefcase"
+        },
+        {
+          "label": "Invoice",
+          "illustration": "invoice"
+        }
+      ],
+      "correctIndex": 1,
+      "translationFr": "clé de réparation",
+      "explanationFr": "« Wrench » est l’outil de maintenance technique.",
+      "glossary": {
+        "repair": "réparation",
+        "wrench": "clé"
+      }
+    },
+    {
+      "id": "vm-housing-property-1",
+      "exerciseType": "visual-match",
+      "part": 1,
+      "theme": "housing-property",
+      "unitId": "housing-property",
+      "characterId": "claire-uk",
+      "accent": "UK",
+      "voice": "en-GB-SoniaNeural",
+      "promptFr": "Choisis l’illustration correspondante",
+      "targetWord": "hotel reservation",
+      "audioUrl": "/audio/interactive/vm-housing-property-1.mp3",
+      "choices": [
+        {
+          "label": "Calculator",
+          "illustration": "calculator"
+        },
+        {
+          "label": "Delivery box",
+          "illustration": "delivery-box"
+        },
+        {
+          "label": "Hotel",
+          "illustration": "hotel"
+        },
+        {
+          "label": "Laptop",
+          "illustration": "laptop"
+        }
+      ],
+      "correctIndex": 2,
+      "translationFr": "réservation d’hôtel",
+      "explanationFr": "« Hotel » correspond à l’établissement réservé pour le séjour.",
+      "glossary": {
+        "reservation": "réservation",
+        "hotel": "hôtel"
+      }
+    },
+    {
+      "id": "vm-housing-property-2",
+      "exerciseType": "visual-match",
+      "part": 2,
+      "theme": "housing-property",
+      "unitId": "housing-property",
+      "characterId": "sofia-uk",
+      "accent": "UK",
+      "voice": "en-GB-LibbyNeural",
+      "promptFr": "Choisis l’illustration correspondante",
+      "targetWord": "office location",
+      "audioUrl": "/audio/interactive/vm-housing-property-2.mp3",
+      "choices": [
+        {
+          "label": "Credit card",
+          "illustration": "credit-card"
+        },
+        {
+          "label": "Badge",
+          "illustration": "badge"
+        },
+        {
+          "label": "Piggy bank",
+          "illustration": "piggy-bank"
+        },
+        {
+          "label": "Map pin",
+          "illustration": "map-pin"
+        }
+      ],
+      "correctIndex": 3,
+      "translationFr": "emplacement du bureau",
+      "explanationFr": "« Location » désigne l’adresse ou le point exact sur la carte.",
+      "glossary": {
+        "location": "emplacement"
+      }
+    },
+    {
+      "id": "vm-health-1",
+      "exerciseType": "visual-match",
+      "part": 1,
+      "theme": "health",
+      "unitId": "health",
+      "characterId": "maya-au",
+      "accent": "AU",
+      "voice": "en-AU-NatashaNeural",
+      "promptFr": "Choisis l’illustration correspondante",
+      "targetWord": "support desk",
+      "audioUrl": "/audio/interactive/vm-health-1.mp3",
+      "choices": [
+        {
+          "label": "Headphones",
+          "illustration": "headphones-desk"
+        },
+        {
+          "label": "Suitcase",
+          "illustration": "suitcase"
+        },
+        {
+          "label": "Warehouse",
+          "illustration": "warehouse"
+        },
+        {
+          "label": "Train",
+          "illustration": "train"
+        }
+      ],
+      "correctIndex": 0,
+      "translationFr": "centre d’assistance téléphonique",
+      "explanationFr": "« Support desk » évoque le casque d’écoute du service d’aide.",
+      "glossary": {
+        "support": "assistance"
+      }
+    },
+    {
+      "id": "vm-health-2",
+      "exerciseType": "visual-match",
+      "part": 2,
+      "theme": "health",
+      "unitId": "health",
+      "characterId": "liam-ca",
+      "accent": "CA",
+      "voice": "en-CA-LiamNeural",
+      "promptFr": "Choisis l’illustration correspondante",
+      "targetWord": "expense receipt",
+      "audioUrl": "/audio/interactive/vm-health-2.mp3",
+      "choices": [
+        {
+          "label": "Megaphone",
+          "illustration": "megaphone"
+        },
+        {
+          "label": "Receipt",
+          "illustration": "receipt"
+        },
+        {
+          "label": "Safety helmet",
+          "illustration": "safety-helmet"
+        },
+        {
+          "label": "Building",
+          "illustration": "building"
+        }
+      ],
+      "correctIndex": 1,
+      "translationFr": "reçu de dépenses",
+      "explanationFr": "« Receipt » est le justificatif nécessaire pour un remboursement.",
+      "glossary": {
+        "expense": "dépense",
+        "receipt": "reçu"
+      }
+    },
+    {
+      "id": "vm-entertainment-1",
+      "exerciseType": "visual-match",
+      "part": 1,
+      "theme": "entertainment",
+      "unitId": "entertainment",
+      "characterId": "alex-us",
+      "accent": "US",
+      "voice": "en-US-AndrewNeural",
+      "promptFr": "Choisis l’illustration correspondante",
+      "targetWord": "event shopping bag",
+      "audioUrl": "/audio/interactive/vm-entertainment-1.mp3",
+      "choices": [
+        {
+          "label": "Server",
+          "illustration": "server"
+        },
+        {
+          "label": "Wrench",
+          "illustration": "wrench"
+        },
+        {
+          "label": "Shopping bag",
+          "illustration": "shopping-bag"
+        },
+        {
+          "label": "Calendar",
+          "illustration": "calendar"
+        }
+      ],
+      "correctIndex": 2,
+      "translationFr": "sac de commande événement",
+      "explanationFr": "« Shopping bag » symbolise les achats et goodies d’un événement.",
+      "glossary": {
+        "event": "événement"
+      }
+    },
+    {
+      "id": "vm-entertainment-2",
+      "exerciseType": "visual-match",
+      "part": 2,
+      "theme": "entertainment",
+      "unitId": "entertainment",
+      "characterId": "sofia-uk",
+      "accent": "UK",
+      "voice": "en-GB-LibbyNeural",
+      "promptFr": "Choisis l’illustration correspondante",
+      "targetWord": "express train",
+      "audioUrl": "/audio/interactive/vm-entertainment-2.mp3",
+      "choices": [
+        {
+          "label": "Coffee cup",
+          "illustration": "coffee-cup"
+        },
+        {
+          "label": "Contract",
+          "illustration": "contract"
+        },
+        {
+          "label": "Calculator",
+          "illustration": "calculator"
+        },
+        {
+          "label": "Train",
+          "illustration": "train"
+        }
+      ],
+      "correctIndex": 3,
+      "translationFr": "train express",
+      "explanationFr": "« Train » correspond au transport ferroviaire pour se rendre au lieu.",
+      "glossary": {
+        "express": "rapide",
+        "train": "train"
+      }
     }
   ]
 }

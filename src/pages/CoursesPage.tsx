@@ -116,7 +116,7 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({
               <span className="rounded-full bg-white/25 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider">
                 Chapitre {activeChapter.code} · Part {activeChapter.part}
               </span>
-              <span className="rounded-full bg-white px-2.5 py-0.5 text-[10px] font-black text-[#3C3C3C]">
+              <span className="rounded-full bg-white px-2.5 py-0.5 text-[10px] font-black text-[#3C3C3C] dark:bg-[#131F24] dark:text-[#F1F5F9]">
                 {activeChapter.pointsGainFr}
               </span>
             </div>
@@ -148,7 +148,7 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({
                   {keywords.map((kw) => (
                     <span
                       key={kw}
-                      className="rounded-lg border border-[#84D8FF] bg-white px-2 py-0.5 text-[11px] font-black text-[#1899D6]"
+                      className="rounded-lg border border-[#84D8FF] bg-white px-2 py-0.5 text-[11px] font-black text-[#1899D6] dark:border-[#1CB0F6]/50 dark:bg-[#1B2B32] dark:text-[#7DD3FC]"
                     >
                       {kw}
                     </span>
@@ -291,7 +291,7 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({
                                 ? 'border-[#58CC02] bg-[#D7FFB8] text-[#2D6803]'
                                 : isWrong
                                   ? 'border-[#FF4B4B] bg-[#FFDFE0] text-[#A51D1D]'
-                                  : 'border-[#E5E5E5] bg-white text-[#3C3C3C] hover:border-[#84D8FF]'
+                                  : 'border-[#E5E5E5] bg-white text-[#3C3C3C] hover:border-[#84D8FF] dark:border-[#2B3E47] dark:bg-[#1B2B32] dark:text-[#F1F5F9]'
                             }`}
                           >
                             {choice}
@@ -440,7 +440,7 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({
                   className={`shrink-0 rounded-full border-2 px-3 py-1.5 text-xs font-black ${
                     sectionFilter === pill.id
                       ? 'border-[#1CB0F6] bg-[#DDF4FF] text-[#1899D6]'
-                      : 'border-[#E5E5E5] bg-white text-[#777777]'
+                      : 'border-[#E5E5E5] bg-white text-[#777777] dark:border-[#2B3E47] dark:bg-[#1B2B32] dark:text-slate-300'
                   }`}
                 >
                   {pill.label}

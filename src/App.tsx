@@ -13,6 +13,8 @@ import {
 import { isSpeakingMuted } from './engine/speechMatch';
 import type { MixedLessonStep } from './engine/lessonMixer';
 import { loadFoundationDeck } from './services/vocabLoader';
+import { getStoryForUnit } from './services/storiesLoader';
+import { ToeicStoryPlayer } from './components/stories/ToeicStoryPlayer';
 import type {
   AppTab,
   EtsThemeId,
@@ -23,6 +25,7 @@ import type {
   ThemePreference,
   ToeicPart,
   ToeicQuestion,
+  ToeicStory,
   UserStatsRecord,
 } from './types/toeic';
 import { BottomNav } from './components/ui/BottomNav';
@@ -58,6 +61,15 @@ function applyThemePreference(pref: ThemePreference): void {
     window.matchMedia('(prefers-color-scheme: dark)').matches;
   const shouldBeDark = pref === 'dark' || (pref === 'system' && prefersDark);
   root.classList.toggle('dark', shouldBeDark);
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) {
+    metaTheme.setAttribute('content', shouldBeDark ? '#131F24' : '#FFFFFF');
+  }
+  try {
+    window.localStorage.setItem('toeic-theme', pref);
+  } catch {
+    // ignore storage errors
+  }
 }
 
 export const App: React.FC = () => {
@@ -70,6 +82,7 @@ export const App: React.FC = () => {
   const [vocabInitialUnit, setVocabInitialUnit] = useState<EtsThemeId | 'all'>('all');
   const [pathFocusUnit, setPathFocusUnit] = useState<EtsThemeId | null>(null);
   const [activeSession, setActiveSession] = useState<ActiveSession | null>(null);
+  const [activeStory, setActiveStory] = useState<ToeicStory | null>(null);
   const [statsRefreshKey, setStatsRefreshKey] = useState(0);
   const [notice, setNotice] = useState<string | null>(null);
 
@@ -430,6 +443,34 @@ export const App: React.FC = () => {
     );
   }
 
+  const handleStartUnitStory = useCallback(
+    async (unitId: string) => {
+      sfx.unlock();
+      const st = await getStoryForUnit(unitId);
+      if (!st) {
+        showTempNotice('Aucune Story trouvée pour cette unité.');
+        return;
+      }
+      setActiveStory(st);
+    },
+    [showTempNotice],
+  );
+
+  if (activeStory) {
+    return (
+      <ToeicStoryPlayer
+        story={activeStory}
+        onComplete={() => {
+          void refreshStatsAndDue();
+        }}
+        onExit={() => {
+          setActiveStory(null);
+          void refreshStatsAndDue();
+        }}
+      />
+    );
+  }
+
   if (settingsOpen) {
     return (
       <div className="min-h-[100dvh] w-full max-w-[430px] mx-auto overflow-x-clip bg-white dark:bg-[#131F24]">
@@ -486,6 +527,7 @@ export const App: React.FC = () => {
           onClearFocusUnit={() => setPathFocusUnit(null)}
           onStartNode={(node, unit) => void handleStartNode(node, unit)}
           onJumpToUnit={(unit) => void handleJumpToUnit(unit)}
+          onStartUnitStory={(unitId) => void handleStartUnitStory(unitId)}
           onStartPlacementTest={() => void handleStartPlacementTest()}
           onToggleSfx={() => handleSfxChange(!(userStats?.sfxEnabled ?? true))}
           onStatsChanged={() => void refreshStatsAndDue()}
@@ -532,6 +574,10 @@ export const App: React.FC = () => {
           onStartBlitzPart5={() => void handleStartBlitzPart5()}
           onStartPreReadSim={() => void handleStartPreReadSim()}
           onStartSpeakingChallenge={() => void handleStartSpeakingChallenge()}
+          onStartStory={(st) => {
+            sfx.unlock();
+            setActiveStory(st);
+          }}
           onStartLeechDrill={(ids) => void handleStartLeechDrill(ids)}
           onStartGrammarDrill={(tag, label) => void handleStartGrammarDrill(tag, label)}
           onStartPartDrill={(part) => void handleStartPartDrill(part)}

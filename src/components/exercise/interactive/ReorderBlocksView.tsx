@@ -43,6 +43,7 @@ export const ReorderBlocksView: React.FC<ReorderBlocksViewProps> = ({
       bubbleContent={<span>{exercise.promptFr}</span>}
     >
       <NotebookWordBank
+        stepId={exercise.id}
         bank={bank}
         selectedIds={selectedIds}
         onAdd={(id) => {

@@ -86,6 +86,7 @@ export const TranslateSentenceView: React.FC<TranslateSentenceViewProps> = ({
       }
     >
       <NotebookWordBank
+        stepId={exercise.id}
         bank={bank}
         selectedIds={selectedTokens}
         onAdd={(id) => onChangeTokens([...selectedTokens, id])}

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none" role="img" aria-label="Wrench">
+  <circle cx="48" cy="48" r="42" fill="#DDF4FF"/>
+  <path d="M60 20a14 14 0 0 0-16 17L24 57a6 6 0 0 0 8 8l20-20a14 14 0 0 0 17-16l-9 9-8-8 8-10Z" fill="#64748B" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="30" cy="61" r="2.5" fill="#FFFFFF"/>
+</svg>

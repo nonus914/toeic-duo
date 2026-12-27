@@ -29,9 +29,9 @@
 
 .dark {
   --surface-bg: #131f24;
-  --surface-card: #1b2b33;
+  --surface-card: #1b2b32;
   --surface-border: #2b3e47;
-  --surface-shadow: #0f191e;
+  --surface-shadow: #0d161a;
   --text-primary: #f1f5f9;
   --text-secondary: #94a3b8;
 }

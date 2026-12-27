@@ -217,3 +217,88 @@ describe('French translations & canonical character/voice QA', () => {
     }
   });
 });
+
+describe('32 business illustrations, 28 visual-match exercises & 14 TOEIC stories', () => {
+  it('verifies all 32 business SVG illustrations exist and are valid SVG', () => {
+    const dir = path.join(ROOT, 'public/assets/illustrations');
+    const expected = [
+      'laptop', 'contract', 'meeting', 'calendar', 'badge', 'resume', 'briefcase', 'presentation',
+      'airplane', 'suitcase', 'train', 'hotel', 'delivery-box', 'warehouse', 'map-pin', 'passport',
+      'invoice', 'credit-card', 'chart-up', 'calculator', 'receipt', 'piggy-bank', 'shopping-bag', 'discount-tag',
+      'coffee-cup', 'restaurant-menu', 'wrench', 'server', 'headphones-desk', 'megaphone', 'building', 'safety-helmet',
+    ];
+    expect(expected.length).toBe(32);
+    for (const name of expected) {
+      const f = path.join(dir, `${name}.svg`);
+      expect(fs.existsSync(f)).toBe(true);
+      const raw = fs.readFileSync(f, 'utf-8');
+      expect(raw.startsWith('<svg')).toBe(true);
+    }
+  });
+
+  it('verifies 28 unique visual-match exercises (2 per unit) with valid illustrations and audio', () => {
+    const exData = JSON.parse(
+      fs.readFileSync(path.join(ROOT, 'public/data/interactive/exercises.json'), 'utf-8'),
+    ) as { exercises: Array<Record<string, unknown>> };
+    const vm = exData.exercises.filter((e) => e.exerciseType === 'visual-match');
+    expect(vm.length).toBe(28);
+    const byUnit: Record<string, number> = {};
+    for (const ex of vm) {
+      const u = String(ex.unitId ?? ex.theme);
+      byUnit[u] = (byUnit[u] ?? 0) + 1;
+      const choices = ex.choices as Array<{ label: string; illustration: string }>;
+      expect(choices.length).toBe(4);
+      for (const c of choices) {
+        expect(
+          fs.existsSync(path.join(ROOT, 'public/assets/illustrations', `${c.illustration}.svg`)),
+        ).toBe(true);
+      }
+      expect(typeof ex.translationFr).toBe('string');
+      expect((ex.translationFr as string).trim().length).toBeGreaterThan(2);
+      const mp3 = path.join(ROOT, 'public', String(ex.audioUrl ?? '').replace(/^\//, ''));
+      expect(fs.existsSync(mp3)).toBe(true);
+    }
+    expect(Object.keys(byUnit).length).toBe(14);
+    for (const count of Object.values(byUnit)) {
+      expect(count).toBe(2);
+    }
+  });
+
+  it('verifies 14 TOEIC business stories with 6 voiced lines and 3 interleaved questions each', () => {
+    const storiesData = JSON.parse(
+      fs.readFileSync(path.join(ROOT, 'public/data/stories/toeic_stories.json'), 'utf-8'),
+    ) as {
+      stories: Array<{
+        id: string;
+        unitId: string;
+        cast: string[];
+        illustration: string;
+        lines: Array<{ id: string; speakerId: string; audioUrl: string; translationFr: string }>;
+        questions: Array<{ choices: string[]; correctIndex: number; explanationFr: string }>;
+      }>;
+    };
+    expect(storiesData.stories.length).toBe(14);
+    const seenUnits = new Set<string>();
+    for (const st of storiesData.stories) {
+      expect(seenUnits.has(st.unitId)).toBe(false);
+      seenUnits.add(st.unitId);
+      expect(st.cast.length).toBe(2);
+      expect(st.lines.length).toBe(6);
+      expect(st.questions.length).toBe(3);
+      expect(
+        fs.existsSync(path.join(ROOT, 'public/assets/illustrations', `${st.illustration}.svg`)),
+      ).toBe(true);
+      for (const l of st.lines) {
+        expect(st.cast).toContain(l.speakerId);
+        expect(l.translationFr.trim().length).toBeGreaterThan(2);
+        const mp3 = path.join(ROOT, 'public', l.audioUrl.replace(/^\//, ''));
+        expect(fs.existsSync(mp3)).toBe(true);
+      }
+      for (const q of st.questions) {
+        expect(q.choices.length).toBe(4);
+        expect(q.correctIndex).toBeGreaterThanOrEqual(0);
+        expect(q.correctIndex).toBeLessThan(4);
+      }
+    }
+  });
+});

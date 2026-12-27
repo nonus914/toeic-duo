@@ -77,6 +77,7 @@ export const TapWhatYouHearView: React.FC<TapWhatYouHearViewProps> = ({
       }
     >
       <NotebookWordBank
+        stepId={exercise.id}
         bank={bank}
         selectedIds={selectedTokens}
         onAdd={(id) => onChangeTokens([...selectedTokens, id])}

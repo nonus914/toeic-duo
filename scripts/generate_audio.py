@@ -441,7 +441,7 @@ async def _synthesize_task(
 
             elif part == 0:
                 text = _clean_text(str(task.get("text") or ""))
-                char_id = str(item.get("characterId") or "").strip().lower()
+                char_id = str(item.get("characterId") or item.get("speakerId") or "").strip().lower()
                 speaker_name = str(item.get("speaker") or "").strip() or None
                 accent = str(task.get("accent") or "").upper() or None
                 if char_id in CANONICAL_CHARACTER_VOICES:
@@ -551,6 +551,8 @@ def _collect_tasks(
                     text = str(ex.get("sourceSentence") or "").strip()
                 elif ex_type == "tap-to-speak":
                     text = str(ex.get("sentence") or "").strip()
+                elif ex_type == "visual-match":
+                    text = str(ex.get("targetWord") or "").strip()
                 if text:
                     seen_ids.add(ex_id)
                     tasks.append(
@@ -563,6 +565,32 @@ def _collect_tasks(
                             "accent": ex.get("accent") or ACCENT_CYCLE[counters[0] % 4],
                             "out_path": audio_dir / "interactive" / f"{ex_id}.mp3",
                             "public_url": f"/audio/interactive/{ex_id}.mp3",
+                            "file_name": json_path.name,
+                        }
+                    )
+                    counters[0] += 1
+
+            for story in payload.get("stories") or []:
+                if not isinstance(story, dict):
+                    continue
+                for line in story.get("lines") or []:
+                    if not isinstance(line, dict):
+                        continue
+                    l_id = line.get("id")
+                    l_text = str(line.get("text") or "").strip()
+                    if not isinstance(l_id, str) or not l_text or l_id in seen_ids:
+                        continue
+                    seen_ids.add(l_id)
+                    tasks.append(
+                        {
+                            "id": l_id,
+                            "part": 0,
+                            "idx": counters[0],
+                            "item": line,
+                            "text": l_text,
+                            "accent": line.get("accent") or "US",
+                            "out_path": audio_dir / "stories" / f"{l_id}.mp3",
+                            "public_url": f"/audio/stories/{l_id}.mp3",
                             "file_name": json_path.name,
                         }
                     )
@@ -593,6 +621,7 @@ async def _run_async(args: argparse.Namespace) -> int:
             Path("public/data/toeic"),
             Path("public/data/exams"),
             Path("public/data/interactive"),
+            Path("public/data/stories"),
         ]
     audio_dir = Path(args.audio_dir)
     if not any(d.exists() for d in data_dirs):
@@ -601,6 +630,7 @@ async def _run_async(args: argparse.Namespace) -> int:
 
     audio_dir.mkdir(parents=True, exist_ok=True)
     (audio_dir / "interactive").mkdir(parents=True, exist_ok=True)
+    (audio_dir / "stories").mkdir(parents=True, exist_ok=True)
     loaded_files, tasks = _collect_tasks(data_dirs, audio_dir)
 
     print(f"Found {len(tasks)} audio items across {len(loaded_files)} JSON file(s).")

@@ -5,7 +5,7 @@ import { BookOpen, Check, CheckCircle2, ChevronDown, ChevronUp, Crown, Lock, Sta
 import confetti from 'canvas-confetti';
 import { loadPathUnits } from '../services/contentLoader';
 import { getLocalDateKey, updateUserSettings } from '../db/database';
-import { ensureDailyQuests, DAILY_QUEST_ALL_BONUS_XP } from '../engine/dailyQuests';
+import { ensureDailyQuests } from '../engine/dailyQuests';
 import {
   claimUnitChest,
   isUnitChestUnlocked,
@@ -17,6 +17,10 @@ import { isNodeCompleted, isNodeUnlocked, isUnitUnlocked } from '../engine/pathL
 import { sfx } from '../engine/sfx';
 import type { DailyQuestsRecord, PathNode, PathUnit, UserStatsRecord } from '../types/toeic';
 import { AppIcon } from '../components/ui/AppIcon';
+import {
+  BusinessIllustration,
+  UNIT_ILLUSTRATION_MAP,
+} from '../components/ui/BusinessIllustration';
 import { ProgressBar } from '../components/ui/ProgressBar';
 import { MiloMascot } from '../components/ui/MiloMascot';
 import { CastCharacter, type ToeicAccent } from '../components/ui/CastCharacter';
@@ -28,6 +32,7 @@ export interface PathPageProps {
   onClearFocusUnit?: () => void;
   onStartNode: (node: PathNode, unit: PathUnit) => void;
   onJumpToUnit: (unit: PathUnit) => void;
+  onStartUnitStory?: (unitId: string) => void;
   onStartPlacementTest?: () => void;
   onToggleSfx?: () => void;
   onStatsChanged?: () => void;
@@ -116,6 +121,7 @@ export const PathPage: React.FC<PathPageProps> = ({
   onClearFocusUnit,
   onStartNode,
   onJumpToUnit,
+  onStartUnitStory,
   onStartPlacementTest,
   onToggleSfx,
   onStatsChanged,
@@ -128,7 +134,7 @@ export const PathPage: React.FC<PathPageProps> = ({
   const [selectedNode, setSelectedNode] = useState<SelectedNodeState | null>(null);
   const [guideUnit, setGuideUnit] = useState<PathUnit | null>(null);
   const [questsRecord, setQuestsRecord] = useState<DailyQuestsRecord | null>(null);
-  const [questsExpanded, setQuestsExpanded] = useState(true);
+  const [questsExpanded, setQuestsExpanded] = useState(false);
   const [chestModal, setChestModal] = useState<ChestRewardMeta | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const [shakingNodeId, setShakingNodeId] = useState<string | null>(null);
@@ -366,13 +372,13 @@ export const PathPage: React.FC<PathPageProps> = ({
               </span>
             )}
             {freezes > 0 && (
-              <span className="inline-flex items-center gap-1 rounded-full border-2 border-[#84D8FF] bg-white px-2.5 py-1 text-[11px] font-black text-[#1899D6]">
+              <span className="inline-flex items-center gap-1 rounded-full border-2 border-[#84D8FF] bg-white px-2.5 py-1 text-[11px] font-black text-[#1899D6] dark:border-[#1CB0F6]/50 dark:bg-[#1B2B32] dark:text-[#7DD3FC]">
                 <AppIcon name="shield" size={14} />
                 {freezes} gel{freezes > 1 ? 's' : ''}
               </span>
             )}
             {shields > 0 && (
-              <span className="inline-flex items-center gap-1 rounded-full border-2 border-[#FF4B4B]/40 bg-white px-2.5 py-1 text-[11px] font-black text-[#C82323]">
+              <span className="inline-flex items-center gap-1 rounded-full border-2 border-[#FF4B4B]/40 bg-white px-2.5 py-1 text-[11px] font-black text-[#C82323] dark:border-[#FF4B4B]/50 dark:bg-[#1B2B32] dark:text-[#FF8A8A]">
                 <AppIcon name="heart" size={14} />
                 {shields} bouclier{shields > 1 ? 's' : ''}
               </span>
@@ -387,38 +393,41 @@ export const PathPage: React.FC<PathPageProps> = ({
         );
       })()}
 
-      {/* Collapsible Daily Quests card */}
+      {/* Collapsible Daily Quests card (ultra-compact 1-line bar by default so Unit 0 + first node sit above fold on iPhone SE) */}
       {(() => {
         const quests = questsRecord?.quests ?? [];
         const doneTotal = quests.filter((q) => q.completed).length;
+        const summaryPct = Math.round((doneTotal / 3) * 100);
         const allClaimed = Boolean(questsRecord?.allCompletedBonusClaimed);
         return (
           <section
             data-testid="daily-quests-card"
-            className="mx-4 mt-3 space-y-2.5 border-[#FFC800] bg-[#FFF8DC] p-3.5 duo-card dark:border-[#B8860B] dark:bg-[#2A2312]"
+            className="mx-4 mt-2.5 border-[#FFC800] bg-[#FFF8DC] px-3 py-1.5 duo-card dark:border-[#B8860B] dark:bg-[#2A2312]"
           >
             <button
               type="button"
               onClick={() => setQuestsExpanded((prev) => !prev)}
               aria-expanded={questsExpanded}
-              className="flex min-h-[36px] w-full items-center justify-between gap-2 text-left"
+              className="flex min-h-[38px] w-full items-center justify-between gap-2 text-left"
             >
-              <div className="flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-[#7A5200] dark:text-[#FFDE7A]">
-                <AppIcon name="flame" size={18} />
-                Quêtes du jour
+              <div className="flex min-w-0 items-center gap-1.5 text-xs font-black tracking-tight text-[#7A5200] dark:text-[#FFDE7A]">
+                <AppIcon name="flame" size={16} />
+                <span className="truncate">Quêtes du jour · {doneTotal}/3</span>
               </div>
-              <div className="flex items-center gap-1.5">
-                <span
-                  className={`rounded-full px-2.5 py-0.5 text-[10px] font-black ${
-                    allClaimed
-                      ? 'bg-[#58CC02] text-white'
-                      : 'border border-[#FFC800] bg-white text-[#C76C00]'
-                  }`}
-                >
-                  {allClaimed
-                    ? `+${DAILY_QUEST_ALL_BONUS_XP} XP reçu !`
-                    : `+${DAILY_QUEST_ALL_BONUS_XP} XP (${doneTotal}/3)`}
-                </span>
+              <div className="flex shrink-0 items-center gap-2">
+                <div className="w-14">
+                  <ProgressBar
+                    value={summaryPct}
+                    color={allClaimed ? 'green' : 'gold'}
+                    height="sm"
+                    label="Progression quêtes du jour"
+                  />
+                </div>
+                {allClaimed && (
+                  <span className="rounded-full bg-[#58CC02] px-2 py-0.5 text-[10px] font-black text-white">
+                    +50 XP
+                  </span>
+                )}
                 {questsExpanded ? (
                   <ChevronUp className="h-4 w-4 text-[#7A5200] dark:text-[#FFDE7A]" />
                 ) : (
@@ -428,7 +437,7 @@ export const PathPage: React.FC<PathPageProps> = ({
             </button>
 
             {questsExpanded && (
-              <div className="space-y-2">
+              <div className="mt-2 space-y-2 pb-1.5">
                 {quests.map((q) => {
                   const pct = Math.min(100, Math.round((q.progress / Math.max(1, q.target)) * 100));
                   return (
@@ -546,34 +555,55 @@ export const PathPage: React.FC<PathPageProps> = ({
                     borderBottomColor: unitUnlocked ? unit.shadowColor : '#64748B',
                   }}
                 >
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-white/90">
-                        <span>
-                          {unit.theme === 'foundations' ? 'Unité 0' : `Unité ${unitIndex}`}
-                        </span>
-                        <span className="opacity-60">·</span>
-                        <span className="truncate">{unit.title}</span>
-                        {unit.cefrTier && (
-                          <span className="rounded-full bg-white/25 px-2 py-0.5 text-[9px] font-black">
-                            {unit.cefrTier}
+                  <div className="flex items-center justify-between gap-2.5">
+                    <div className="flex min-w-0 items-center gap-2.5">
+                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white/90 shadow-[0_2px_0_rgba(0,0,0,0.12)]">
+                        <BusinessIllustration
+                          name={UNIT_ILLUSTRATION_MAP[unit.theme] ?? 'briefcase'}
+                          size={36}
+                        />
+                      </span>
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-white/90">
+                          <span>
+                            {unit.theme === 'foundations' ? 'Unité 0' : `Unité ${unitIndex}`}
                           </span>
-                        )}
+                          {unit.cefrTier && (
+                            <span className="rounded-full bg-white/25 px-2 py-0.5 text-[9px] font-black">
+                              {unit.cefrTier}
+                            </span>
+                          )}
+                        </div>
+                        <h2 className="truncate text-lg font-black leading-tight">{unit.titleFr}</h2>
                       </div>
-                      <h2 className="truncate text-lg font-black leading-tight">{unit.titleFr}</h2>
                     </div>
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setGuideUnit(unit);
-                      }}
-                      className="flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl border-2 border-b-[4px] border-white/35 bg-black/10 px-3 py-1.5 text-xs font-black uppercase tracking-wide text-white transition-transform active:translate-y-[2px] active:border-b-2"
-                      aria-label={`Ouvrir le guide de ${unit.titleFr}`}
-                    >
-                      <BookOpen className="h-4 w-4" />
-                      Guide
-                    </button>
+                    <div className="flex shrink-0 items-center gap-1.5">
+                      {unitUnlocked && onStartUnitStory && (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onStartUnitStory(unit.unitId ?? unit.theme);
+                          }}
+                          className="flex min-h-[44px] items-center rounded-xl border-2 border-b-[4px] border-white/35 bg-white/15 px-2.5 text-[10px] font-black uppercase tracking-wide text-white transition-transform active:translate-y-[2px] active:border-b-2"
+                          aria-label={`Ouvrir la story de ${unit.titleFr}`}
+                        >
+                          Story
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setGuideUnit(unit);
+                        }}
+                        className="flex min-h-[44px] shrink-0 items-center gap-1 rounded-xl border-2 border-b-[4px] border-white/35 bg-black/10 px-2.5 py-1.5 text-[11px] font-black uppercase tracking-wide text-white transition-transform active:translate-y-[2px] active:border-b-2"
+                        aria-label={`Ouvrir le guide de ${unit.titleFr}`}
+                      >
+                        <BookOpen className="h-4 w-4" />
+                        Guide
+                      </button>
+                    </div>
                   </div>
 
                   {/* Integrated unit progress bar */}

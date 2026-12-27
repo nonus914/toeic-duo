@@ -26,7 +26,7 @@ const config: Config = {
         },
         surface: {
           dark: '#131F24',
-          'dark-card': '#1B2B33',
+          'dark-card': '#1B2B32',
           'dark-border': '#2B3E47',
         },
       },

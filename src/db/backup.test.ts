@@ -114,6 +114,7 @@ describe('Dexie JSON Backup (export/import)', () => {
     if (srcStats) {
       await sourceDb.userStats.put({
         ...srcStats,
+        themePreference: 'dark',
         streakFreezes: 2,
         shieldHearts: 1,
         examDate: '2027-02-15',
@@ -137,6 +138,7 @@ describe('Dexie JSON Backup (export/import)', () => {
     const importedStats = await targetDb.userStats.get('singleton');
     expect(importedStats?.xpTotal).toBe(120);
     expect(importedStats?.completedNodes['offices-n1']).toBe(88);
+    expect(importedStats?.themePreference).toBe('dark');
     expect(importedStats?.streakFreezes).toBe(2);
     expect(importedStats?.shieldHearts).toBe(1);
     expect(importedStats?.examDate).toBe('2027-02-15');

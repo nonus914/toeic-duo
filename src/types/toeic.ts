@@ -66,7 +66,8 @@ export type ExerciseType =
   | 'fill-gap-tiles'
   | 'type-missing-word'
   | 'synonym-sprint'
-  | 'tap-to-speak';
+  | 'tap-to-speak'
+  | 'visual-match';
 
 export type ToeicCharacterId =
   | 'alex-us'
@@ -245,6 +246,23 @@ export interface TapToSpeakExercise extends BaseInteractiveExercise {
   distractors?: string[];
 }
 
+export interface VisualMatchChoice {
+  label: string;
+  illustration: string;
+}
+
+export interface VisualMatchExercise extends BaseInteractiveExercise {
+  exerciseType: 'visual-match';
+  promptFr: string;
+  targetWord: string;
+  accent: 'US' | 'UK' | 'CA' | 'AU';
+  audioUrl?: string;
+  glossary?: Record<string, string>;
+  choices: [VisualMatchChoice, VisualMatchChoice, VisualMatchChoice, VisualMatchChoice];
+  correctIndex: 0 | 1 | 2 | 3;
+  translationFr: string;
+}
+
 export type PolymorphicExercise =
   | TapWhatYouHearExercise
   | InteractiveStoryExercise
@@ -258,7 +276,8 @@ export type PolymorphicExercise =
   | FillGapTilesExercise
   | TypeMissingWordExercise
   | SynonymSprintExercise
-  | TapToSpeakExercise;
+  | TapToSpeakExercise
+  | VisualMatchExercise;
 
 export interface ToeicQuestion {
   id: string;
@@ -633,6 +652,40 @@ export interface DailyQuestsRecord {
   updatedAt: number;
 }
 
+export interface ToeicStoryLine {
+  id: string;
+  speakerId: ToeicCharacterId;
+  side: 'left' | 'right';
+  accent: 'US' | 'UK' | 'CA' | 'AU';
+  voice: string;
+  text: string;
+  translationFr: string;
+  audioUrl: string;
+}
+
+export interface ToeicStoryQuestion {
+  afterLineIndex: number;
+  kind: 'mcq' | 'missing-word' | 'next-line';
+  promptFr: string;
+  choices: string[];
+  correctIndex: number;
+  translationFr: string;
+  explanationFr: string;
+}
+
+export interface ToeicStory {
+  id: string;
+  unitId: EtsThemeId;
+  titleFr: string;
+  subtitleFr: string;
+  illustration: string;
+  cefrLevel: 'A2/B1' | 'B1/B2' | 'B2/C1';
+  cast: [ToeicCharacterId, ToeicCharacterId];
+  glossary: Record<string, string>;
+  lines: ToeicStoryLine[];
+  questions: ToeicStoryQuestion[];
+}
+
 export interface DailyActivityRecord {
   date: string; // YYYY-MM-DD local
   xpEarned: number;
@@ -660,6 +713,7 @@ export interface UserStatsRecord {
   apiToken: string;
   completedNodes: Record<string, number>; // nodeId -> best scorePct
   completedCourseIds?: string[]; // course chapter IDs marked read
+  completedStoryIds?: string[]; // TOEIC story IDs completed
   unlockedThemes: EtsThemeId[];
   unlockedUnits?: EtsThemeId[];
   dailyRoutine?: DailyRoutineProgress;

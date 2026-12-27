@@ -73,6 +73,7 @@ export const TapToSpeakView: React.FC<TapToSpeakViewProps> = ({
   });
 
   const [listening, setListening] = useState(false);
+  const [audioSpeaking, setAudioSpeaking] = useState(false);
   const [transcript, setTranscript] = useState('');
   const [showSentence, setShowSentence] = useState(false);
   const [speechError, setSpeechError] = useState<string | null>(null);
@@ -220,11 +221,12 @@ export const TapToSpeakView: React.FC<TapToSpeakViewProps> = ({
     }
   };
 
+  const isSpeakingNow = listening || audioSpeaking;
   const expr: CastExpression = revealed
     ? evaluation.passed || fallbackMode
       ? 'happy'
       : 'oops'
-    : listening
+    : isSpeakingNow
       ? 'speaking'
       : 'curious';
 
@@ -234,7 +236,7 @@ export const TapToSpeakView: React.FC<TapToSpeakViewProps> = ({
       characterId={member.id}
       accent={exercise.accent}
       expression={expr}
-      speaking={listening}
+      speaking={isSpeakingNow}
       bubbleContent={
         <div className="space-y-2.5">
           <DualSpeedAudioButtons
@@ -243,6 +245,7 @@ export const TapToSpeakView: React.FC<TapToSpeakViewProps> = ({
             accent={exercise.accent}
             normalLabel="Écouter"
             slowLabel="0.75x"
+            onSpeakingChange={setAudioSpeaking}
           />
 
           <button
@@ -298,6 +301,7 @@ export const TapToSpeakView: React.FC<TapToSpeakViewProps> = ({
             </button>
           </div>
           <NotebookWordBank
+            stepId={exercise.id}
             bank={fallbackTokens.map((t) => ({ id: t.id, label: t.text }))}
             selectedIds={selectedTokenIds}
             onAdd={(id) => {
@@ -337,7 +341,7 @@ export const TapToSpeakView: React.FC<TapToSpeakViewProps> = ({
                   stopListening();
                   onSkipWithoutPenalty(true);
                 }}
-                className="text-[11px] font-extrabold text-[#94A3B8] underline underline-offset-2 hover:text-[#666666]"
+                className="inline-flex min-h-[44px] w-full items-center justify-center rounded-xl px-3 text-[11px] font-extrabold text-[#777777] underline underline-offset-2 active:bg-slate-100 dark:text-slate-300 dark:active:bg-slate-800"
               >
                 Désactiver les exercices vocaux pendant 15 min
               </button>

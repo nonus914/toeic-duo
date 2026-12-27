@@ -116,7 +116,7 @@ export const StatsPage: React.FC<StatsPageProps> = ({
               type="button"
               onClick={onClose}
               aria-label="Retour"
-              className="flex h-10 w-10 items-center justify-center rounded-2xl border-2 border-[#E5E5E5] bg-white text-[#777777] shadow-[0_3px_0_#E5E5E5] active:translate-y-[2px]"
+              className="flex h-10 w-10 items-center justify-center rounded-2xl border-2 border-[#E5E5E5] bg-white text-[#777777] shadow-[0_3px_0_#E5E5E5] active:translate-y-[2px] dark:border-[#2B3E47] dark:bg-[#1B2B32] dark:text-slate-200 dark:shadow-[0_3px_0_#0D161A]"
             >
               <ArrowLeft className="h-5 w-5" />
             </button>

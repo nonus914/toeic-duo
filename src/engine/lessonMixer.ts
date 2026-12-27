@@ -20,12 +20,13 @@ const DEMO_SEQUENCE_ORDER: ExerciseType[] = [
   'match-pairs',
   'highlight-evidence',
   'reorder-blocks',
+  'visual-match',
   'tap-to-speak',
 ];
 
 const LEVEL_OPENERS: ExerciseType[][] = [
   ['translate-sentence', 'tap-what-you-hear', 'fill-gap-tiles'],
-  ['complete-conversation', 'type-missing-word', 'interactive-story'],
+  ['visual-match', 'complete-conversation', 'type-missing-word'],
   ['fill-gap-tiles', 'synonym-sprint', 'reorder-blocks'],
   ['synonym-sprint', 'spot-the-error', 'highlight-evidence'],
 ];

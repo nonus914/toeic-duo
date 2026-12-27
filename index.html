@@ -24,7 +24,18 @@
       rel="stylesheet"
     />
   </head>
-  <body class="bg-white text-[#3C3C3C] antialiased dark:bg-[#131F24] dark:text-slate-100">
+  <body class="bg-white text-[#3C3C3C] antialiased dark:bg-[#131F24] dark:text-[#F1F5F9]">
+    <script>
+      try {
+        var pref = localStorage.getItem('toeic-theme');
+        var sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (pref === 'dark' || (pref === 'system' && sysDark)) {
+          document.documentElement.classList.add('dark');
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', '#131F24');
+        }
+      } catch (e) {}
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

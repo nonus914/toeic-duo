@@ -16,6 +16,7 @@ import {
 } from './interactive/TypeMissingWordView';
 import { SynonymSprintView } from './interactive/SynonymSprintView';
 import { TapToSpeakView } from './interactive/TapToSpeakView';
+import { VisualMatchView } from './interactive/VisualMatchView';
 
 export type InteractiveAnswerValue =
   | string[]
@@ -40,6 +41,7 @@ export function canCheckInteractiveExercise(
     case 'highlight-evidence':
     case 'fill-gap-tiles':
     case 'synonym-sprint':
+    case 'visual-match':
       return typeof value === 'number';
     case 'quick-true-false':
       return typeof value === 'boolean';
@@ -110,6 +112,11 @@ export function evaluateInteractiveExercise(
       return {
         isCorrect: value === exercise.correctIndex,
         correctAnswerLabel: exercise.choices[exercise.correctIndex]?.word,
+      };
+    case 'visual-match':
+      return {
+        isCorrect: value === exercise.correctIndex,
+        correctAnswerLabel: exercise.choices[exercise.correctIndex]?.label,
       };
     case 'spot-the-error':
       return {
@@ -285,6 +292,16 @@ export const ExerciseRenderer: React.FC<ExerciseRendererProps> = ({
           exercise={exercise}
           onAutoComplete={(ok) => onAutoComplete(ok)}
           onSkipWithoutPenalty={onSkipWithoutPenalty}
+          revealed={revealed}
+          disabled={disabled}
+        />
+      );
+    case 'visual-match':
+      return (
+        <VisualMatchView
+          exercise={exercise}
+          selectedIndex={typeof value === 'number' ? value : null}
+          onSelect={(idx) => onChange(idx)}
           revealed={revealed}
           disabled={disabled}
         />

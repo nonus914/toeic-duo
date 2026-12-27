@@ -25,6 +25,10 @@ import { sfx } from '../engine/sfx';
 import { haptics } from '../engine/haptics';
 import { ETS_THEMES, type EtsThemeId, type UserStatsRecord } from '../types/toeic';
 import { TopAppBar } from '../components/ui/TopAppBar';
+import {
+  BusinessIllustration,
+  matchVocabIllustration,
+} from '../components/ui/BusinessIllustration';
 import { MatchMadnessGame } from '../components/vocab/MatchMadnessGame';
 import { HandsFreePodcastModal } from '../components/vocab/HandsFreePodcastModal';
 import { AppIcon } from '../components/ui/AppIcon';
@@ -113,20 +117,24 @@ const SwipeableFlashcard: React.FC<SwipeableFlashcardProps> = ({
           {/* Front (EN) */}
           <div
             style={{ backfaceVisibility: 'hidden' }}
-            className="duo-card absolute inset-0 flex flex-col items-center justify-center gap-3 bg-white p-6 dark:bg-[#1B2B33]"
+            className="duo-card absolute inset-0 flex flex-col items-center justify-center gap-2.5 bg-white p-5 dark:border-[#2B3E47] dark:bg-[#1B2B32]"
           >
             <div className="flex items-center gap-2">
-              <span className="rounded-full bg-[#DDF4FF] px-3 py-0.5 text-[11px] font-black uppercase text-[#1899D6]">
+              <span className="rounded-full bg-[#DDF4FF] px-3 py-0.5 text-[11px] font-black uppercase text-[#1899D6] dark:bg-[#133245] dark:text-[#7DD3FC]">
                 {item.partOfSpeech}
               </span>
               <span className="rounded-full bg-[#FFF3D6] px-2.5 py-0.5 font-mono text-[10px] font-black text-[#C76C00]">
                 TSL #{item.frequencyRank}
               </span>
             </div>
-            <div className="text-center text-3xl font-black tracking-tight text-[#3C3C3C] dark:text-white">
+            {(() => {
+              const ill = matchVocabIllustration(`${item.word} ${item.exampleEn}`);
+              return ill ? <BusinessIllustration name={ill} size={58} /> : null;
+            })()}
+            <div className="text-center text-3xl font-black tracking-tight text-[#3C3C3C] dark:text-[#F1F5F9]">
               {item.word}
             </div>
-            <div className="flex items-center gap-1.5 text-xs font-bold text-[#777777]">
+            <div className="flex items-center gap-1.5 text-xs font-bold text-[#777777] dark:text-slate-400">
               <RotateCw className="h-3.5 w-3.5" />
               Glisse ou touche pour retourner
             </div>
@@ -375,8 +383,8 @@ export const VocabPage: React.FC<VocabPageProps> = ({
               }}
               className={`shrink-0 rounded-xl border-2 px-3 py-1.5 text-xs font-black transition-colors ${
                 deck === d.id
-                  ? 'border-[#CE82FF] bg-[#F5EBFF] text-[#7B2CBF]'
-                  : 'border-[#E5E5E5] bg-white text-[#777777]'
+                  ? 'border-[#CE82FF] bg-[#F5EBFF] text-[#7B2CBF] dark:bg-[#2F1F44] dark:text-[#E9D5FF]'
+                  : 'border-[#E5E5E5] bg-white text-[#777777] dark:border-[#2B3E47] dark:bg-[#1B2B32] dark:text-slate-300'
               }`}
             >
               {d.label}
@@ -399,8 +407,8 @@ export const VocabPage: React.FC<VocabPageProps> = ({
                   }}
                   className={`shrink-0 rounded-full border-2 px-2.5 py-1 text-[11px] font-black ${
                     tierLimit === limit
-                      ? 'border-[#58CC02] bg-[#E8F9D4] text-[#2D6803]'
-                      : 'border-[#E5E5E5] bg-white text-[#777777]'
+                      ? 'border-[#58CC02] bg-[#E8F9D4] text-[#2D6803] dark:bg-[#1E3B1B] dark:text-[#8BEA3E]'
+                      : 'border-[#E5E5E5] bg-white text-[#777777] dark:border-[#2B3E47] dark:bg-[#1B2B32] dark:text-slate-300'
                   }`}
                 >
                   {limit === 1250 ? 'Tous (1 250)' : `Top ${limit}`}
@@ -516,8 +524,8 @@ export const VocabPage: React.FC<VocabPageProps> = ({
             onClick={() => handleThemeChange('all')}
             className={`shrink-0 rounded-full border-2 px-3 py-1.5 text-xs font-black transition-colors ${
               selectedTheme === 'all'
-                ? 'border-[#1CB0F6] bg-[#DDF4FF] text-[#1899D6]'
-                : 'border-[#E5E5E5] bg-white text-[#777777]'
+                ? 'border-[#1CB0F6] bg-[#DDF4FF] text-[#1899D6] dark:bg-[#133245] dark:text-[#7DD3FC]'
+                : 'border-[#E5E5E5] bg-white text-[#777777] dark:border-[#2B3E47] dark:bg-[#1B2B32] dark:text-slate-300'
             }`}
           >
             Tous ({allItems.length})
@@ -530,7 +538,7 @@ export const VocabPage: React.FC<VocabPageProps> = ({
               className={`shrink-0 rounded-full border-2 px-3 py-1.5 text-xs font-black transition-colors ${
                 selectedTheme === t.id
                   ? 'text-white'
-                  : 'border-[#E5E5E5] bg-white text-[#777777]'
+                  : 'border-[#E5E5E5] bg-white text-[#777777] dark:border-[#2B3E47] dark:bg-[#1B2B32] dark:text-slate-300'
               }`}
               style={
                 selectedTheme === t.id
@@ -641,7 +649,7 @@ export const VocabPage: React.FC<VocabPageProps> = ({
                     setCardIdx((i) => (i - 1 + filtered.length) % filtered.length);
                   }}
                   aria-label="Carte précédente"
-                  className="flex h-11 w-11 items-center justify-center rounded-2xl border-2 border-[#E5E5E5] bg-white text-[#777777] shadow-[0_3px_0_#E5E5E5]"
+                  className="flex h-11 w-11 items-center justify-center rounded-2xl border-2 border-[#E5E5E5] bg-white text-[#777777] shadow-[0_3px_0_#E5E5E5] dark:border-[#2B3E47] dark:bg-[#1B2B32] dark:text-slate-200 dark:shadow-[0_3px_0_#0D161A]"
                 >
                   <ChevronLeft className="h-5 w-5" />
                 </button>
@@ -660,7 +668,7 @@ export const VocabPage: React.FC<VocabPageProps> = ({
                     setCardIdx((i) => (i + 1) % filtered.length);
                   }}
                   aria-label="Carte suivante"
-                  className="flex h-11 w-11 items-center justify-center rounded-2xl border-2 border-[#E5E5E5] bg-white text-[#777777] shadow-[0_3px_0_#E5E5E5]"
+                  className="flex h-11 w-11 items-center justify-center rounded-2xl border-2 border-[#E5E5E5] bg-white text-[#777777] shadow-[0_3px_0_#E5E5E5] dark:border-[#2B3E47] dark:bg-[#1B2B32] dark:text-slate-200 dark:shadow-[0_3px_0_#0D161A]"
                 >
                   <ChevronRight className="h-5 w-5" />
                 </button>

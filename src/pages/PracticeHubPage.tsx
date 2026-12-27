@@ -23,6 +23,7 @@ import {
 } from '../engine/fsrs';
 import { getPartQuestionCounts, loadAllContent } from '../services/contentLoader';
 import { loadTslVocab } from '../services/vocabLoader';
+import { loadToeicStories } from '../services/storiesLoader';
 import {
   GRAMMAR_TAGS,
   type CardRecord,
@@ -31,9 +32,14 @@ import {
   type PartAccuracyStat,
   type ToeicPart,
   type ToeicQuestion,
+  type ToeicStory,
   type UserStatsRecord,
 } from '../types/toeic';
 import { TopAppBar } from '../components/ui/TopAppBar';
+import {
+  BusinessIllustration,
+  type BusinessIllustrationName,
+} from '../components/ui/BusinessIllustration';
 import { ProgressBar } from '../components/ui/ProgressBar';
 import { MiloMascot } from '../components/ui/MiloMascot';
 
@@ -45,6 +51,7 @@ export interface PracticeHubPageProps {
   onStartBlitzPart5: () => void;
   onStartPreReadSim: () => void;
   onStartSpeakingChallenge?: () => void;
+  onStartStory?: (story: ToeicStory) => void;
   onStartLeechDrill: (questionIds: string[]) => void;
   onStartGrammarDrill: (tag: GrammarTag, labelFr: string) => void;
   onStartPartDrill: (part: ToeicPart) => void;
@@ -118,6 +125,7 @@ export const PracticeHubPage: React.FC<PracticeHubPageProps> = ({
   onStartBlitzPart5,
   onStartPreReadSim,
   onStartSpeakingChallenge,
+  onStartStory,
   onStartLeechDrill,
   onStartGrammarDrill,
   onStartPartDrill,
@@ -136,12 +144,14 @@ export const PracticeHubPage: React.FC<PracticeHubPageProps> = ({
   const [vocabMap, setVocabMap] = useState<Map<string, { word: string; translationFr: string }>>(
     new Map(),
   );
+  const [stories, setStories] = useState<ToeicStory[]>([]);
+  const [storiesOpen, setStoriesOpen] = useState(false);
   const [loading, setLoading] = useState(true);
 
   const loadData = useCallback(async () => {
     setLoading(true);
     try {
-      const [due, leeches, mastery, pStats, pCounts, bundle, vocabBundle] = await Promise.all([
+      const [due, leeches, mastery, pStats, pCounts, bundle, vocabBundle, storyList] = await Promise.all([
         getDueCards(undefined, Date.now(), 100),
         getLeechCards(),
         getGrammarMastery(),
@@ -149,7 +159,9 @@ export const PracticeHubPage: React.FC<PracticeHubPageProps> = ({
         getPartQuestionCounts(),
         loadAllContent(),
         loadTslVocab(),
+        loadToeicStories().catch(() => [] as ToeicStory[]),
       ]);
+      setStories(storyList);
       const pMap = new Map<ToeicPart, PartAccuracyStat>();
       for (const s of pStats) pMap.set(s.part, s);
       const vMap = new Map<string, { word: string; translationFr: string }>();
@@ -288,6 +300,66 @@ export const PracticeHubPage: React.FC<PracticeHubPageProps> = ({
             </button>
           )}
         </section>
+
+        {/* Stories Pro (Dialogues Part 3/4) */}
+        {onStartStory && stories.length > 0 && (
+          <section className="duo-card space-y-3 border-[#84D8FF] bg-[#EAF7FF] p-4 dark:border-[#1CB0F6]/50 dark:bg-[#133245]">
+            <div className="flex items-center gap-3">
+              <BusinessIllustration name="meeting" size={50} />
+              <div className="min-w-0 flex-1">
+                <div className="text-[10px] font-black uppercase tracking-wider text-[#1899D6] dark:text-[#7DD3FC]">
+                  Dialogues Part 3/4 · {(userStats?.completedStoryIds ?? []).length}/{stories.length}
+                </div>
+                <h2 className="text-base font-black leading-tight text-[#3C3C3C] dark:text-[#F1F5F9]">
+                  Stories Pro (Dialogues)
+                </h2>
+              </div>
+              <button
+                type="button"
+                data-testid="toggle-stories-list"
+                onClick={() => setStoriesOpen((v) => !v)}
+                className="min-h-[42px] shrink-0 rounded-xl border-b-[4px] border-[#1899D6] bg-[#1CB0F6] px-3 text-xs font-black uppercase text-white active:translate-y-[2px] active:border-b-2"
+              >
+                {storiesOpen ? 'Masquer' : 'Voir'}
+              </button>
+            </div>
+
+            {storiesOpen && (
+              <div className="max-h-[300px] space-y-2 overflow-y-auto pr-0.5 pt-1">
+                {stories.map((st) => {
+                  const done = (userStats?.completedStoryIds ?? []).includes(st.id);
+                  return (
+                    <button
+                      key={st.id}
+                      type="button"
+                      data-testid={`story-launch-${st.id}`}
+                      onClick={() => onStartStory(st)}
+                      className={`flex min-h-[54px] w-full items-center gap-2.5 rounded-xl border-2 border-b-[3px] px-3 py-2 text-left transition-transform active:translate-y-[1px] active:border-b-2 ${
+                        done
+                          ? 'border-[#58CC02] bg-[#E8F9D4] text-[#2D6803] dark:bg-[#1E3B1B] dark:text-[#8BEA3E]'
+                          : 'border-[#E5E5E5] bg-white text-[#3C3C3C] dark:border-[#2B3E47] dark:bg-[#1B2B32] dark:text-[#F1F5F9]'
+                      }`}
+                    >
+                      <BusinessIllustration
+                        name={st.illustration as BusinessIllustrationName}
+                        size={36}
+                      />
+                      <div className="min-w-0 flex-1">
+                        <div className="truncate text-xs font-black">{st.titleFr}</div>
+                        <div className="truncate text-[10px] font-bold opacity-75">
+                          {st.subtitleFr} · {st.cefrLevel}
+                        </div>
+                      </div>
+                      <span className="shrink-0 rounded-full bg-[#1CB0F6]/15 px-2 py-0.5 text-[10px] font-black text-[#1899D6] dark:text-[#7DD3FC]">
+                        {done ? 'Fait' : 'Lire'}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </section>
+        )}
 
         {/* BLOC 2 — Entraînement ciblé par Part (P1 à P7) */}
         <section className="space-y-3">

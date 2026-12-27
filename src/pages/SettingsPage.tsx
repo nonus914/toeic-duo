@@ -90,7 +90,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
     const updated = await updateUserSettings({ themePreference: theme });
     setStats(updated);
     onThemeChange?.(theme);
-    showNotice('success', `Thème mis à jour : ${theme === 'system' ? 'Système' : theme === 'dark' ? 'Sombre' : 'Clair'}.`);
+    showNotice('success', `Thème mis à jour : ${theme === 'system' ? 'Auto' : theme === 'dark' ? 'Sombre' : 'Clair'}.`);
   };
 
   const handleToggleSfx = async () => {
@@ -200,13 +200,13 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
   };
 
   const themeOptions: Array<{ value: ThemePreference; label: string; icon: React.ReactNode }> = [
-    { value: 'system', label: 'Système', icon: <Monitor className="h-4 w-4" /> },
     { value: 'light', label: 'Clair', icon: <Sun className="h-4 w-4" /> },
     { value: 'dark', label: 'Sombre', icon: <Moon className="h-4 w-4" /> },
+    { value: 'system', label: 'Auto', icon: <Monitor className="h-4 w-4" /> },
   ];
 
   return (
-    <div className="mx-auto flex min-h-screen w-full max-w-md flex-col bg-slate-50 px-4 pb-12 pt-[max(1rem,env(safe-area-inset-top))] text-slate-900 dark:bg-[#131F24] dark:text-slate-100">
+    <div className="mx-auto flex min-h-screen w-full max-w-md flex-col bg-slate-50 px-4 pb-12 pt-[max(1rem,env(safe-area-inset-top))] text-slate-900 dark:bg-[#131F24] dark:text-[#F1F5F9]">
       <header className="mb-5 flex items-center gap-3">
         {onClose && (
           <button
@@ -246,22 +246,23 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
 
       <div className="flex flex-col gap-4">
         {/* Theme selector */}
-        <section className="rounded-2xl border-2 border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900/60">
-          <h2 className="mb-3 text-sm font-extrabold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+        <section className="rounded-2xl border-2 border-slate-200 bg-white p-4 dark:border-[#2B3E47] dark:bg-[#1B2B32]">
+          <h2 className="mb-3 text-sm font-extrabold uppercase tracking-wide text-slate-500 dark:text-slate-300">
             Thème d’affichage
           </h2>
           <div className="grid grid-cols-3 gap-2">
             {themeOptions.map((option) => {
-              const active = (stats?.themePreference ?? 'system') === option.value;
+              const active = (stats?.themePreference ?? 'light') === option.value;
               return (
                 <button
                   key={option.value}
                   type="button"
+                  data-testid={`theme-option-${option.value}`}
                   onClick={() => void handleSelectTheme(option.value)}
                   className={`flex min-h-[44px] flex-col items-center justify-center gap-1 rounded-2xl border-b-4 px-2 py-2.5 text-xs font-extrabold transition-transform active:translate-y-1 active:border-b-0 ${
                     active
                       ? 'border-[#1899D6] bg-[#1CB0F6] text-white'
-                      : 'border-slate-300 bg-slate-100 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
+                      : 'border-slate-300 bg-slate-100 text-slate-700 dark:border-[#0D161A] dark:bg-[#131F24] dark:text-slate-200'
                   }`}
                 >
                   {option.icon}

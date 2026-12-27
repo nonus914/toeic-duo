@@ -1,0 +1,1741 @@
+{
+  "version": 1,
+  "stories": [
+    {
+      "id": "story-foundations",
+      "unitId": "foundations",
+      "titleFr": "Premier jour au bureau",
+      "subtitleFr": "Accueil, badge et planning du matin",
+      "illustration": "calendar",
+      "cefrLevel": "A2/B1",
+      "cast": [
+        "alex-us",
+        "claire-uk"
+      ],
+      "glossary": {
+        "badge": "badge",
+        "schedule": "planning",
+        "meeting": "réunion",
+        "briefing": "point rapide"
+      },
+      "lines": [
+        {
+          "id": "story-foundations-l1",
+          "speakerId": "alex-us",
+          "side": "left",
+          "accent": "US",
+          "voice": "en-US-AndrewNeural",
+          "text": "Welcome to the team, Claire! Did you receive your badge at reception?",
+          "translationFr": "Bienvenue dans l'équipe, Claire ! As-tu reçu ton badge à l'accueil ?",
+          "audioUrl": "/audio/stories/story-foundations-l1.mp3"
+        },
+        {
+          "id": "story-foundations-l2",
+          "speakerId": "claire-uk",
+          "side": "right",
+          "accent": "UK",
+          "voice": "en-GB-SoniaNeural",
+          "text": "Yes, thank you. Where is our morning briefing scheduled?",
+          "translationFr": "Oui, merci. Où est prévu notre point rapide du matin ?",
+          "audioUrl": "/audio/stories/story-foundations-l2.mp3"
+        },
+        {
+          "id": "story-foundations-l3",
+          "speakerId": "alex-us",
+          "side": "left",
+          "accent": "US",
+          "voice": "en-US-AndrewNeural",
+          "text": "Room 302 on the third floor. It starts at nine thirty sharp.",
+          "translationFr": "Salle 302 au troisième étage. Ça commence à 9h30 précises.",
+          "audioUrl": "/audio/stories/story-foundations-l3.mp3"
+        },
+        {
+          "id": "story-foundations-l4",
+          "speakerId": "claire-uk",
+          "side": "right",
+          "accent": "UK",
+          "voice": "en-GB-SoniaNeural",
+          "text": "Great, I will bring my laptop and the onboarding schedule.",
+          "translationFr": "Super, j'apporterai mon ordinateur portable et le planning d'intégration.",
+          "audioUrl": "/audio/stories/story-foundations-l4.mp3"
+        },
+        {
+          "id": "story-foundations-l5",
+          "speakerId": "alex-us",
+          "side": "left",
+          "accent": "US",
+          "voice": "en-US-AndrewNeural",
+          "text": "Perfect. Afterward, we can grab a quick coffee together.",
+          "translationFr": "Parfait. Ensuite, on pourra prendre un café rapide ensemble.",
+          "audioUrl": "/audio/stories/story-foundations-l5.mp3"
+        },
+        {
+          "id": "story-foundations-l6",
+          "speakerId": "claire-uk",
+          "side": "right",
+          "accent": "UK",
+          "voice": "en-GB-SoniaNeural",
+          "text": "That sounds wonderful. See you in ten minutes!",
+          "translationFr": "C'est une excellente idée. À tout de suite dans dix minutes !",
+          "audioUrl": "/audio/stories/story-foundations-l6.mp3"
+        }
+      ],
+      "questions": [
+        {
+          "afterLineIndex": 1,
+          "kind": "mcq",
+          "promptFr": "Où Claire a-t-elle récupéré son badge ?",
+          "choices": [
+            "À l'accueil",
+            "Salle 302",
+            "À la cafétéria",
+            "Par courrier"
+          ],
+          "correctIndex": 0,
+          "translationFr": "À l'accueil (reception).",
+          "explanationFr": "Alex mentionne « at reception » dès la première réplique."
+        },
+        {
+          "afterLineIndex": 3,
+          "kind": "missing-word",
+          "promptFr": "Complète : It starts at nine ___ sharp.",
+          "choices": [
+            "fifteen",
+            "thirty",
+            "forty",
+            "o'clock"
+          ],
+          "correctIndex": 1,
+          "translationFr": "À 9h30 précises.",
+          "explanationFr": "Alex indique « nine thirty sharp »."
+        },
+        {
+          "afterLineIndex": 5,
+          "kind": "next-line",
+          "promptFr": "Que vont-ils faire après le briefing ?",
+          "choices": [
+            "Rentrer chez eux",
+            "Prendre un café",
+            "Changer de salle",
+            "Signer un contrat"
+          ],
+          "correctIndex": 1,
+          "translationFr": "Prendre un café ensemble.",
+          "explanationFr": "Alex propose « grab a quick coffee together »."
+        }
+      ]
+    },
+    {
+      "id": "story-general-business",
+      "unitId": "general-business",
+      "titleFr": "Renouvellement de contrat express",
+      "subtitleFr": "Négociation client et échéance",
+      "illustration": "contract",
+      "cefrLevel": "A2/B1",
+      "cast": [
+        "liam-ca",
+        "maya-au"
+      ],
+      "glossary": {
+        "contract": "contrat",
+        "deadline": "échéance",
+        "discount": "remise",
+        "renew": "renouveler"
+      },
+      "lines": [
+        {
+          "id": "story-general-business-l1",
+          "speakerId": "liam-ca",
+          "side": "left",
+          "accent": "CA",
+          "voice": "en-CA-LiamNeural",
+          "text": "Maya, the client wants to renew the annual contract this week.",
+          "translationFr": "Maya, le client veut renouveler le contrat annuel cette semaine.",
+          "audioUrl": "/audio/stories/story-general-business-l1.mp3"
+        },
+        {
+          "id": "story-general-business-l2",
+          "speakerId": "maya-au",
+          "side": "right",
+          "accent": "AU",
+          "voice": "en-AU-NatashaNeural",
+          "text": "That is great news! Did they ask about the five percent discount?",
+          "translationFr": "Excellente nouvelle ! Ont-ils posé la question sur la remise de 5 % ?",
+          "audioUrl": "/audio/stories/story-general-business-l2.mp3"
+        },
+        {
+          "id": "story-general-business-l3",
+          "speakerId": "liam-ca",
+          "side": "left",
+          "accent": "CA",
+          "voice": "en-CA-LiamNeural",
+          "text": "Yes, they accepted if we send the final version before Friday.",
+          "translationFr": "Oui, ils ont accepté si nous envoyons la version finale avant vendredi.",
+          "audioUrl": "/audio/stories/story-general-business-l3.mp3"
+        },
+        {
+          "id": "story-general-business-l4",
+          "speakerId": "maya-au",
+          "side": "right",
+          "accent": "AU",
+          "voice": "en-AU-NatashaNeural",
+          "text": "I can update the pricing table and email it this afternoon.",
+          "translationFr": "Je peux mettre à jour le tableau de tarifs et l'envoyer cet après-midi.",
+          "audioUrl": "/audio/stories/story-general-business-l4.mp3"
+        },
+        {
+          "id": "story-general-business-l5",
+          "speakerId": "liam-ca",
+          "side": "left",
+          "accent": "CA",
+          "voice": "en-CA-LiamNeural",
+          "text": "Please copy the legal team so they can verify the deadline clause.",
+          "translationFr": "Merci de mettre l'équipe juridique en copie pour vérifier la clause d'échéance.",
+          "audioUrl": "/audio/stories/story-general-business-l5.mp3"
+        },
+        {
+          "id": "story-general-business-l6",
+          "speakerId": "maya-au",
+          "side": "right",
+          "accent": "AU",
+          "voice": "en-AU-NatashaNeural",
+          "text": "Will do. I will send you a message once it is out.",
+          "translationFr": "C'est noté. Je t'envoie un message dès que c'est parti.",
+          "audioUrl": "/audio/stories/story-general-business-l6.mp3"
+        }
+      ],
+      "questions": [
+        {
+          "afterLineIndex": 1,
+          "kind": "mcq",
+          "promptFr": "Quel est le pourcentage de remise évoqué ?",
+          "choices": [
+            "2 %",
+            "5 %",
+            "10 %",
+            "15 %"
+          ],
+          "correctIndex": 1,
+          "translationFr": "5 % de remise.",
+          "explanationFr": "Maya parle de « five percent discount »."
+        },
+        {
+          "afterLineIndex": 3,
+          "kind": "missing-word",
+          "promptFr": "Quelle échéance le client fixe-t-il ?",
+          "choices": [
+            "Before Monday",
+            "Before Friday",
+            "Next month",
+            "Tomorrow morning"
+          ],
+          "correctIndex": 1,
+          "translationFr": "Avant vendredi.",
+          "explanationFr": "Liam dit « before Friday »."
+        },
+        {
+          "afterLineIndex": 5,
+          "kind": "next-line",
+          "promptFr": "Qui doit être mis en copie de l'e-mail ?",
+          "choices": [
+            "Les RH",
+            "Le support IT",
+            "L'équipe juridique",
+            "La logistique"
+          ],
+          "correctIndex": 2,
+          "translationFr": "L'équipe juridique (legal team).",
+          "explanationFr": "Liam demande de mettre « the legal team » en copie."
+        }
+      ]
+    },
+    {
+      "id": "story-offices",
+      "unitId": "offices",
+      "titleFr": "Imprimante en panne avant le comité",
+      "subtitleFr": "Support technique et solution rapide",
+      "illustration": "laptop",
+      "cefrLevel": "A2/B1",
+      "cast": [
+        "kenji-us",
+        "sofia-uk"
+      ],
+      "glossary": {
+        "printer": "imprimante",
+        "copies": "exemplaires",
+        "boardroom": "salle du conseil",
+        "maintenance": "maintenance"
+      },
+      "lines": [
+        {
+          "id": "story-offices-l1",
+          "speakerId": "sofia-uk",
+          "side": "left",
+          "accent": "UK",
+          "voice": "en-GB-LibbyNeural",
+          "text": "Kenji, the printer on the second floor stopped working again.",
+          "translationFr": "Kenji, l'imprimante du deuxième étage est encore en panne.",
+          "audioUrl": "/audio/stories/story-offices-l1.mp3"
+        },
+        {
+          "id": "story-offices-l2",
+          "speakerId": "kenji-us",
+          "side": "right",
+          "accent": "US",
+          "voice": "en-US-ChristopherNeural",
+          "text": "Oh no, is there a paper jam or an error code on screen?",
+          "translationFr": "Oh non, y a-t-il un bourrage papier ou un code d'erreur à l'écran ?",
+          "audioUrl": "/audio/stories/story-offices-l2.mp3"
+        },
+        {
+          "id": "story-offices-l3",
+          "speakerId": "sofia-uk",
+          "side": "left",
+          "accent": "UK",
+          "voice": "en-GB-LibbyNeural",
+          "text": "It shows a network error, and I need twenty copies for the meeting.",
+          "translationFr": "Elle affiche une erreur réseau, et j'ai besoin de vingt exemplaires pour la réunion.",
+          "audioUrl": "/audio/stories/story-offices-l3.mp3"
+        },
+        {
+          "id": "story-offices-l4",
+          "speakerId": "kenji-us",
+          "side": "right",
+          "accent": "US",
+          "voice": "en-US-ChristopherNeural",
+          "text": "Use the backup printer in the east wing. I already connected your laptop.",
+          "translationFr": "Utilise l'imprimante de secours dans l'aile est. J'ai déjà connecté ton PC.",
+          "audioUrl": "/audio/stories/story-offices-l4.mp3"
+        },
+        {
+          "id": "story-offices-l5",
+          "speakerId": "sofia-uk",
+          "side": "left",
+          "accent": "UK",
+          "voice": "en-GB-LibbyNeural",
+          "text": "Thank you so much! Can you also call maintenance later today?",
+          "translationFr": "Merci beaucoup ! Peux-tu aussi appeler la maintenance plus tard ?",
+          "audioUrl": "/audio/stories/story-offices-l5.mp3"
+        },
+        {
+          "id": "story-offices-l6",
+          "speakerId": "kenji-us",
+          "side": "right",
+          "accent": "US",
+          "voice": "en-US-ChristopherNeural",
+          "text": "Sure, I just submitted a ticket and they will check it at two.",
+          "translationFr": "Bien sûr, je viens d'ouvrir un ticket, ils passeront à 14h.",
+          "audioUrl": "/audio/stories/story-offices-l6.mp3"
+        }
+      ],
+      "questions": [
+        {
+          "afterLineIndex": 1,
+          "kind": "mcq",
+          "promptFr": "Quel problème Sofia rencontre-t-elle ?",
+          "choices": [
+            "Panne de PC",
+            "Imprimante en panne",
+            "Wi-Fi coupé",
+            "Salle fermée"
+          ],
+          "correctIndex": 1,
+          "translationFr": "L'imprimante du 2e étage ne fonctionne plus.",
+          "explanationFr": "Elle annonce « the printer on the second floor stopped working »."
+        },
+        {
+          "afterLineIndex": 3,
+          "kind": "missing-word",
+          "promptFr": "Combien d'exemplaires Sofia doit-elle imprimer ?",
+          "choices": [
+            "Ten",
+            "Fifteen",
+            "Twenty",
+            "Thirty"
+          ],
+          "correctIndex": 2,
+          "translationFr": "Vingt exemplaires.",
+          "explanationFr": "Sofia a besoin de « twenty copies »."
+        },
+        {
+          "afterLineIndex": 5,
+          "kind": "next-line",
+          "promptFr": "À quelle heure la maintenance doit-elle passer ?",
+          "choices": [
+            "À midi",
+            "À 14h",
+            "À 16h",
+            "Demain"
+          ],
+          "correctIndex": 1,
+          "translationFr": "À 14h.",
+          "explanationFr": "Kenji indique « check it at two »."
+        }
+      ]
+    },
+    {
+      "id": "story-personnel",
+      "unitId": "personnel",
+      "titleFr": "Entretien surprise à Londres",
+      "subtitleFr": "Recrutement et évaluation de candidat",
+      "illustration": "resume",
+      "cefrLevel": "A2/B1",
+      "cast": [
+        "claire-uk",
+        "liam-ca"
+      ],
+      "glossary": {
+        "applicant": "candidat",
+        "resume": "CV",
+        "interview": "entretien",
+        "position": "poste"
+      },
+      "lines": [
+        {
+          "id": "story-personnel-l1",
+          "speakerId": "claire-uk",
+          "side": "left",
+          "accent": "UK",
+          "voice": "en-GB-SoniaNeural",
+          "text": "Liam, our final applicant arrived ten minutes early in the lobby.",
+          "translationFr": "Liam, notre dernier candidat est arrivé avec dix minutes d'avance dans le hall.",
+          "audioUrl": "/audio/stories/story-personnel-l1.mp3"
+        },
+        {
+          "id": "story-personnel-l2",
+          "speakerId": "liam-ca",
+          "side": "right",
+          "accent": "CA",
+          "voice": "en-CA-LiamNeural",
+          "text": "Impressive! Let me grab his resume from my desk right away.",
+          "translationFr": "Impressionnant ! Laisse-moi récupérer son CV sur mon bureau tout de suite.",
+          "audioUrl": "/audio/stories/story-personnel-l2.mp3"
+        },
+        {
+          "id": "story-personnel-l3",
+          "speakerId": "claire-uk",
+          "side": "left",
+          "accent": "UK",
+          "voice": "en-GB-SoniaNeural",
+          "text": "He has six years of experience managing supply chain teams.",
+          "translationFr": "Il a six ans d'expérience dans la gestion d'équipes logistiques.",
+          "audioUrl": "/audio/stories/story-personnel-l3.mp3"
+        },
+        {
+          "id": "story-personnel-l4",
+          "speakerId": "liam-ca",
+          "side": "right",
+          "accent": "CA",
+          "voice": "en-CA-LiamNeural",
+          "text": "That matches the open position perfectly. Shall we start in Room B?",
+          "translationFr": "Cela correspond parfaitement au poste ouvert. On commence en salle B ?",
+          "audioUrl": "/audio/stories/story-personnel-l4.mp3"
+        },
+        {
+          "id": "story-personnel-l5",
+          "speakerId": "claire-uk",
+          "side": "left",
+          "accent": "UK",
+          "voice": "en-GB-SoniaNeural",
+          "text": "Yes, and remember to ask about his availability next month.",
+          "translationFr": "Oui, et pense à lui demander ses disponibilités le mois prochain.",
+          "audioUrl": "/audio/stories/story-personnel-l5.mp3"
+        },
+        {
+          "id": "story-personnel-l6",
+          "speakerId": "liam-ca",
+          "side": "right",
+          "accent": "CA",
+          "voice": "en-CA-LiamNeural",
+          "text": "Good reminder. Let's greet him together.",
+          "translationFr": "Bon rappel. Allons l'accueillir ensemble.",
+          "audioUrl": "/audio/stories/story-personnel-l6.mp3"
+        }
+      ],
+      "questions": [
+        {
+          "afterLineIndex": 1,
+          "kind": "mcq",
+          "promptFr": "Où attend le candidat ?",
+          "choices": [
+            "Dans le hall",
+            "En salle B",
+            "Au parking",
+            "En visioconférence"
+          ],
+          "correctIndex": 0,
+          "translationFr": "Dans le hall (lobby).",
+          "explanationFr": "Claire indique « in the lobby »."
+        },
+        {
+          "afterLineIndex": 3,
+          "kind": "missing-word",
+          "promptFr": "Combien d'années d'expérience possède-t-il ?",
+          "choices": [
+            "Three",
+            "Four",
+            "Six",
+            "Ten"
+          ],
+          "correctIndex": 2,
+          "translationFr": "Six ans.",
+          "explanationFr": "Claire dit « six years of experience »."
+        },
+        {
+          "afterLineIndex": 5,
+          "kind": "next-line",
+          "promptFr": "Que doivent-ils vérifier pendant l'entretien ?",
+          "choices": [
+            "Son passeport",
+            "Ses disponibilités",
+            "Son badge",
+            "Son vol"
+          ],
+          "correctIndex": 1,
+          "translationFr": "Ses disponibilités le mois prochain.",
+          "explanationFr": "Claire mentionne « his availability next month »."
+        }
+      ]
+    },
+    {
+      "id": "story-purchasing",
+      "unitId": "purchasing",
+      "titleFr": "Retard de livraison à Lyon",
+      "subtitleFr": "Suivi de colis et solution client",
+      "illustration": "delivery-box",
+      "cefrLevel": "B1/B2",
+      "cast": [
+        "alex-us",
+        "maya-au"
+      ],
+      "glossary": {
+        "shipment": "expédition",
+        "warehouse": "entrepôt",
+        "delayed": "retardé",
+        "courier": "coursier"
+      },
+      "lines": [
+        {
+          "id": "story-purchasing-l1",
+          "speakerId": "maya-au",
+          "side": "left",
+          "accent": "AU",
+          "voice": "en-AU-NatashaNeural",
+          "text": "Alex, the shipment to our Lyon warehouse is delayed by one day.",
+          "translationFr": "Alex, l'expédition vers notre entrepôt de Lyon a un jour de retard.",
+          "audioUrl": "/audio/stories/story-purchasing-l1.mp3"
+        },
+        {
+          "id": "story-purchasing-l2",
+          "speakerId": "alex-us",
+          "side": "right",
+          "accent": "US",
+          "voice": "en-US-AndrewNeural",
+          "text": "Why did it get held up? Did the courier report a weather issue?",
+          "translationFr": "Pourquoi a-t-elle été bloquée ? Le coursier a signalé un souci météo ?",
+          "audioUrl": "/audio/stories/story-purchasing-l2.mp3"
+        },
+        {
+          "id": "story-purchasing-l3",
+          "speakerId": "maya-au",
+          "side": "left",
+          "accent": "AU",
+          "voice": "en-AU-NatashaNeural",
+          "text": "No, the truck needed an unexpected brake inspection this morning.",
+          "translationFr": "Non, le camion a dû passer une inspection de freins imprévue ce matin.",
+          "audioUrl": "/audio/stories/story-purchasing-l3.mp3"
+        },
+        {
+          "id": "story-purchasing-l4",
+          "speakerId": "alex-us",
+          "side": "right",
+          "accent": "US",
+          "voice": "en-US-AndrewNeural",
+          "text": "Understood. Let's notify the Lyon manager before noon so they can adjust.",
+          "translationFr": "Compris. Prévenons le responsable de Lyon avant midi pour qu'il s'adapte.",
+          "audioUrl": "/audio/stories/story-purchasing-l4.mp3"
+        },
+        {
+          "id": "story-purchasing-l5",
+          "speakerId": "maya-au",
+          "side": "left",
+          "accent": "AU",
+          "voice": "en-AU-NatashaNeural",
+          "text": "I also offered a ten percent discount on their next order.",
+          "translationFr": "J'ai aussi proposé une remise de dix pour cent sur leur prochaine commande.",
+          "audioUrl": "/audio/stories/story-purchasing-l5.mp3"
+        },
+        {
+          "id": "story-purchasing-l6",
+          "speakerId": "alex-us",
+          "side": "right",
+          "accent": "US",
+          "voice": "en-US-AndrewNeural",
+          "text": "Smart move. That will keep the customer happy.",
+          "translationFr": "Excellente initiative. Cela gardera le client satisfait.",
+          "audioUrl": "/audio/stories/story-purchasing-l6.mp3"
+        }
+      ],
+      "questions": [
+        {
+          "afterLineIndex": 1,
+          "kind": "mcq",
+          "promptFr": "Quel est le retard annoncé pour Lyon ?",
+          "choices": [
+            "2 heures",
+            "1 jour",
+            "3 jours",
+            "1 semaine"
+          ],
+          "correctIndex": 1,
+          "translationFr": "Un jour de retard.",
+          "explanationFr": "Maya dit « delayed by one day »."
+        },
+        {
+          "afterLineIndex": 3,
+          "kind": "missing-word",
+          "promptFr": "Quelle est la cause du retard ?",
+          "choices": [
+            "Weather issue",
+            "Lost invoice",
+            "Brake inspection",
+            "Strike"
+          ],
+          "correctIndex": 2,
+          "translationFr": "Une inspection de freins.",
+          "explanationFr": "Maya explique « unexpected brake inspection »."
+        },
+        {
+          "afterLineIndex": 5,
+          "kind": "next-line",
+          "promptFr": "Quel geste commercial a été proposé ?",
+          "choices": [
+            "Un remboursement total",
+            "10 % sur la prochaine commande",
+            "Un vol offert",
+            "Deux cartons bonus"
+          ],
+          "correctIndex": 1,
+          "translationFr": "10 % de remise sur la prochaine commande.",
+          "explanationFr": "Maya cite « ten percent discount on their next order »."
+        }
+      ]
+    },
+    {
+      "id": "story-travel",
+      "unitId": "travel",
+      "titleFr": "Réservation d'hôtel inversée",
+      "subtitleFr": "Déplacement pro et changement de date",
+      "illustration": "hotel",
+      "cefrLevel": "B1/B2",
+      "cast": [
+        "sofia-uk",
+        "alex-us"
+      ],
+      "glossary": {
+        "reservation": "réservation",
+        "departure": "départ",
+        "boarding": "embarquement",
+        "luggage": "bagages"
+      },
+      "lines": [
+        {
+          "id": "story-travel-l1",
+          "speakerId": "sofia-uk",
+          "side": "left",
+          "accent": "UK",
+          "voice": "en-GB-LibbyNeural",
+          "text": "Alex, I noticed my hotel reservation starts on Tuesday instead of Monday.",
+          "translationFr": "Alex, j'ai remarqué que ma réservation d'hôtel commence mardi au lieu de lundi.",
+          "audioUrl": "/audio/stories/story-travel-l1.mp3"
+        },
+        {
+          "id": "story-travel-l2",
+          "speakerId": "alex-us",
+          "side": "right",
+          "accent": "US",
+          "voice": "en-US-AndrewNeural",
+          "text": "Good catch! Your flight departure is definitely Monday evening.",
+          "translationFr": "Bien vu ! Ton vol part bien lundi soir.",
+          "audioUrl": "/audio/stories/story-travel-l2.mp3"
+        },
+        {
+          "id": "story-travel-l3",
+          "speakerId": "sofia-uk",
+          "side": "left",
+          "accent": "UK",
+          "voice": "en-GB-LibbyNeural",
+          "text": "Exactly. Could you call the hotel lobby to add one extra night?",
+          "translationFr": "Exactement. Peux-tu appeler la réception de l'hôtel pour ajouter une nuit ?",
+          "audioUrl": "/audio/stories/story-travel-l3.mp3"
+        },
+        {
+          "id": "story-travel-l4",
+          "speakerId": "alex-us",
+          "side": "right",
+          "accent": "US",
+          "voice": "en-US-AndrewNeural",
+          "text": "I am on it. Do you need a single room or a quiet corner suite?",
+          "translationFr": "Je m'en occupe. Tu préfères une chambre simple ou une suite calme au coin ?",
+          "audioUrl": "/audio/stories/story-travel-l4.mp3"
+        },
+        {
+          "id": "story-travel-l5",
+          "speakerId": "sofia-uk",
+          "side": "left",
+          "accent": "UK",
+          "voice": "en-GB-LibbyNeural",
+          "text": "A standard single room near the elevator is completely fine.",
+          "translationFr": "Une chambre simple standard près de l'ascenseur me convient parfaitement.",
+          "audioUrl": "/audio/stories/story-travel-l5.mp3"
+        },
+        {
+          "id": "story-travel-l6",
+          "speakerId": "alex-us",
+          "side": "right",
+          "accent": "US",
+          "voice": "en-US-AndrewNeural",
+          "text": "Done! They confirmed the update and waived the change fee.",
+          "translationFr": "C'est fait ! Ils ont confirmé la mise à jour et annulé les frais.",
+          "audioUrl": "/audio/stories/story-travel-l6.mp3"
+        }
+      ],
+      "questions": [
+        {
+          "afterLineIndex": 1,
+          "kind": "mcq",
+          "promptFr": "Quel soir part le vol de Sofia ?",
+          "choices": [
+            "Dimanche soir",
+            "Lundi soir",
+            "Mardi soir",
+            "Mercredi soir"
+          ],
+          "correctIndex": 1,
+          "translationFr": "Lundi soir.",
+          "explanationFr": "Alex confirme « Monday evening »."
+        },
+        {
+          "afterLineIndex": 3,
+          "kind": "missing-word",
+          "promptFr": "Que faut-il ajouter à la réservation ?",
+          "choices": [
+            "One extra night",
+            "Breakfast buffet",
+            "Airport taxi",
+            "Two guests"
+          ],
+          "correctIndex": 0,
+          "translationFr": "Une nuit supplémentaire.",
+          "explanationFr": "Sofia demande « add one extra night »."
+        },
+        {
+          "afterLineIndex": 5,
+          "kind": "next-line",
+          "promptFr": "Qu'a fait l'hôtel concernant les frais de modification ?",
+          "choices": [
+            "Il les a doublés",
+            "Il les a supprimés",
+            "Il les a facturés",
+            "Il a refusé"
+          ],
+          "correctIndex": 1,
+          "translationFr": "Il les a supprimés (waived).",
+          "explanationFr": "Alex indique « waived the change fee »."
+        }
+      ]
+    },
+    {
+      "id": "story-dining-out",
+      "unitId": "dining-out",
+      "titleFr": "Dîner clients à Sydney",
+      "subtitleFr": "Choix du menu et contraintes alimentaires",
+      "illustration": "restaurant-menu",
+      "cefrLevel": "B1/B2",
+      "cast": [
+        "maya-au",
+        "kenji-us"
+      ],
+      "glossary": {
+        "menu": "menu",
+        "catering": "traiteur",
+        "reservation": "réservation",
+        "receipt": "reçu"
+      },
+      "lines": [
+        {
+          "id": "story-dining-out-l1",
+          "speakerId": "maya-au",
+          "side": "left",
+          "accent": "AU",
+          "voice": "en-AU-NatashaNeural",
+          "text": "Kenji, I booked a table for six guests at Harbor Bistro tonight.",
+          "translationFr": "Kenji, j'ai réservé une table pour six invités au Harbor Bistro ce soir.",
+          "audioUrl": "/audio/stories/story-dining-out-l1.mp3"
+        },
+        {
+          "id": "story-dining-out-l2",
+          "speakerId": "kenji-us",
+          "side": "right",
+          "accent": "US",
+          "voice": "en-US-ChristopherNeural",
+          "text": "Thanks! Did you check whether they offer vegetarian options on the menu?",
+          "translationFr": "Merci ! As-tu vérifié s'ils proposent des plats végétariens à la carte ?",
+          "audioUrl": "/audio/stories/story-dining-out-l2.mp3"
+        },
+        {
+          "id": "story-dining-out-l3",
+          "speakerId": "maya-au",
+          "side": "left",
+          "accent": "AU",
+          "voice": "en-AU-NatashaNeural",
+          "text": "Yes, they have three vegetarian dishes and a gluten-free starter.",
+          "translationFr": "Oui, ils ont trois plats végétariens et une entrée sans gluten.",
+          "audioUrl": "/audio/stories/story-dining-out-l3.mp3"
+        },
+        {
+          "id": "story-dining-out-l4",
+          "speakerId": "kenji-us",
+          "side": "right",
+          "accent": "US",
+          "voice": "en-US-ChristopherNeural",
+          "text": "Awesome. Remember to keep the itemized receipt for expense reimbursement.",
+          "translationFr": "Génial. Pense à garder le reçu détaillé pour le remboursement des frais.",
+          "audioUrl": "/audio/stories/story-dining-out-l4.mp3"
+        },
+        {
+          "id": "story-dining-out-l5",
+          "speakerId": "maya-au",
+          "side": "left",
+          "accent": "AU",
+          "voice": "en-AU-NatashaNeural",
+          "text": "Of course. Shall we walk there or take a cab from the hotel?",
+          "translationFr": "Bien sûr. On y va à pied ou on prend un taxi depuis l'hôtel ?",
+          "audioUrl": "/audio/stories/story-dining-out-l5.mp3"
+        },
+        {
+          "id": "story-dining-out-l6",
+          "speakerId": "kenji-us",
+          "side": "right",
+          "accent": "US",
+          "voice": "en-US-ChristopherNeural",
+          "text": "Let's walk — it is only ten minutes along the waterfront.",
+          "translationFr": "Allons-y à pied, c'est à seulement dix minutes le long du quai.",
+          "audioUrl": "/audio/stories/story-dining-out-l6.mp3"
+        }
+      ],
+      "questions": [
+        {
+          "afterLineIndex": 1,
+          "kind": "mcq",
+          "promptFr": "Pour combien d'invités la table est-elle réservée ?",
+          "choices": [
+            "4",
+            "5",
+            "6",
+            "8"
+          ],
+          "correctIndex": 2,
+          "translationFr": "Pour 6 invités.",
+          "explanationFr": "Maya dit « for six guests »."
+        },
+        {
+          "afterLineIndex": 3,
+          "kind": "missing-word",
+          "promptFr": "Pourquoi garder le reçu détaillé ?",
+          "choices": [
+            "For a refund",
+            "For reimbursement",
+            "For customs",
+            "For a discount"
+          ],
+          "correctIndex": 1,
+          "translationFr": "Pour le remboursement des frais.",
+          "explanationFr": "Kenji parle de « expense reimbursement »."
+        },
+        {
+          "afterLineIndex": 5,
+          "kind": "next-line",
+          "promptFr": "Comment vont-ils se rendre au restaurant ?",
+          "choices": [
+            "En métro",
+            "En taxi",
+            "À pied",
+            "En bus"
+          ],
+          "correctIndex": 2,
+          "translationFr": "À pied (10 minutes).",
+          "explanationFr": "Kenji propose « Let's walk »."
+        }
+      ]
+    },
+    {
+      "id": "story-finance-budgeting",
+      "unitId": "finance-budgeting",
+      "titleFr": "Facture en double au trimestre",
+      "subtitleFr": "Comptabilité et validation budgétaire",
+      "illustration": "invoice",
+      "cefrLevel": "B1/B2",
+      "cast": [
+        "liam-ca",
+        "claire-uk"
+      ],
+      "glossary": {
+        "invoice": "facture",
+        "budget": "budget",
+        "refund": "remboursement",
+        "quarterly": "trimestriel"
+      },
+      "lines": [
+        {
+          "id": "story-finance-budgeting-l1",
+          "speakerId": "claire-uk",
+          "side": "left",
+          "accent": "UK",
+          "voice": "en-GB-SoniaNeural",
+          "text": "Liam, I spotted a duplicate invoice while reviewing the quarterly budget.",
+          "translationFr": "Liam, j'ai repéré une facture en double en vérifiant le budget trimestriel.",
+          "audioUrl": "/audio/stories/story-finance-budgeting-l1.mp3"
+        },
+        {
+          "id": "story-finance-budgeting-l2",
+          "speakerId": "liam-ca",
+          "side": "right",
+          "accent": "CA",
+          "voice": "en-CA-LiamNeural",
+          "text": "Really? Which supplier sent the duplicate charge?",
+          "translationFr": "Vraiment ? Quel fournisseur a envoyé la facturation en double ?",
+          "audioUrl": "/audio/stories/story-finance-budgeting-l2.mp3"
+        },
+        {
+          "id": "story-finance-budgeting-l3",
+          "speakerId": "claire-uk",
+          "side": "left",
+          "accent": "UK",
+          "voice": "en-GB-SoniaNeural",
+          "text": "NorthTech IT. Both invoices show the exact same amount of four thousand dollars.",
+          "translationFr": "NorthTech IT. Les deux factures indiquent exactement quatre mille dollars.",
+          "audioUrl": "/audio/stories/story-finance-budgeting-l3.mp3"
+        },
+        {
+          "id": "story-finance-budgeting-l4",
+          "speakerId": "liam-ca",
+          "side": "right",
+          "accent": "CA",
+          "voice": "en-CA-LiamNeural",
+          "text": "Have we already paid the second one, or is it still pending?",
+          "translationFr": "Avons-nous déjà payé la seconde, ou est-elle encore en attente ?",
+          "audioUrl": "/audio/stories/story-finance-budgeting-l4.mp3"
+        },
+        {
+          "id": "story-finance-budgeting-l5",
+          "speakerId": "claire-uk",
+          "side": "left",
+          "accent": "UK",
+          "voice": "en-GB-SoniaNeural",
+          "text": "It is still pending. I already asked accounting to cancel it.",
+          "translationFr": "Elle est encore en attente. J'ai déjà demandé à la comptabilité de l'annuler.",
+          "audioUrl": "/audio/stories/story-finance-budgeting-l5.mp3"
+        },
+        {
+          "id": "story-finance-budgeting-l6",
+          "speakerId": "liam-ca",
+          "side": "right",
+          "accent": "CA",
+          "voice": "en-CA-LiamNeural",
+          "text": "Great catch! That saves us from requesting a refund later.",
+          "translationFr": "Bien joué ! Cela nous évite de demander un remboursement plus tard.",
+          "audioUrl": "/audio/stories/story-finance-budgeting-l6.mp3"
+        }
+      ],
+      "questions": [
+        {
+          "afterLineIndex": 1,
+          "kind": "mcq",
+          "promptFr": "Quel est le montant affiché sur la facture en double ?",
+          "choices": [
+            "400 $",
+            "1 400 $",
+            "4 000 $",
+            "40 000 $"
+          ],
+          "correctIndex": 2,
+          "translationFr": "4 000 dollars.",
+          "explanationFr": "Claire mentionne « four thousand dollars »."
+        },
+        {
+          "afterLineIndex": 3,
+          "kind": "missing-word",
+          "promptFr": "Quel est le statut de la deuxième facture ?",
+          "choices": [
+            "Already paid",
+            "Still pending",
+            "Refunded",
+            "Lost"
+          ],
+          "correctIndex": 1,
+          "translationFr": "Encore en attente.",
+          "explanationFr": "Claire dit « still pending »."
+        },
+        {
+          "afterLineIndex": 5,
+          "kind": "next-line",
+          "promptFr": "Quelle équipe doit annuler la facture ?",
+          "choices": [
+            "Les ventes",
+            "La comptabilité",
+            "Le marketing",
+            "Les RH"
+          ],
+          "correctIndex": 1,
+          "translationFr": "La comptabilité (accounting).",
+          "explanationFr": "Claire a prévenu « accounting »."
+        }
+      ]
+    },
+    {
+      "id": "story-corporate-dev",
+      "unitId": "corporate-dev",
+      "titleFr": "Ouverture de filiale à Toronto",
+      "subtitleFr": "Stratégie d'expansion et calendrier",
+      "illustration": "presentation",
+      "cefrLevel": "B1/B2",
+      "cast": [
+        "alex-us",
+        "liam-ca"
+      ],
+      "glossary": {
+        "branch": "filiale",
+        "expansion": "expansion",
+        "revenue": "chiffre d'affaires",
+        "launch": "lancement"
+      },
+      "lines": [
+        {
+          "id": "story-corporate-dev-l1",
+          "speakerId": "alex-us",
+          "side": "left",
+          "accent": "US",
+          "voice": "en-US-AndrewNeural",
+          "text": "Liam, the board approved our plan to open a branch in Toronto.",
+          "translationFr": "Liam, le conseil a approuvé notre projet d'ouvrir une filiale à Toronto.",
+          "audioUrl": "/audio/stories/story-corporate-dev-l1.mp3"
+        },
+        {
+          "id": "story-corporate-dev-l2",
+          "speakerId": "liam-ca",
+          "side": "right",
+          "accent": "CA",
+          "voice": "en-CA-LiamNeural",
+          "text": "Fantastic news! When is the official launch scheduled?",
+          "translationFr": "Excellente nouvelle ! Quand le lancement officiel est-il prévu ?",
+          "audioUrl": "/audio/stories/story-corporate-dev-l2.mp3"
+        },
+        {
+          "id": "story-corporate-dev-l3",
+          "speakerId": "alex-us",
+          "side": "left",
+          "accent": "US",
+          "voice": "en-US-AndrewNeural",
+          "text": "Early September, right after the summer trade show.",
+          "translationFr": "Début septembre, juste après le salon professionnel d'été.",
+          "audioUrl": "/audio/stories/story-corporate-dev-l3.mp3"
+        },
+        {
+          "id": "story-corporate-dev-l4",
+          "speakerId": "liam-ca",
+          "side": "right",
+          "accent": "CA",
+          "voice": "en-CA-LiamNeural",
+          "text": "Do we expect this expansion to boost quarterly revenue?",
+          "translationFr": "Attendons-nous de cette expansion une hausse du chiffre d'affaires trimestriel ?",
+          "audioUrl": "/audio/stories/story-corporate-dev-l4.mp3"
+        },
+        {
+          "id": "story-corporate-dev-l5",
+          "speakerId": "alex-us",
+          "side": "left",
+          "accent": "US",
+          "voice": "en-US-AndrewNeural",
+          "text": "Yes, our chart projects a twelve percent increase within a year.",
+          "translationFr": "Oui, notre graphique prévoit une hausse de douze pour cent en un an.",
+          "audioUrl": "/audio/stories/story-corporate-dev-l5.mp3"
+        },
+        {
+          "id": "story-corporate-dev-l6",
+          "speakerId": "liam-ca",
+          "side": "right",
+          "accent": "CA",
+          "voice": "en-CA-LiamNeural",
+          "text": "Count me in for the launch presentation next Monday!",
+          "translationFr": "Compte sur moi pour la présentation de lancement lundi prochain !",
+          "audioUrl": "/audio/stories/story-corporate-dev-l6.mp3"
+        }
+      ],
+      "questions": [
+        {
+          "afterLineIndex": 1,
+          "kind": "mcq",
+          "promptFr": "Dans quelle ville la nouvelle filiale ouvre-t-elle ?",
+          "choices": [
+            "Londres",
+            "Sydney",
+            "Toronto",
+            "Lyon"
+          ],
+          "correctIndex": 2,
+          "translationFr": "À Toronto.",
+          "explanationFr": "Alex parle de « branch in Toronto »."
+        },
+        {
+          "afterLineIndex": 3,
+          "kind": "missing-word",
+          "promptFr": "Quand a lieu le lancement officiel ?",
+          "choices": [
+            "Early June",
+            "Early September",
+            "Late November",
+            "January"
+          ],
+          "correctIndex": 1,
+          "translationFr": "Début septembre.",
+          "explanationFr": "Alex indique « Early September »."
+        },
+        {
+          "afterLineIndex": 5,
+          "kind": "next-line",
+          "promptFr": "Quelle croissance est prévue en un an ?",
+          "choices": [
+            "5 %",
+            "8 %",
+            "12 %",
+            "20 %"
+          ],
+          "correctIndex": 2,
+          "translationFr": "12 %.",
+          "explanationFr": "Alex cite « twelve percent increase »."
+        }
+      ]
+    },
+    {
+      "id": "story-manufacturing",
+      "unitId": "manufacturing",
+      "titleFr": "Audit sécurité sur la chaîne",
+      "subtitleFr": "Contrôle qualité et équipement",
+      "illustration": "safety-helmet",
+      "cefrLevel": "B2/C1",
+      "cast": [
+        "kenji-us",
+        "liam-ca"
+      ],
+      "glossary": {
+        "inspection": "inspection",
+        "helmet": "casque",
+        "equipment": "équipement",
+        "compliant": "conforme"
+      },
+      "lines": [
+        {
+          "id": "story-manufacturing-l1",
+          "speakerId": "kenji-us",
+          "side": "left",
+          "accent": "US",
+          "voice": "en-US-ChristopherNeural",
+          "text": "Liam, the safety inspection team arrives on the factory floor at eight.",
+          "translationFr": "Liam, l'équipe d'inspection sécurité arrive dans l'atelier à 8h.",
+          "audioUrl": "/audio/stories/story-manufacturing-l1.mp3"
+        },
+        {
+          "id": "story-manufacturing-l2",
+          "speakerId": "liam-ca",
+          "side": "right",
+          "accent": "CA",
+          "voice": "en-CA-LiamNeural",
+          "text": "All visitors already have a yellow safety helmet and clear goggles.",
+          "translationFr": "Tous les visiteurs ont déjà un casque jaune et des lunettes de protection.",
+          "audioUrl": "/audio/stories/story-manufacturing-l2.mp3"
+        },
+        {
+          "id": "story-manufacturing-l3",
+          "speakerId": "kenji-us",
+          "side": "left",
+          "accent": "US",
+          "voice": "en-US-ChristopherNeural",
+          "text": "Good. Did we replace the worn conveyor belt on line four?",
+          "translationFr": "Bien. Avons-nous remplacé le tapis usé sur la ligne quatre ?",
+          "audioUrl": "/audio/stories/story-manufacturing-l3.mp3"
+        },
+        {
+          "id": "story-manufacturing-l4",
+          "speakerId": "liam-ca",
+          "side": "right",
+          "accent": "CA",
+          "voice": "en-CA-LiamNeural",
+          "text": "Yes, maintenance finished the replacement yesterday evening.",
+          "translationFr": "Oui, la maintenance a terminé le remplacement hier soir.",
+          "audioUrl": "/audio/stories/story-manufacturing-l4.mp3"
+        },
+        {
+          "id": "story-manufacturing-l5",
+          "speakerId": "kenji-us",
+          "side": "left",
+          "accent": "US",
+          "voice": "en-US-ChristopherNeural",
+          "text": "Then every piece of equipment should be fully compliant today.",
+          "translationFr": "Alors chaque équipement devrait être pleinement conforme aujourd'hui.",
+          "audioUrl": "/audio/stories/story-manufacturing-l5.mp3"
+        },
+        {
+          "id": "story-manufacturing-l6",
+          "speakerId": "liam-ca",
+          "side": "right",
+          "accent": "CA",
+          "voice": "en-CA-LiamNeural",
+          "text": "Agreed. Let's meet them at the north loading dock.",
+          "translationFr": "D'accord. Allons les retrouver au quai de chargement nord.",
+          "audioUrl": "/audio/stories/story-manufacturing-l6.mp3"
+        }
+      ],
+      "questions": [
+        {
+          "afterLineIndex": 1,
+          "kind": "mcq",
+          "promptFr": "À quelle heure arrive l'équipe d'inspection ?",
+          "choices": [
+            "À 7h",
+            "À 8h",
+            "À 9h",
+            "À 10h"
+          ],
+          "correctIndex": 1,
+          "translationFr": "À 8h.",
+          "explanationFr": "Kenji dit « arrives on the factory floor at eight »."
+        },
+        {
+          "afterLineIndex": 3,
+          "kind": "missing-word",
+          "promptFr": "Quelle ligne a été réparée hier soir ?",
+          "choices": [
+            "Line two",
+            "Line three",
+            "Line four",
+            "Line six"
+          ],
+          "correctIndex": 2,
+          "translationFr": "La ligne quatre.",
+          "explanationFr": "Kenji vérifie « line four »."
+        },
+        {
+          "afterLineIndex": 5,
+          "kind": "next-line",
+          "promptFr": "Où vont-ils retrouver les inspecteurs ?",
+          "choices": [
+            "Au parking sud",
+            "À la cafétéria",
+            "Au quai nord",
+            "Au bureau RH"
+          ],
+          "correctIndex": 2,
+          "translationFr": "Au quai de chargement nord.",
+          "explanationFr": "Liam propose « north loading dock »."
+        }
+      ]
+    },
+    {
+      "id": "story-technical-areas",
+      "unitId": "technical-areas",
+      "titleFr": "Panne serveur avant la démo",
+      "subtitleFr": "Incident IT et bascule cloud",
+      "illustration": "server",
+      "cefrLevel": "B2/C1",
+      "cast": [
+        "kenji-us",
+        "maya-au"
+      ],
+      "glossary": {
+        "server": "serveur",
+        "backup": "sauvegarde",
+        "outage": "panne",
+        "restore": "restaurer"
+      },
+      "lines": [
+        {
+          "id": "story-technical-areas-l1",
+          "speakerId": "maya-au",
+          "side": "left",
+          "accent": "AU",
+          "voice": "en-AU-NatashaNeural",
+          "text": "Kenji, our main staging server went offline ten minutes before the demo.",
+          "translationFr": "Kenji, notre serveur de démo principal est tombé dix minutes avant la présentation.",
+          "audioUrl": "/audio/stories/story-technical-areas-l1.mp3"
+        },
+        {
+          "id": "story-technical-areas-l2",
+          "speakerId": "kenji-us",
+          "side": "right",
+          "accent": "US",
+          "voice": "en-US-ChristopherNeural",
+          "text": "Stay calm — I am switching traffic to the backup server right now.",
+          "translationFr": "Reste calme, je bascule le trafic vers le serveur de sauvegarde tout de suite.",
+          "audioUrl": "/audio/stories/story-technical-areas-l2.mp3"
+        },
+        {
+          "id": "story-technical-areas-l3",
+          "speakerId": "maya-au",
+          "side": "left",
+          "accent": "AU",
+          "voice": "en-AU-NatashaNeural",
+          "text": "How long until the database is fully synced?",
+          "translationFr": "Combien de temps avant que la base de données soit totalement synchronisée ?",
+          "audioUrl": "/audio/stories/story-technical-areas-l3.mp3"
+        },
+        {
+          "id": "story-technical-areas-l4",
+          "speakerId": "kenji-us",
+          "side": "right",
+          "accent": "US",
+          "voice": "en-US-ChristopherNeural",
+          "text": "About three minutes. The automated backup ran at six this morning.",
+          "translationFr": "Environ trois minutes. La sauvegarde automatique a tourné à 6h ce matin.",
+          "audioUrl": "/audio/stories/story-technical-areas-l4.mp3"
+        },
+        {
+          "id": "story-technical-areas-l5",
+          "speakerId": "maya-au",
+          "side": "left",
+          "accent": "AU",
+          "voice": "en-AU-NatashaNeural",
+          "text": "That is a lifesaver. I will stall the client with the overview slides.",
+          "translationFr": "Tu nous sauves la mise. Je fais patienter le client avec les slides d'aperçu.",
+          "audioUrl": "/audio/stories/story-technical-areas-l5.mp3"
+        },
+        {
+          "id": "story-technical-areas-l6",
+          "speakerId": "kenji-us",
+          "side": "right",
+          "accent": "US",
+          "voice": "en-US-ChristopherNeural",
+          "text": "Green light! Everything is back online and running smoothly.",
+          "translationFr": "Feu vert ! Tout est de nouveau en ligne et fonctionne parfaitement.",
+          "audioUrl": "/audio/stories/story-technical-areas-l6.mp3"
+        }
+      ],
+      "questions": [
+        {
+          "afterLineIndex": 1,
+          "kind": "mcq",
+          "promptFr": "Quel incident s'est produit avant la démo ?",
+          "choices": [
+            "Batterie vide",
+            "Serveur hors ligne",
+            "Micro cassé",
+            "Client absent"
+          ],
+          "correctIndex": 1,
+          "translationFr": "Le serveur principal est hors ligne.",
+          "explanationFr": "Maya signale « went offline »."
+        },
+        {
+          "afterLineIndex": 3,
+          "kind": "missing-word",
+          "promptFr": "Combien de temps dure la synchronisation ?",
+          "choices": [
+            "Three minutes",
+            "Ten minutes",
+            "Half an hour",
+            "One hour"
+          ],
+          "correctIndex": 0,
+          "translationFr": "Environ trois minutes.",
+          "explanationFr": "Kenji estime « About three minutes »."
+        },
+        {
+          "afterLineIndex": 5,
+          "kind": "next-line",
+          "promptFr": "Comment Maya occupe-t-elle le client ?",
+          "choices": [
+            "Elle annule la réunion",
+            "Elle montre les slides d'aperçu",
+            "Elle change de salle",
+            "Elle appelle le directeur"
+          ],
+          "correctIndex": 1,
+          "translationFr": "Avec les slides d'aperçu.",
+          "explanationFr": "Elle dit « with the overview slides »."
+        }
+      ]
+    },
+    {
+      "id": "story-housing-property",
+      "unitId": "housing-property",
+      "titleFr": "Visite des nouveaux bureaux",
+      "subtitleFr": "Bail commercial et aménagements",
+      "illustration": "building",
+      "cefrLevel": "B2/C1",
+      "cast": [
+        "sofia-uk",
+        "claire-uk"
+      ],
+      "glossary": {
+        "lease": "bail",
+        "facility": "locaux",
+        "parking": "parking",
+        "relocate": "déménager"
+      },
+      "lines": [
+        {
+          "id": "story-housing-property-l1",
+          "speakerId": "sofia-uk",
+          "side": "left",
+          "accent": "UK",
+          "voice": "en-GB-LibbyNeural",
+          "text": "Claire, this building has natural light and space for forty desks.",
+          "translationFr": "Claire, cet immeuble a de la lumière naturelle et de la place pour quarante bureaux.",
+          "audioUrl": "/audio/stories/story-housing-property-l1.mp3"
+        },
+        {
+          "id": "story-housing-property-l2",
+          "speakerId": "claire-uk",
+          "side": "right",
+          "accent": "UK",
+          "voice": "en-GB-SoniaNeural",
+          "text": "Yes, and it is only a five-minute walk from the main train station.",
+          "translationFr": "Oui, et il est à seulement cinq minutes à pied de la gare principale.",
+          "audioUrl": "/audio/stories/story-housing-property-l2.mp3"
+        },
+        {
+          "id": "story-housing-property-l3",
+          "speakerId": "sofia-uk",
+          "side": "left",
+          "accent": "UK",
+          "voice": "en-GB-LibbyNeural",
+          "text": "Did the landlord confirm the length of the commercial lease?",
+          "translationFr": "Le propriétaire a-t-il confirmé la durée du bail commercial ?",
+          "audioUrl": "/audio/stories/story-housing-property-l3.mp3"
+        },
+        {
+          "id": "story-housing-property-l4",
+          "speakerId": "claire-uk",
+          "side": "right",
+          "accent": "UK",
+          "voice": "en-GB-SoniaNeural",
+          "text": "It is a three-year lease with an option to renew early.",
+          "translationFr": "C'est un bail de trois ans avec une option de renouvellement anticipé.",
+          "audioUrl": "/audio/stories/story-housing-property-l4.mp3"
+        },
+        {
+          "id": "story-housing-property-l5",
+          "speakerId": "sofia-uk",
+          "side": "left",
+          "accent": "UK",
+          "voice": "en-GB-LibbyNeural",
+          "text": "And what about underground parking for visiting clients?",
+          "translationFr": "Et qu'en est-il du parking souterrain pour les clients en visite ?",
+          "audioUrl": "/audio/stories/story-housing-property-l5.mp3"
+        },
+        {
+          "id": "story-housing-property-l6",
+          "speakerId": "claire-uk",
+          "side": "right",
+          "accent": "UK",
+          "voice": "en-GB-SoniaNeural",
+          "text": "Twelve reserved spaces are included in the monthly rent.",
+          "translationFr": "Douze places réservées sont incluses dans le loyer mensuel.",
+          "audioUrl": "/audio/stories/story-housing-property-l6.mp3"
+        }
+      ],
+      "questions": [
+        {
+          "afterLineIndex": 1,
+          "kind": "mcq",
+          "promptFr": "Combien de bureaux peuvent tenir dans les locaux ?",
+          "choices": [
+            "20",
+            "30",
+            "40",
+            "60"
+          ],
+          "correctIndex": 2,
+          "translationFr": "40 bureaux.",
+          "explanationFr": "Sofia cite « forty desks »."
+        },
+        {
+          "afterLineIndex": 3,
+          "kind": "missing-word",
+          "promptFr": "Quelle est la durée du bail commercial ?",
+          "choices": [
+            "One year",
+            "Two years",
+            "Three years",
+            "Five years"
+          ],
+          "correctIndex": 2,
+          "translationFr": "Trois ans.",
+          "explanationFr": "Claire répond « three-year lease »."
+        },
+        {
+          "afterLineIndex": 5,
+          "kind": "next-line",
+          "promptFr": "Combien de places de parking sont incluses ?",
+          "choices": [
+            "Six",
+            "Ten",
+            "Twelve",
+            "Twenty"
+          ],
+          "correctIndex": 2,
+          "translationFr": "Douze places.",
+          "explanationFr": "Claire indique « Twelve reserved spaces »."
+        }
+      ]
+    },
+    {
+      "id": "story-health",
+      "unitId": "health",
+      "titleFr": "Atelier bien-être & ergonomie",
+      "subtitleFr": "Programme santé et matériel audio",
+      "illustration": "headphones-desk",
+      "cefrLevel": "B2/C1",
+      "cast": [
+        "maya-au",
+        "alex-us"
+      ],
+      "glossary": {
+        "workshop": "atelier",
+        "benefits": "avantages sociaux",
+        "available": "disponible",
+        "staff": "personnel"
+      },
+      "lines": [
+        {
+          "id": "story-health-l1",
+          "speakerId": "maya-au",
+          "side": "left",
+          "accent": "AU",
+          "voice": "en-AU-NatashaNeural",
+          "text": "Alex, are you joining the ergonomics workshop this Thursday?",
+          "translationFr": "Alex, participes-tu à l'atelier d'ergonomie ce jeudi ?",
+          "audioUrl": "/audio/stories/story-health-l1.mp3"
+        },
+        {
+          "id": "story-health-l2",
+          "speakerId": "alex-us",
+          "side": "right",
+          "accent": "US",
+          "voice": "en-US-AndrewNeural",
+          "text": "Yes, I registered yesterday. Will they demonstrate noise-canceling headphones?",
+          "translationFr": "Oui, je me suis inscrit hier. Vont-ils présenter des casques antibruit ?",
+          "audioUrl": "/audio/stories/story-health-l2.mp3"
+        },
+        {
+          "id": "story-health-l3",
+          "speakerId": "maya-au",
+          "side": "left",
+          "accent": "AU",
+          "voice": "en-AU-NatashaNeural",
+          "text": "Definitely! Every department can request ergonomic chairs and headsets.",
+          "translationFr": "Tout à fait ! Chaque service peut demander des chaises et casques ergonomiques.",
+          "audioUrl": "/audio/stories/story-health-l3.mp3"
+        },
+        {
+          "id": "story-health-l4",
+          "speakerId": "alex-us",
+          "side": "right",
+          "accent": "US",
+          "voice": "en-US-AndrewNeural",
+          "text": "That is a fantastic benefit for staff working in open spaces.",
+          "translationFr": "C'est un avantage génial pour le personnel en open space.",
+          "audioUrl": "/audio/stories/story-health-l4.mp3"
+        },
+        {
+          "id": "story-health-l5",
+          "speakerId": "maya-au",
+          "side": "left",
+          "accent": "AU",
+          "voice": "en-AU-NatashaNeural",
+          "text": "Also, a physiotherapist will be available for ten-minute desk checks.",
+          "translationFr": "De plus, un kinésithérapeute sera disponible pour des bilans de dix minutes.",
+          "audioUrl": "/audio/stories/story-health-l5.mp3"
+        },
+        {
+          "id": "story-health-l6",
+          "speakerId": "alex-us",
+          "side": "right",
+          "accent": "US",
+          "voice": "en-US-AndrewNeural",
+          "text": "I will reserve a slot right after lunch.",
+          "translationFr": "Je vais réserver un créneau juste après le déjeuner.",
+          "audioUrl": "/audio/stories/story-health-l6.mp3"
+        }
+      ],
+      "questions": [
+        {
+          "afterLineIndex": 1,
+          "kind": "mcq",
+          "promptFr": "Quel jour a lieu l'atelier d'ergonomie ?",
+          "choices": [
+            "Mardi",
+            "Mercredi",
+            "Jeudi",
+            "Vendredi"
+          ],
+          "correctIndex": 2,
+          "translationFr": "Jeudi.",
+          "explanationFr": "Maya dit « this Thursday »."
+        },
+        {
+          "afterLineIndex": 3,
+          "kind": "missing-word",
+          "promptFr": "Qui sera disponible pour des bilans de dix minutes ?",
+          "choices": [
+            "A doctor",
+            "A physiotherapist",
+            "A recruiter",
+            "A technician"
+          ],
+          "correctIndex": 1,
+          "translationFr": "Un kinésithérapeute.",
+          "explanationFr": "Maya mentionne « a physiotherapist »."
+        },
+        {
+          "afterLineIndex": 5,
+          "kind": "next-line",
+          "promptFr": "Quand Alex souhaite-t-il réserver son créneau ?",
+          "choices": [
+            "Le matin",
+            "Après le déjeuner",
+            "En soirée",
+            "La semaine suivante"
+          ],
+          "correctIndex": 1,
+          "translationFr": "Juste après le déjeuner.",
+          "explanationFr": "Alex dit « right after lunch »."
+        }
+      ]
+    },
+    {
+      "id": "story-entertainment",
+      "unitId": "entertainment",
+      "titleFr": "Conférence annuelle à Manchester",
+      "subtitleFr": "Organisation, trajets et accueil public",
+      "illustration": "megaphone",
+      "cefrLevel": "B2/C1",
+      "cast": [
+        "sofia-uk",
+        "kenji-us"
+      ],
+      "glossary": {
+        "conference": "conférence",
+        "attendees": "participants",
+        "venue": "lieu",
+        "schedule": "programme"
+      },
+      "lines": [
+        {
+          "id": "story-entertainment-l1",
+          "speakerId": "sofia-uk",
+          "side": "left",
+          "accent": "UK",
+          "voice": "en-GB-LibbyNeural",
+          "text": "Kenji, over three hundred attendees registered for our Manchester conference.",
+          "translationFr": "Kenji, plus de trois cents participants se sont inscrits à notre conférence de Manchester.",
+          "audioUrl": "/audio/stories/story-entertainment-l1.mp3"
+        },
+        {
+          "id": "story-entertainment-l2",
+          "speakerId": "kenji-us",
+          "side": "right",
+          "accent": "US",
+          "voice": "en-US-ChristopherNeural",
+          "text": "Wow, that is a record! Are the welcome shopping bags packed?",
+          "translationFr": "Waouh, c'est un record ! Les sacs de bienvenue sont-ils prêts ?",
+          "audioUrl": "/audio/stories/story-entertainment-l2.mp3"
+        },
+        {
+          "id": "story-entertainment-l3",
+          "speakerId": "sofia-uk",
+          "side": "left",
+          "accent": "UK",
+          "voice": "en-GB-LibbyNeural",
+          "text": "Almost — we just need to insert the printed venue map.",
+          "translationFr": "Presque, il faut juste insérer le plan imprimé du lieu.",
+          "audioUrl": "/audio/stories/story-entertainment-l3.mp3"
+        },
+        {
+          "id": "story-entertainment-l4",
+          "speakerId": "kenji-us",
+          "side": "right",
+          "accent": "US",
+          "voice": "en-US-ChristopherNeural",
+          "text": "Great. By the way, my express train arrives at eight forty.",
+          "translationFr": "Super. Au fait, mon train express arrive à 8h40.",
+          "audioUrl": "/audio/stories/story-entertainment-l4.mp3"
+        },
+        {
+          "id": "story-entertainment-l5",
+          "speakerId": "sofia-uk",
+          "side": "left",
+          "accent": "UK",
+          "voice": "en-GB-LibbyNeural",
+          "text": "Perfect timing. The opening megaphone announcement starts at nine fifteen.",
+          "translationFr": "Timing parfait. L'annonce d'ouverture commence à 9h15.",
+          "audioUrl": "/audio/stories/story-entertainment-l5.mp3"
+        },
+        {
+          "id": "story-entertainment-l6",
+          "speakerId": "kenji-us",
+          "side": "right",
+          "accent": "US",
+          "voice": "en-US-ChristopherNeural",
+          "text": "Then I will have plenty of time to test the main projector!",
+          "translationFr": "Alors j'aurai largement le temps de tester le projecteur principal !",
+          "audioUrl": "/audio/stories/story-entertainment-l6.mp3"
+        }
+      ],
+      "questions": [
+        {
+          "afterLineIndex": 1,
+          "kind": "mcq",
+          "promptFr": "Combien de participants se sont inscrits ?",
+          "choices": [
+            "Plus de 100",
+            "Plus de 200",
+            "Plus de 300",
+            "Plus de 500"
+          ],
+          "correctIndex": 2,
+          "translationFr": "Plus de 300 participants.",
+          "explanationFr": "Sofia dit « over three hundred attendees »."
+        },
+        {
+          "afterLineIndex": 3,
+          "kind": "missing-word",
+          "promptFr": "À quelle heure arrive le train de Kenji ?",
+          "choices": [
+            "8:15",
+            "8:40",
+            "9:00",
+            "9:15"
+          ],
+          "correctIndex": 1,
+          "translationFr": "À 8h40.",
+          "explanationFr": "Kenji indique « eight forty »."
+        },
+        {
+          "afterLineIndex": 5,
+          "kind": "next-line",
+          "promptFr": "Que veut tester Kenji en arrivant ?",
+          "choices": [
+            "Le Wi-Fi",
+            "La climatisation",
+            "Le projecteur principal",
+            "Le micro"
+          ],
+          "correctIndex": 2,
+          "translationFr": "Le projecteur principal.",
+          "explanationFr": "Kenji veut « test the main projector »."
+        }
+      ]
+    }
+  ]
+}

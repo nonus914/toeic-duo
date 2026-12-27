@@ -1,5 +1,6 @@
 import React from 'react';
 import type { AppTab } from '../../types/toeic';
+import { sfx } from '../../engine/sfx';
 
 export interface BottomNavProps {
   activeTab: AppTab;
@@ -33,10 +34,13 @@ export const BottomNav: React.FC<BottomNavProps> = ({ activeTab, onSelect, dueCo
             <button
               key={id}
               type="button"
-              onClick={() => onSelect(id)}
+              onClick={() => {
+                sfx.playTileTap();
+                onSelect(id);
+              }}
               aria-current={active ? 'page' : undefined}
               aria-label={label}
-              className={`relative flex h-[54px] flex-col items-center justify-center gap-0.5 rounded-2xl border-2 px-0.5 transition-colors ${
+              className={`relative flex h-[54px] flex-col items-center justify-center gap-0.5 rounded-2xl border-2 px-0.5 transition-transform active:translate-y-[2px] active:scale-[0.97] ${
                 active
                   ? 'border-[#84D8FF] bg-[#DDF4FF] text-[#1899D6] dark:border-[#1CB0F6]/70 dark:bg-[#1CB0F6]/20 dark:text-[#84D8FF]'
                   : 'border-transparent text-[#777777] hover:bg-slate-50 dark:text-slate-400 dark:hover:bg-white/5'

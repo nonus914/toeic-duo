@@ -253,21 +253,21 @@ export const TapToTranslateText: React.FC<TapToTranslateTextProps> = ({
             width: maxWidth,
             zIndex: 80,
           }}
-          className="rounded-xl border-2 border-[#E5E5E5] bg-white px-3 py-2 text-center shadow-[0_4px_0_#E5E5E5] dark:border-slate-600 dark:bg-[#1B2B33]"
+          className="rounded-xl border-2 border-[#E5E5E5] bg-white px-3 py-2 text-center shadow-[0_4px_0_#E5E5E5] dark:border-[#2B3E47] dark:bg-[#1B2B32] dark:shadow-[0_4px_0_#0D161A]"
         >
-          <div className="text-[10px] font-black uppercase tracking-wide text-[#1899D6]">
+          <div className="text-[10px] font-black uppercase tracking-wide text-[#1899D6] dark:text-[#7DD3FC]">
             {active.word}
           </div>
-          <div className="text-xs font-extrabold leading-tight text-[#3C3C3C] dark:text-white">
+          <div className="text-xs font-extrabold leading-tight text-[#3C3C3C] dark:text-[#F1F5F9]">
             {active.translation}
           </div>
           <span
             aria-hidden="true"
             style={{ left: arrowLeft }}
-            className={`absolute h-3 w-3 -translate-x-1/2 rotate-45 bg-white dark:bg-[#1B2B33] ${
+            className={`absolute h-3 w-3 -translate-x-1/2 rotate-45 bg-white dark:bg-[#1B2B32] ${
               showBelow
-                ? '-top-[7px] border-l-2 border-t-2 border-[#E5E5E5] dark:border-slate-600'
-                : '-bottom-[7px] border-b-2 border-r-2 border-[#E5E5E5] dark:border-slate-600'
+                ? '-top-[7px] border-l-2 border-t-2 border-[#E5E5E5] dark:border-[#2B3E47]'
+                : '-bottom-[7px] border-b-2 border-r-2 border-[#E5E5E5] dark:border-[#2B3E47]'
             }`}
           />
         </motion.div>

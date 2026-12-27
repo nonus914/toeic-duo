@@ -328,6 +328,25 @@ export async function markCourseChapterCompleted(
   return recordXpAndStreak(15, database, now);
 }
 
+export async function markStoryCompleted(
+  storyId: string,
+  xpBonus = 25,
+  database: ToeicMasterDB = db,
+  now: Date = new Date()
+): Promise<UserStatsRecord> {
+  const current = await ensureUserStats(database);
+  const existing = current.completedStoryIds ?? [];
+  if (existing.includes(storyId)) return current;
+
+  const updated: UserStatsRecord = {
+    ...current,
+    completedStoryIds: [...existing, storyId],
+    updatedAt: now.getTime(),
+  };
+  await database.userStats.put(updated);
+  return recordXpAndStreak(xpBonus, database, now);
+}
+
 export async function updateUserSettings(
   patch: Partial<
     Pick<

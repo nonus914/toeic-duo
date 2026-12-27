@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { getComboPitchFactor } from './sfx';
+import { getComboPitchFactor, sfx } from './sfx';
 
 describe('SFX combo pitch progression', () => {
   it('returns 1.0x for combo <= 1', () => {
@@ -17,5 +17,12 @@ describe('SFX combo pitch progression', () => {
     const capped = Math.pow(2, 7 / 12);
     expect(getComboPitchFactor(8)).toBeCloseTo(capped, 5);
     expect(getComboPitchFactor(20)).toBeCloseTo(capped, 5);
+  });
+
+  it('exposes playTileTap and playHeartBreak safely in headless environments', () => {
+    expect(typeof sfx.playTileTap).toBe('function');
+    expect(typeof sfx.playHeartBreak).toBe('function');
+    expect(() => sfx.playTileTap()).not.toThrow();
+    expect(() => sfx.playHeartBreak()).not.toThrow();
   });
 });

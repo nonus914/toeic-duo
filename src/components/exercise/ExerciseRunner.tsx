@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import confetti from 'canvas-confetti';
 import { X, Trophy, ArrowRight, RotateCcw } from 'lucide-react';
 import type {
@@ -109,6 +109,7 @@ export const ExerciseRunner: React.FC<ExerciseRunnerProps> = ({
   const [usedShield, setUsedShield] = useState(false);
   const [heartShakeKey, setHeartShakeKey] = useState(0);
   const [showBrokenHeart, setShowBrokenHeart] = useState(false);
+  const prefersReducedMotion = Boolean(useReducedMotion());
   const [outOfHearts, setOutOfHearts] = useState(false);
   const [mistakeLog, setMistakeLog] = useState<Array<{ label: string; translationFr?: string }>>([]);
   const [missedSteps, setMissedSteps] = useState<RunnerStep[]>([]);
@@ -429,6 +430,7 @@ export const ExerciseRunner: React.FC<ExerciseRunnerProps> = ({
 
   const loseHeart = (mistakeLabel: string, translationFr?: string) => {
     if (!useHearts || inRevenge) return;
+    sfx.playHeartBreak();
     setHearts((prev) => Math.max(0, prev - 1));
     setHeartShakeKey((k) => k + 1);
     setShowBrokenHeart(true);
@@ -1046,6 +1048,10 @@ export const ExerciseRunner: React.FC<ExerciseRunnerProps> = ({
         feedbackEnglishSentence = ex.sentence;
         feedbackGlossary = ex.glossary;
         break;
+      case 'visual-match':
+        feedbackEnglishSentence = ex.targetWord;
+        feedbackGlossary = ex.glossary;
+        break;
     }
   } else if (currentStep.kind === 'single') {
     const q = currentStep.question;
@@ -1133,10 +1139,83 @@ export const ExerciseRunner: React.FC<ExerciseRunnerProps> = ({
               aria-label={`${hearts} cœurs restants`}
             >
               {hearts > MAX_HEARTS && <AppIcon name="shield" size={16} />}
-              <AppIcon
-                name={showBrokenHeart || hearts === 0 ? 'heart-broken' : 'heart'}
-                size={22}
-              />
+              {showBrokenHeart ? (
+                <svg
+                  data-testid="heart-shatter-anim"
+                  viewBox="0 0 32 32"
+                  width={22}
+                  height={22}
+                  className="overflow-visible shrink-0"
+                  aria-hidden="true"
+                >
+                  {/* Left shattered half */}
+                  <motion.path
+                    d="M16 26.5C16 26.5 4 19 4 11.2C4 7.5 7 5 10.2 5C12.5 5 14.5 6.3 15.6 8.2L14 13L17.2 17L14.5 22L16 26.5Z"
+                    fill="#FF4B4B"
+                    stroke="#EA2B2B"
+                    strokeWidth="1.2"
+                    strokeLinejoin="round"
+                    initial={{ x: 0, rotate: 0, opacity: 1 }}
+                    animate={
+                      prefersReducedMotion
+                        ? { x: -2, opacity: 0.7 }
+                        : { x: -4.5, rotate: -14, y: 2, opacity: [1, 1, 0.55] }
+                    }
+                    transition={{ duration: 0.65, ease: 'easeOut' }}
+                    style={{ originX: '14px', originY: '20px' }}
+                  />
+                  {/* Right shattered half */}
+                  <motion.path
+                    d="M16 26.5L14.5 22L17.2 17L14 13L15.6 8.2C16.8 6.3 18.8 5 21.8 5C25 5 28 7.5 28 11.2C28 19 16 26.5 16 26.5Z"
+                    fill="#FF4B4B"
+                    stroke="#EA2B2B"
+                    strokeWidth="1.2"
+                    strokeLinejoin="round"
+                    initial={{ x: 0, rotate: 0, opacity: 1 }}
+                    animate={
+                      prefersReducedMotion
+                        ? { x: 2, opacity: 0.7 }
+                        : { x: 4.5, rotate: 14, y: 2, opacity: [1, 1, 0.55] }
+                    }
+                    transition={{ duration: 0.65, ease: 'easeOut' }}
+                    style={{ originX: '18px', originY: '20px' }}
+                  />
+                  {/* Tiny burst shards */}
+                  {!prefersReducedMotion && (
+                    <>
+                      <motion.circle
+                        cx="16"
+                        cy="8"
+                        r="1.8"
+                        fill="#FF7A7A"
+                        initial={{ opacity: 1, y: 0, scale: 1 }}
+                        animate={{ opacity: 0, y: -7, x: -3, scale: 0.4 }}
+                        transition={{ duration: 0.55 }}
+                      />
+                      <motion.circle
+                        cx="17"
+                        cy="12"
+                        r="1.6"
+                        fill="#FFC800"
+                        initial={{ opacity: 1, y: 0, scale: 1 }}
+                        animate={{ opacity: 0, y: -5, x: 7, scale: 0.3 }}
+                        transition={{ duration: 0.5 }}
+                      />
+                      <motion.circle
+                        cx="15"
+                        cy="22"
+                        r="1.5"
+                        fill="#FF4B4B"
+                        initial={{ opacity: 1, y: 0, scale: 1 }}
+                        animate={{ opacity: 0, y: 6, x: -6, scale: 0.3 }}
+                        transition={{ duration: 0.6 }}
+                      />
+                    </>
+                  )}
+                </svg>
+              ) : (
+                <AppIcon name={hearts === 0 ? 'heart-broken' : 'heart'} size={22} />
+              )}
               <span className="font-mono text-sm font-black text-[#EA2B2B] dark:text-[#FF7A7A]">
                 {hearts}
               </span>
@@ -1286,12 +1365,12 @@ export const ExerciseRunner: React.FC<ExerciseRunnerProps> = ({
       </main>
 
       {!submitted && !isAutoCompleteStep && (
-        <div className="fixed bottom-0 left-0 right-0 z-20 bg-white dark:bg-[#131F24] border-t-2 border-[#E5E5E5] dark:border-[#2B3E47] px-4 py-3 pb-safe">
-          <div className="max-w-md mx-auto">
+        <div className="fixed bottom-0 left-0 right-0 z-20 border-t-2 border-[#E5E5E5] bg-white pb-safe dark:border-[#2B3E47] dark:bg-[#131F24]">
+          <div className="mx-auto w-full max-w-[430px] px-4 py-3">
             <ChunkyButton
               variant={canCheck ? 'green' : 'ghost'}
               fullWidth
-              size="lg"
+              size="md"
               disabled={!canCheck}
               onClick={() => void handleCheck()}
             >

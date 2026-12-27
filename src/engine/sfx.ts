@@ -1,6 +1,15 @@
 import { haptics } from './haptics';
 
-export type SfxEvent = 'correct' | 'combo' | 'wrong' | 'celebrate' | 'tap' | 'chestOpen' | 'questComplete';
+export type SfxEvent =
+  | 'correct'
+  | 'combo'
+  | 'wrong'
+  | 'celebrate'
+  | 'tap'
+  | 'tileTap'
+  | 'heartBreak'
+  | 'chestOpen'
+  | 'questComplete';
 
 /**
  * Computes the pitch multiplier for consecutive correct answers.
@@ -105,10 +114,20 @@ class SfxEngine {
     this.play('questComplete');
   }
 
+  /** Soft, ultra-short 35ms tactile pop when tapping a word tile or option. */
+  playTileTap(): void {
+    this.play('tileTap');
+  }
+
+  /** Brief, distinct heartbreak sound when losing a heart. */
+  playHeartBreak(): void {
+    this.play('heartBreak');
+  }
+
   play(event: SfxEvent): void {
-    if (event === 'tap') haptics.tap();
+    if (event === 'tap' || event === 'tileTap') haptics.tap();
     else if (event === 'correct' || event === 'combo' || event === 'questComplete') haptics.success();
-    else if (event === 'wrong') haptics.error();
+    else if (event === 'wrong' || event === 'heartBreak') haptics.error();
     else if (event === 'celebrate' || event === 'chestOpen') haptics.celebrate();
     if (!this.enabled || this.focusMuted) return;
     if (typeof window === 'undefined') return;
@@ -120,6 +139,16 @@ class SfxEngine {
     const now = ctx.currentTime;
 
     switch (event) {
+      case 'tileTap':
+        // Soft 35ms ascending tactile pop (520 -> 760 Hz)
+        this.sweepTone(ctx, 520, 760, now, 0.035, 'sine', 0.08);
+        break;
+      case 'heartBreak':
+        // Brief descending muted 3-step heartbreak drop (~0.24s)
+        this.tone(ctx, 392.0, now, 0.08, 'triangle', 0.13);
+        this.tone(ctx, 261.63, now + 0.07, 0.09, 'triangle', 0.12);
+        this.tone(ctx, 164.81, now + 0.14, 0.12, 'triangle', 0.11);
+        break;
       case 'correct':
         // Bright, gentle C5 -> E5 chime with soft G5 overtone
         this.tone(ctx, 523.25, now, 0.12, 'sine', 0.14); // C5
@@ -187,6 +216,36 @@ class SfxEngine {
 
       osc.start(startTime);
       osc.stop(startTime + duration + 0.025);
+    } catch {
+      // Ignore audio errors on restricted platforms
+    }
+  }
+
+  private sweepTone(
+    ctx: AudioContext,
+    startFreq: number,
+    endFreq: number,
+    startTime: number,
+    duration: number,
+    type: OscillatorType,
+    volume: number,
+  ): void {
+    try {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(startFreq, startTime);
+      osc.frequency.exponentialRampToValueAtTime(endFreq, startTime + duration);
+
+      gain.gain.setValueAtTime(0.0008, startTime);
+      gain.gain.exponentialRampToValueAtTime(volume, startTime + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.0008, startTime + duration);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc.start(startTime);
+      osc.stop(startTime + duration + 0.015);
     } catch {
       // Ignore audio errors on restricted platforms
     }

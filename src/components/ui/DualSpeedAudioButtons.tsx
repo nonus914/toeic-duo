@@ -52,7 +52,9 @@ export const DualSpeedAudioButtons: React.FC<DualSpeedAudioButtonsProps> = ({
       if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
         window.speechSynthesis.cancel();
       }
+      onSpeakingChange?.(false);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const stopAll = () => {
@@ -117,6 +119,10 @@ export const DualSpeedAudioButtons: React.FC<DualSpeedAudioButtonsProps> = ({
         preload="none"
         className="hidden"
         onEnded={() => {
+          setActiveSpeed(null);
+          onSpeakingChange?.(false);
+        }}
+        onPause={() => {
           setActiveSpeed(null);
           onSpeakingChange?.(false);
         }}

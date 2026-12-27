@@ -69,13 +69,13 @@ export const FillGapTilesView: React.FC<FillGapTilesViewProps> = ({
           const isWrong = revealed && isSelected && idx !== exercise.correctIndex;
 
           let cls =
-            'border-[#E5E5E5] border-b-[#CFCFCF] bg-white text-[#3C3C3C] hover:border-[#84D8FF] dark:bg-[#1B2B33] dark:text-white dark:border-slate-700';
+            'border-[#E5E5E5] border-b-[#CFCFCF] bg-white text-[#3C3C3C] hover:border-[#84D8FF] dark:border-[#2B3E47] dark:border-b-[#0D161A] dark:bg-[#1B2B32] dark:text-[#F1F5F9]';
           if (isCorrect) {
-            cls = 'border-[#58CC02] border-b-[#46A302] bg-[#D7FFB8] text-[#2D6803]';
+            cls = 'border-[#58CC02] border-b-[#46A302] bg-[#D7FFB8] text-[#2D6803] dark:bg-[#1E3B1B] dark:text-[#8BEA3E]';
           } else if (isWrong) {
-            cls = 'border-[#FF4B4B] border-b-[#EA2B2B] bg-[#FFDFE0] text-[#A51D1D]';
+            cls = 'border-[#FF4B4B] border-b-[#EA2B2B] bg-[#FFDFE0] text-[#A51D1D] dark:bg-[#3A1E22] dark:text-[#FF8A8A]';
           } else if (isSelected) {
-            cls = 'border-[#1CB0F6] border-b-[#1899D6] bg-[#DDF4FF] text-[#1899D6]';
+            cls = 'border-[#1CB0F6] border-b-[#1899D6] bg-[#DDF4FF] text-[#1899D6] dark:bg-[#133245] dark:text-[#7DD3FC]';
           }
 
           return (
@@ -86,10 +86,10 @@ export const FillGapTilesView: React.FC<FillGapTilesViewProps> = ({
               whileTap={!disabled && !revealed ? { scale: 0.97, y: 2 } : undefined}
               onClick={() => {
                 if (disabled || revealed) return;
-                sfx.play('tap');
+                sfx.playTileTap();
                 onSelect(idx);
               }}
-              className={`min-h-[56px] w-full rounded-2xl border-2 border-b-[4px] px-3 py-2.5 text-center text-sm font-black transition-colors select-none break-words ${cls}`}
+              className={`min-h-[56px] w-full rounded-2xl border-2 border-b-[4px] px-3 py-2.5 text-center text-sm font-black transition-colors active:translate-y-[2px] active:border-b-2 select-none break-words ${cls}`}
             >
               {choice}
             </motion.button>

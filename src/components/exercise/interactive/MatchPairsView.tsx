@@ -70,12 +70,14 @@ export const MatchPairsView: React.FC<MatchPairsViewProps> = ({
 
   const tapLeft = (id: string) => {
     if (disabled || matchedIds.has(id) || wrongPair) return;
+    sfx.playTileTap();
     setSelectedLeft(id);
     if (selectedRight) evaluatePair(id, selectedRight);
   };
 
   const tapRight = (id: string) => {
     if (disabled || matchedIds.has(id) || wrongPair) return;
+    sfx.playTileTap();
     setSelectedRight(id);
     if (selectedLeft) evaluatePair(selectedLeft, id);
   };
@@ -117,14 +119,14 @@ export const MatchPairsView: React.FC<MatchPairsViewProps> = ({
                 onClick={() => tapLeft(pair.id)}
                 animate={isWrong ? { x: [0, -6, 6, -4, 0] } : { x: 0 }}
                 transition={{ duration: 0.24 }}
-                className={`min-h-[54px] w-full rounded-2xl border-2 border-b-[4px] px-3 py-2 text-center text-xs sm:text-sm font-black transition-colors ${
+                className={`min-h-[54px] w-full rounded-2xl border-2 border-b-[4px] px-3 py-2 text-center text-xs sm:text-sm font-black transition-colors active:translate-y-[2px] active:border-b-2 ${
                   isMatched
-                    ? 'border-[#58CC02]/40 bg-[#D7FFB8] text-[#2D6803] opacity-55'
+                    ? 'border-[#58CC02]/40 bg-[#D7FFB8] text-[#2D6803] opacity-55 dark:bg-[#1E3B1B] dark:text-[#8BEA3E]'
                     : isWrong
-                      ? 'border-[#FF4B4B] bg-[#FFDFE0] text-[#EA2B2B]'
+                      ? 'border-[#FF4B4B] bg-[#FFDFE0] text-[#EA2B2B] dark:bg-[#3A1E22] dark:text-[#FF8A8A]'
                       : isSelected
-                        ? 'border-[#1CB0F6] border-b-[#1899D6] bg-[#DDF4FF] text-[#1899D6]'
-                        : 'border-[#E5E5E5] border-b-[#CFCFCF] bg-white text-[#3C3C3C]'
+                        ? 'border-[#1CB0F6] border-b-[#1899D6] bg-[#DDF4FF] text-[#1899D6] dark:bg-[#133245] dark:text-[#7DD3FC]'
+                        : 'border-[#E5E5E5] border-b-[#CFCFCF] bg-white text-[#3C3C3C] dark:border-[#2B3E47] dark:border-b-[#0D161A] dark:bg-[#1B2B32] dark:text-[#F1F5F9]'
                 }`}
               >
                 {pair.left}
@@ -146,14 +148,14 @@ export const MatchPairsView: React.FC<MatchPairsViewProps> = ({
                 onClick={() => tapRight(pair.id)}
                 animate={isWrong ? { x: [0, -6, 6, -4, 0] } : { x: 0 }}
                 transition={{ duration: 0.24 }}
-                className={`min-h-[54px] w-full rounded-2xl border-2 border-b-[4px] px-3 py-2 text-center text-xs sm:text-sm font-black transition-colors ${
+                className={`min-h-[54px] w-full rounded-2xl border-2 border-b-[4px] px-3 py-2 text-center text-xs sm:text-sm font-black transition-colors active:translate-y-[2px] active:border-b-2 ${
                   isMatched
-                    ? 'border-[#58CC02]/40 bg-[#D7FFB8] text-[#2D6803] opacity-55'
+                    ? 'border-[#58CC02]/40 bg-[#D7FFB8] text-[#2D6803] opacity-55 dark:bg-[#1E3B1B] dark:text-[#8BEA3E]'
                     : isWrong
-                      ? 'border-[#FF4B4B] bg-[#FFDFE0] text-[#EA2B2B]'
+                      ? 'border-[#FF4B4B] bg-[#FFDFE0] text-[#EA2B2B] dark:bg-[#3A1E22] dark:text-[#FF8A8A]'
                       : isSelected
-                        ? 'border-[#1CB0F6] border-b-[#1899D6] bg-[#DDF4FF] text-[#1899D6]'
-                        : 'border-[#E5E5E5] border-b-[#CFCFCF] bg-white text-[#3C3C3C]'
+                        ? 'border-[#1CB0F6] border-b-[#1899D6] bg-[#DDF4FF] text-[#1899D6] dark:bg-[#133245] dark:text-[#7DD3FC]'
+                        : 'border-[#E5E5E5] border-b-[#CFCFCF] bg-white text-[#3C3C3C] dark:border-[#2B3E47] dark:border-b-[#0D161A] dark:bg-[#1B2B32] dark:text-[#F1F5F9]'
                 }`}
               >
                 {pair.right}

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { sfx } from '../../engine/sfx';
 import type { ToeicSpeakerLine } from '../../types/toeic';
 import { ViewportSpeechBubble, type ViewportBubbleAnchor } from './MiloMascot';
@@ -276,6 +276,10 @@ interface CastCharacterSvgProps {
   member: CastMember;
   expression: CastExpression;
   variant: 'bust' | 'avatar';
+  blinking: boolean;
+  mouthFrame: 0 | 1 | 2;
+  reducedMotion: boolean;
+  tapCount: number;
 }
 
 const CastHairBack: React.FC<{ member: CastMember }> = ({ member }) => {
@@ -410,9 +414,79 @@ const CastHairFront: React.FC<{ member: CastMember }> = ({ member }) => {
   }
 };
 
-const CastCharacterSvg: React.FC<CastCharacterSvgProps> = ({ member, expression, variant }) => {
-  const headTilt = expression === 'curious' ? -4 : expression === 'oops' ? 3 : 0;
+const CastCharacterSvg: React.FC<CastCharacterSvgProps> = ({
+  member,
+  expression,
+  variant,
+  blinking,
+  mouthFrame,
+  reducedMotion,
+  tapCount,
+}) => {
+  const isAlexCurious = member.id === 'alex-us' && expression === 'curious';
+  const headTilt = isAlexCurious
+    ? -6
+    : expression === 'curious'
+      ? -4
+      : expression === 'oops'
+        ? 3
+        : 0;
   const eyeOffsetX = expression === 'curious' ? 2 : 0;
+
+  // Per-character personality head animations
+  const getHeadAnimate = () => {
+    if (reducedMotion) return { rotate: headTilt, y: 0 };
+    if (expression === 'speaking') {
+      return { rotate: [-2.2, 2.2, -1.5, 0], y: [0, -1.5, 0] };
+    }
+    if (expression === 'happy') {
+      if (member.id === 'claire-uk') {
+        return { rotate: [0, 4, -2, 3, 0], y: [0, 3, -2, 2, 0] };
+      }
+      if (member.id === 'sofia-uk') {
+        return { rotate: [0, -6, 5, 0], y: [0, -4, 0] };
+      }
+      return { rotate: headTilt, y: [0, -2, 0] };
+    }
+    if (expression === 'oops') {
+      if (member.id === 'liam-ca') {
+        return { rotate: [0, -4, 4, -2, 0], y: [0, 2, 0] };
+      }
+      return { rotate: [headTilt, headTilt - 3, headTilt + 3, headTilt], y: 0 };
+    }
+    return { rotate: headTilt, y: 0 };
+  };
+
+  const getHeadTransition = () => {
+    if (reducedMotion) return { duration: 0.15 };
+    if (expression === 'speaking') {
+      return { duration: 0.9, repeat: Infinity, ease: 'easeInOut' as const };
+    }
+    if (expression === 'happy') {
+      return { duration: 0.55, ease: 'easeOut' as const };
+    }
+    if (expression === 'oops') {
+      return { duration: 0.4, ease: 'easeInOut' as const };
+    }
+    return { type: 'spring' as const, stiffness: 280, damping: 22 };
+  };
+
+  // Per-character body/shoulder micro-motion
+  const getBodyAnimate = () => {
+    if (reducedMotion) return { y: 0 };
+    if (expression === 'happy' && member.id === 'liam-ca') {
+      return { y: [0, -3, 0, -2, 0] };
+    }
+    if (expression === 'oops' && member.id === 'liam-ca') {
+      return { y: [0, -4, 0] };
+    }
+    if (expression === 'happy' && member.id === 'maya-au') {
+      return { y: [0, -4, 0] };
+    }
+    return { y: 0 };
+  };
+
+  const showClosedBlink = blinking && expression !== 'happy' && !reducedMotion;
 
   return (
     <svg
@@ -422,7 +496,7 @@ const CastCharacterSvg: React.FC<CastCharacterSvgProps> = ({ member, expression,
     >
       {/* Subtle ground line accent for bust */}
       {variant === 'bust' && (
-        <ellipse cx="60" cy="129" rx="38" ry="3.5" fill="#E5E5E5" />
+        <ellipse cx="60" cy="129" rx="38" ry="3.5" fill="currentColor" className="text-[#E5E5E5] dark:text-[#2B3E47]" />
       )}
 
       {/* Soft circular backdrop in avatar mode */}
@@ -430,8 +504,13 @@ const CastCharacterSvg: React.FC<CastCharacterSvgProps> = ({ member, expression,
         <circle cx="60" cy="62" r="48" fill={member.bgSoft} />
       )}
 
-      {/* Shoulders & outfit */}
-      <g>
+      {/* Independent Body / Shoulders / Arm group */}
+      <motion.g
+        data-part="body"
+        key={`body-${member.id}-${expression}-${tapCount}`}
+        animate={getBodyAnimate()}
+        transition={{ duration: 0.45, ease: 'easeOut' }}
+      >
         <path
           d="M20 128C22 104 36 92 60 92C84 92 98 104 100 128Z"
           fill={member.shirt}
@@ -446,6 +525,19 @@ const CastCharacterSvg: React.FC<CastCharacterSvgProps> = ({ member, expression,
           fill={member.shirtAccent}
           opacity="0.35"
         />
+        {/* Maya subtle joyful arm wave accent */}
+        {member.id === 'maya-au' && expression === 'happy' && (
+          <motion.g
+            data-part="arm"
+            initial={reducedMotion ? undefined : { rotate: 0 }}
+            animate={reducedMotion ? undefined : { rotate: [-12, 16, -8, 12, 0] }}
+            transition={{ duration: 0.65, ease: 'easeInOut' }}
+            style={{ originX: '92px', originY: '112px' }}
+          >
+            <path d="M90 112L104 94" stroke={member.shirt} strokeWidth="9" strokeLinecap="round" />
+            <circle cx="105" cy="91" r="5.5" fill={member.skin} />
+          </motion.g>
+        )}
         {/* Collar / blazer lapel */}
         <path d="M47 92L60 110L73 92Z" fill={member.collar} />
         <path
@@ -461,10 +553,15 @@ const CastCharacterSvg: React.FC<CastCharacterSvgProps> = ({ member, expression,
         {/* Neck */}
         <rect x="51" y="79" width="18" height="20" rx="8" fill={member.skinShadow} />
         <rect x="51" y="78" width="18" height="15" rx="7" fill={member.skin} />
-      </g>
+      </motion.g>
 
-      {/* Animated head group for subtle expressions */}
-      <g transform={`rotate(${headTilt} 60 64)`}>
+      {/* Independent Head group */}
+      <motion.g
+        data-part="head"
+        style={{ originX: '60px', originY: '72px' }}
+        animate={getHeadAnimate()}
+        transition={getHeadTransition()}
+      >
         <CastHairBack member={member} />
 
         {/* Ears */}
@@ -508,126 +605,171 @@ const CastCharacterSvg: React.FC<CastCharacterSvgProps> = ({ member, expression,
           strokeLinecap="round"
         />
 
-        {/* Eyebrows — distinct per expression */}
-        {expression === 'neutral' && (
-          <g stroke={member.hair} strokeWidth="3.2" strokeLinecap="round" fill="none">
-            <path d="M41 47C44 45 48 45 51 47" />
-            <path d="M69 47C72 45 76 45 79 47" />
-          </g>
-        )}
-        {expression === 'curious' && (
-          <g stroke={member.hair} strokeWidth="3.2" strokeLinecap="round" fill="none">
-            <path d="M41 48C44 47.5 48 47.5 51 48" />
-            <path d="M69 45C72 41 76 41 79 44" />
-          </g>
-        )}
-        {expression === 'speaking' && (
-          <g stroke={member.hair} strokeWidth="3.2" strokeLinecap="round" fill="none">
-            <path d="M41 46C44 43.5 48 43.5 51 46" />
-            <path d="M69 46C72 43.5 76 43.5 79 46" />
-          </g>
-        )}
-        {expression === 'happy' && (
-          <g stroke={member.hair} strokeWidth="3.2" strokeLinecap="round" fill="none">
-            <path d="M41 44C44 41 48 41 51 44" />
-            <path d="M69 44C72 41 76 41 79 44" />
-          </g>
-        )}
-        {expression === 'oops' && (
-          <g stroke={member.hair} strokeWidth="3.2" strokeLinecap="round" fill="none">
-            <path d="M41 47L51 43" />
-            <path d="M69 43L79 47" />
-          </g>
-        )}
+        {/* Independent Eyebrows group */}
+        <g data-part="eyebrows">
+          {expression === 'neutral' && (
+            <g stroke={member.hair} strokeWidth="3.2" strokeLinecap="round" fill="none">
+              <path d="M41 47C44 45 48 45 51 47" />
+              <path d="M69 47C72 45 76 45 79 47" />
+            </g>
+          )}
+          {expression === 'curious' && (
+            <g stroke={member.hair} strokeWidth="3.2" strokeLinecap="round" fill="none">
+              <path d="M41 48C44 47.5 48 47.5 51 48" />
+              <path
+                d={isAlexCurious ? 'M69 42.5C72 38 76 38 79 41.5' : 'M69 45C72 41 76 41 79 44'}
+              />
+            </g>
+          )}
+          {expression === 'speaking' && (
+            <g stroke={member.hair} strokeWidth="3.2" strokeLinecap="round" fill="none">
+              <path d="M41 46C44 43.5 48 43.5 51 46" />
+              <path d="M69 46C72 43.5 76 43.5 79 46" />
+            </g>
+          )}
+          {expression === 'happy' && (
+            <g stroke={member.hair} strokeWidth="3.2" strokeLinecap="round" fill="none">
+              <path d="M41 44C44 41 48 41 51 44" />
+              <path d="M69 44C72 41 76 41 79 44" />
+            </g>
+          )}
+          {expression === 'oops' && (
+            <g stroke={member.hair} strokeWidth="3.2" strokeLinecap="round" fill="none">
+              <path d="M41 47L51 43" />
+              <path d="M69 43L79 47" />
+            </g>
+          )}
+        </g>
 
-        {/* Eyes — distinct per expression */}
-        {expression === 'happy' ? (
-          <g stroke="#242029" strokeWidth="3.4" strokeLinecap="round" fill="none">
-            <path d="M42 56C44 51.5 49 51.5 51 56" />
-            <path d="M69 56C71 51.5 76 51.5 78 56" />
-          </g>
-        ) : expression === 'oops' ? (
-          <g>
-            <circle cx="46.5" cy="56" r="5.6" fill="#FFFFFF" stroke="#242029" strokeWidth="1.5" />
-            <circle cx="73.5" cy="56" r="5.6" fill="#FFFFFF" stroke="#242029" strokeWidth="1.5" />
-            <circle cx="46.5" cy="56" r="2.6" fill="#242029" />
-            <circle cx="73.5" cy="56" r="2.6" fill="#242029" />
-            <circle cx="47.8" cy="54.7" r="1" fill="#FFFFFF" />
-            <circle cx="74.8" cy="54.7" r="1" fill="#FFFFFF" />
-          </g>
-        ) : (
-          <g>
-            <ellipse cx={46.5 + eyeOffsetX} cy="56" rx="4.2" ry="4.8" fill="#242029" />
-            <ellipse cx={73.5 + eyeOffsetX} cy="56" rx="4.2" ry="4.8" fill="#242029" />
-            <circle cx={47.9 + eyeOffsetX} cy="54.3" r="1.6" fill="#FFFFFF" />
-            <circle cx={74.9 + eyeOffsetX} cy="54.3" r="1.6" fill="#FFFFFF" />
-          </g>
-        )}
+        {/* Independent Eyes group with automatic blink */}
+        <g data-part="eyes" data-blinking={showClosedBlink ? 'true' : 'false'}>
+          {showClosedBlink ? (
+            <g stroke="#242029" strokeWidth="3.2" strokeLinecap="round" fill="none">
+              <path d="M42 56Q46.5 58.5 51 56" />
+              <path d="M69 56Q73.5 58.5 78 56" />
+            </g>
+          ) : expression === 'happy' ? (
+            <g stroke="#242029" strokeWidth="3.4" strokeLinecap="round" fill="none">
+              <path d="M42 56C44 51.5 49 51.5 51 56" />
+              <path d="M69 56C71 51.5 76 51.5 78 56" />
+            </g>
+          ) : expression === 'oops' ? (
+            <g>
+              <circle cx="46.5" cy="56" r="5.6" fill="#FFFFFF" stroke="#242029" strokeWidth="1.5" />
+              <circle cx="73.5" cy="56" r="5.6" fill="#FFFFFF" stroke="#242029" strokeWidth="1.5" />
+              <circle cx="46.5" cy="56" r="2.6" fill="#242029" />
+              <circle cx="73.5" cy="56" r="2.6" fill="#242029" />
+              <circle cx="47.8" cy="54.7" r="1" fill="#FFFFFF" />
+              <circle cx="74.8" cy="54.7" r="1" fill="#FFFFFF" />
+            </g>
+          ) : (
+            <g>
+              <ellipse cx={46.5 + eyeOffsetX} cy="56" rx="4.2" ry="4.8" fill="#242029" />
+              <ellipse cx={73.5 + eyeOffsetX} cy="56" rx="4.2" ry="4.8" fill="#242029" />
+              <circle cx={47.9 + eyeOffsetX} cy="54.3" r="1.6" fill="#FFFFFF" />
+              <circle cx={74.9 + eyeOffsetX} cy="54.3" r="1.6" fill="#FFFFFF" />
+            </g>
+          )}
+        </g>
 
-        {/* Kenji's signature modern tech-lead glasses */}
+        {/* Kenji's signature modern tech-lead glasses with animated adjustment */}
         {member.hasGlasses && (
-          <g stroke={member.glassesColor ?? '#1E293B'} strokeWidth="2.8" fill="rgba(255,255,255,0.2)">
+          <motion.g
+            data-part="glasses"
+            key={`glasses-${expression}-${tapCount}`}
+            animate={
+              !reducedMotion && (expression === 'curious' || tapCount > 0)
+                ? { y: [0, -2.5, 0] }
+                : { y: 0 }
+            }
+            transition={{ duration: 0.36, ease: 'easeOut' }}
+            stroke={member.glassesColor ?? '#1E293B'}
+            strokeWidth="2.8"
+            fill="rgba(255,255,255,0.22)"
+          >
             <rect x="36.5" y="49" width="19.5" height="14" rx="4" />
             <rect x="64" y="49" width="19.5" height="14" rx="4" />
             <line x1="56" y1="55.5" x2="64" y2="55.5" strokeLinecap="round" />
             <line x1="32.5" y1="54" x2="36.5" y2="54" strokeLinecap="round" />
             <line x1="83.5" y1="54" x2="87.5" y2="54" strokeLinecap="round" />
-          </g>
-        )}
-
-        {/* Mouth — distinct per expression */}
-        {expression === 'neutral' && (
-          <path
-            d="M52 72C56 76 64 76 68 72"
-            fill="none"
-            stroke="#5A2B26"
-            strokeWidth="3"
-            strokeLinecap="round"
-          />
-        )}
-        {expression === 'curious' && (
-          <path
-            d="M54 73C58 72.5 62 72 66 71.5"
-            fill="none"
-            stroke="#5A2B26"
-            strokeWidth="3"
-            strokeLinecap="round"
-          />
-        )}
-        {expression === 'speaking' && (
-          <motion.g
-            animate={{ scaleY: [0.55, 1.15, 0.7, 1.05, 0.55] }}
-            transition={{ duration: 0.48, repeat: Infinity, ease: 'easeInOut' }}
-            style={{ originX: '60px', originY: '73px' }}
-          >
-            <ellipse cx="60" cy="73.5" rx="7.5" ry="5.5" fill="#7D2930" />
-            <path d="M54.5 70.5C57.5 69.5 62.5 69.5 65.5 70.5H54.5Z" fill="#FFFFFF" />
-            <ellipse cx="60" cy="77" rx="4.6" ry="2.3" fill="#FF7B89" />
+            {/* Specular glint on curious / tap */}
+            {!reducedMotion && (expression === 'curious' || tapCount > 0) && (
+              <motion.line
+                x1="40"
+                y1="52"
+                x2="45"
+                y2="60"
+                stroke="#FFFFFF"
+                strokeWidth="2"
+                strokeLinecap="round"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: [0, 0.85, 0] }}
+                transition={{ duration: 0.45 }}
+              />
+            )}
           </motion.g>
         )}
-        {expression === 'happy' && (
-          <g>
+
+        {/* Independent Mouth group with 3-frame lip-sync */}
+        <g data-part="mouth" data-mouth-frame={expression === 'speaking' ? mouthFrame : 0}>
+          {expression === 'neutral' && (
             <path
-              d="M49 70C51 80 69 80 71 70Z"
-              fill="#7D2930"
+              d="M52 72C56 76 64 76 68 72"
+              fill="none"
               stroke="#5A2B26"
-              strokeWidth="1.4"
-              strokeLinejoin="round"
+              strokeWidth="3"
+              strokeLinecap="round"
             />
-            <path d="M51 70.5H69L67.5 73.5H52.5Z" fill="#FFFFFF" />
-            <ellipse cx="60" cy="76.8" rx="5.2" ry="2.5" fill="#FF7B89" />
-          </g>
-        )}
-        {expression === 'oops' && (
-          <path
-            d="M53 75C55.5 71.5 58 71.5 60 74C62 76.5 64.5 76.5 67 73"
-            fill="none"
-            stroke="#5A2B26"
-            strokeWidth="3"
-            strokeLinecap="round"
-          />
-        )}
-      </g>
+          )}
+          {expression === 'curious' && (
+            <path
+              d="M54 73C58 72.5 62 72 66 71.5"
+              fill="none"
+              stroke="#5A2B26"
+              strokeWidth="3"
+              strokeLinecap="round"
+            />
+          )}
+          {expression === 'speaking' && mouthFrame === 0 && (
+            <ellipse cx="60" cy="73.5" rx="5" ry="2.2" fill="#7D2930" />
+          )}
+          {expression === 'speaking' && mouthFrame === 1 && (
+            <g>
+              <ellipse cx="60" cy="73.5" rx="6.8" ry="4.4" fill="#7D2930" />
+              <path d="M55 71C58 70.1 62 70.1 65 71H55Z" fill="#FFFFFF" />
+            </g>
+          )}
+          {expression === 'speaking' && mouthFrame === 2 && (
+            <g>
+              <ellipse cx="60" cy="74" rx="8" ry="6.2" fill="#7D2930" />
+              <path d="M54 70.5C57.5 69.2 62.5 69.2 66 70.5H54Z" fill="#FFFFFF" />
+              <ellipse cx="60" cy="78" rx="4.9" ry="2.5" fill="#FF7B89" />
+            </g>
+          )}
+          {expression === 'happy' && (
+            <g>
+              <path
+                d="M49 70C51 80 69 80 71 70Z"
+                fill="#7D2930"
+                stroke="#5A2B26"
+                strokeWidth="1.4"
+                strokeLinejoin="round"
+              />
+              <path d="M51 70.5H69L67.5 73.5H52.5Z" fill="#FFFFFF" />
+              <ellipse cx="60" cy="76.8" rx="5.2" ry="2.5" fill="#FF7B89" />
+            </g>
+          )}
+          {expression === 'oops' && (
+            <path
+              d="M53 75C55.5 71.5 58 71.5 60 74C62 76.5 64.5 76.5 67 73"
+              fill="none"
+              stroke="#5A2B26"
+              strokeWidth="3"
+              strokeLinecap="round"
+            />
+          )}
+        </g>
+      </motion.g>
 
       {/* Happy sparkle bursts */}
       {expression === 'happy' && (
@@ -687,6 +829,7 @@ export const CastCharacter: React.FC<CastCharacterProps> = ({
   className = '',
 }) => {
   const member = resolveCastMember({ characterId, speaker, accent, seed });
+  const prefersReducedMotion = Boolean(useReducedMotion());
   const triggerRef = useRef<HTMLDivElement | null>(null);
   const timerRef = useRef<number | null>(null);
   const exprTimerRef = useRef<number | null>(null);
@@ -694,11 +837,61 @@ export const CastCharacter: React.FC<CastCharacterProps> = ({
   const [anchor, setAnchor] = useState<ViewportBubbleAnchor | null>(null);
   const [bounceKey, setBounceKey] = useState(0);
   const [tapExpression, setTapExpression] = useState<CastExpression | null>(null);
+  const [blinking, setBlinking] = useState(false);
+  const [mouthFrame, setMouthFrame] = useState<0 | 1 | 2>(0);
 
   const baseExpression = expression ?? normalizeExpression(mood, speaking);
   const effectiveExpression: CastExpression = speaking
     ? 'speaking'
     : tapExpression ?? baseExpression;
+
+  // Automatic natural eye blinking (3–5s random interval, 140ms close)
+  useEffect(() => {
+    if (prefersReducedMotion || effectiveExpression === 'happy') {
+      setBlinking(false);
+      return undefined;
+    }
+
+    let cancelled = false;
+    let blinkTimeout: number | undefined;
+    let reopenTimeout: number | undefined;
+
+    const scheduleBlink = () => {
+      const delay = 3000 + Math.floor(Math.random() * 2000);
+      blinkTimeout = window.setTimeout(() => {
+        if (cancelled) return;
+        setBlinking(true);
+        reopenTimeout = window.setTimeout(() => {
+          if (cancelled) return;
+          setBlinking(false);
+          scheduleBlink();
+        }, 140);
+      }, delay);
+    };
+
+    scheduleBlink();
+    return () => {
+      cancelled = true;
+      if (blinkTimeout !== undefined) window.clearTimeout(blinkTimeout);
+      if (reopenTimeout !== undefined) window.clearTimeout(reopenTimeout);
+    };
+  }, [prefersReducedMotion, effectiveExpression]);
+
+  // 3-frame lip-sync cycle strictly while speaking
+  useEffect(() => {
+    if (effectiveExpression !== 'speaking' || prefersReducedMotion) {
+      setMouthFrame(0);
+      return undefined;
+    }
+    let idx = 0;
+    const sequence: Array<0 | 1 | 2> = [1, 2, 1, 0, 2, 1];
+    setMouthFrame(sequence[0]);
+    const interval = window.setInterval(() => {
+      idx = (idx + 1) % sequence.length;
+      setMouthFrame(sequence[idx]);
+    }, 135);
+    return () => window.clearInterval(interval);
+  }, [effectiveExpression, prefersReducedMotion]);
 
   useEffect(() => {
     if (!bubble) return undefined;
@@ -719,11 +912,18 @@ export const CastCharacter: React.FC<CastCharacterProps> = ({
     e.stopPropagation();
     setBounceKey((k) => k + 1);
     setTapExpression((prev) => (prev === 'happy' ? 'curious' : 'happy'));
+    // Kenji quick blink on tap
+    if (member.id === 'kenji-us' && !prefersReducedMotion) {
+      setBlinking(true);
+      window.setTimeout(() => setBlinking(false), 120);
+      window.setTimeout(() => setBlinking(true), 220);
+      window.setTimeout(() => setBlinking(false), 340);
+    }
     if (exprTimerRef.current !== null) window.clearTimeout(exprTimerRef.current);
     exprTimerRef.current = window.setTimeout(() => setTapExpression(null), 950);
 
     try {
-      sfx.play('tap');
+      sfx.playTileTap();
     } catch {
       // ignore audio error
     }
@@ -741,7 +941,25 @@ export const CastCharacter: React.FC<CastCharacterProps> = ({
   };
 
   const getMotionProps = () => {
+    if (prefersReducedMotion) {
+      return {
+        animate: { scale: 1, y: 0, rotate: 0 },
+        transition: { duration: 0.15 },
+      };
+    }
     if (bounceKey > 0 && tapExpression) {
+      if (member.id === 'maya-au') {
+        return {
+          animate: { scale: [1, 1.1, 0.96, 1], y: [0, -10, 0] },
+          transition: { duration: 0.42, ease: 'easeOut' as const },
+        };
+      }
+      if (member.id === 'claire-uk') {
+        return {
+          animate: { scale: [1, 1.06, 1], y: [0, -3, 1, -2, 0] },
+          transition: { duration: 0.4, ease: 'easeOut' as const },
+        };
+      }
       return {
         animate: { scale: [1, 1.1, 0.96, 1], y: [0, -6, 0] },
         transition: { duration: 0.34, ease: 'easeOut' as const },
@@ -749,13 +967,19 @@ export const CastCharacter: React.FC<CastCharacterProps> = ({
     }
     if (effectiveExpression === 'speaking') {
       return {
-        animate: { scale: [1, 1.045, 1], y: [0, -2.5, 0] },
+        animate: { scale: [1, 1.035, 1], y: [0, -2, 0] },
         transition: { duration: 0.62, repeat: Infinity, ease: 'easeInOut' as const },
       };
     }
     if (effectiveExpression === 'happy') {
+      if (member.id === 'maya-au') {
+        return {
+          animate: { scale: [1, 1.08, 1], y: [0, -9, 0] },
+          transition: { duration: 0.52, repeat: 1, ease: 'easeOut' as const },
+        };
+      }
       return {
-        animate: { scale: [1, 1.08, 1], y: [0, -7, 0] },
+        animate: { scale: [1, 1.06, 1], y: [0, -6, 0] },
         transition: { duration: 0.5, repeat: 1, ease: 'easeOut' as const },
       };
     }
@@ -784,11 +1008,12 @@ export const CastCharacter: React.FC<CastCharacterProps> = ({
 
   const graphic = (
     <div className="relative inline-flex items-center justify-center">
-      {effectiveExpression === 'speaking' && (
+      {effectiveExpression === 'speaking' && !prefersReducedMotion && (
         <motion.span
+          data-testid="speaking-halo"
           aria-hidden="true"
           initial={{ scale: 0.95, opacity: 0.55 }}
-          animate={{ scale: [0.98, 1.2, 0.98], opacity: [0.55, 0, 0.55] }}
+          animate={{ scale: [0.98, 1.16, 0.98], opacity: [0.55, 0, 0.55] }}
           transition={{ duration: 1.05, repeat: Infinity, ease: 'easeOut' }}
           className="pointer-events-none absolute inset-1 rounded-full"
           style={{ border: `3px solid ${member.color}` }}
@@ -802,7 +1027,7 @@ export const CastCharacter: React.FC<CastCharacterProps> = ({
         className={
           isBust
             ? 'relative select-none'
-            : 'relative rounded-full bg-white p-0.5 select-none dark:bg-[#1B2B33]'
+            : 'relative rounded-full bg-white p-0.5 select-none dark:bg-[#1B2B32]'
         }
         style={{
           width: widthPx,
@@ -818,7 +1043,15 @@ export const CastCharacter: React.FC<CastCharacterProps> = ({
                   : `0 0 0 2px ${member.bgSoft}`,
         }}
       >
-        <CastCharacterSvg member={member} expression={effectiveExpression} variant={variant} />
+        <CastCharacterSvg
+          member={member}
+          expression={effectiveExpression}
+          variant={variant}
+          blinking={blinking}
+          mouthFrame={mouthFrame}
+          reducedMotion={prefersReducedMotion}
+          tapCount={bounceKey}
+        />
         {showAccentBadge && (
           <span
             className={`absolute rounded-full border-2 border-white px-1.5 py-0.5 text-[9px] font-black uppercase leading-none text-white shadow-sm ${
@@ -834,7 +1067,13 @@ export const CastCharacter: React.FC<CastCharacterProps> = ({
   );
 
   return (
-    <div ref={triggerRef} className={`inline-flex flex-col items-center gap-1 ${className}`}>
+    <div
+      ref={triggerRef}
+      data-character-id={member.id}
+      data-expression={effectiveExpression}
+      data-speaking={effectiveExpression === 'speaking' ? 'true' : 'false'}
+      className={`inline-flex flex-col items-center gap-1 ${className}`}
+    >
       <ViewportSpeechBubble
         text={bubble}
         anchor={anchor}
