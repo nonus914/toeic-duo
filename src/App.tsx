@@ -29,6 +29,7 @@ import type {
   UserStatsRecord,
 } from './types/toeic';
 import { BottomNav } from './components/ui/BottomNav';
+import { ErrorBoundary } from './components/ui/ErrorBoundary';
 import { ExerciseRunner } from './components/exercise/ExerciseRunner';
 import { PathPage } from './pages/PathPage';
 import { CoursesPage } from './pages/CoursesPage';
@@ -416,33 +417,6 @@ export const App: React.FC = () => {
     void updateUserSettings({ sfxEnabled: enabled });
   }, []);
 
-  if (activeSession) {
-    return (
-      <div className="min-h-[100dvh] bg-white dark:bg-surface-dark">
-        <ExerciseRunner
-          key={activeSession.sessionKey}
-          title={activeSession.title}
-          mode={activeSession.mode}
-          questions={activeSession.questions}
-          preloadedSteps={activeSession.preloadedSteps}
-          nodeId={activeSession.nodeId}
-          isBossNode={activeSession.isBossNode}
-          shieldHeartsAvailable={userStats?.shieldHearts ?? 0}
-          xpBoostUntil={userStats?.xpBoostUntil ?? null}
-          estimatedScoreBefore={Math.min(
-            980,
-            450 + Math.round((Object.keys(userStats?.completedNodes ?? {}).length / 56) * 440),
-          )}
-          blitzSecondsPerQuestion={activeSession.blitzSecondsPerQuestion}
-          preReadOverrideSeconds={activeSession.preReadOverrideSeconds}
-          preReadHighlightMode={activeSession.preReadHighlightMode}
-          onComplete={(summary) => void handleSessionComplete(summary)}
-          onExit={handleExitSession}
-        />
-      </div>
-    );
-  }
-
   const handleStartUnitStory = useCallback(
     async (unitId: string) => {
       sfx.unlock();
@@ -456,18 +430,60 @@ export const App: React.FC = () => {
     [showTempNotice],
   );
 
+  if (activeSession) {
+    return (
+      <div className="min-h-[100dvh] bg-white dark:bg-surface-dark">
+        <ErrorBoundary
+          resetKey={activeSession.sessionKey}
+          onReset={handleExitSession}
+          title="Oups, cette session a rencontré un souci"
+        >
+          <ExerciseRunner
+            key={activeSession.sessionKey}
+            title={activeSession.title}
+            mode={activeSession.mode}
+            questions={activeSession.questions}
+            preloadedSteps={activeSession.preloadedSteps}
+            nodeId={activeSession.nodeId}
+            isBossNode={activeSession.isBossNode}
+            shieldHeartsAvailable={userStats?.shieldHearts ?? 0}
+            xpBoostUntil={userStats?.xpBoostUntil ?? null}
+            estimatedScoreBefore={Math.min(
+              980,
+              450 + Math.round((Object.keys(userStats?.completedNodes ?? {}).length / 56) * 440),
+            )}
+            blitzSecondsPerQuestion={activeSession.blitzSecondsPerQuestion}
+            preReadOverrideSeconds={activeSession.preReadOverrideSeconds}
+            preReadHighlightMode={activeSession.preReadHighlightMode}
+            onComplete={(summary) => void handleSessionComplete(summary)}
+            onExit={handleExitSession}
+          />
+        </ErrorBoundary>
+      </div>
+    );
+  }
+
   if (activeStory) {
     return (
-      <ToeicStoryPlayer
-        story={activeStory}
-        onComplete={() => {
-          void refreshStatsAndDue();
-        }}
-        onExit={() => {
+      <ErrorBoundary
+        resetKey={activeStory.id}
+        onReset={() => {
           setActiveStory(null);
           void refreshStatsAndDue();
         }}
-      />
+        title="Oups, cette Story a rencontré un souci"
+      >
+        <ToeicStoryPlayer
+          story={activeStory}
+          onComplete={() => {
+            void refreshStatsAndDue();
+          }}
+          onExit={() => {
+            setActiveStory(null);
+            void refreshStatsAndDue();
+          }}
+        />
+      </ErrorBoundary>
     );
   }
 

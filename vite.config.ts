@@ -34,6 +34,9 @@ export default defineConfig({
         ],
       },
       workbox: {
+        cleanupOutdatedCaches: true,
+        skipWaiting: true,
+        clientsClaim: true,
         // Cache App Shell + JSON data only; NEVER cache MP3 audio library (iOS ~50MB quota)
         globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2,json}'],
         globIgnores: ['**/*.mp3', 'audio/**'],

@@ -53,7 +53,16 @@ export function getLocalDateKey(date: Date = new Date()): string {
 }
 
 export function parseLocalDateKey(key: string): Date {
-  const [y, m, d] = key.split('-').map(Number);
+  if (!key || typeof key !== 'string') {
+    return new Date();
+  }
+  const parts = key.split('-').map(Number);
+  const y = parts[0];
+  const m = parts[1];
+  const d = parts[2];
+  if (!Number.isFinite(y) || !Number.isFinite(m) || !Number.isFinite(d)) {
+    return new Date();
+  }
   return new Date(y, (m || 1) - 1, d || 1, 0, 0, 0, 0);
 }
 
@@ -109,17 +118,59 @@ export async function ensureUserStats(
     return initial;
   }
 
+  // Normalize legacy v1/partial records so newer fields always have safe defaults
+  const defaults = createDefaultUserStats(now);
+  const normalized: UserStatsRecord = {
+    ...defaults,
+    ...existing,
+    id: 'singleton',
+    xpTotal: Number.isFinite(existing.xpTotal) ? existing.xpTotal : defaults.xpTotal,
+    xpToday: Number.isFinite(existing.xpToday) ? existing.xpToday : defaults.xpToday,
+    dailyGoalXp: Number.isFinite(existing.dailyGoalXp)
+      ? existing.dailyGoalXp
+      : defaults.dailyGoalXp,
+    streakDays: Number.isFinite(existing.streakDays) ? existing.streakDays : defaults.streakDays,
+    lastActiveDate:
+      typeof existing.lastActiveDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(existing.lastActiveDate)
+        ? existing.lastActiveDate
+        : today,
+    themePreference: existing.themePreference ?? defaults.themePreference,
+    sfxEnabled: typeof existing.sfxEnabled === 'boolean' ? existing.sfxEnabled : defaults.sfxEnabled,
+    completedNodes:
+      existing.completedNodes && typeof existing.completedNodes === 'object'
+        ? existing.completedNodes
+        : {},
+    unlockedThemes: Array.isArray(existing.unlockedThemes)
+      ? existing.unlockedThemes
+      : defaults.unlockedThemes,
+    unlockedUnits: Array.isArray(existing.unlockedUnits) ? existing.unlockedUnits : [],
+    completedCourseIds: Array.isArray(existing.completedCourseIds)
+      ? existing.completedCourseIds
+      : [],
+    completedStoryIds: Array.isArray(existing.completedStoryIds) ? existing.completedStoryIds : [],
+    openedChests:
+      existing.openedChests && typeof existing.openedChests === 'object'
+        ? existing.openedChests
+        : {},
+    streakFreezes: Number.isFinite(existing.streakFreezes) ? existing.streakFreezes : 0,
+    shieldHearts: Number.isFinite(existing.shieldHearts) ? existing.shieldHearts : 0,
+    xpBoostUntil: existing.xpBoostUntil ?? null,
+    examDate: existing.examDate ?? null,
+    lastFreezeToastDate: existing.lastFreezeToastDate ?? null,
+    muteSpeakingUntil: existing.muteSpeakingUntil ?? null,
+  };
+
   // Roll daily XP counter and apply automatic Streak Freeze when a single day was missed
-  if (existing.lastActiveDate !== today) {
+  if (normalized.lastActiveDate !== today) {
     const yesterday = getYesterdayDateKey(now);
-    const gap = daysBetweenLocalDates(existing.lastActiveDate, today);
+    const gap = daysBetweenLocalDates(normalized.lastActiveDate, today);
 
-    let nextStreak = existing.streakDays;
-    let nextFreezes = existing.streakFreezes ?? 0;
-    let nextLastActive = existing.lastActiveDate;
-    let nextFreezeToastDate = existing.lastFreezeToastDate ?? null;
+    let nextStreak = normalized.streakDays;
+    let nextFreezes = normalized.streakFreezes ?? 0;
+    let nextLastActive = normalized.lastActiveDate;
+    let nextFreezeToastDate = normalized.lastFreezeToastDate ?? null;
 
-    if (gap === 2 && existing.streakDays > 0 && nextFreezes >= 1) {
+    if (gap === 2 && normalized.streakDays > 0 && nextFreezes >= 1) {
       nextFreezes -= 1;
       nextLastActive = yesterday;
       nextFreezeToastDate = today;
@@ -135,7 +186,7 @@ export async function ensureUserStats(
     }
 
     const updated: UserStatsRecord = {
-      ...existing,
+      ...normalized,
       xpToday: 0,
       streakDays: nextStreak,
       streakFreezes: nextFreezes,
@@ -147,7 +198,7 @@ export async function ensureUserStats(
     return updated;
   }
 
-  return existing;
+  return normalized;
 }
 
 export async function requestPersistentStorage(database: ToeicMasterDB = db): Promise<boolean> {
