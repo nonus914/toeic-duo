@@ -765,3 +765,27 @@ export interface PartAccuracyStat {
   correctReviews: number;
   accuracyPct: number;
 }
+
+export type VocabStatus = 'unknown' | 'review' | 'known';
+
+export interface VocabStatusRecord {
+  wordId: string;
+  status: VocabStatus;
+  updatedAt: number;
+}
+
+export type GrammarBlitzBankId = 'tenses' | 'connectors';
+
+export interface GrammarBlitzHistoryRecord {
+  questionId: string;
+  bank: GrammarBlitzBankId;
+  seenCount: number;
+  correctCount: number;
+  lastCorrect: boolean;
+  lastSeenAt: number;
+}
+
+export interface GrammarBlitzQuestion extends ToeicQuestion {
+  subTopic: string;
+  translationFr: string;
+}

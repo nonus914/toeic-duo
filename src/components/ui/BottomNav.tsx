@@ -24,7 +24,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({ activeTab, onSelect, dueCo
   return (
     <nav
       aria-label="Navigation principale"
-      className="fixed bottom-0 left-0 right-0 z-40 border-t-2 border-[#E5E5E5] bg-white dark:border-[#2B3E47] dark:bg-[#131F24]"
+      className="fixed bottom-0 left-0 right-0 z-40 border-t border-[#E2E8F0] bg-white/95 backdrop-blur-md dark:border-white/[0.08] dark:bg-[#0E171D]/95"
       style={{ paddingBottom: 'max(env(safe-area-inset-bottom, 0px), 12px)' }}
     >
       <div className="mx-auto grid h-[64px] w-full max-w-[430px] grid-cols-5 items-center gap-1 px-1.5 pt-1">
@@ -40,10 +40,10 @@ export const BottomNav: React.FC<BottomNavProps> = ({ activeTab, onSelect, dueCo
               }}
               aria-current={active ? 'page' : undefined}
               aria-label={label}
-              className={`relative flex h-[54px] flex-col items-center justify-center gap-0.5 rounded-2xl border-2 px-0.5 transition-transform active:translate-y-[2px] active:scale-[0.97] ${
+              className={`relative flex h-[54px] flex-col items-center justify-center gap-0.5 rounded-2xl border px-0.5 transition-transform active:translate-y-[2px] active:scale-[0.97] ${
                 active
-                  ? 'border-[#84D8FF] bg-[#DDF4FF] text-[#1899D6] dark:border-[#1CB0F6]/70 dark:bg-[#1CB0F6]/20 dark:text-[#84D8FF]'
-                  : 'border-transparent text-[#777777] hover:bg-slate-50 dark:text-slate-400 dark:hover:bg-white/5'
+                  ? 'border-[#84D8FF] bg-[#EAF7FF] text-[#0284C7] dark:border-[#1CB0F6]/50 dark:bg-[#1F303B] dark:text-[#7DD3FC]'
+                  : 'border-transparent text-[#64748B] hover:bg-[#F1F5F9] dark:text-[#94A8B8] dark:hover:bg-white/5'
               }`}
             >
               <img

@@ -1,0 +1,1712 @@
+{
+  "bankId": "tenses",
+  "count": 100,
+  "distribution": {
+    "A": 25,
+    "B": 25,
+    "C": 25,
+    "D": 25
+  },
+  "questions": [
+    {
+      "id": "mb-tense-001",
+      "part": 5,
+      "theme": "offices",
+      "grammarTag": "tense",
+      "subTopic": "present-simple",
+      "prompt": "The reception desk ___ all visitor badges every morning at 8:00 a.m.",
+      "choices": [
+        "prepares",
+        "prepared",
+        "is preparing",
+        "has prepared"
+      ],
+      "correctIndex": 0,
+      "translationFr": "L'accueil prépare tous les badges visiteurs chaque matin à 8 h 00.",
+      "explanationFr": "Marqueur « every morning » = habitude régulière → Present Simple à la 3e personne du singulier (prepares)."
+    },
+    {
+      "id": "mb-tense-002",
+      "part": 5,
+      "theme": "finance-budgeting",
+      "grammarTag": "tense",
+      "subTopic": "present-simple",
+      "prompt": "Our accounting department ___ quarterly expense reports before the fifth business day.",
+      "choices": [
+        "submitted",
+        "submits",
+        "will submit",
+        "is submitting"
+      ],
+      "correctIndex": 1,
+      "translationFr": "Notre service comptable transmet les rapports de frais trimestriels avant le cinquième jour ouvré.",
+      "explanationFr": "« quarterly » indique une routine périodique → Present Simple (submits)."
+    },
+    {
+      "id": "mb-tense-003",
+      "part": 5,
+      "theme": "travel",
+      "grammarTag": "tense",
+      "subTopic": "present-simple",
+      "prompt": "The shuttle bus to Terminal 2 ___ every fifteen minutes throughout the day.",
+      "choices": [
+        "departed",
+        "has departed",
+        "departs",
+        "is departing"
+      ],
+      "correctIndex": 2,
+      "translationFr": "La navette pour le terminal 2 part toutes les quinze minutes toute la journée.",
+      "explanationFr": "Horaire fixe et répétitif (« every fifteen minutes ») → Present Simple (departs)."
+    },
+    {
+      "id": "mb-tense-004",
+      "part": 5,
+      "theme": "manufacturing",
+      "grammarTag": "tense",
+      "subTopic": "present-simple",
+      "prompt": "Quality inspectors ___ random samples from each production line twice a shift.",
+      "choices": [
+        "collects",
+        "collected",
+        "are collecting",
+        "collect"
+      ],
+      "correctIndex": 3,
+      "translationFr": "Les contrôleurs qualité prélèvent des échantillons aléatoires sur chaque ligne deux fois par poste.",
+      "explanationFr": "Sujet pluriel (« inspectors ») + fréquence (« twice a shift ») → Present Simple (collect)."
+    },
+    {
+      "id": "mb-tense-005",
+      "part": 5,
+      "theme": "personnel",
+      "grammarTag": "tense",
+      "subTopic": "present-simple",
+      "prompt": "Company policy ___ employees to change their network passwords every 90 days.",
+      "choices": [
+        "requires",
+        "is requiring",
+        "will require",
+        "required"
+      ],
+      "correctIndex": 0,
+      "translationFr": "La politique de l'entreprise exige que les employés changent leurs mots de passe réseau tous les 90 jours.",
+      "explanationFr": "Règle permanente + « every 90 days » → Present Simple (requires)."
+    },
+    {
+      "id": "mb-tense-006",
+      "part": 5,
+      "theme": "purchasing",
+      "grammarTag": "tense",
+      "subTopic": "present-simple",
+      "prompt": "This supplier normally ___ a five-percent discount on orders exceeding $10,000.",
+      "choices": [
+        "has offered",
+        "offers",
+        "was offering",
+        "offered"
+      ],
+      "correctIndex": 1,
+      "translationFr": "Ce fournisseur accorde normalement une remise de 5 % sur les commandes dépassant 10 000 $.",
+      "explanationFr": "Adverbe de fréquence « normally » → Present Simple (offers)."
+    },
+    {
+      "id": "mb-tense-007",
+      "part": 5,
+      "theme": "health",
+      "grammarTag": "tense",
+      "subTopic": "present-simple",
+      "prompt": "The onsite clinic ___ ergonomic consultations for staff members on Tuesdays.",
+      "choices": [
+        "will have provided",
+        "is providing",
+        "provides",
+        "provided"
+      ],
+      "correctIndex": 2,
+      "translationFr": "La clinique sur site propose des consultations ergonomiques au personnel le mardi.",
+      "explanationFr": "« on Tuesdays » au pluriel = habitude hebdomadaire → Present Simple (provides)."
+    },
+    {
+      "id": "mb-tense-008",
+      "part": 5,
+      "theme": "technical-areas",
+      "grammarTag": "tense",
+      "subTopic": "present-simple",
+      "prompt": "Our backup server automatically ___ critical project files at midnight.",
+      "choices": [
+        "is archiving",
+        "has archived",
+        "archived",
+        "archives"
+      ],
+      "correctIndex": 3,
+      "translationFr": "Notre serveur de sauvegarde archive automatiquement les fichiers projet critiques à minuit.",
+      "explanationFr": "Processus automatisé récurrent (« automatically ») → Present Simple (archives)."
+    },
+    {
+      "id": "mb-tense-009",
+      "part": 5,
+      "theme": "dining-out",
+      "grammarTag": "tense",
+      "subTopic": "present-simple",
+      "prompt": "The bistro near our headquarters ___ a fixed lunch menu from noon to 2:30 p.m.",
+      "choices": [
+        "serves",
+        "has served",
+        "served",
+        "is serving"
+      ],
+      "correctIndex": 0,
+      "translationFr": "Le bistrot près de notre siège sert un menu déjeuner fixe de midi à 14 h 30.",
+      "explanationFr": "Information générale / horaire permanent → Present Simple (serves)."
+    },
+    {
+      "id": "mb-tense-010",
+      "part": 5,
+      "theme": "entertainment",
+      "grammarTag": "tense",
+      "subTopic": "present-simple",
+      "prompt": "The convention center ___ more than forty international trade shows each year.",
+      "choices": [
+        "has hosted",
+        "hosts",
+        "hosted",
+        "will host"
+      ],
+      "correctIndex": 1,
+      "translationFr": "Le centre de congrès accueille plus de quarante salons internationaux chaque année.",
+      "explanationFr": "Marqueur « each year » → Present Simple (hosts)."
+    },
+    {
+      "id": "mb-tense-011",
+      "part": 5,
+      "theme": "offices",
+      "grammarTag": "tense",
+      "subTopic": "present-continuous",
+      "prompt": "Facilities staff ___ the lighting fixtures in Conference Room B right now.",
+      "choices": [
+        "will replace",
+        "replace",
+        "are replacing",
+        "replaced"
+      ],
+      "correctIndex": 2,
+      "translationFr": "L'équipe maintenance remplace en ce moment les luminaires de la salle de conférence B.",
+      "explanationFr": "« right now » = action en cours → Present Continuous (are replacing)."
+    },
+    {
+      "id": "mb-tense-012",
+      "part": 5,
+      "theme": "technical-areas",
+      "grammarTag": "tense",
+      "subTopic": "present-continuous",
+      "prompt": "Our engineers ___ a critical security patch on the payment gateway at the moment.",
+      "choices": [
+        "have deployed",
+        "deploy",
+        "deployed",
+        "are deploying"
+      ],
+      "correctIndex": 3,
+      "translationFr": "Nos ingénieurs déploient actuellement un correctif de sécurité critique sur la passerelle de paiement.",
+      "explanationFr": "« at the moment » déclenche le Present Continuous (are deploying)."
+    },
+    {
+      "id": "mb-tense-013",
+      "part": 5,
+      "theme": "corporate-dev",
+      "grammarTag": "tense",
+      "subTopic": "present-continuous",
+      "prompt": "The executive board ___ several acquisition targets this quarter.",
+      "choices": [
+        "is evaluating",
+        "evaluates",
+        "evaluated",
+        "had evaluated"
+      ],
+      "correctIndex": 0,
+      "translationFr": "Le conseil de direction évalue actuellement plusieurs cibles d'acquisition ce trimestre.",
+      "explanationFr": "Action temporaire en cours sur la période actuelle (« this quarter ») → Present Continuous (is evaluating)."
+    },
+    {
+      "id": "mb-tense-014",
+      "part": 5,
+      "theme": "housing-property",
+      "grammarTag": "tense",
+      "subTopic": "present-continuous",
+      "prompt": "Contractors ___ the lobby floor, so visitors must use the east entrance today.",
+      "choices": [
+        "renovate",
+        "are renovating",
+        "renovated",
+        "had renovated"
+      ],
+      "correctIndex": 1,
+      "translationFr": "Les entrepreneurs rénovent le sol du hall, donc les visiteurs doivent utiliser l'entrée est aujourd'hui.",
+      "explanationFr": "Conséquence immédiate « today » → action en cours (are renovating)."
+    },
+    {
+      "id": "mb-tense-015",
+      "part": 5,
+      "theme": "purchasing",
+      "grammarTag": "tense",
+      "subTopic": "present-continuous",
+      "prompt": "Currently, our procurement team ___ lower shipping rates with two regional carriers.",
+      "choices": [
+        "negotiates",
+        "negotiated",
+        "is negotiating",
+        "has negotiated"
+      ],
+      "correctIndex": 2,
+      "translationFr": "Actuellement, notre équipe achats négocie des tarifs de transport plus bas avec deux transporteurs régionaux.",
+      "explanationFr": "Adverbe « Currently » = marqueur roi du Present Continuous au TOEIC."
+    },
+    {
+      "id": "mb-tense-016",
+      "part": 5,
+      "theme": "personnel",
+      "grammarTag": "tense",
+      "subTopic": "present-continuous",
+      "prompt": "HR ___ video interviews for the senior analyst position all week.",
+      "choices": [
+        "conducts",
+        "conducted",
+        "will conduct",
+        "is conducting"
+      ],
+      "correctIndex": 3,
+      "translationFr": "Les RH mènent des entretiens vidéo pour le poste d'analyste senior toute la semaine.",
+      "explanationFr": "Action temporaire couvrant la semaine en cours → Present Continuous (is conducting)."
+    },
+    {
+      "id": "mb-tense-017",
+      "part": 5,
+      "theme": "general-business",
+      "grammarTag": "tense",
+      "subTopic": "present-continuous",
+      "prompt": "Demand for eco-friendly packaging ___ steadily across European markets.",
+      "choices": [
+        "is rising",
+        "rose",
+        "had risen",
+        "rises"
+      ],
+      "correctIndex": 0,
+      "translationFr": "La demande d'emballages écologiques augmente régulièrement sur les marchés européens.",
+      "explanationFr": "Tendance en cours d'évolution → Present Continuous (is rising)."
+    },
+    {
+      "id": "mb-tense-018",
+      "part": 5,
+      "theme": "travel",
+      "grammarTag": "tense",
+      "subTopic": "present-continuous",
+      "prompt": "Please wait in the lounge; the gate agent ___ boarding passes for Flight 408.",
+      "choices": [
+        "printed",
+        "is printing",
+        "had printed",
+        "prints"
+      ],
+      "correctIndex": 1,
+      "translationFr": "Veuillez patienter au salon ; l'agent d'embarquement imprime les cartes d'embarquement du vol 408.",
+      "explanationFr": "« Please wait » indique une action simultanée en cours → Present Continuous (is printing)."
+    },
+    {
+      "id": "mb-tense-019",
+      "part": 5,
+      "theme": "finance-budgeting",
+      "grammarTag": "tense",
+      "subTopic": "present-continuous",
+      "prompt": "Ms. Patel ___ the tax discrepancy with our external auditor right now.",
+      "choices": [
+        "reviewed",
+        "will have reviewed",
+        "is reviewing",
+        "reviews"
+      ],
+      "correctIndex": 2,
+      "translationFr": "Mme Patel examine en ce moment l'écart fiscal avec notre auditeur externe.",
+      "explanationFr": "« right now » → Present Continuous (is reviewing)."
+    },
+    {
+      "id": "mb-tense-020",
+      "part": 5,
+      "theme": "manufacturing",
+      "grammarTag": "tense",
+      "subTopic": "present-continuous",
+      "prompt": "The assembly plant ___ temporary workers while order volume peaks this month.",
+      "choices": [
+        "hired",
+        "has hired",
+        "hires",
+        "is hiring"
+      ],
+      "correctIndex": 3,
+      "translationFr": "L'usine d'assemblage recrute des intérimaires pendant que le volume de commandes atteint un pic ce mois-ci.",
+      "explanationFr": "Situation temporaire (« while ... this month ») → Present Continuous (is hiring)."
+    },
+    {
+      "id": "mb-tense-021",
+      "part": 5,
+      "theme": "corporate-dev",
+      "grammarTag": "tense",
+      "subTopic": "past-vs-present-perfect",
+      "prompt": "The subsidiary ___ its first regional warehouse in Lyon in 2021.",
+      "choices": [
+        "opened",
+        "will open",
+        "has opened",
+        "opens"
+      ],
+      "correctIndex": 0,
+      "translationFr": "La filiale a ouvert son premier entrepôt régional à Lyon en 2021.",
+      "explanationFr": "Date révolue « in 2021 » → Past Simple obligatoire (opened), jamais Present Perfect (has opened)."
+    },
+    {
+      "id": "mb-tense-022",
+      "part": 5,
+      "theme": "finance-budgeting",
+      "grammarTag": "tense",
+      "subTopic": "past-vs-present-perfect",
+      "prompt": "Revenue ___ by 14 percent during the last fiscal year.",
+      "choices": [
+        "is growing",
+        "grew",
+        "has grown",
+        "grows"
+      ],
+      "correctIndex": 1,
+      "translationFr": "Le chiffre d'affaires a progressé de 14 % au cours du dernier exercice fiscal.",
+      "explanationFr": "« during the last fiscal year » = période terminée → Past Simple (grew)."
+    },
+    {
+      "id": "mb-tense-023",
+      "part": 5,
+      "theme": "offices",
+      "grammarTag": "tense",
+      "subTopic": "past-vs-present-perfect",
+      "prompt": "Mr. Henderson ___ the signed lease agreement to the landlord yesterday afternoon.",
+      "choices": [
+        "will email",
+        "has emailed",
+        "emailed",
+        "emails"
+      ],
+      "correctIndex": 2,
+      "translationFr": "M. Henderson a envoyé par e-mail le bail signé au propriétaire hier après-midi.",
+      "explanationFr": "« yesterday afternoon » = date passée précise → Past Simple (emailed)."
+    },
+    {
+      "id": "mb-tense-024",
+      "part": 5,
+      "theme": "purchasing",
+      "grammarTag": "tense",
+      "subTopic": "past-simple",
+      "prompt": "Two pallets of aluminum tubing ___ late due to heavy snow on the highway.",
+      "choices": [
+        "will arrive",
+        "arrive",
+        "have arrived",
+        "arrived"
+      ],
+      "correctIndex": 3,
+      "translationFr": "Deux palettes de tubes en aluminium sont arrivées en retard à cause de fortes chutes de neige sur l'autoroute.",
+      "explanationFr": "Fait ponctuel passé sans lien présent → Past Simple (arrived)."
+    },
+    {
+      "id": "mb-tense-025",
+      "part": 5,
+      "theme": "personnel",
+      "grammarTag": "tense",
+      "subTopic": "past-simple",
+      "prompt": "The previous training coordinator ___ to our Singapore branch six months ago.",
+      "choices": [
+        "transferred",
+        "has transferred",
+        "transfers",
+        "will transfer"
+      ],
+      "correctIndex": 0,
+      "translationFr": "L'ancien coordinateur formation a été muté à notre succursale de Singapour il y a six mois.",
+      "explanationFr": "Marqueur « six months ago » → Past Simple obligatoire (transferred)."
+    },
+    {
+      "id": "mb-tense-026",
+      "part": 5,
+      "theme": "technical-areas",
+      "grammarTag": "tense",
+      "subTopic": "past-simple",
+      "prompt": "Our IT specialist ___ the corrupted database minutes before the client demo.",
+      "choices": [
+        "has restored",
+        "restored",
+        "restores",
+        "is restoring"
+      ],
+      "correctIndex": 1,
+      "translationFr": "Notre spécialiste IT a restauré la base de données corrompue quelques minutes avant la démo client.",
+      "explanationFr": "Événement achevé dans le passé → Past Simple (restored)."
+    },
+    {
+      "id": "mb-tense-027",
+      "part": 5,
+      "theme": "dining-out",
+      "grammarTag": "tense",
+      "subTopic": "past-simple",
+      "prompt": "We ___ the catering order for the product launch last Thursday.",
+      "choices": [
+        "have finalized",
+        "finalize",
+        "finalized",
+        "will finalize"
+      ],
+      "correctIndex": 2,
+      "translationFr": "Nous avons finalisé la commande traiteur pour le lancement produit jeudi dernier.",
+      "explanationFr": "« last Thursday » = date passée finie → Past Simple (finalized)."
+    },
+    {
+      "id": "mb-tense-028",
+      "part": 5,
+      "theme": "housing-property",
+      "grammarTag": "tense",
+      "subTopic": "past-simple",
+      "prompt": "The building inspector ___ three minor fire-code issues during Monday's walkthrough.",
+      "choices": [
+        "has noted",
+        "notes",
+        "will note",
+        "noted"
+      ],
+      "correctIndex": 3,
+      "translationFr": "L'inspecteur du bâtiment a relevé trois anomalies mineures de sécurité incendie lors de la visite de lundi.",
+      "explanationFr": "Visite terminée (« during Monday's walkthrough ») → Past Simple (noted)."
+    },
+    {
+      "id": "mb-tense-029",
+      "part": 5,
+      "theme": "entertainment",
+      "grammarTag": "tense",
+      "subTopic": "past-simple",
+      "prompt": "Over 1,200 attendees ___ the keynote address at last year's summit.",
+      "choices": [
+        "attended",
+        "attend",
+        "are attending",
+        "have attended"
+      ],
+      "correctIndex": 0,
+      "translationFr": "Plus de 1 200 participants ont assisté à l'allocution d'ouverture du sommet de l'an dernier.",
+      "explanationFr": "« last year's summit » = passé révolu → Past Simple (attended)."
+    },
+    {
+      "id": "mb-tense-030",
+      "part": 5,
+      "theme": "travel",
+      "grammarTag": "tense",
+      "subTopic": "past-simple",
+      "prompt": "The airline ___ our connecting flight after a sudden storm closed the runway.",
+      "choices": [
+        "cancels",
+        "canceled",
+        "will cancel",
+        "has canceled"
+      ],
+      "correctIndex": 1,
+      "translationFr": "La compagnie aérienne a annulé notre vol de correspondance après qu'un orage soudain a fermé la piste.",
+      "explanationFr": "Action passée liée à « closed » → Past Simple (canceled)."
+    },
+    {
+      "id": "mb-tense-031",
+      "part": 5,
+      "theme": "offices",
+      "grammarTag": "tense",
+      "subTopic": "past-continuous",
+      "prompt": "The printer jammed while Ms. Gomez ___ the quarterly board packets.",
+      "choices": [
+        "copies",
+        "has copied",
+        "was copying",
+        "copied"
+      ],
+      "correctIndex": 2,
+      "translationFr": "L'imprimante s'est enrayée pendant que Mme Gomez photocopiait les dossiers trimestriels du conseil.",
+      "explanationFr": "Action en cours dans le passé (« while ») interrompue par « jammed » → Past Continuous (was copying)."
+    },
+    {
+      "id": "mb-tense-032",
+      "part": 5,
+      "theme": "technical-areas",
+      "grammarTag": "tense",
+      "subTopic": "past-continuous",
+      "prompt": "While technicians ___ the router, the main office briefly lost Internet access.",
+      "choices": [
+        "update",
+        "have updated",
+        "updated",
+        "were updating"
+      ],
+      "correctIndex": 3,
+      "translationFr": "Pendant que les techniciens mettaient à jour le routeur, le siège a brièvement perdu l'accès Internet.",
+      "explanationFr": "Action de fond interrompue au passé → Past Continuous (were updating)."
+    },
+    {
+      "id": "mb-tense-033",
+      "part": 5,
+      "theme": "travel",
+      "grammarTag": "tense",
+      "subTopic": "past-continuous",
+      "prompt": "At 7:30 a.m. yesterday, the sales director ___ to Frankfurt for a supplier audit.",
+      "choices": [
+        "was flying",
+        "has flown",
+        "flew",
+        "flies"
+      ],
+      "correctIndex": 0,
+      "translationFr": "Hier à 7 h 30, le directeur commercial volait vers Francfort pour un audit fournisseur.",
+      "explanationFr": "Heure précise dans le passé (« At 7:30 a.m. yesterday ») → Past Continuous (was flying)."
+    },
+    {
+      "id": "mb-tense-034",
+      "part": 5,
+      "theme": "manufacturing",
+      "grammarTag": "tense",
+      "subTopic": "past-continuous",
+      "prompt": "The night crew ___ the conveyor belt when the power outage occurred.",
+      "choices": [
+        "had calibrated",
+        "was calibrating",
+        "calibrated",
+        "calibrates"
+      ],
+      "correctIndex": 1,
+      "translationFr": "L'équipe de nuit étalonnait le convoyeur lorsque la panne de courant est survenue.",
+      "explanationFr": "Action en cours + interruption « when ... occurred » → Past Continuous (was calibrating)."
+    },
+    {
+      "id": "mb-tense-035",
+      "part": 5,
+      "theme": "dining-out",
+      "grammarTag": "tense",
+      "subTopic": "past-continuous",
+      "prompt": "Waiters ___ the banquet tables as the first guests arrived at the hall.",
+      "choices": [
+        "have set",
+        "set",
+        "were setting",
+        "are setting"
+      ],
+      "correctIndex": 2,
+      "translationFr": "Les serveurs dressaient les tables du banquet alors que les premiers invités arrivaient dans la salle.",
+      "explanationFr": "Deux actions simultanées au passé → Past Continuous (were setting)."
+    },
+    {
+      "id": "mb-tense-036",
+      "part": 5,
+      "theme": "personnel",
+      "grammarTag": "tense",
+      "subTopic": "past-continuous",
+      "prompt": "I ___ the revised job description when my manager called with additional edits.",
+      "choices": [
+        "have drafted",
+        "drafted",
+        "draft",
+        "was drafting"
+      ],
+      "correctIndex": 3,
+      "translationFr": "Je rédigeais la fiche de poste révisée quand mon manager a appelé avec des modifications supplémentaires.",
+      "explanationFr": "Action interrompue par « called » → Past Continuous (was drafting)."
+    },
+    {
+      "id": "mb-tense-037",
+      "part": 5,
+      "theme": "finance-budgeting",
+      "grammarTag": "tense",
+      "subTopic": "past-continuous",
+      "prompt": "Analysts ___ the merger forecast throughout the afternoon before the press release.",
+      "choices": [
+        "were checking",
+        "checked",
+        "check",
+        "will check"
+      ],
+      "correctIndex": 0,
+      "translationFr": "Les analystes vérifiaient les prévisions de fusion tout l'après-midi avant le communiqué de presse.",
+      "explanationFr": "Durée continue dans le passé (« throughout the afternoon ») → Past Continuous (were checking)."
+    },
+    {
+      "id": "mb-tense-038",
+      "part": 5,
+      "theme": "housing-property",
+      "grammarTag": "tense",
+      "subTopic": "past-continuous",
+      "prompt": "Painters ___ the third-floor corridor when the fire alarm went off.",
+      "choices": [
+        "painted",
+        "were painting",
+        "paint",
+        "have painted"
+      ],
+      "correctIndex": 1,
+      "translationFr": "Les peintres peignaient le couloir du troisième étage lorsque l'alarme incendie s'est déclenchée.",
+      "explanationFr": "Action interrompue par « went off » → Past Continuous (were painting)."
+    },
+    {
+      "id": "mb-tense-039",
+      "part": 5,
+      "theme": "health",
+      "grammarTag": "tense",
+      "subTopic": "past-continuous",
+      "prompt": "Dr. Okafor ___ a patient in Exam Room 3 when the courier delivered the lab results.",
+      "choices": [
+        "examined",
+        "examines",
+        "was examining",
+        "had examined"
+      ],
+      "correctIndex": 2,
+      "translationFr": "Le Dr Okafor examinait un patient en salle 3 lorsque le coursier a livré les résultats d'analyse.",
+      "explanationFr": "Action en cours interrompue par « delivered » → Past Continuous (was examining)."
+    },
+    {
+      "id": "mb-tense-040",
+      "part": 5,
+      "theme": "purchasing",
+      "grammarTag": "tense",
+      "subTopic": "past-continuous",
+      "prompt": "The warehouse supervisor ___ incoming shipments while the auditor reviewed the ledger.",
+      "choices": [
+        "logged",
+        "logs",
+        "has logged",
+        "was logging"
+      ],
+      "correctIndex": 3,
+      "translationFr": "Le responsable d'entrepôt enregistrait les livraisons entrantes pendant que l'auditeur vérifiait le registre.",
+      "explanationFr": "Deux actions parallèles au passé (« while ») → Past Continuous (was logging)."
+    },
+    {
+      "id": "mb-tense-041",
+      "part": 5,
+      "theme": "corporate-dev",
+      "grammarTag": "tense",
+      "subTopic": "past-vs-present-perfect",
+      "prompt": "Since 2022, our firm ___ three research laboratories across North America.",
+      "choices": [
+        "has opened",
+        "opens",
+        "will open",
+        "opened"
+      ],
+      "correctIndex": 0,
+      "translationFr": "Depuis 2022, notre entreprise a ouvert trois laboratoires de recherche en Amérique du Nord.",
+      "explanationFr": "« Since 2022 » (jusqu'à aujourd'hui) → Present Perfect (has opened), jamais Past Simple seul."
+    },
+    {
+      "id": "mb-tense-042",
+      "part": 5,
+      "theme": "finance-budgeting",
+      "grammarTag": "tense",
+      "subTopic": "present-perfect",
+      "prompt": "So far this year, operating costs ___ by nearly eight percent.",
+      "choices": [
+        "decline",
+        "have declined",
+        "had declined",
+        "declined"
+      ],
+      "correctIndex": 1,
+      "translationFr": "Jusqu'à présent cette année, les coûts d'exploitation ont diminué de près de 8 %.",
+      "explanationFr": "« So far this year » relie passé et présent → Present Perfect (have declined)."
+    },
+    {
+      "id": "mb-tense-043",
+      "part": 5,
+      "theme": "personnel",
+      "grammarTag": "tense",
+      "subTopic": "present-perfect",
+      "prompt": "Ms. Laurent ___ with the legal department for more than twelve years.",
+      "choices": [
+        "works",
+        "is working",
+        "has worked",
+        "worked"
+      ],
+      "correctIndex": 2,
+      "translationFr": "Mme Laurent travaille au service juridique depuis plus de douze ans.",
+      "explanationFr": "Durée toujours en cours (« for more than twelve years ») → Present Perfect (has worked)."
+    },
+    {
+      "id": "mb-tense-044",
+      "part": 5,
+      "theme": "purchasing",
+      "grammarTag": "tense",
+      "subTopic": "present-perfect",
+      "prompt": "The accounting clerk has not ___ the corrected invoice yet.",
+      "choices": [
+        "receives",
+        "receiving",
+        "receive",
+        "received"
+      ],
+      "correctIndex": 3,
+      "translationFr": "L'employé comptable n'a pas encore reçu la facture corrigée.",
+      "explanationFr": "« has not + participe passé ... yet » → Present Perfect (received)."
+    },
+    {
+      "id": "mb-tense-045",
+      "part": 5,
+      "theme": "technical-areas",
+      "grammarTag": "tense",
+      "subTopic": "present-perfect",
+      "prompt": "Our developers ___ already ___ the new mobile checkout feature for testing.",
+      "choices": [
+        "have / released",
+        "will / released",
+        "had / release",
+        "are / releasing"
+      ],
+      "correctIndex": 0,
+      "translationFr": "Nos développeurs ont déjà mis la nouvelle fonction de paiement mobile en test.",
+      "explanationFr": "Adverbe « already » + résultat présent → Present Perfect (have released)."
+    },
+    {
+      "id": "mb-tense-046",
+      "part": 5,
+      "theme": "offices",
+      "grammarTag": "tense",
+      "subTopic": "present-perfect",
+      "prompt": "Over the past six months, employee satisfaction scores ___ noticeably.",
+      "choices": [
+        "had improved",
+        "have improved",
+        "improved",
+        "improve"
+      ],
+      "correctIndex": 1,
+      "translationFr": "Au cours des six derniers mois, les scores de satisfaction des employés se sont nettement améliorés.",
+      "explanationFr": "« Over the past six months » = période allant jusqu'à maintenant → Present Perfect (have improved)."
+    },
+    {
+      "id": "mb-tense-047",
+      "part": 5,
+      "theme": "travel",
+      "grammarTag": "tense",
+      "subTopic": "present-perfect",
+      "prompt": "Have you ever ___ a direct flight from Osaka to Zurich?",
+      "choices": [
+        "taking",
+        "took",
+        "taken",
+        "take"
+      ],
+      "correctIndex": 2,
+      "translationFr": "Avez-vous déjà pris un vol direct d'Osaka à Zurich ?",
+      "explanationFr": "Expérience de vie (« Have you ever ») → participe passé (taken)."
+    },
+    {
+      "id": "mb-tense-048",
+      "part": 5,
+      "theme": "manufacturing",
+      "grammarTag": "tense",
+      "subTopic": "present-perfect",
+      "prompt": "The factory ___ zero safety incidents since the new protocols took effect.",
+      "choices": [
+        "will record",
+        "recorded",
+        "records",
+        "has recorded"
+      ],
+      "correctIndex": 3,
+      "translationFr": "L'usine a enregistré zéro incident de sécurité depuis l'entrée en vigueur des nouveaux protocoles.",
+      "explanationFr": "« since » + point de départ passé → Present Perfect dans la principale (has recorded)."
+    },
+    {
+      "id": "mb-tense-049",
+      "part": 5,
+      "theme": "housing-property",
+      "grammarTag": "tense",
+      "subTopic": "present-perfect",
+      "prompt": "Several tenants ___ concerns about parking availability recently.",
+      "choices": [
+        "have raised",
+        "raised",
+        "raise",
+        "had raised"
+      ],
+      "correctIndex": 0,
+      "translationFr": "Plusieurs locataires ont récemment exprimé des inquiétudes sur la disponibilité du stationnement.",
+      "explanationFr": "Adverbe « recently » → Present Perfect (have raised)."
+    },
+    {
+      "id": "mb-tense-050",
+      "part": 5,
+      "theme": "general-business",
+      "grammarTag": "tense",
+      "subTopic": "present-perfect",
+      "prompt": "We ___ not ___ any formal complaint from the client about the delivery delay.",
+      "choices": [
+        "did / received",
+        "have / received",
+        "are / receiving",
+        "had / receive"
+      ],
+      "correctIndex": 1,
+      "translationFr": "Nous n'avons reçu aucune plainte formelle du client concernant le retard de livraison.",
+      "explanationFr": "Bilan jusqu'à présent → Present Perfect (have received)."
+    },
+    {
+      "id": "mb-tense-051",
+      "part": 5,
+      "theme": "travel",
+      "grammarTag": "tense",
+      "subTopic": "past-perfect-anteriority",
+      "prompt": "By the time we reached the boarding gate, the flight attendants ___ the doors.",
+      "choices": [
+        "closed",
+        "have closed",
+        "had closed",
+        "close"
+      ],
+      "correctIndex": 2,
+      "translationFr": "Au moment où nous sommes arrivés à la porte d'embarquement, les hôtesses avaient fermé les portes.",
+      "explanationFr": "« By the time » + Past Simple (reached) → action antérieure au Past Perfect (had closed)."
+    },
+    {
+      "id": "mb-tense-052",
+      "part": 5,
+      "theme": "offices",
+      "grammarTag": "tense",
+      "subTopic": "past-perfect-anteriority",
+      "prompt": "When the director entered the room, the assistants ___ already ___ the handouts.",
+      "choices": [
+        "have / distributed",
+        "were / distributing",
+        "will / distribute",
+        "had / distributed"
+      ],
+      "correctIndex": 3,
+      "translationFr": "Lorsque le directeur est entré dans la salle, les assistants avaient déjà distribué les documents.",
+      "explanationFr": "Action achevée avant « entered » (passé) → Past Perfect (had distributed)."
+    },
+    {
+      "id": "mb-tense-053",
+      "part": 5,
+      "theme": "finance-budgeting",
+      "grammarTag": "tense",
+      "subTopic": "past-perfect-anteriority",
+      "prompt": "The CFO noticed that the analyst ___ an outdated exchange rate in the model.",
+      "choices": [
+        "had entered",
+        "has entered",
+        "enters",
+        "entered"
+      ],
+      "correctIndex": 0,
+      "translationFr": "Le directeur financier a remarqué que l'analyste avait saisi un taux de change obsolète dans le modèle.",
+      "explanationFr": "L'erreur de saisie précède « noticed » → Past Perfect (had entered)."
+    },
+    {
+      "id": "mb-tense-054",
+      "part": 5,
+      "theme": "purchasing",
+      "grammarTag": "tense",
+      "subTopic": "past-perfect",
+      "prompt": "Before the new vendor signed on, our team ___ quotes from five competitors.",
+      "choices": [
+        "has compared",
+        "had compared",
+        "compares",
+        "compared"
+      ],
+      "correctIndex": 1,
+      "translationFr": "Avant que le nouveau fournisseur ne signe, notre équipe avait comparé les devis de cinq concurrents.",
+      "explanationFr": "Comparaison antérieure à « signed on » → Past Perfect (had compared)."
+    },
+    {
+      "id": "mb-tense-055",
+      "part": 5,
+      "theme": "personnel",
+      "grammarTag": "tense",
+      "subTopic": "past-perfect",
+      "prompt": "After the candidate ___ all technical assessments, HR extended a formal offer.",
+      "choices": [
+        "has passed",
+        "will pass",
+        "had passed",
+        "passes"
+      ],
+      "correctIndex": 2,
+      "translationFr": "Après que le candidat eut réussi tous les tests techniques, les RH ont envoyé une offre formelle.",
+      "explanationFr": "Antériorité marquée par « After » avant « extended » → Past Perfect (had passed)."
+    },
+    {
+      "id": "mb-tense-056",
+      "part": 5,
+      "theme": "technical-areas",
+      "grammarTag": "tense",
+      "subTopic": "past-perfect",
+      "prompt": "The system crashed because an administrator ___ to disable the legacy script.",
+      "choices": [
+        "has forgotten",
+        "forgets",
+        "forgot",
+        "had forgotten"
+      ],
+      "correctIndex": 3,
+      "translationFr": "Le système a planté parce qu'un administrateur avait oublié de désactiver l'ancien script.",
+      "explanationFr": "Cause antérieure au crash (« crashed ») → Past Perfect (had forgotten)."
+    },
+    {
+      "id": "mb-tense-057",
+      "part": 5,
+      "theme": "manufacturing",
+      "grammarTag": "tense",
+      "subTopic": "past-perfect",
+      "prompt": "By 5:00 p.m. yesterday, the packaging crew ___ all urgent export crates.",
+      "choices": [
+        "had sealed",
+        "seals",
+        "sealed",
+        "has sealed"
+      ],
+      "correctIndex": 0,
+      "translationFr": "Hier à 17 h 00, l'équipe emballage avait scellé toutes les caisses urgentes destinées à l'export.",
+      "explanationFr": "« By + heure/date passée » → Past Perfect (had sealed)."
+    },
+    {
+      "id": "mb-tense-058",
+      "part": 5,
+      "theme": "housing-property",
+      "grammarTag": "tense",
+      "subTopic": "past-perfect",
+      "prompt": "The previous owner ___ the roof two months before we purchased the warehouse.",
+      "choices": [
+        "will repair",
+        "had repaired",
+        "repaired",
+        "has repaired"
+      ],
+      "correctIndex": 1,
+      "translationFr": "L'ancien propriétaire avait réparé le toit deux mois avant que nous achetions l'entrepôt.",
+      "explanationFr": "Antériorité claire par rapport à « purchased » → Past Perfect (had repaired)."
+    },
+    {
+      "id": "mb-tense-059",
+      "part": 5,
+      "theme": "dining-out",
+      "grammarTag": "tense",
+      "subTopic": "past-perfect",
+      "prompt": "They apologized because the kitchen ___ out of the vegan entrée.",
+      "choices": [
+        "runs",
+        "ran",
+        "had run",
+        "has run"
+      ],
+      "correctIndex": 2,
+      "translationFr": "Ils se sont excusés parce que la cuisine n'avait plus de plat végétalien.",
+      "explanationFr": "La rupture de stock précède « apologized » → Past Perfect (had run)."
+    },
+    {
+      "id": "mb-tense-060",
+      "part": 5,
+      "theme": "entertainment",
+      "grammarTag": "tense",
+      "subTopic": "past-perfect",
+      "prompt": "Before tickets went on sale to the public, members ___ over half the balcony seats.",
+      "choices": [
+        "reserve",
+        "reserved",
+        "have reserved",
+        "had reserved"
+      ],
+      "correctIndex": 3,
+      "translationFr": "Avant la mise en vente au public, les membres avaient réservé plus de la moitié des places du balcon.",
+      "explanationFr": "Réservation antérieure à « went on sale » → Past Perfect (had reserved)."
+    },
+    {
+      "id": "mb-tense-061",
+      "part": 5,
+      "theme": "general-business",
+      "grammarTag": "tense",
+      "subTopic": "no-will-after-time-clause",
+      "prompt": "As soon as the legal team ___ the draft, we will send it to the partner.",
+      "choices": [
+        "approves",
+        "will approve",
+        "approved",
+        "had approved"
+      ],
+      "correctIndex": 0,
+      "translationFr": "Dès que l'équipe juridique approuvera le projet, nous l'enverrons au partenaire.",
+      "explanationFr": "PIÈGE ETS : jamais « will » après as soon as / when / before / once / until → Present Simple (approves)."
+    },
+    {
+      "id": "mb-tense-062",
+      "part": 5,
+      "theme": "purchasing",
+      "grammarTag": "tense",
+      "subTopic": "no-will-after-time-clause",
+      "prompt": "The warehouse will release the shipment once payment ___ in our account.",
+      "choices": [
+        "will clear",
+        "clears",
+        "cleared",
+        "had cleared"
+      ],
+      "correctIndex": 1,
+      "translationFr": "L'entrepôt libérera l'expédition une fois que le paiement sera crédité sur notre compte.",
+      "explanationFr": "Après « once » dans une phrase au futur → Present Simple obligatoire (clears)."
+    },
+    {
+      "id": "mb-tense-063",
+      "part": 5,
+      "theme": "travel",
+      "grammarTag": "tense",
+      "subTopic": "no-will-after-time-clause",
+      "prompt": "Please wait in the lobby until the driver ___ your name.",
+      "choices": [
+        "will call",
+        "called",
+        "calls",
+        "has called"
+      ],
+      "correctIndex": 2,
+      "translationFr": "Veuillez patienter dans le hall jusqu'à ce que le chauffeur appelle votre nom.",
+      "explanationFr": "Après « until » + idée future → Present Simple (calls), jamais « will call »."
+    },
+    {
+      "id": "mb-tense-064",
+      "part": 5,
+      "theme": "personnel",
+      "grammarTag": "tense",
+      "subTopic": "no-will-after-time-clause",
+      "prompt": "When Mr. Novak ___ from leave next week, he will review your proposal.",
+      "choices": [
+        "will return",
+        "returned",
+        "had returned",
+        "returns"
+      ],
+      "correctIndex": 3,
+      "translationFr": "Lorsque M. Novak reviendra de congé la semaine prochaine, il examinera votre proposition.",
+      "explanationFr": "Jamais « will » après « When » dans une subordonnée temporelle → Present Simple (returns)."
+    },
+    {
+      "id": "mb-tense-065",
+      "part": 5,
+      "theme": "offices",
+      "grammarTag": "tense",
+      "subTopic": "no-will-after-time-clause",
+      "prompt": "Before the conference ___, technicians will test every wireless microphone.",
+      "choices": [
+        "begins",
+        "began",
+        "had begun",
+        "will begin"
+      ],
+      "correctIndex": 0,
+      "translationFr": "Avant que la conférence commence, les techniciens testeront chaque micro sans fil.",
+      "explanationFr": "Après « Before » + futur dans la principale → Present Simple (begins)."
+    },
+    {
+      "id": "mb-tense-066",
+      "part": 5,
+      "theme": "finance-budgeting",
+      "grammarTag": "tense",
+      "subTopic": "future-simple",
+      "prompt": "Our chief economist ___ the revised annual forecast during tomorrow's briefing.",
+      "choices": [
+        "has presented",
+        "will present",
+        "presents",
+        "presented"
+      ],
+      "correctIndex": 1,
+      "translationFr": "Notre économiste en chef présentera les prévisions annuelles révisées lors du briefing de demain.",
+      "explanationFr": "Marqueur futur simple « tomorrow's briefing » → will + base verbale (will present)."
+    },
+    {
+      "id": "mb-tense-067",
+      "part": 5,
+      "theme": "technical-areas",
+      "grammarTag": "tense",
+      "subTopic": "future-simple",
+      "prompt": "Scheduled maintenance ___ temporarily interrupt email access tonight at 11:00 p.m.",
+      "choices": [
+        "has",
+        "was",
+        "will",
+        "did"
+      ],
+      "correctIndex": 2,
+      "translationFr": "La maintenance planifiée interrompra temporairement l'accès aux e-mails ce soir à 23 h 00.",
+      "explanationFr": "« tonight at 11:00 p.m. » + base verbale « interrupt » → auxiliaire futur (will)."
+    },
+    {
+      "id": "mb-tense-068",
+      "part": 5,
+      "theme": "corporate-dev",
+      "grammarTag": "tense",
+      "subTopic": "future-simple",
+      "prompt": "The board is going to ___ a successor to the retiring CEO next Monday.",
+      "choices": [
+        "appointing",
+        "appoints",
+        "appointed",
+        "appoint"
+      ],
+      "correctIndex": 3,
+      "translationFr": "Le conseil va nommer un successeur au PDG partant à la retraite lundi prochain.",
+      "explanationFr": "Structure « be going to + base verbale » → appoint."
+    },
+    {
+      "id": "mb-tense-069",
+      "part": 5,
+      "theme": "dining-out",
+      "grammarTag": "tense",
+      "subTopic": "future-simple",
+      "prompt": "The caterer ___ extra vegetarian platters for the evening reception.",
+      "choices": [
+        "will bring",
+        "was bringing",
+        "brought",
+        "has brought"
+      ],
+      "correctIndex": 0,
+      "translationFr": "Le traiteur apportera des plateaux végétariens supplémentaires pour la réception du soir.",
+      "explanationFr": "Promesse/planification pour un événement à venir → Future Simple (will bring)."
+    },
+    {
+      "id": "mb-tense-070",
+      "part": 5,
+      "theme": "health",
+      "grammarTag": "tense",
+      "subTopic": "future-simple",
+      "prompt": "We will inform all staff immediately if the clinic hours ___ next month.",
+      "choices": [
+        "had changed",
+        "change",
+        "will change",
+        "changed"
+      ],
+      "correctIndex": 1,
+      "translationFr": "Nous informerons immédiatement tout le personnel si les horaires de la clinique changent le mois prochain.",
+      "explanationFr": "Conditionnelle type 1 : après « if » → Present Simple (change), pas « will change »."
+    },
+    {
+      "id": "mb-tense-071",
+      "part": 5,
+      "theme": "corporate-dev",
+      "grammarTag": "tense",
+      "subTopic": "by-future-perfect",
+      "prompt": "By next Friday, the research team ___ all data from the customer survey.",
+      "choices": [
+        "was analyzing",
+        "analyzes",
+        "will have analyzed",
+        "analyzed"
+      ],
+      "correctIndex": 2,
+      "translationFr": "D'ici vendredi prochain, l'équipe recherche aura analysé toutes les données de l'enquête client.",
+      "explanationFr": "Marqueur roi ETS « By + date future » → Future Perfect obligatoire (will have + PP)."
+    },
+    {
+      "id": "mb-tense-072",
+      "part": 5,
+      "theme": "housing-property",
+      "grammarTag": "tense",
+      "subTopic": "by-future-perfect",
+      "prompt": "By the end of the quarter, workers ___ renovations on the fourth floor.",
+      "choices": [
+        "are finishing",
+        "finished",
+        "finish",
+        "will have finished"
+      ],
+      "correctIndex": 3,
+      "translationFr": "D'ici la fin du trimestre, les ouvriers auront terminé les rénovations au quatrième étage.",
+      "explanationFr": "« By the end of the quarter » = échéance future → Future Perfect (will have finished)."
+    },
+    {
+      "id": "mb-tense-073",
+      "part": 5,
+      "theme": "finance-budgeting",
+      "grammarTag": "tense",
+      "subTopic": "by-future-perfect",
+      "prompt": "By December 31, our division ___ more than $4 million in cost savings.",
+      "choices": [
+        "will have achieved",
+        "achieves",
+        "achieved",
+        "has achieved"
+      ],
+      "correctIndex": 0,
+      "translationFr": "D'ici le 31 décembre, notre division aura réalisé plus de 4 millions de dollars d'économies.",
+      "explanationFr": "« By December 31 » → action accomplie avant cette date future → will have achieved."
+    },
+    {
+      "id": "mb-tense-074",
+      "part": 5,
+      "theme": "manufacturing",
+      "grammarTag": "tense",
+      "subTopic": "by-future-perfect",
+      "prompt": "By the time the inspector arrives tomorrow, we ___ every safety label.",
+      "choices": [
+        "checked",
+        "will have checked",
+        "check",
+        "had checked"
+      ],
+      "correctIndex": 1,
+      "translationFr": "D'ici à ce que l'inspecteur arrive demain, nous aurons vérifié chaque étiquette de sécurité.",
+      "explanationFr": "« By the time » + Present Simple (arrives) → principale au Future Perfect (will have checked)."
+    },
+    {
+      "id": "mb-tense-075",
+      "part": 5,
+      "theme": "technical-areas",
+      "grammarTag": "tense",
+      "subTopic": "by-future-perfect",
+      "prompt": "By noon tomorrow, IT ___ the migration of all legacy email accounts.",
+      "choices": [
+        "completes",
+        "completed",
+        "will have completed",
+        "had completed"
+      ],
+      "correctIndex": 2,
+      "translationFr": "D'ici demain midi, l'IT aura achevé la migration de tous les anciens comptes de messagerie.",
+      "explanationFr": "« By noon tomorrow » → Future Perfect (will have completed)."
+    },
+    {
+      "id": "mb-tense-076",
+      "part": 5,
+      "theme": "personnel",
+      "grammarTag": "tense",
+      "subTopic": "by-future-perfect",
+      "prompt": "By August, Elena ___ as regional sales manager for ten full years.",
+      "choices": [
+        "serves",
+        "served",
+        "is serving",
+        "will have served"
+      ],
+      "correctIndex": 3,
+      "translationFr": "En août, Elena aura exercé comme responsable commerciale régionale pendant dix ans complets.",
+      "explanationFr": "« By August » + durée cumulée → Future Perfect (will have served)."
+    },
+    {
+      "id": "mb-tense-077",
+      "part": 5,
+      "theme": "purchasing",
+      "grammarTag": "tense",
+      "subTopic": "by-future-perfect",
+      "prompt": "By the end of this week, the supplier ___ the final batch of circuit boards.",
+      "choices": [
+        "will have shipped",
+        "ships",
+        "has shipped",
+        "shipped"
+      ],
+      "correctIndex": 0,
+      "translationFr": "D'ici la fin de cette semaine, le fournisseur aura expédié le dernier lot de cartes électroniques.",
+      "explanationFr": "« By the end of this week » → Future Perfect (will have shipped)."
+    },
+    {
+      "id": "mb-tense-078",
+      "part": 5,
+      "theme": "offices",
+      "grammarTag": "tense",
+      "subTopic": "by-future-perfect",
+      "prompt": "By the time the new interns start, HR ___ their onboarding binders.",
+      "choices": [
+        "prepares",
+        "will have prepared",
+        "had prepared",
+        "prepared"
+      ],
+      "correctIndex": 1,
+      "translationFr": "Quand les nouveaux stagiaires commenceront, les RH auront préparé leurs dossiers d'intégration.",
+      "explanationFr": "« By the time » + présent (start) → Future Perfect (will have prepared)."
+    },
+    {
+      "id": "mb-tense-079",
+      "part": 5,
+      "theme": "travel",
+      "grammarTag": "tense",
+      "subTopic": "by-future-perfect",
+      "prompt": "By the time we land in Toronto, the conference registration desk ___.",
+      "choices": [
+        "closes",
+        "had closed",
+        "will have closed",
+        "closed"
+      ],
+      "correctIndex": 2,
+      "translationFr": "Au moment où nous atterrirons à Toronto, le bureau d'inscription de la conférence aura fermé.",
+      "explanationFr": "« By the time we land » → Future Perfect (will have closed)."
+    },
+    {
+      "id": "mb-tense-080",
+      "part": 5,
+      "theme": "entertainment",
+      "grammarTag": "tense",
+      "subTopic": "by-future-perfect",
+      "prompt": "By opening night, the marketing team ___ all 8,000 venue seats.",
+      "choices": [
+        "sells",
+        "has sold",
+        "sold",
+        "will have sold"
+      ],
+      "correctIndex": 3,
+      "translationFr": "D'ici la soirée d'ouverture, l'équipe marketing aura vendu les 8 000 places de la salle.",
+      "explanationFr": "« By opening night » (échéance future) → Future Perfect (will have sold)."
+    },
+    {
+      "id": "mb-tense-081",
+      "part": 5,
+      "theme": "purchasing",
+      "grammarTag": "passive",
+      "subTopic": "active-vs-passive",
+      "prompt": "All defective units ___ back to the manufacturer at no additional cost.",
+      "choices": [
+        "must be returned",
+        "have returned",
+        "must return",
+        "returning"
+      ],
+      "correctIndex": 0,
+      "translationFr": "Toutes les unités défectueuses doivent être renvoyées au fabricant sans frais supplémentaires.",
+      "explanationFr": "Sujet inanimé « All defective units » qui subit l'action → voix passive (must be returned)."
+    },
+    {
+      "id": "mb-tense-082",
+      "part": 5,
+      "theme": "offices",
+      "grammarTag": "passive",
+      "subTopic": "active-vs-passive",
+      "prompt": "The annual performance review schedule ___ to every department head yesterday.",
+      "choices": [
+        "is sending",
+        "was sent",
+        "sent",
+        "has sent"
+      ],
+      "correctIndex": 1,
+      "translationFr": "Le calendrier annuel d'évaluation a été envoyé à chaque chef de service hier.",
+      "explanationFr": "Le calendrier ne peut pas envoyer lui-même + « yesterday » → passif passé (was sent)."
+    },
+    {
+      "id": "mb-tense-083",
+      "part": 5,
+      "theme": "technical-areas",
+      "grammarTag": "passive",
+      "subTopic": "passive-voice",
+      "prompt": "The customer database ___ currently ___ to a more resilient cloud cluster.",
+      "choices": [
+        "was / migrate",
+        "is / migrating",
+        "is / being migrated",
+        "has / migrated"
+      ],
+      "correctIndex": 2,
+      "translationFr": "La base clients est actuellement migrée vers un cluster cloud plus résilient.",
+      "explanationFr": "Action passive en cours (« currently ») → Present Continuous passif (is being migrated)."
+    },
+    {
+      "id": "mb-tense-084",
+      "part": 5,
+      "theme": "housing-property",
+      "grammarTag": "passive",
+      "subTopic": "passive-voice",
+      "prompt": "Parking permits for the west garage ___ exclusively by building security.",
+      "choices": [
+        "issuing",
+        "issue",
+        "have issued",
+        "are issued"
+      ],
+      "correctIndex": 3,
+      "translationFr": "Les permis de stationnement du garage ouest sont délivrés exclusivement par la sécurité du bâtiment.",
+      "explanationFr": "Complément d'agent « by building security » → voix passive obligatoire (are issued)."
+    },
+    {
+      "id": "mb-tense-085",
+      "part": 5,
+      "theme": "finance-budgeting",
+      "grammarTag": "passive",
+      "subTopic": "passive-voice",
+      "prompt": "The revised budget proposal will ___ at next Tuesday's board meeting.",
+      "choices": [
+        "be discussed",
+        "discuss",
+        "discussing",
+        "discussed"
+      ],
+      "correctIndex": 0,
+      "translationFr": "La proposition de budget révisée sera discutée lors de la réunion du conseil de mardi prochain.",
+      "explanationFr": "Sujet subissant l'action après « will » → passif (be discussed)."
+    },
+    {
+      "id": "mb-tense-086",
+      "part": 5,
+      "theme": "manufacturing",
+      "grammarTag": "passive",
+      "subTopic": "passive-voice",
+      "prompt": "Before packaging, every bicycle frame ___ for structural integrity.",
+      "choices": [
+        "inspects",
+        "is inspected",
+        "has inspected",
+        "inspecting"
+      ],
+      "correctIndex": 1,
+      "translationFr": "Avant l'emballage, chaque cadre de vélo est inspecté pour vérifier son intégrité structurelle.",
+      "explanationFr": "Un cadre est inspecté (passif) → is inspected."
+    },
+    {
+      "id": "mb-tense-087",
+      "part": 5,
+      "theme": "personnel",
+      "grammarTag": "passive",
+      "subTopic": "passive-voice",
+      "prompt": "Newly hired associates ___ a comprehensive safety manual during orientation.",
+      "choices": [
+        "give",
+        "have given",
+        "are given",
+        "giving"
+      ],
+      "correctIndex": 2,
+      "translationFr": "Les nouveaux collaborateurs reçoivent un manuel de sécurité complet lors de leur intégration.",
+      "explanationFr": "Sens passif « se voient remettre » → are given."
+    },
+    {
+      "id": "mb-tense-088",
+      "part": 5,
+      "theme": "corporate-dev",
+      "grammarTag": "passive",
+      "subTopic": "passive-voice",
+      "prompt": "The patent application ___ by our intellectual property attorneys last spring.",
+      "choices": [
+        "filed",
+        "has filed",
+        "files",
+        "was filed"
+      ],
+      "correctIndex": 3,
+      "translationFr": "La demande de brevet a été déposée par nos avocats en propriété intellectuelle au printemps dernier.",
+      "explanationFr": "Agent « by our ... attorneys » + « last spring » → passif passé (was filed)."
+    },
+    {
+      "id": "mb-tense-089",
+      "part": 5,
+      "theme": "health",
+      "grammarTag": "passive",
+      "subTopic": "passive-voice",
+      "prompt": "All medical records ___ strictly confidential under national privacy laws.",
+      "choices": [
+        "are kept",
+        "have kept",
+        "keeping",
+        "keep"
+      ],
+      "correctIndex": 0,
+      "translationFr": "Tous les dossiers médicaux sont conservés strictement confidentiels selon les lois sur la vie privée.",
+      "explanationFr": "Les dossiers subissent l'action « keep » → voix passive (are kept)."
+    },
+    {
+      "id": "mb-tense-090",
+      "part": 5,
+      "theme": "dining-out",
+      "grammarTag": "passive",
+      "subTopic": "passive-voice",
+      "prompt": "Complimentary coffee and pastries ___ in the foyer starting at 8:30 a.m.",
+      "choices": [
+        "offered",
+        "will be offered",
+        "offering",
+        "will offer"
+      ],
+      "correctIndex": 1,
+      "translationFr": "Du café et des viennoiseries offerts seront proposés dans le foyer à partir de 8 h 30.",
+      "explanationFr": "Sujet passif « coffee and pastries » → futur passif (will be offered)."
+    },
+    {
+      "id": "mb-tense-091",
+      "part": 5,
+      "theme": "general-business",
+      "grammarTag": "tense",
+      "subTopic": "conditionals",
+      "prompt": "If the vendor delivers the parts early, we ___ assembly two days ahead of schedule.",
+      "choices": [
+        "would have started",
+        "had started",
+        "will start",
+        "started"
+      ],
+      "correctIndex": 2,
+      "translationFr": "Si le fournisseur livre les pièces tôt, nous commencerons l'assemblage avec deux jours d'avance.",
+      "explanationFr": "Conditionnelle type 1 : If + Present Simple (delivers) → will + base verbale (will start)."
+    },
+    {
+      "id": "mb-tense-092",
+      "part": 5,
+      "theme": "finance-budgeting",
+      "grammarTag": "tense",
+      "subTopic": "conditionals",
+      "prompt": "If interest rates ___ next year, our company would refinance its warehouse loan.",
+      "choices": [
+        "will drop",
+        "have dropped",
+        "drop",
+        "dropped"
+      ],
+      "correctIndex": 3,
+      "translationFr": "Si les taux d'intérêt baissaient l'an prochain, notre entreprise refinancerait le prêt de son entrepôt.",
+      "explanationFr": "Conditionnelle type 2 : principale avec « would refinance » → If + Past Simple (dropped)."
+    },
+    {
+      "id": "mb-tense-093",
+      "part": 5,
+      "theme": "purchasing",
+      "grammarTag": "tense",
+      "subTopic": "conditionals",
+      "prompt": "If we ___ the bulk order earlier, we would have received the spring discount.",
+      "choices": [
+        "had placed",
+        "will place",
+        "placed",
+        "place"
+      ],
+      "correctIndex": 0,
+      "translationFr": "Si nous avions passé la commande groupée plus tôt, nous aurions bénéficié de la remise de printemps.",
+      "explanationFr": "Conditionnelle type 3 (regret passé) : would have received → If + Past Perfect (had placed)."
+    },
+    {
+      "id": "mb-tense-094",
+      "part": 5,
+      "theme": "travel",
+      "grammarTag": "tense",
+      "subTopic": "conditionals",
+      "prompt": "If your train is delayed, please ___ the client directly to reschedule.",
+      "choices": [
+        "would contact",
+        "contact",
+        "contacted",
+        "will contact"
+      ],
+      "correctIndex": 1,
+      "translationFr": "Si votre train est retardé, veuillez contacter directement le client pour replanifier.",
+      "explanationFr": "Conditionnelle type 1 avec impératif : If + Present Simple → impératif (contact)."
+    },
+    {
+      "id": "mb-tense-095",
+      "part": 5,
+      "theme": "personnel",
+      "grammarTag": "tense",
+      "subTopic": "conditionals",
+      "prompt": "Ms. Kimura would lead the Tokyo branch if she ___ to relocate abroad.",
+      "choices": [
+        "had agreed",
+        "agrees",
+        "agreed",
+        "will agree"
+      ],
+      "correctIndex": 2,
+      "translationFr": "Mme Kimura dirigerait la succursale de Tokyo si elle acceptait de s'expatrier.",
+      "explanationFr": "Conditionnelle type 2 : « would lead » → if + Past Simple (agreed)."
+    },
+    {
+      "id": "mb-tense-096",
+      "part": 5,
+      "theme": "technical-areas",
+      "grammarTag": "tense",
+      "subTopic": "conditionals",
+      "prompt": "If the developer had backed up the repository, no source code ___ lost.",
+      "choices": [
+        "was",
+        "will be",
+        "is",
+        "would have been"
+      ],
+      "correctIndex": 3,
+      "translationFr": "Si le développeur avait sauvegardé le dépôt, aucun code source n'aurait été perdu.",
+      "explanationFr": "Conditionnelle type 3 passive : If + had backed up → would have been + PP (would have been lost)."
+    },
+    {
+      "id": "mb-tense-097",
+      "part": 5,
+      "theme": "manufacturing",
+      "grammarTag": "tense",
+      "subTopic": "conditionals",
+      "prompt": "Should the cooling unit overheat, the line ___ automatically.",
+      "choices": [
+        "will shut down",
+        "would shut down",
+        "shut down",
+        "had shut down"
+      ],
+      "correctIndex": 0,
+      "translationFr": "En cas de surchauffe de l'unité de refroidissement, la ligne s'arrêtera automatiquement.",
+      "explanationFr": "Inversion conditionnelle type 1 (« Should + S + BV » = « If ... overheats ») → will + BV."
+    },
+    {
+      "id": "mb-tense-098",
+      "part": 5,
+      "theme": "corporate-dev",
+      "grammarTag": "tense",
+      "subTopic": "conditionals",
+      "prompt": "If we expanded into Brazil, we ___ a bilingual legal advisor.",
+      "choices": [
+        "will hire",
+        "would hire",
+        "hired",
+        "have hired"
+      ],
+      "correctIndex": 1,
+      "translationFr": "Si nous nous implantions au Brésil, nous recruterions un conseiller juridique bilingue.",
+      "explanationFr": "Conditionnelle type 2 : If + expanded (Past Simple) → would + BV (would hire)."
+    },
+    {
+      "id": "mb-tense-099",
+      "part": 5,
+      "theme": "housing-property",
+      "grammarTag": "tense",
+      "subTopic": "conditionals",
+      "prompt": "Had the landlord notified us sooner, we ___ alternative storage space.",
+      "choices": [
+        "will rent",
+        "rented",
+        "would have rented",
+        "rent"
+      ],
+      "correctIndex": 2,
+      "translationFr": "Si le propriétaire nous avait prévenus plus tôt, nous aurions loué un espace de stockage alternatif.",
+      "explanationFr": "Inversion type 3 (« Had + S + PP ») → principale en would have + PP (would have rented)."
+    },
+    {
+      "id": "mb-tense-100",
+      "part": 5,
+      "theme": "offices",
+      "grammarTag": "tense",
+      "subTopic": "conditionals",
+      "prompt": "If you ___ any issues with the new badge reader, notify building reception.",
+      "choices": [
+        "will encounter",
+        "encountered",
+        "had encountered",
+        "encounter"
+      ],
+      "correctIndex": 3,
+      "translationFr": "Si vous rencontrez un problème avec le nouveau lecteur de badges, prévenez la réception.",
+      "explanationFr": "Conditionnelle type 1 à l'impératif : If + Present Simple (encounter)."
+    }
+  ]
+}

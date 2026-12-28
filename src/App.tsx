@@ -1,5 +1,11 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { ensureUserStats, unlockUnitTheme, updateUserSettings } from './db/database';
+import {
+  ensureUserStats,
+  getGrammarBlitzHistory,
+  recordGrammarBlitzAttempt,
+  unlockUnitTheme,
+  updateUserSettings,
+} from './db/database';
 import { getDueCards } from './engine/fsrs';
 import { sfx } from './engine/sfx';
 import {
@@ -10,6 +16,10 @@ import {
   getQuestionsByIds,
   loadInteractiveExercises,
 } from './services/contentLoader';
+import {
+  loadGrammarBlitzBank,
+  pickAntiRepeatQuestions,
+} from './services/grammarBlitzLoader';
 import { isSpeakingMuted } from './engine/speechMatch';
 import type { MixedLessonStep } from './engine/lessonMixer';
 import { loadFoundationDeck } from './services/vocabLoader';
@@ -18,6 +28,7 @@ import { ToeicStoryPlayer } from './components/stories/ToeicStoryPlayer';
 import type {
   AppTab,
   EtsThemeId,
+  GrammarBlitzBankId,
   GrammarTag,
   PathNode,
   PathUnit,
@@ -51,6 +62,10 @@ interface ActiveSession {
   blitzSecondsPerQuestion?: number;
   preReadOverrideSeconds?: number;
   preReadHighlightMode?: boolean;
+  keepExactQuestions?: boolean;
+  disableHearts?: boolean;
+  grammarBlitzBank?: GrammarBlitzBankId;
+  grammarBlitzTimed?: boolean;
 }
 
 function applyThemePreference(pref: ThemePreference): void {
@@ -64,7 +79,7 @@ function applyThemePreference(pref: ThemePreference): void {
   root.classList.toggle('dark', shouldBeDark);
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) {
-    metaTheme.setAttribute('content', shouldBeDark ? '#131F24' : '#FFFFFF');
+    metaTheme.setAttribute('content', shouldBeDark ? '#0E171D' : '#F7F9FB');
   }
   try {
     window.localStorage.setItem('toeic-theme', pref);
@@ -81,6 +96,7 @@ export const App: React.FC = () => {
   const [statsOpen, setStatsOpen] = useState(false);
   const [examFocusMode, setExamFocusMode] = useState(false);
   const [vocabInitialUnit, setVocabInitialUnit] = useState<EtsThemeId | 'all'>('all');
+  const [courseInitialChapterId, setCourseInitialChapterId] = useState<string | null>(null);
   const [pathFocusUnit, setPathFocusUnit] = useState<EtsThemeId | null>(null);
   const [activeSession, setActiveSession] = useState<ActiveSession | null>(null);
   const [activeStory, setActiveStory] = useState<ToeicStory | null>(null);
@@ -430,6 +446,40 @@ export const App: React.FC = () => {
     [showTempNotice],
   );
 
+  const handleStartGrammarBlitz = useCallback(
+    async (bank: GrammarBlitzBankId, timed: boolean) => {
+      sfx.unlock();
+      try {
+        const [allQuestions, history] = await Promise.all([
+          loadGrammarBlitzBank(bank),
+          getGrammarBlitzHistory(bank),
+        ]);
+        const picked = pickAntiRepeatQuestions(allQuestions, history, 15);
+        if (picked.length === 0) {
+          showTempNotice('Aucune question disponible dans cette banque.');
+          return;
+        }
+        const label = bank === 'tenses' ? 'Méga-Blitz Temps' : 'Méga-Blitz Connecteurs';
+        setActiveSession({
+          sessionKey: `grammar-blitz-${bank}-${Date.now()}`,
+          title: `${label} (15 Q)`,
+          mode: 'drill',
+          questions: picked,
+          keepExactQuestions: true,
+          disableHearts: true,
+          blitzSecondsPerQuestion: timed ? 20 : undefined,
+          grammarBlitzBank: bank,
+          grammarBlitzTimed: timed,
+        });
+      } catch (err) {
+        showTempNotice(
+          err instanceof Error ? err.message : 'Erreur de chargement du Méga-Blitz.',
+        );
+      }
+    },
+    [showTempNotice],
+  );
+
   if (activeSession) {
     return (
       <div className="min-h-[100dvh] bg-white dark:bg-surface-dark">
@@ -455,6 +505,29 @@ export const App: React.FC = () => {
             blitzSecondsPerQuestion={activeSession.blitzSecondsPerQuestion}
             preReadOverrideSeconds={activeSession.preReadOverrideSeconds}
             preReadHighlightMode={activeSession.preReadHighlightMode}
+            keepExactQuestions={activeSession.keepExactQuestions}
+            disableHearts={activeSession.disableHearts}
+            onQuestionResult={
+              activeSession.grammarBlitzBank
+                ? (qId, isOk) => {
+                    void recordGrammarBlitzAttempt(
+                      activeSession.grammarBlitzBank!,
+                      qId,
+                      isOk,
+                    );
+                  }
+                : undefined
+            }
+            onRestartNewSet={
+              activeSession.grammarBlitzBank
+                ? () => {
+                    void handleStartGrammarBlitz(
+                      activeSession.grammarBlitzBank!,
+                      activeSession.grammarBlitzTimed ?? true,
+                    );
+                  }
+                : undefined
+            }
             onComplete={(summary) => void handleSessionComplete(summary)}
             onExit={handleExitSession}
           />
@@ -526,7 +599,7 @@ export const App: React.FC = () => {
   const hideBottomNav = activeTab === 'exam' && examFocusMode;
 
   return (
-    <div className="min-h-[100dvh] w-full max-w-[430px] mx-auto overflow-x-clip bg-white text-[#3C3C3C] dark:bg-[#131F24] dark:text-slate-100">
+    <div className="min-h-[100dvh] w-full max-w-[430px] mx-auto overflow-x-clip bg-[#F7F9FB] text-[#1E293B] dark:bg-[#0E171D] dark:text-[#F4F8FB]">
       {notice && (
         <div
           role="status"
@@ -544,6 +617,10 @@ export const App: React.FC = () => {
           onStartNode={(node, unit) => void handleStartNode(node, unit)}
           onJumpToUnit={(unit) => void handleJumpToUnit(unit)}
           onStartUnitStory={(unitId) => void handleStartUnitStory(unitId)}
+          onOpenCourseChapter={(chId) => {
+            setCourseInitialChapterId(chId);
+            setActiveTab('courses');
+          }}
           onStartPlacementTest={() => void handleStartPlacementTest()}
           onToggleSfx={() => handleSfxChange(!(userStats?.sfxEnabled ?? true))}
           onStatsChanged={() => void refreshStatsAndDue()}
@@ -555,7 +632,10 @@ export const App: React.FC = () => {
       {activeTab === 'courses' && (
         <CoursesPage
           userStats={userStats}
+          initialChapterId={courseInitialChapterId}
+          onClearInitialChapter={() => setCourseInitialChapterId(null)}
           onStartGrammarDrill={(tag, label) => void handleStartGrammarDrill(tag, label)}
+          onStartGrammarBlitz={(bank, timed) => void handleStartGrammarBlitz(bank, timed)}
           onStartPartDrill={(part) => void handleStartPartDrill(part)}
           onOpenChapterVocab={(unitId) => {
             setVocabInitialUnit(unitId);
@@ -588,6 +668,7 @@ export const App: React.FC = () => {
           onStartDailyMix={() => void handleStartDailyMix()}
           onStartFoundationsBlitz={() => void handleStartFoundationsBlitz()}
           onStartBlitzPart5={() => void handleStartBlitzPart5()}
+          onStartGrammarBlitz={(bank, timed) => void handleStartGrammarBlitz(bank, timed)}
           onStartPreReadSim={() => void handleStartPreReadSim()}
           onStartSpeakingChallenge={() => void handleStartSpeakingChallenge()}
           onStartStory={(st) => {

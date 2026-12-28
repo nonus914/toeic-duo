@@ -277,7 +277,7 @@ export const ExamPage: React.FC<ExamPageProps> = ({ onFocusModeChange, onExitExa
 
   if (phase === 'report' && finalScore) {
     return (
-      <div className="min-h-dvh bg-slate-50 dark:bg-[#131F24] pb-safe">
+      <div className="min-h-dvh bg-[#F7F9FB] pb-safe dark:bg-[#0E171D]">
         <ExamReport
           score={finalScore}
           partResults={partResults}
@@ -294,12 +294,12 @@ export const ExamPage: React.FC<ExamPageProps> = ({ onFocusModeChange, onExitExa
 
   if (phase === 'intro') {
     return (
-      <div className="mx-auto max-w-md space-y-5 bg-white px-4 py-6 pb-28 dark:bg-[#131F24]">
+      <div className="mx-auto max-w-[430px] space-y-5 bg-[#F7F9FB] px-4 py-6 pb-28 dark:bg-[#0E171D]">
         <header className="mt-1">
-          <h1 className="text-2xl font-black tracking-tight text-[#3C3C3C] dark:text-white">
+          <h1 className="text-2xl font-black tracking-tight text-[#1E293B] dark:text-[#F4F8FB]">
             Examen Blanc
           </h1>
-          <p className="text-xs font-bold text-[#777777] dark:text-slate-400">
+          <p className="text-xs font-bold text-[#64748B] dark:text-[#94A8B8]">
             Conditions officielles · 200 questions · 2h00
           </p>
         </header>
@@ -316,21 +316,21 @@ export const ExamPage: React.FC<ExamPageProps> = ({ onFocusModeChange, onExitExa
           </div>
 
           <div className="space-y-1">
-            <h2 className="text-xl font-black text-[#3C3C3C] dark:text-white">
+            <h2 className="text-xl font-black text-[#1E293B] dark:text-[#F4F8FB]">
               Prêt pour le grand test ?
             </h2>
-            <p className="text-sm font-bold text-[#777777] dark:text-slate-400">
+            <p className="text-sm font-bold text-[#64748B] dark:text-[#94A8B8]">
               Mode Focus : écoute unique, chrono 75 min et score estimé sur 990.
             </p>
           </div>
 
           {/* Estimation gauge /990 */}
-          <div className="w-full space-y-2 rounded-2xl bg-[#F7F7F7] p-3.5 dark:bg-[#131F24]">
+          <div className="w-full space-y-2 rounded-2xl border border-slate-200 bg-slate-100 p-3.5 dark:border-white/[0.08] dark:bg-[#0E171D]">
             <div className="flex items-center justify-between text-xs font-black">
-              <span className="text-[#777777] dark:text-slate-300">Objectif sur 990</span>
+              <span className="text-[#64748B] dark:text-[#94A8B8]">Objectif sur 990</span>
               <span className="font-mono text-[#58CC02]">B2 785 · C1 945</span>
             </div>
-            <div className="h-4 w-full overflow-hidden rounded-full bg-[#E5E5E5] dark:bg-[#2B3E47]">
+            <div className="h-4 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-[#1F303B]">
               <div
                 className="relative h-full rounded-full bg-[#58CC02]"
                 style={{ width: '79%' }}
@@ -341,7 +341,10 @@ export const ExamPage: React.FC<ExamPageProps> = ({ onFocusModeChange, onExitExa
           </div>
 
           {/* Exam selector: 3 complete mock exams (600 questions) */}
-          <div className="grid w-full grid-cols-3 gap-1.5 rounded-2xl border-2 border-[#E5E5E5] bg-[#F7F7F7] p-1">
+          <div
+            data-testid="exam-selector"
+            className="grid w-full grid-cols-3 gap-1.5 rounded-2xl border border-slate-200 bg-slate-100 p-1 dark:border-white/[0.08] dark:bg-[#0E171D]"
+          >
             {([1, 2, 3] as const).map((num) => (
               <button
                 key={num}
@@ -349,8 +352,8 @@ export const ExamPage: React.FC<ExamPageProps> = ({ onFocusModeChange, onExitExa
                 onClick={() => setExamNumber(num)}
                 className={`min-h-[42px] rounded-xl text-xs font-black transition-all ${
                   examNumber === num
-                    ? 'border-2 border-[#84D8FF] bg-[#DDF4FF] text-[#1899D6]'
-                    : 'border-2 border-transparent text-[#777777]'
+                    ? 'border border-slate-200 bg-white text-slate-900 shadow-sm dark:border-white/10 dark:bg-[#1F303B] dark:text-white'
+                    : 'border border-transparent text-slate-500 dark:text-[#94A8B8]'
                 }`}
               >
                 Exam {num}
@@ -370,21 +373,21 @@ export const ExamPage: React.FC<ExamPageProps> = ({ onFocusModeChange, onExitExa
 
         <div className="grid grid-cols-2 gap-3">
           <div className="duo-card space-y-1.5 p-4">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#DDF4FF] text-[#1CB0F6]">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-500/15 text-sky-600 dark:text-sky-400">
               <Headphones className="h-5 w-5" />
             </div>
-            <div className="text-sm font-black text-[#3C3C3C] dark:text-white">Listening</div>
-            <div className="text-xs font-bold text-[#777777] dark:text-slate-400">
+            <div className="text-sm font-black text-[#1E293B] dark:text-[#F4F8FB]">Listening</div>
+            <div className="text-xs font-bold text-[#64748B] dark:text-[#94A8B8]">
               100 Q · 45 min
             </div>
           </div>
 
           <div className="duo-card space-y-1.5 p-4">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FFF0D6] text-[#FF9600]">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400">
               <BookOpen className="h-5 w-5" />
             </div>
-            <div className="text-sm font-black text-[#3C3C3C] dark:text-white">Reading</div>
-            <div className="text-xs font-bold text-[#777777] dark:text-slate-400">
+            <div className="text-sm font-black text-[#1E293B] dark:text-[#F4F8FB]">Reading</div>
+            <div className="text-xs font-bold text-[#64748B] dark:text-[#94A8B8]">
               100 Q · 75 min
             </div>
           </div>
@@ -395,7 +398,7 @@ export const ExamPage: React.FC<ExamPageProps> = ({ onFocusModeChange, onExitExa
 
   if (phase === 'transition') {
     return (
-      <div className="min-h-dvh flex flex-col items-center justify-center bg-slate-50 dark:bg-[#131F24] px-6 text-center space-y-5">
+      <div className="min-h-dvh flex flex-col items-center justify-center bg-[#F7F9FB] dark:bg-[#0E171D] px-6 text-center space-y-5">
         <div className="w-16 h-16 rounded-2xl bg-slate-200 dark:bg-slate-800 flex items-center justify-center">
           <BookOpen className="w-8 h-8 text-slate-800 dark:text-slate-100" />
         </div>
@@ -424,9 +427,9 @@ export const ExamPage: React.FC<ExamPageProps> = ({ onFocusModeChange, onExitExa
   const isListening = phase === 'listening';
 
   return (
-    <div className="min-h-dvh flex flex-col bg-slate-50 dark:bg-[#131F24]">
+    <div className="min-h-dvh flex flex-col bg-[#F7F9FB] dark:bg-[#0E171D]">
       {/* Sober Focus Mode Header */}
-      <header className="sticky top-0 z-20 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 py-3 pt-safe">
+      <header className="sticky top-0 z-20 bg-white dark:bg-[#16232B] border-b border-slate-200 dark:border-white/[0.08] px-4 py-3 pt-safe">
         <div className="max-w-lg mx-auto space-y-2.5">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
@@ -548,7 +551,7 @@ export const ExamPage: React.FC<ExamPageProps> = ({ onFocusModeChange, onExitExa
       </main>
 
       {/* Bottom navigation bar (Listening has NO back button per ETS rules) */}
-      <footer className="fixed bottom-0 left-0 right-0 z-20 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 px-4 py-3 pb-safe">
+      <footer className="fixed bottom-0 left-0 right-0 z-20 bg-white dark:bg-[#16232B] border-t border-slate-200 dark:border-white/[0.08] px-4 py-3 pb-safe">
         <div className="max-w-lg mx-auto flex items-center gap-3">
           {!isListening && (
             <button
@@ -588,7 +591,7 @@ export const ExamPage: React.FC<ExamPageProps> = ({ onFocusModeChange, onExitExa
       {/* Reading Quick Navigation Grid Modal */}
       {showGrid && !isListening && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 flex items-end justify-center">
-          <div className="w-full max-w-lg max-h-[75dvh] rounded-t-3xl bg-white dark:bg-slate-900 p-4 pb-safe flex flex-col gap-3">
+          <div className="w-full max-w-lg max-h-[75dvh] rounded-t-3xl bg-white dark:bg-[#16232B] p-4 pb-safe flex flex-col gap-3">
             <div className="flex items-center justify-between">
               <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">
                 Navigation Reading ({readingItems.length} blocs)

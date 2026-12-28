@@ -77,7 +77,7 @@ export interface CourseSection {
 export const COURSE_SECTIONS: CourseSection[] = [
   {
     id: 'sec-0',
-    titleFr: 'Section 0 · Fondations TOEIC (A2/B1 → B2+)',
+    titleFr: 'Section 0 · Fondations TOEIC',
     subtitleFr: 'Les bases rapides pour démarrer sans blocage',
     color: '#CE82FF',
     shadow: '#A560E8',
@@ -346,7 +346,7 @@ export const COURSE_SECTIONS: CourseSection[] = [
   },
   {
     id: 'sec-2',
-    titleFr: 'Section 2 · Voyage, Achats & Cohérence logique',
+    titleFr: 'Section 2 · Voyage, Achats & Logique',
     subtitleFr: 'Connecteurs, prépositions & compréhension Listening Parts 2, 3 & 4',
     color: '#1CB0F6',
     shadow: '#1899D6',

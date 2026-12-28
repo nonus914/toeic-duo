@@ -51,6 +51,11 @@ export interface ExerciseRunnerProps {
   blitzSecondsPerQuestion?: number;
   preReadOverrideSeconds?: number;
   preReadHighlightMode?: boolean;
+  keepExactQuestions?: boolean;
+  disableHearts?: boolean;
+  onQuestionResult?: (questionId: string, isCorrect: boolean) => void;
+  onRestartNewSet?: () => void;
+  restartLabel?: string;
   onComplete?: (summary: {
     correct: number;
     total: number;
@@ -83,6 +88,11 @@ export const ExerciseRunner: React.FC<ExerciseRunnerProps> = ({
   blitzSecondsPerQuestion,
   preReadOverrideSeconds,
   preReadHighlightMode = false,
+  keepExactQuestions = false,
+  disableHearts = false,
+  onQuestionResult,
+  onRestartNewSet,
+  restartLabel = 'Relancer 15 nouvelles questions',
   onComplete,
   onExit,
 }) => {
@@ -118,7 +128,7 @@ export const ExerciseRunner: React.FC<ExerciseRunnerProps> = ({
   const [inRevenge, setInRevenge] = useState(false);
   const [initialStepCount, setInitialStepCount] = useState(0);
   const [finished, setFinished] = useState(false);
-  const useHearts = mode !== 'exam' && !blitzSecondsPerQuestion;
+  const useHearts = mode !== 'exam' && !blitzSecondsPerQuestion && !disableHearts;
   const shieldConsumedRef = useRef(false);
   const revengeTimerRef = useRef<number | null>(null);
   const [explainOpen, setExplainOpen] = useState(false);
@@ -167,6 +177,7 @@ export const ExerciseRunner: React.FC<ExerciseRunnerProps> = ({
 
       if (
         nextSteps.length === 0 &&
+        !keepExactQuestions &&
         (mode === 'path' || mode === 'drill') &&
         !hasLongGroup &&
         !blitzSecondsPerQuestion
@@ -218,6 +229,7 @@ export const ExerciseRunner: React.FC<ExerciseRunnerProps> = ({
           }
 
           const useWordBank =
+            !keepExactQuestions &&
             !blitzSecondsPerQuestion &&
             (mode === 'path' || mode === 'drill') &&
             q.part === 5 &&
@@ -233,7 +245,12 @@ export const ExerciseRunner: React.FC<ExerciseRunnerProps> = ({
           });
         }
 
-        if (!blitzSecondsPerQuestion && (mode === 'path' || mode === 'drill') && questions.length >= 4) {
+        if (
+          !keepExactQuestions &&
+          !blitzSecondsPerQuestion &&
+          (mode === 'path' || mode === 'drill') &&
+          questions.length >= 4
+        ) {
           const tfCandidate = questions.find((q) => q.part === 5 && (q.prompt ?? '').includes('___'));
           if (tfCandidate) {
             const isTrueShown = tfCandidate.id.length % 2 === 0;
@@ -574,6 +591,7 @@ export const ExerciseRunner: React.FC<ExerciseRunnerProps> = ({
         }
       }
       if (!inRevenge) {
+        onQuestionResult?.(q.id, isOk);
         try {
           await reviewQuestion(q, isOk, perQuestionMs, mode, false, sel);
         } catch {
@@ -949,6 +967,18 @@ export const ExerciseRunner: React.FC<ExerciseRunnerProps> = ({
           <div className="rounded-full border-2 border-[#1CB0F6] bg-[#DDF4FF] px-4 py-1.5 font-mono text-xs font-black text-[#1899D6]">
             Temps moyen : {avgStepSeconds} s / Q
           </div>
+        )}
+
+        {onRestartNewSet && (
+          <ChunkyButton
+            variant="blue"
+            fullWidth
+            size="md"
+            data-testid="blitz-restart-new-set"
+            onClick={onRestartNewSet}
+          >
+            {restartLabel}
+          </ChunkyButton>
         )}
 
         <ChunkyButton variant="green" fullWidth size="lg" onClick={onExit}>

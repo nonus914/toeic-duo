@@ -14,12 +14,13 @@
   --color-purple: #ce82ff;
   --color-purple-dark: #a560e8;
 
-  --surface-bg: #ffffff;
+  --surface-bg: #f7f9fb;
   --surface-card: #ffffff;
-  --surface-border: #e5e5e5;
-  --surface-shadow: #e5e5e5;
-  --text-primary: #3c3c3c;
-  --text-secondary: #777777;
+  --surface-elevated: #f1f5f9;
+  --surface-border: #e2e8f0;
+  --surface-shadow: #cbd5e1;
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
 
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: max(env(safe-area-inset-bottom, 0px), 12px);
@@ -28,12 +29,13 @@
 }
 
 .dark {
-  --surface-bg: #131f24;
-  --surface-card: #1b2b32;
-  --surface-border: #2b3e47;
-  --surface-shadow: #0d161a;
-  --text-primary: #f1f5f9;
-  --text-secondary: #94a3b8;
+  --surface-bg: #0e171d;
+  --surface-card: #16232b;
+  --surface-elevated: #1f303b;
+  --surface-border: rgba(255, 255, 255, 0.08);
+  --surface-shadow: #0a1116;
+  --text-primary: #f4f8fb;
+  --text-secondary: #94a8b8;
 }
 
 @layer utilities {
@@ -87,15 +89,23 @@ select {
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 }
 
-/* True Duolingo Chunky 3D card */
+/* Standard 2027 Chunky 3D card */
 .chunky-card,
 .duo-card {
   border-radius: 1rem;
   border: 2px solid var(--surface-border);
-  box-shadow: 0 4px 0 var(--surface-shadow);
+  box-shadow: 0 3px 0 var(--surface-shadow);
   background-color: var(--surface-card);
   max-width: 100%;
   min-width: 0;
+}
+
+.dark .chunky-card,
+.dark .duo-card {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 3px solid #0a1116;
+  box-shadow: none;
+  background-color: #16232b;
 }
 
 /* Floating bounce for the active node "COMMENCER" bubble */

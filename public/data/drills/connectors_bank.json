@@ -1,0 +1,1712 @@
+{
+  "bankId": "connectors",
+  "count": 100,
+  "distribution": {
+    "A": 25,
+    "B": 25,
+    "C": 25,
+    "D": 25
+  },
+  "questions": [
+    {
+      "id": "mb-conn-001",
+      "part": 5,
+      "theme": "finance-budgeting",
+      "grammarTag": "connector",
+      "subTopic": "concession",
+      "prompt": "___ rising raw material costs, the company maintained its annual profit margin.",
+      "choices": [
+        "Despite",
+        "Although",
+        "Because",
+        "However"
+      ],
+      "correctIndex": 0,
+      "translationFr": "Malgré la hausse des coûts des matières premières, l'entreprise a maintenu sa marge bénéficiaire annuelle.",
+      "explanationFr": "« rising raw material costs » = groupe nominal → préposition Despite (malgré). Although exige S+V ; Because indique la cause ; However exige un point/virgule."
+    },
+    {
+      "id": "mb-conn-002",
+      "part": 5,
+      "theme": "travel",
+      "grammarTag": "connector",
+      "subTopic": "concession",
+      "prompt": "___ the flight was delayed by three hours, Mr. Park arrived in time for the keynote.",
+      "choices": [
+        "Despite",
+        "Although",
+        "In spite of",
+        "Due to"
+      ],
+      "correctIndex": 1,
+      "translationFr": "Bien que le vol ait été retardé de trois heures, M. Park est arrivé à temps pour la conférence.",
+      "explanationFr": "« the flight was delayed » = phrase S+V → conjonction Although (bien que). Despite / In spite of / Due to exigent un nom."
+    },
+    {
+      "id": "mb-conn-003",
+      "part": 5,
+      "theme": "offices",
+      "grammarTag": "connector",
+      "subTopic": "concession",
+      "prompt": "The new software is intuitive; ___, several employees requested a brief refresher session.",
+      "choices": [
+        "although",
+        "despite",
+        "however",
+        "whereas"
+      ],
+      "correctIndex": 2,
+      "translationFr": "Le nouveau logiciel est intuitif ; cependant, plusieurs employés ont demandé une courte session de rappel.",
+      "explanationFr": "Adverbe de liaison après point-virgule et suivi d'une virgule → however (cependant)."
+    },
+    {
+      "id": "mb-conn-004",
+      "part": 5,
+      "theme": "manufacturing",
+      "grammarTag": "connector",
+      "subTopic": "concession",
+      "prompt": "___ the heavy rain, all outdoor loading operations proceeded safely.",
+      "choices": [
+        "Even though",
+        "Unless",
+        "Therefore",
+        "In spite of"
+      ],
+      "correctIndex": 3,
+      "translationFr": "En dépit de la forte pluie, toutes les opérations de chargement extérieures se sont déroulées en sécurité.",
+      "explanationFr": "« the heavy rain » = nom → In spite of (en dépit de). Even though exige S+V."
+    },
+    {
+      "id": "mb-conn-005",
+      "part": 5,
+      "theme": "corporate-dev",
+      "grammarTag": "connector",
+      "subTopic": "concession",
+      "prompt": "Sales grew strongly in Asia, ___ European revenue remained flat last quarter.",
+      "choices": [
+        "whereas",
+        "because of",
+        "therefore",
+        "despite"
+      ],
+      "correctIndex": 0,
+      "translationFr": "Les ventes ont fortement progressé en Asie, tandis que le chiffre d'affaires européen est resté stable au dernier trimestre.",
+      "explanationFr": "Opposition directe entre deux phrases S+V → whereas (tandis que)."
+    },
+    {
+      "id": "mb-conn-006",
+      "part": 5,
+      "theme": "personnel",
+      "grammarTag": "connector",
+      "subTopic": "concession",
+      "prompt": "___ she had limited prior experience, Maya quickly became our top account executive.",
+      "choices": [
+        "In spite of",
+        "Even though",
+        "Owing to",
+        "Despite"
+      ],
+      "correctIndex": 1,
+      "translationFr": "Bien qu'elle ait eu peu d'expérience préalable, Maya est rapidement devenue notre meilleure chargée de comptes.",
+      "explanationFr": "« she had limited prior experience » = S+V → Even though (même si / bien que)."
+    },
+    {
+      "id": "mb-conn-007",
+      "part": 5,
+      "theme": "purchasing",
+      "grammarTag": "connector",
+      "subTopic": "concession",
+      "prompt": "The vendor quoted a higher unit price. ___, their warranty terms are unmatched.",
+      "choices": [
+        "Because",
+        "During",
+        "Nevertheless",
+        "Although"
+      ],
+      "correctIndex": 2,
+      "translationFr": "Le fournisseur a proposé un prix unitaire plus élevé. Néanmoins, ses conditions de garantie sont imbattables.",
+      "explanationFr": "En début de nouvelle phrase suivi d'une virgule → adverbe néanmoins (Nevertheless)."
+    },
+    {
+      "id": "mb-conn-008",
+      "part": 5,
+      "theme": "technical-areas",
+      "grammarTag": "connector",
+      "subTopic": "concession",
+      "prompt": "The mobile app performs well on Wi-Fi, ___ older tablets experience minor lag offline.",
+      "choices": [
+        "due to",
+        "despite",
+        "during",
+        "while"
+      ],
+      "correctIndex": 3,
+      "translationFr": "L'application mobile fonctionne bien en Wi-Fi, alors que les tablettes plus anciennes subissent un léger ralentissement hors ligne.",
+      "explanationFr": "Contraste entre deux propositions S+V → while (alors que)."
+    },
+    {
+      "id": "mb-conn-009",
+      "part": 5,
+      "theme": "housing-property",
+      "grammarTag": "connector",
+      "subTopic": "concession",
+      "prompt": "The downtown office costs significantly more. ___, it attracts top engineering talent.",
+      "choices": [
+        "Nonetheless",
+        "Because",
+        "Unless",
+        "In spite"
+      ],
+      "correctIndex": 0,
+      "translationFr": "Le bureau du centre-ville coûte nettement plus cher. Néanmoins, il attire les meilleurs ingénieurs.",
+      "explanationFr": "Transition de concession en tête de phrase + virgule → Nonetheless (néanmoins)."
+    },
+    {
+      "id": "mb-conn-010",
+      "part": 5,
+      "theme": "dining-out",
+      "grammarTag": "connector",
+      "subTopic": "concession",
+      "prompt": "___ having a tight schedule, the chef personally greeted every corporate guest.",
+      "choices": [
+        "Whereas",
+        "Despite",
+        "Although",
+        "Though"
+      ],
+      "correctIndex": 1,
+      "translationFr": "Malgré un emploi du temps serré, le chef a personnellement salué chaque invité d'entreprise.",
+      "explanationFr": "Gérondif V-ing (« having a tight schedule ») → préposition Despite (malgré)."
+    },
+    {
+      "id": "mb-conn-011",
+      "part": 5,
+      "theme": "health",
+      "grammarTag": "connector",
+      "subTopic": "concession",
+      "prompt": "___ the flu vaccine is optional, HR strongly encourages all onsite staff to receive it.",
+      "choices": [
+        "Because of",
+        "In spite of",
+        "Although",
+        "Despite"
+      ],
+      "correctIndex": 2,
+      "translationFr": "Bien que le vaccin contre la grippe soit facultatif, les RH encouragent vivement tout le personnel sur site à le faire.",
+      "explanationFr": "Proposition complète « the flu vaccine is optional » (S+V) → Although."
+    },
+    {
+      "id": "mb-conn-012",
+      "part": 5,
+      "theme": "entertainment",
+      "grammarTag": "connector",
+      "subTopic": "concession",
+      "prompt": "Ticket prices increased this season; ___, the theater sold out every weekend performance.",
+      "choices": [
+        "unless",
+        "despite",
+        "although",
+        "nevertheless"
+      ],
+      "correctIndex": 3,
+      "translationFr": "Le prix des billets a augmenté cette saison ; néanmoins, le théâtre a affiché complet chaque week-end.",
+      "explanationFr": "Point-virgule + virgule → adverbe de concession nevertheless."
+    },
+    {
+      "id": "mb-conn-013",
+      "part": 5,
+      "theme": "general-business",
+      "grammarTag": "connector",
+      "subTopic": "concession",
+      "prompt": "___ the supply shortage, our factory delivered ninety-five percent of orders on time.",
+      "choices": [
+        "In spite of",
+        "Though",
+        "Even though",
+        "Since"
+      ],
+      "correctIndex": 0,
+      "translationFr": "Malgré la pénurie d'approvisionnement, notre usine a livré 95 % des commandes à temps.",
+      "explanationFr": "Groupe nominal « the supply shortage » → In spite of."
+    },
+    {
+      "id": "mb-conn-014",
+      "part": 5,
+      "theme": "finance-budgeting",
+      "grammarTag": "connector",
+      "subTopic": "concession",
+      "prompt": "The merger looked risky on paper; ___, early synergy gains exceeded expectations.",
+      "choices": [
+        "because",
+        "however",
+        "while",
+        "despite"
+      ],
+      "correctIndex": 1,
+      "translationFr": "La fusion semblait risquée sur le papier ; toutefois, les premiers gains de synergie ont dépassé les attentes.",
+      "explanationFr": "Adverbe de liaison entre ; et , → however (toutefois)."
+    },
+    {
+      "id": "mb-conn-015",
+      "part": 5,
+      "theme": "offices",
+      "grammarTag": "connector",
+      "subTopic": "concession",
+      "prompt": "___ the renovations lasted longer than planned, tenants expressed satisfaction with the result.",
+      "choices": [
+        "Despite",
+        "Due to",
+        "Though",
+        "In addition to"
+      ],
+      "correctIndex": 2,
+      "translationFr": "Bien que les rénovations aient duré plus longtemps que prévu, les locataires se sont dits satisfaits du résultat.",
+      "explanationFr": "Proposition S+V (« the renovations lasted ») → conjonction Though (bien que)."
+    },
+    {
+      "id": "mb-conn-016",
+      "part": 5,
+      "theme": "travel",
+      "grammarTag": "connector",
+      "subTopic": "concession",
+      "prompt": "___ booking late, we secured reasonable rates at the airport hotel.",
+      "choices": [
+        "Although",
+        "Because",
+        "Unless",
+        "Despite"
+      ],
+      "correctIndex": 3,
+      "translationFr": "Bien que nous ayons réservé tardivement, nous avons obtenu des tarifs raisonnables à l'hôtel de l'aéroport.",
+      "explanationFr": "Suivi d'un V-ing (« booking late ») → préposition Despite."
+    },
+    {
+      "id": "mb-conn-017",
+      "part": 5,
+      "theme": "manufacturing",
+      "grammarTag": "connector",
+      "subTopic": "concession",
+      "prompt": "Robotics cut assembly time in half, ___ manual inspection remains essential for quality.",
+      "choices": [
+        "whereas",
+        "in order to",
+        "during",
+        "because of"
+      ],
+      "correctIndex": 0,
+      "translationFr": "La robotique a réduit le temps d'assemblage de moitié, tandis que l'inspection manuelle reste essentielle pour la qualité.",
+      "explanationFr": "Deux faits opposés S+V → whereas (tandis que)."
+    },
+    {
+      "id": "mb-conn-018",
+      "part": 5,
+      "theme": "purchasing",
+      "grammarTag": "connector",
+      "subTopic": "concession",
+      "prompt": "The brochure advertised same-day delivery; ___, shipping took four business days.",
+      "choices": [
+        "despite",
+        "however",
+        "owing to",
+        "although"
+      ],
+      "correctIndex": 1,
+      "translationFr": "La brochure annonçait une livraison le jour même ; cependant, l'expédition a pris quatre jours ouvrés.",
+      "explanationFr": "Ponctuation « ; ___, » → adverbe however."
+    },
+    {
+      "id": "mb-conn-019",
+      "part": 5,
+      "theme": "travel",
+      "grammarTag": "connector",
+      "subTopic": "cause",
+      "prompt": "All outbound flights were postponed ___ thick fog around the runway.",
+      "choices": [
+        "although",
+        "unless",
+        "due to",
+        "because"
+      ],
+      "correctIndex": 2,
+      "translationFr": "Tous les vols au départ ont été reportés en raison d'un épais brouillard autour de la piste.",
+      "explanationFr": "« thick fog » = nom → préposition de cause due to (en raison de). Because exige S+V."
+    },
+    {
+      "id": "mb-conn-020",
+      "part": 5,
+      "theme": "offices",
+      "grammarTag": "connector",
+      "subTopic": "cause",
+      "prompt": "The meeting was moved to Room 204 ___ the projector in Room 101 malfunctioned.",
+      "choices": [
+        "due to",
+        "despite",
+        "because of",
+        "because"
+      ],
+      "correctIndex": 3,
+      "translationFr": "La réunion a été déplacée en salle 204 parce que le projecteur de la salle 101 est tombé en panne.",
+      "explanationFr": "« the projector ... malfunctioned » = S+V → conjonction because (parce que)."
+    },
+    {
+      "id": "mb-conn-021",
+      "part": 5,
+      "theme": "finance-budgeting",
+      "grammarTag": "connector",
+      "subTopic": "cause",
+      "prompt": "___ strong holiday demand, fourth-quarter revenue beat projections by 12 percent.",
+      "choices": [
+        "Thanks to",
+        "Whereas",
+        "Because",
+        "Since"
+      ],
+      "correctIndex": 0,
+      "translationFr": "Grâce à une forte demande pendant les fêtes, le chiffre d'affaires du quatrième trimestre a dépassé les prévisions de 12 %.",
+      "explanationFr": "Cause positive + groupe nominal → Thanks to (grâce à)."
+    },
+    {
+      "id": "mb-conn-022",
+      "part": 5,
+      "theme": "manufacturing",
+      "grammarTag": "connector",
+      "subTopic": "cause",
+      "prompt": "The plant paused Line 3 ___ a critical sensor required calibration.",
+      "choices": [
+        "despite",
+        "since",
+        "due to",
+        "owing to"
+      ],
+      "correctIndex": 1,
+      "translationFr": "L'usine a mis en pause la ligne 3 puisque un capteur critique nécessitait un étalonnage.",
+      "explanationFr": "Cause + phrase S+V (« a critical sensor required ») → since (puisque / car)."
+    },
+    {
+      "id": "mb-conn-023",
+      "part": 5,
+      "theme": "personnel",
+      "grammarTag": "connector",
+      "subTopic": "cause",
+      "prompt": "Several interviews were rescheduled ___ the hiring manager's sudden illness.",
+      "choices": [
+        "as",
+        "because",
+        "owing to",
+        "although"
+      ],
+      "correctIndex": 2,
+      "translationFr": "Plusieurs entretiens ont été reprogrammés en raison de la maladie soudaine du responsable du recrutement.",
+      "explanationFr": "Nom « the hiring manager's sudden illness » → owing to (en raison de)."
+    },
+    {
+      "id": "mb-conn-024",
+      "part": 5,
+      "theme": "purchasing",
+      "grammarTag": "connector",
+      "subTopic": "cause",
+      "prompt": "The order qualified for free freight ___ it exceeded the $500 minimum.",
+      "choices": [
+        "in spite of",
+        "because of",
+        "due to",
+        "as"
+      ],
+      "correctIndex": 3,
+      "translationFr": "La commande a bénéficié du port gratuit car elle dépassait le minimum de 500 $.",
+      "explanationFr": "Cause + proposition S+V (« it exceeded ») → as (car / comme)."
+    },
+    {
+      "id": "mb-conn-025",
+      "part": 5,
+      "theme": "technical-areas",
+      "grammarTag": "connector",
+      "subTopic": "cause",
+      "prompt": "Login speeds dropped sharply ___ a spike in concurrent user traffic.",
+      "choices": [
+        "because of",
+        "because",
+        "although",
+        "unless"
+      ],
+      "correctIndex": 0,
+      "translationFr": "Les vitesses de connexion ont fortement chuté à cause d'un pic de trafic simultané.",
+      "explanationFr": "Groupe nominal « a spike in ... traffic » → because of (à cause de)."
+    },
+    {
+      "id": "mb-conn-026",
+      "part": 5,
+      "theme": "dining-out",
+      "grammarTag": "connector",
+      "subTopic": "cause",
+      "prompt": "We recommend reserving early ___ the restaurant seats only forty diners.",
+      "choices": [
+        "due to",
+        "because",
+        "because of",
+        "during"
+      ],
+      "correctIndex": 1,
+      "translationFr": "Nous recommandons de réserver tôt car le restaurant n'accueille que quarante couverts.",
+      "explanationFr": "Phrase complète S+V → because."
+    },
+    {
+      "id": "mb-conn-027",
+      "part": 5,
+      "theme": "housing-property",
+      "grammarTag": "connector",
+      "subTopic": "cause",
+      "prompt": "Monthly utility bills declined ___ the newly installed solar panels.",
+      "choices": [
+        "since",
+        "although",
+        "due to",
+        "whereas"
+      ],
+      "correctIndex": 2,
+      "translationFr": "Les factures d'énergie mensuelles ont baissé grâce aux nouveaux panneaux solaires installés.",
+      "explanationFr": "Nom « the newly installed solar panels » → due to."
+    },
+    {
+      "id": "mb-conn-028",
+      "part": 5,
+      "theme": "health",
+      "grammarTag": "connector",
+      "subTopic": "cause",
+      "prompt": "The seminar was canceled ___ low registration numbers from regional branches.",
+      "choices": [
+        "because",
+        "unless",
+        "whereas",
+        "because of"
+      ],
+      "correctIndex": 3,
+      "translationFr": "Le séminaire a été annulé en raison d'un faible nombre d'inscriptions des agences régionales.",
+      "explanationFr": "Nom « low registration numbers » → because of."
+    },
+    {
+      "id": "mb-conn-029",
+      "part": 5,
+      "theme": "corporate-dev",
+      "grammarTag": "connector",
+      "subTopic": "cause",
+      "prompt": "___ our legal team already reviewed the NDA, we can sign today.",
+      "choices": [
+        "Since",
+        "Owing to",
+        "Despite",
+        "Due to"
+      ],
+      "correctIndex": 0,
+      "translationFr": "Puisque notre équipe juridique a déjà examiné l'accord de confidentialité, nous pouvons signer aujourd'hui.",
+      "explanationFr": "Phrase complète S+V en tête de phrase → Since (puisque)."
+    },
+    {
+      "id": "mb-conn-030",
+      "part": 5,
+      "theme": "entertainment",
+      "grammarTag": "connector",
+      "subTopic": "cause",
+      "prompt": "The outdoor concert ended early ___ an approaching thunderstorm.",
+      "choices": [
+        "although",
+        "owing to",
+        "while",
+        "because"
+      ],
+      "correctIndex": 1,
+      "translationFr": "Le concert en plein air s'est terminé plus tôt en raison de l'approche d'un orage.",
+      "explanationFr": "Nom « an approaching thunderstorm » → owing to."
+    },
+    {
+      "id": "mb-conn-031",
+      "part": 5,
+      "theme": "general-business",
+      "grammarTag": "connector",
+      "subTopic": "cause",
+      "prompt": "Customer retention improved ___ our support team reduced average reply time.",
+      "choices": [
+        "in spite of",
+        "prior to",
+        "as",
+        "due to"
+      ],
+      "correctIndex": 2,
+      "translationFr": "La fidélisation client s'est améliorée car notre équipe support a réduit le délai moyen de réponse.",
+      "explanationFr": "Cause + S+V → as (car)."
+    },
+    {
+      "id": "mb-conn-032",
+      "part": 5,
+      "theme": "offices",
+      "grammarTag": "connector",
+      "subTopic": "cause",
+      "prompt": "___ the air conditioning upgrade, the fifth floor will remain closed on Friday.",
+      "choices": [
+        "Although",
+        "Unless",
+        "Because",
+        "Because of"
+      ],
+      "correctIndex": 3,
+      "translationFr": "À cause de la rénovation de la climatisation, le cinquième étage restera fermé vendredi.",
+      "explanationFr": "Groupe nominal « the air conditioning upgrade » → Because of."
+    },
+    {
+      "id": "mb-conn-033",
+      "part": 5,
+      "theme": "travel",
+      "grammarTag": "connector",
+      "subTopic": "cause",
+      "prompt": "Travelers must allow extra time at security ___ the peak holiday season.",
+      "choices": [
+        "due to",
+        "whereas",
+        "since",
+        "although"
+      ],
+      "correctIndex": 0,
+      "translationFr": "Les voyageurs doivent prévoir du temps supplémentaire à la sécurité en raison de la haute saison des fêtes.",
+      "explanationFr": "Groupe nominal « the peak holiday season » → due to."
+    },
+    {
+      "id": "mb-conn-034",
+      "part": 5,
+      "theme": "finance-budgeting",
+      "grammarTag": "connector",
+      "subTopic": "cause",
+      "prompt": "The dividend rose ___ the firm achieved record cash flow in Q3.",
+      "choices": [
+        "despite",
+        "because",
+        "because of",
+        "owing to"
+      ],
+      "correctIndex": 1,
+      "translationFr": "Le dividende a augmenté parce que l'entreprise a atteint un flux de trésorerie record au T3.",
+      "explanationFr": "Phrase complète S+V → because."
+    },
+    {
+      "id": "mb-conn-035",
+      "part": 5,
+      "theme": "purchasing",
+      "grammarTag": "connector",
+      "subTopic": "consequence",
+      "prompt": "The shipment missed the morning cutoff; ___, delivery will occur tomorrow.",
+      "choices": [
+        "despite",
+        "although",
+        "therefore",
+        "because"
+      ],
+      "correctIndex": 2,
+      "translationFr": "L'expédition a manqué la limite du matin ; par conséquent, la livraison aura lieu demain.",
+      "explanationFr": "Lien de conséquence entre point-virgule et virgule → therefore (par conséquent)."
+    },
+    {
+      "id": "mb-conn-036",
+      "part": 5,
+      "theme": "technical-areas",
+      "grammarTag": "connector",
+      "subTopic": "consequence",
+      "prompt": "Two critical bugs emerged during testing. ___, we postponed the public launch.",
+      "choices": [
+        "During",
+        "Although",
+        "Unless",
+        "Consequently"
+      ],
+      "correctIndex": 3,
+      "translationFr": "Deux bugs critiques sont apparus pendant les tests. Par conséquent, nous avons reporté le lancement public.",
+      "explanationFr": "Conséquence en début de phrase + virgule → Consequently (par conséquent)."
+    },
+    {
+      "id": "mb-conn-037",
+      "part": 5,
+      "theme": "personnel",
+      "grammarTag": "connector",
+      "subTopic": "consequence",
+      "prompt": "Our top engineer retired unexpectedly; ___, we opened an external search immediately.",
+      "choices": [
+        "as a result",
+        "in spite of",
+        "whereas",
+        "while"
+      ],
+      "correctIndex": 0,
+      "translationFr": "Notre meilleur ingénieur a pris sa retraite de façon inattendue ; en conséquence, nous avons ouvert un recrutement externe immédiatement.",
+      "explanationFr": "Conséquence logique après ; → as a result (en conséquence)."
+    },
+    {
+      "id": "mb-conn-038",
+      "part": 5,
+      "theme": "finance-budgeting",
+      "grammarTag": "connector",
+      "subTopic": "consequence",
+      "prompt": "Operating expenses were trimmed by nine percent; ___, profit margins widened.",
+      "choices": [
+        "although",
+        "thus",
+        "because of",
+        "unless"
+      ],
+      "correctIndex": 1,
+      "translationFr": "Les frais d'exploitation ont été réduits de 9 % ; ainsi, les marges bénéficiaires se sont élargies.",
+      "explanationFr": "Adverbe de conséquence → thus (ainsi / donc)."
+    },
+    {
+      "id": "mb-conn-039",
+      "part": 5,
+      "theme": "offices",
+      "grammarTag": "connector",
+      "subTopic": "consequence",
+      "prompt": "The elevator is undergoing inspection, ___ please take the stairs today.",
+      "choices": [
+        "despite",
+        "although",
+        "so",
+        "owing to"
+      ],
+      "correctIndex": 2,
+      "translationFr": "L'ascenseur est en cours d'inspection, donc veuillez prendre les escaliers aujourd'hui.",
+      "explanationFr": "Conjonction de conséquence après virgule → so (donc)."
+    },
+    {
+      "id": "mb-conn-040",
+      "part": 5,
+      "theme": "manufacturing",
+      "grammarTag": "connector",
+      "subTopic": "consequence",
+      "prompt": "Supplier lead times doubled. ___, our planner increased buffer inventory.",
+      "choices": [
+        "However",
+        "Although",
+        "Prior to",
+        "Therefore"
+      ],
+      "correctIndex": 3,
+      "translationFr": "Les délais fournisseurs ont doublé. Par conséquent, notre planificateur a augmenté le stock tampon.",
+      "explanationFr": "Cause → effet logique → Therefore (par conséquent)."
+    },
+    {
+      "id": "mb-conn-041",
+      "part": 5,
+      "theme": "travel",
+      "grammarTag": "connector",
+      "subTopic": "consequence",
+      "prompt": "The storm closed the regional airport; ___, all delegates traveled by rail.",
+      "choices": [
+        "consequently",
+        "despite",
+        "whereas",
+        "nevertheless"
+      ],
+      "correctIndex": 0,
+      "translationFr": "La tempête a fermé l'aéroport régional ; par conséquent, tous les délégués ont voyagé en train.",
+      "explanationFr": "Effet direct de la fermeture → consequently."
+    },
+    {
+      "id": "mb-conn-042",
+      "part": 5,
+      "theme": "corporate-dev",
+      "grammarTag": "connector",
+      "subTopic": "consequence",
+      "prompt": "Market research revealed strong local interest. ___, the firm leased a showroom.",
+      "choices": [
+        "Although",
+        "As a result",
+        "Despite",
+        "In contrast"
+      ],
+      "correctIndex": 1,
+      "translationFr": "L'étude de marché a révélé un fort intérêt local. En conséquence, l'entreprise a loué un showroom.",
+      "explanationFr": "Décision prise en conséquence de l'étude → As a result."
+    },
+    {
+      "id": "mb-conn-043",
+      "part": 5,
+      "theme": "dining-out",
+      "grammarTag": "connector",
+      "subTopic": "consequence",
+      "prompt": "The event expects 200 guests, ___ the caterer ordered extra tableware.",
+      "choices": [
+        "although",
+        "due to",
+        "so",
+        "because"
+      ],
+      "correctIndex": 2,
+      "translationFr": "L'événement attend 200 invités, donc le traiteur a commandé de la vaisselle supplémentaire.",
+      "explanationFr": "Conséquence directe entre deux propositions → so (donc)."
+    },
+    {
+      "id": "mb-conn-044",
+      "part": 5,
+      "theme": "housing-property",
+      "grammarTag": "connector",
+      "subTopic": "consequence",
+      "prompt": "The lease expires in 60 days; ___, renewal negotiations start this week.",
+      "choices": [
+        "unless",
+        "whereas",
+        "despite",
+        "therefore"
+      ],
+      "correctIndex": 3,
+      "translationFr": "Le bail expire dans 60 jours ; par conséquent, les négociations de renouvellement commencent cette semaine.",
+      "explanationFr": "Transition de conséquence → therefore."
+    },
+    {
+      "id": "mb-conn-045",
+      "part": 5,
+      "theme": "health",
+      "grammarTag": "connector",
+      "subTopic": "consequence",
+      "prompt": "Air quality readings exceeded limits. ___, outdoor maintenance paused.",
+      "choices": [
+        "Thus",
+        "During",
+        "However",
+        "Because"
+      ],
+      "correctIndex": 0,
+      "translationFr": "Les relevés de qualité de l'air ont dépassé les limites. Ainsi, la maintenance extérieure a été suspendue.",
+      "explanationFr": "Adverbe de conséquence formel → Thus."
+    },
+    {
+      "id": "mb-conn-046",
+      "part": 5,
+      "theme": "entertainment",
+      "grammarTag": "connector",
+      "subTopic": "consequence",
+      "prompt": "Demand broke box-office records; ___, the venue added two matinee shows.",
+      "choices": [
+        "unless",
+        "consequently",
+        "although",
+        "in spite of"
+      ],
+      "correctIndex": 1,
+      "translationFr": "La demande a battu des records au guichet ; par conséquent, la salle a ajouté deux séances en matinée.",
+      "explanationFr": "Conséquence logique → consequently."
+    },
+    {
+      "id": "mb-conn-047",
+      "part": 5,
+      "theme": "general-business",
+      "grammarTag": "connector",
+      "subTopic": "consequence",
+      "prompt": "Feedback from beta testers was overwhelmingly positive, ___ the team finalized v2.0.",
+      "choices": [
+        "prior to",
+        "although",
+        "so",
+        "despite"
+      ],
+      "correctIndex": 2,
+      "translationFr": "Les retours des bêta-testeurs étaient très positifs, donc l'équipe a finalisé la v2.0.",
+      "explanationFr": "Coordination de conséquence → so."
+    },
+    {
+      "id": "mb-conn-048",
+      "part": 5,
+      "theme": "offices",
+      "grammarTag": "connector",
+      "subTopic": "consequence",
+      "prompt": "The mailroom moved to the basement; ___, package pickups now occur at Window C.",
+      "choices": [
+        "whereas",
+        "however",
+        "despite",
+        "as a result"
+      ],
+      "correctIndex": 3,
+      "translationFr": "Le service courrier a déménagé au sous-sol ; en conséquence, les retraits de colis se font désormais au guichet C.",
+      "explanationFr": "Résultat pratique → as a result."
+    },
+    {
+      "id": "mb-conn-049",
+      "part": 5,
+      "theme": "purchasing",
+      "grammarTag": "connector",
+      "subTopic": "condition",
+      "prompt": "The order will ship tomorrow ___ payment is received by 3:00 p.m.",
+      "choices": [
+        "provided that",
+        "unless",
+        "despite",
+        "however"
+      ],
+      "correctIndex": 0,
+      "translationFr": "La commande sera expédiée demain à condition que le paiement soit reçu avant 15 h 00.",
+      "explanationFr": "Condition positive + S+V → provided that (à condition que)."
+    },
+    {
+      "id": "mb-conn-050",
+      "part": 5,
+      "theme": "offices",
+      "grammarTag": "connector",
+      "subTopic": "condition",
+      "prompt": "You cannot enter the server room ___ you hold a Level 3 security badge.",
+      "choices": [
+        "if",
+        "unless",
+        "provided that",
+        "therefore"
+      ],
+      "correctIndex": 1,
+      "translationFr": "Vous ne pouvez pas entrer dans la salle serveurs à moins que vous ayez un badge de sécurité niveau 3.",
+      "explanationFr": "Condition négative (« si ... ne ... pas ») → unless (à moins que)."
+    },
+    {
+      "id": "mb-conn-051",
+      "part": 5,
+      "theme": "travel",
+      "grammarTag": "connector",
+      "subTopic": "condition",
+      "prompt": "Bring a printed copy of the itinerary ___ mobile Wi-Fi is unavailable at customs.",
+      "choices": [
+        "unless",
+        "because of",
+        "in case",
+        "therefore"
+      ],
+      "correctIndex": 2,
+      "translationFr": "Apportez une copie imprimée de l'itinéraire au cas où le Wi-Fi mobile serait indisponible à la douane.",
+      "explanationFr": "Mesure de précaution → in case (au cas où)."
+    },
+    {
+      "id": "mb-conn-052",
+      "part": 5,
+      "theme": "personnel",
+      "grammarTag": "connector",
+      "subTopic": "condition",
+      "prompt": "Please submit your timesheet before noon; ___, payroll processing will be delayed.",
+      "choices": [
+        "unless",
+        "although",
+        "since",
+        "otherwise"
+      ],
+      "correctIndex": 3,
+      "translationFr": "Veuillez soumettre votre feuille de temps avant midi ; sinon, le traitement de la paie sera retardé.",
+      "explanationFr": "Avertissement de conséquence si non-respect → otherwise (sinon / autrement)."
+    },
+    {
+      "id": "mb-conn-053",
+      "part": 5,
+      "theme": "finance-budgeting",
+      "grammarTag": "connector",
+      "subTopic": "condition",
+      "prompt": "Management will approve the bonus pool ___ annual revenue meets target.",
+      "choices": [
+        "as long as",
+        "due to",
+        "otherwise",
+        "despite"
+      ],
+      "correctIndex": 0,
+      "translationFr": "La direction approuvera l'enveloppe de primes tant que le chiffre d'affaires annuel atteint l'objectif.",
+      "explanationFr": "Condition durable → as long as (tant que / à condition que)."
+    },
+    {
+      "id": "mb-conn-054",
+      "part": 5,
+      "theme": "technical-areas",
+      "grammarTag": "connector",
+      "subTopic": "condition",
+      "prompt": "The trial remains free ___ you cancel before the thirty-day period ends.",
+      "choices": [
+        "however",
+        "as long as",
+        "despite",
+        "unless"
+      ],
+      "correctIndex": 1,
+      "translationFr": "L'essai reste gratuit tant que vous annulez avant la fin de la période de trente jours.",
+      "explanationFr": "Condition positive → as long as."
+    },
+    {
+      "id": "mb-conn-055",
+      "part": 5,
+      "theme": "corporate-dev",
+      "grammarTag": "connector",
+      "subTopic": "condition",
+      "prompt": "We have not yet confirmed ___ the partner prefers Madrid or Lisbon for the summit.",
+      "choices": [
+        "despite",
+        "however",
+        "whether",
+        "unless"
+      ],
+      "correctIndex": 2,
+      "translationFr": "Nous n'avons pas encore confirmé si le partenaire préfère Madrid ou Lisbonne pour le sommet.",
+      "explanationFr": "Alternative explicite « A or B » → whether (si ... ou ...)."
+    },
+    {
+      "id": "mb-conn-056",
+      "part": 5,
+      "theme": "manufacturing",
+      "grammarTag": "connector",
+      "subTopic": "condition",
+      "prompt": "Production cannot resume ___ the technician signs the safety clearance form.",
+      "choices": [
+        "because",
+        "therefore",
+        "provided that",
+        "unless"
+      ],
+      "correctIndex": 3,
+      "translationFr": "La production ne peut pas reprendre à moins que le technicien signe la fiche de conformité sécurité.",
+      "explanationFr": "Restriction négative (« cannot ... ___ ») → unless."
+    },
+    {
+      "id": "mb-conn-057",
+      "part": 5,
+      "theme": "housing-property",
+      "grammarTag": "connector",
+      "subTopic": "condition",
+      "prompt": "Lock all balcony doors ___ unexpected heavy winds arise overnight.",
+      "choices": [
+        "in case",
+        "so that",
+        "although",
+        "despite"
+      ],
+      "correctIndex": 0,
+      "translationFr": "Verrouillez toutes les portes de balcon au cas où des vents violents surviendraient cette nuit.",
+      "explanationFr": "Précaution face à un risque éventuel → in case."
+    },
+    {
+      "id": "mb-conn-058",
+      "part": 5,
+      "theme": "dining-out",
+      "grammarTag": "connector",
+      "subTopic": "condition",
+      "prompt": "Confirm your dietary restrictions by Monday; ___, we will serve the standard menu.",
+      "choices": [
+        "while",
+        "otherwise",
+        "however",
+        "despite"
+      ],
+      "correctIndex": 1,
+      "translationFr": "Confirmez vos restrictions alimentaires d'ici lundi ; sinon, nous servirons le menu standard.",
+      "explanationFr": "Conséquence alternative négative → otherwise (sinon)."
+    },
+    {
+      "id": "mb-conn-059",
+      "part": 5,
+      "theme": "health",
+      "grammarTag": "connector",
+      "subTopic": "condition",
+      "prompt": "Employees may join the wellness program ___ they register online first.",
+      "choices": [
+        "due to",
+        "unless",
+        "provided that",
+        "despite"
+      ],
+      "correctIndex": 2,
+      "translationFr": "Les employés peuvent rejoindre le programme bien-être à condition de s'inscrire d'abord en ligne.",
+      "explanationFr": "Condition requise + S+V → provided that."
+    },
+    {
+      "id": "mb-conn-060",
+      "part": 5,
+      "theme": "entertainment",
+      "grammarTag": "connector",
+      "subTopic": "condition",
+      "prompt": "Refunds are unavailable ___ the organizer officially cancels the performance.",
+      "choices": [
+        "provided",
+        "because",
+        "therefore",
+        "unless"
+      ],
+      "correctIndex": 3,
+      "translationFr": "Aucun remboursement n'est possible à moins que l'organisateur annule officiellement la représentation.",
+      "explanationFr": "Exception stricte → unless."
+    },
+    {
+      "id": "mb-conn-061",
+      "part": 5,
+      "theme": "general-business",
+      "grammarTag": "connector",
+      "subTopic": "condition",
+      "prompt": "The board must decide ___ to expand internally or acquire a smaller rival.",
+      "choices": [
+        "whether",
+        "if",
+        "unless",
+        "despite"
+      ],
+      "correctIndex": 0,
+      "translationFr": "Le conseil doit décider s'il faut se développer en interne ou acquérir un concurrent plus petit.",
+      "explanationFr": "Devant un infinitif « to expand » + « or » → whether obligatoire (jamais if)."
+    },
+    {
+      "id": "mb-conn-062",
+      "part": 5,
+      "theme": "offices",
+      "grammarTag": "connector",
+      "subTopic": "condition",
+      "prompt": "Keep the guest Wi-Fi password handy ___ visitors ask during the tour.",
+      "choices": [
+        "owing to",
+        "in case",
+        "although",
+        "thus"
+      ],
+      "correctIndex": 1,
+      "translationFr": "Gardez le mot de passe Wi-Fi invité à portée de main au cas où les visiteurs le demanderaient pendant la visite.",
+      "explanationFr": "Précaution → in case."
+    },
+    {
+      "id": "mb-conn-063",
+      "part": 5,
+      "theme": "travel",
+      "grammarTag": "connector",
+      "subTopic": "condition",
+      "prompt": "Check in online 24 hours early; ___, you may receive a middle seat.",
+      "choices": [
+        "because",
+        "although",
+        "otherwise",
+        "during"
+      ],
+      "correctIndex": 2,
+      "translationFr": "Enregistrez-vous en ligne 24 heures à l'avance ; sinon, vous risquez d'avoir un siège du milieu.",
+      "explanationFr": "Conséquence si l'action n'est pas faite → otherwise."
+    },
+    {
+      "id": "mb-conn-064",
+      "part": 5,
+      "theme": "purchasing",
+      "grammarTag": "connector",
+      "subTopic": "condition",
+      "prompt": "The warranty remains valid ___ only certified parts are used for repairs.",
+      "choices": [
+        "unless",
+        "because of",
+        "therefore",
+        "as long as"
+      ],
+      "correctIndex": 3,
+      "translationFr": "La garantie reste valide tant que seules des pièces certifiées sont utilisées pour les réparations.",
+      "explanationFr": "Condition de maintien → as long as."
+    },
+    {
+      "id": "mb-conn-065",
+      "part": 5,
+      "theme": "offices",
+      "grammarTag": "connector",
+      "subTopic": "time-simultaneity",
+      "prompt": "Please silence all mobile devices ___ the executive presentation.",
+      "choices": [
+        "during",
+        "when",
+        "until",
+        "while"
+      ],
+      "correctIndex": 0,
+      "translationFr": "Veuillez mettre tous les téléphones en mode silencieux pendant la présentation de la direction.",
+      "explanationFr": "PIÈGE N°1 TOEIC : « the executive presentation » = nom → préposition during (pendant). While exige S+V."
+    },
+    {
+      "id": "mb-conn-066",
+      "part": 5,
+      "theme": "offices",
+      "grammarTag": "connector",
+      "subTopic": "time-simultaneity",
+      "prompt": "Please avoid sending bulk emails ___ the server is undergoing maintenance.",
+      "choices": [
+        "prior to",
+        "while",
+        "following",
+        "during"
+      ],
+      "correctIndex": 1,
+      "translationFr": "Veuillez éviter d'envoyer des e-mails groupés pendant que le serveur est en cours de maintenance.",
+      "explanationFr": "« the server is undergoing » = phrase S+V → while (pendant que). During exige un nom."
+    },
+    {
+      "id": "mb-conn-067",
+      "part": 5,
+      "theme": "travel",
+      "grammarTag": "connector",
+      "subTopic": "time-simultaneity",
+      "prompt": "All international passengers must clear customs ___ their domestic connection.",
+      "choices": [
+        "until",
+        "unless",
+        "prior to",
+        "while"
+      ],
+      "correctIndex": 2,
+      "translationFr": "Tous les passagers internationaux doivent passer la douane avant leur correspondance intérieure.",
+      "explanationFr": "Groupe nominal « their domestic connection » → préposition formelle prior to (avant). While / until / unless exigent S+V."
+    },
+    {
+      "id": "mb-conn-068",
+      "part": 5,
+      "theme": "personnel",
+      "grammarTag": "connector",
+      "subTopic": "time-simultaneity",
+      "prompt": "___ the interview, the recruiter explained the hybrid work policy in detail.",
+      "choices": [
+        "Unless",
+        "Although",
+        "While",
+        "During"
+      ],
+      "correctIndex": 3,
+      "translationFr": "Pendant l'entretien, le recruteur a expliqué la politique de travail hybride en détail.",
+      "explanationFr": "Groupe nominal « the interview » → During (pendant). While exige S+V."
+    },
+    {
+      "id": "mb-conn-069",
+      "part": 5,
+      "theme": "manufacturing",
+      "grammarTag": "connector",
+      "subTopic": "time-simultaneity",
+      "prompt": "Employees must wear protective goggles ___ they operate the cutting machine.",
+      "choices": [
+        "while",
+        "despite",
+        "during",
+        "due to"
+      ],
+      "correctIndex": 0,
+      "translationFr": "Les employés doivent porter des lunettes de protection pendant qu'ils utilisent la machine de découpe.",
+      "explanationFr": "Proposition complète S+V (« they operate ») → while (pendant que)."
+    },
+    {
+      "id": "mb-conn-070",
+      "part": 5,
+      "theme": "corporate-dev",
+      "grammarTag": "connector",
+      "subTopic": "time-simultaneity",
+      "prompt": "___ the announcement of the merger, share prices climbed twelve percent.",
+      "choices": [
+        "Unless",
+        "Following",
+        "While",
+        "Because"
+      ],
+      "correctIndex": 1,
+      "translationFr": "À la suite de l'annonce de la fusion, le cours de l'action a grimpé de 12 %.",
+      "explanationFr": "Préposition formelle + nom (« the announcement ») → Following (à la suite de / après)."
+    },
+    {
+      "id": "mb-conn-071",
+      "part": 5,
+      "theme": "finance-budgeting",
+      "grammarTag": "connector",
+      "subTopic": "time-simultaneity",
+      "prompt": "___ the tax filing deadline, every invoice must be digitized and approved.",
+      "choices": [
+        "Thus",
+        "Whereas",
+        "Prior to",
+        "Although"
+      ],
+      "correctIndex": 2,
+      "translationFr": "Avant la date limite de déclaration fiscale, chaque facture doit être numérisée et approuvée.",
+      "explanationFr": "Locution prépositionnelle formelle + nom → Prior to (avant)."
+    },
+    {
+      "id": "mb-conn-072",
+      "part": 5,
+      "theme": "technical-areas",
+      "grammarTag": "connector",
+      "subTopic": "time-simultaneity",
+      "prompt": "Do not unplug the workstation ___ the firmware installation completes.",
+      "choices": [
+        "following",
+        "during",
+        "despite",
+        "until"
+      ],
+      "correctIndex": 3,
+      "translationFr": "Ne débranchez pas le poste de travail tant que l'installation du firmware n'est pas terminée.",
+      "explanationFr": "Limite dans le temps + S+V → until (jusqu'à ce que)."
+    },
+    {
+      "id": "mb-conn-073",
+      "part": 5,
+      "theme": "purchasing",
+      "grammarTag": "connector",
+      "subTopic": "time-simultaneity",
+      "prompt": "___ we receive the signed purchase order, production will begin immediately.",
+      "choices": [
+        "Once",
+        "During",
+        "Prior to",
+        "Despite"
+      ],
+      "correctIndex": 0,
+      "translationFr": "Dès que nous aurons reçu le bon de commande signé, la production démarrera immédiatement.",
+      "explanationFr": "Conjonction temporelle + présent (receive) → Once (une fois que)."
+    },
+    {
+      "id": "mb-conn-074",
+      "part": 5,
+      "theme": "housing-property",
+      "grammarTag": "connector",
+      "subTopic": "time-simultaneity",
+      "prompt": "___ the lease renewal, all exterior windows will be washed and sealed.",
+      "choices": [
+        "Unless",
+        "Following",
+        "Although",
+        "Whereas"
+      ],
+      "correctIndex": 1,
+      "translationFr": "À la suite du renouvellement du bail, toutes les fenêtres extérieures seront lavées et étanchéifiées.",
+      "explanationFr": "Préposition + nom (« the lease renewal ») → Following (après / suite à)."
+    },
+    {
+      "id": "mb-conn-075",
+      "part": 5,
+      "theme": "dining-out",
+      "grammarTag": "connector",
+      "subTopic": "time-simultaneity",
+      "prompt": "Our chef prepared the dessert course ___ the guests finished their main dish.",
+      "choices": [
+        "during",
+        "due to",
+        "while",
+        "prior to"
+      ],
+      "correctIndex": 2,
+      "translationFr": "Notre chef a préparé le dessert pendant que les invités terminaient leur plat principal.",
+      "explanationFr": "Action simultanée S+V (« the guests finished ») → while."
+    },
+    {
+      "id": "mb-conn-076",
+      "part": 5,
+      "theme": "health",
+      "grammarTag": "connector",
+      "subTopic": "time-simultaneity",
+      "prompt": "Visitors must wear a surgical mask ___ their stay in the recovery wing.",
+      "choices": [
+        "while",
+        "since",
+        "because",
+        "during"
+      ],
+      "correctIndex": 3,
+      "translationFr": "Les visiteurs doivent porter un masque chirurgical pendant leur séjour dans l'aile de soins.",
+      "explanationFr": "Groupe nominal « their stay » → during (pendant)."
+    },
+    {
+      "id": "mb-conn-077",
+      "part": 5,
+      "theme": "entertainment",
+      "grammarTag": "connector",
+      "subTopic": "time-simultaneity",
+      "prompt": "Photography is strictly prohibited ___ the symphony performance.",
+      "choices": [
+        "during",
+        "unless",
+        "whereas",
+        "while"
+      ],
+      "correctIndex": 0,
+      "translationFr": "Les photos sont strictement interdites pendant la représentation symphonique.",
+      "explanationFr": "Nom « the symphony performance » → during."
+    },
+    {
+      "id": "mb-conn-078",
+      "part": 5,
+      "theme": "general-business",
+      "grammarTag": "connector",
+      "subTopic": "time-simultaneity",
+      "prompt": "___ Ms. Chen arrived at the airport, the shuttle had already departed.",
+      "choices": [
+        "Prior to",
+        "By the time",
+        "Despite",
+        "During"
+      ],
+      "correctIndex": 1,
+      "translationFr": "Au moment où Mme Chen est arrivée à l'aéroport, la navette était déjà partie.",
+      "explanationFr": "« arrived » (Past Simple) + « had already departed » (Past Perfect) → By the time (au moment où)."
+    },
+    {
+      "id": "mb-conn-079",
+      "part": 5,
+      "theme": "offices",
+      "grammarTag": "connector",
+      "subTopic": "time-simultaneity",
+      "prompt": "___ the safety briefing, staff may submit written questions to HR.",
+      "choices": [
+        "Unless",
+        "Because",
+        "Following",
+        "While"
+      ],
+      "correctIndex": 2,
+      "translationFr": "Après le briefing sécurité, le personnel peut soumettre des questions écrites aux RH.",
+      "explanationFr": "Nom « the safety briefing » → Following (à la suite de)."
+    },
+    {
+      "id": "mb-conn-080",
+      "part": 5,
+      "theme": "travel",
+      "grammarTag": "connector",
+      "subTopic": "time-simultaneity",
+      "prompt": "Keep your passport ready ___ checking in at the international counter.",
+      "choices": [
+        "prior to",
+        "because of",
+        "during",
+        "while"
+      ],
+      "correctIndex": 3,
+      "translationFr": "Gardez votre passeport prêt pendant que vous vous enregistrez au comptoir international.",
+      "explanationFr": "Gérondif réduit (« while checking in ») → while obligatoire."
+    },
+    {
+      "id": "mb-conn-081",
+      "part": 5,
+      "theme": "manufacturing",
+      "grammarTag": "connector",
+      "subTopic": "time-simultaneity",
+      "prompt": "___ the morning inspection, engineers spotted a small leak in Valve 4.",
+      "choices": [
+        "During",
+        "Unless",
+        "While",
+        "Although"
+      ],
+      "correctIndex": 0,
+      "translationFr": "Pendant l'inspection matinale, les ingénieurs ont repéré une petite fuite sur la vanne 4.",
+      "explanationFr": "Nom « the morning inspection » → During."
+    },
+    {
+      "id": "mb-conn-082",
+      "part": 5,
+      "theme": "personnel",
+      "grammarTag": "connector",
+      "subTopic": "time-simultaneity",
+      "prompt": "New hires receive temporary parking passes ___ their permanent badges are printed.",
+      "choices": [
+        "despite",
+        "until",
+        "during",
+        "prior to"
+      ],
+      "correctIndex": 1,
+      "translationFr": "Les nouvelles recrues reçoivent des badges de parking temporaires jusqu'à ce que leurs badges permanents soient imprimés.",
+      "explanationFr": "Durée jusqu'à un événement S+V → until (jusqu'à ce que)."
+    },
+    {
+      "id": "mb-conn-083",
+      "part": 5,
+      "theme": "corporate-dev",
+      "grammarTag": "connector",
+      "subTopic": "addition-purpose",
+      "prompt": "___ reducing waste, the new recycling program lowered disposal fees by 20 percent.",
+      "choices": [
+        "Furthermore",
+        "In addition",
+        "In addition to",
+        "Moreover"
+      ],
+      "correctIndex": 2,
+      "translationFr": "En plus de réduire les déchets, le nouveau programme de recyclage a diminué les frais d'élimination de 20 %.",
+      "explanationFr": "PIÈGE TOEIC : « reducing waste » (V-ing/Nom) → préposition In addition to (en plus de). In addition / Moreover s'emploient avec une virgule."
+    },
+    {
+      "id": "mb-conn-084",
+      "part": 5,
+      "theme": "offices",
+      "grammarTag": "connector",
+      "subTopic": "addition-purpose",
+      "prompt": "The office added soundproof booths; ___, it upgraded all conference cameras.",
+      "choices": [
+        "due to",
+        "in addition to",
+        "besides of",
+        "moreover"
+      ],
+      "correctIndex": 3,
+      "translationFr": "Le bureau a ajouté des cabines insonorisées ; de plus, il a modernisé toutes les caméras de conférence.",
+      "explanationFr": "Point-virgule + virgule → adverbe d'addition moreover (de plus)."
+    },
+    {
+      "id": "mb-conn-085",
+      "part": 5,
+      "theme": "finance-budgeting",
+      "grammarTag": "connector",
+      "subTopic": "addition-purpose",
+      "prompt": "Employees must submit receipts ___ be reimbursed for travel expenses.",
+      "choices": [
+        "in order to",
+        "so that",
+        "because of",
+        "despite"
+      ],
+      "correctIndex": 0,
+      "translationFr": "Les employés doivent soumettre les reçus afin d'être remboursés de leurs frais de déplacement.",
+      "explanationFr": "Suivi d'une base verbale (« be reimbursed ») → in order to (afin de). So that exige S+V."
+    },
+    {
+      "id": "mb-conn-086",
+      "part": 5,
+      "theme": "technical-areas",
+      "grammarTag": "connector",
+      "subTopic": "addition-purpose",
+      "prompt": "We encrypted all backup drives ___ customer records remain protected.",
+      "choices": [
+        "in order to",
+        "so that",
+        "so as to",
+        "due to"
+      ],
+      "correctIndex": 1,
+      "translationFr": "Nous avons chiffré tous les disques de sauvegarde afin que les dossiers clients restent protégés.",
+      "explanationFr": "Suivi d'une phrase complète S+V (« customer records remain ») → so that (afin que)."
+    },
+    {
+      "id": "mb-conn-087",
+      "part": 5,
+      "theme": "personnel",
+      "grammarTag": "connector",
+      "subTopic": "addition-purpose",
+      "prompt": "The candidate is fluent in French ___ German, making her ideal for the role.",
+      "choices": [
+        "moreover",
+        "furthermore",
+        "as well as",
+        "in addition"
+      ],
+      "correctIndex": 2,
+      "translationFr": "La candidate parle couramment le français ainsi que l'allemand, ce qui la rend idéale pour le poste.",
+      "explanationFr": "Relie deux noms directement → as well as (ainsi que)."
+    },
+    {
+      "id": "mb-conn-088",
+      "part": 5,
+      "theme": "purchasing",
+      "grammarTag": "connector",
+      "subTopic": "addition-purpose",
+      "prompt": "The supplier offers both competitive pricing ___ reliable next-day delivery.",
+      "choices": [
+        "or",
+        "nor",
+        "but",
+        "and"
+      ],
+      "correctIndex": 3,
+      "translationFr": "Le fournisseur offre à la fois des prix compétitifs et une livraison fiable le lendemain.",
+      "explanationFr": "Structure corrélative obligatoire : both ... and ..."
+    },
+    {
+      "id": "mb-conn-089",
+      "part": 5,
+      "theme": "manufacturing",
+      "grammarTag": "connector",
+      "subTopic": "addition-purpose",
+      "prompt": "Neither the night supervisor ___ the plant manager was notified of the delay.",
+      "choices": [
+        "nor",
+        "and",
+        "also",
+        "or"
+      ],
+      "correctIndex": 0,
+      "translationFr": "Ni le superviseur de nuit ni le directeur d'usine n'ont été informés du retard.",
+      "explanationFr": "Structure corrélative obligatoire : neither ... nor ..."
+    },
+    {
+      "id": "mb-conn-090",
+      "part": 5,
+      "theme": "travel",
+      "grammarTag": "connector",
+      "subTopic": "addition-purpose",
+      "prompt": "___ booking directly on the website, corporate clients receive priority boarding.",
+      "choices": [
+        "In addition",
+        "In addition to",
+        "Therefore",
+        "Furthermore"
+      ],
+      "correctIndex": 1,
+      "translationFr": "En plus de réserver directement sur le site, les clients entreprise bénéficient d'un embarquement prioritaire.",
+      "explanationFr": "Suivi d'un gérondif (« booking ») → In addition to."
+    },
+    {
+      "id": "mb-conn-091",
+      "part": 5,
+      "theme": "housing-property",
+      "grammarTag": "connector",
+      "subTopic": "addition-purpose",
+      "prompt": "The new lease includes parking. ___, tenants receive access to the rooftop gym.",
+      "choices": [
+        "Because of",
+        "So that",
+        "Furthermore",
+        "In addition to"
+      ],
+      "correctIndex": 2,
+      "translationFr": "Le nouveau bail inclut le stationnement. En outre, les locataires ont accès à la salle de sport sur le toit.",
+      "explanationFr": "En début de phrase + virgule → adverbe d'addition Furthermore (en outre)."
+    },
+    {
+      "id": "mb-conn-092",
+      "part": 5,
+      "theme": "dining-out",
+      "grammarTag": "connector",
+      "subTopic": "addition-purpose",
+      "prompt": "Staff arrived an hour early ___ prepare the private dining room.",
+      "choices": [
+        "in addition to",
+        "whereas",
+        "so that",
+        "so as to"
+      ],
+      "correctIndex": 3,
+      "translationFr": "Le personnel est arrivé une heure en avance afin de préparer la salle à manger privée.",
+      "explanationFr": "Suivi d'un verbe à l'infinitif (« prepare ») → so as to (afin de)."
+    },
+    {
+      "id": "mb-conn-093",
+      "part": 5,
+      "theme": "health",
+      "grammarTag": "connector",
+      "subTopic": "addition-purpose",
+      "prompt": "The workshop covers stress management ___ workplace ergonomics.",
+      "choices": [
+        "as well as",
+        "however",
+        "moreover",
+        "therefore"
+      ],
+      "correctIndex": 0,
+      "translationFr": "L'atelier couvre la gestion du stress ainsi que l'ergonomie au travail.",
+      "explanationFr": "Addition simple entre deux noms → as well as."
+    },
+    {
+      "id": "mb-conn-094",
+      "part": 5,
+      "theme": "entertainment",
+      "grammarTag": "connector",
+      "subTopic": "addition-purpose",
+      "prompt": "Tickets were not only affordable ___ also included a backstage tour.",
+      "choices": [
+        "nor",
+        "but",
+        "and",
+        "or"
+      ],
+      "correctIndex": 1,
+      "translationFr": "Les billets étaient non seulement abordables mais incluaient aussi une visite des coulisses.",
+      "explanationFr": "Structure corrélative : not only ... but also ..."
+    },
+    {
+      "id": "mb-conn-095",
+      "part": 5,
+      "theme": "general-business",
+      "grammarTag": "connector",
+      "subTopic": "addition-purpose",
+      "prompt": "The report analyzes quarterly sales; ___, it outlines next year's hiring plan.",
+      "choices": [
+        "although",
+        "in addition to",
+        "in addition",
+        "due to"
+      ],
+      "correctIndex": 2,
+      "translationFr": "Le rapport analyse les ventes trimestrielles ; de plus, il présente le plan de recrutement de l'an prochain.",
+      "explanationFr": "Adverbe d'addition entre ; et , → in addition (de plus)."
+    },
+    {
+      "id": "mb-conn-096",
+      "part": 5,
+      "theme": "offices",
+      "grammarTag": "connector",
+      "subTopic": "addition-purpose",
+      "prompt": "I forwarded the updated agenda ___ everyone could prepare their remarks.",
+      "choices": [
+        "despite",
+        "in order to",
+        "so as to",
+        "so that"
+      ],
+      "correctIndex": 3,
+      "translationFr": "J'ai transféré l'ordre du jour mis à jour afin que chacun puisse préparer ses remarques.",
+      "explanationFr": "Proposition complète S+V (« everyone could prepare ») → so that (afin que)."
+    },
+    {
+      "id": "mb-conn-097",
+      "part": 5,
+      "theme": "corporate-dev",
+      "grammarTag": "connector",
+      "subTopic": "addition-purpose",
+      "prompt": "___ English, the Tokyo liaison speaks fluent Japanese and Mandarin.",
+      "choices": [
+        "Besides",
+        "Furthermore",
+        "Moreover",
+        "Therefore"
+      ],
+      "correctIndex": 0,
+      "translationFr": "Outre l'anglais, le chargé de liaison de Tokyo parle couramment le japonais et le mandarin.",
+      "explanationFr": "Préposition + nom (« English ») → Besides (outre / en plus de)."
+    },
+    {
+      "id": "mb-conn-098",
+      "part": 5,
+      "theme": "finance-budgeting",
+      "grammarTag": "connector",
+      "subTopic": "addition-purpose",
+      "prompt": "Either the CFO ___ the controller must countersign checks above $25,000.",
+      "choices": [
+        "nor",
+        "or",
+        "and",
+        "but"
+      ],
+      "correctIndex": 1,
+      "translationFr": "Soit le directeur financier soit le contrôleur doit contresigner les chèques supérieurs à 25 000 $.",
+      "explanationFr": "Structure corrélative : either ... or ..."
+    },
+    {
+      "id": "mb-conn-099",
+      "part": 5,
+      "theme": "technical-areas",
+      "grammarTag": "connector",
+      "subTopic": "addition-purpose",
+      "prompt": "The engineers documented every API endpoint ___ speed up future onboarding.",
+      "choices": [
+        "so that",
+        "because of",
+        "in order to",
+        "although"
+      ],
+      "correctIndex": 2,
+      "translationFr": "Les ingénieurs ont documenté chaque endpoint API afin d'accélérer les futures intégrations.",
+      "explanationFr": "Base verbale « speed up » → in order to (afin de)."
+    },
+    {
+      "id": "mb-conn-100",
+      "part": 5,
+      "theme": "purchasing",
+      "grammarTag": "connector",
+      "subTopic": "addition-purpose",
+      "prompt": "The discount applies to both hardware ___ annual maintenance subscriptions.",
+      "choices": [
+        "or",
+        "nor",
+        "but",
+        "and"
+      ],
+      "correctIndex": 3,
+      "translationFr": "La remise s'applique à la fois au matériel et aux abonnements annuels de maintenance.",
+      "explanationFr": "Corrélative obligatoire : both ... and ..."
+    }
+  ]
+}

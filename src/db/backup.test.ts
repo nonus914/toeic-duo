@@ -88,15 +88,18 @@ describe('Dexie JSON Backup (export/import)', () => {
       createdAt: Date.now(),
     });
 
+    const todayKey = new Date();
+    const dateKey = `${todayKey.getFullYear()}-${String(todayKey.getMonth() + 1).padStart(2, '0')}-${String(todayKey.getDate()).padStart(2, '0')}`;
+
     await sourceDb.dailyActivity.put({
-      date: '2026-12-27',
+      date: dateKey,
       xpEarned: 120,
       questionsAnswered: 14,
       frozenUsed: false,
     });
 
     await sourceDb.dailyQuests.put({
-      date: '2026-12-27',
+      date: dateKey,
       quests: [
         {
           id: 'path-module',
@@ -108,6 +111,21 @@ describe('Dexie JSON Backup (export/import)', () => {
       ],
       allCompletedBonusClaimed: false,
       updatedAt: Date.now(),
+    });
+
+    await sourceDb.vocabStatus.put({
+      wordId: 'tsl-0001-mister',
+      status: 'review',
+      updatedAt: Date.now(),
+    });
+
+    await sourceDb.grammarBlitzHistory.put({
+      questionId: 'mb-tense-001',
+      bank: 'tenses',
+      seenCount: 1,
+      correctCount: 1,
+      lastCorrect: true,
+      lastSeenAt: Date.now(),
     });
 
     const srcStats = await sourceDb.userStats.get('singleton');
@@ -134,6 +152,10 @@ describe('Dexie JSON Backup (export/import)', () => {
     expect(await targetDb.explainCache.count()).toBe(1);
     expect(await targetDb.dailyActivity.count()).toBe(1);
     expect(await targetDb.dailyQuests.count()).toBe(1);
+    expect(await targetDb.vocabStatus.count()).toBe(1);
+    expect(await targetDb.grammarBlitzHistory.count()).toBe(1);
+    expect((await targetDb.vocabStatus.get('tsl-0001-mister'))?.status).toBe('review');
+    expect((await targetDb.grammarBlitzHistory.get('mb-tense-001'))?.bank).toBe('tenses');
 
     const importedStats = await targetDb.userStats.get('singleton');
     expect(importedStats?.xpTotal).toBe(120);

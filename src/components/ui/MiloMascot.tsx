@@ -73,11 +73,12 @@ export const ViewportSpeechBubble: React.FC<{
   if (typeof document === 'undefined') return null;
 
   const vw = typeof window !== 'undefined' ? window.innerWidth : 390;
-  const maxBubbleWidth = Math.min(398, vw - 32);
-  const bubbleLeftEdge = (vw - maxBubbleWidth) / 2;
-  const placeBelow = anchor ? anchor.top < 110 : false;
+  const maxBubbleWidth = Math.min(230, vw - 32);
+  const idealLeft = anchor ? anchor.centerX - maxBubbleWidth / 2 : (vw - maxBubbleWidth) / 2;
+  const clampedLeft = Math.max(12, Math.min(vw - maxBubbleWidth - 12, idealLeft));
+  const placeBelow = anchor ? anchor.top < 120 : false;
   const arrowLeft = anchor
-    ? Math.max(20, Math.min(maxBubbleWidth - 20, anchor.centerX - bubbleLeftEdge))
+    ? Math.max(18, Math.min(maxBubbleWidth - 18, anchor.centerX - clampedLeft))
     : maxBubbleWidth / 2;
 
   return createPortal(
@@ -94,19 +95,17 @@ export const ViewportSpeechBubble: React.FC<{
           onClick={onDismiss}
           style={{
             position: 'fixed',
-            left: '16px',
-            right: '16px',
-            maxWidth: '398px',
-            marginInline: 'auto',
-            top: placeBelow ? `${anchor.bottom + 12}px` : undefined,
-            bottom: placeBelow ? undefined : `${window.innerHeight - anchor.top + 12}px`,
+            left: `${clampedLeft}px`,
+            width: `${maxBubbleWidth}px`,
+            top: placeBelow ? `${anchor.bottom + 10}px` : undefined,
+            bottom: placeBelow ? undefined : `${window.innerHeight - anchor.top + 10}px`,
             borderColor,
-            boxShadow: `0 4px 0 ${borderColor}`,
+            boxShadow: `0 3px 0 ${borderColor}`,
           }}
-          className="z-[70] rounded-2xl border-2 bg-white px-4 py-2.5 text-center text-xs font-extrabold leading-snug text-[#3C3C3C] dark:bg-[#1B2B33] dark:text-slate-100"
+          className="z-[70] rounded-2xl border bg-white px-3 py-2 text-center text-[11px] font-extrabold leading-snug text-[#1E293B] dark:border-white/15 dark:bg-[#16232B] dark:text-[#F4F8FB]"
         >
           {accentLabel && (
-            <div className="mb-0.5 text-[10px] font-black uppercase tracking-wider text-[#1899D6] dark:text-[#7ED6FF]">
+            <div className="mb-0.5 text-[10px] font-black uppercase tracking-wider text-[#1CB0F6] dark:text-[#7DD3FC]">
               {accentLabel}
             </div>
           )}
@@ -117,10 +116,10 @@ export const ViewportSpeechBubble: React.FC<{
               left: `${arrowLeft}px`,
               borderColor,
               ...(placeBelow
-                ? { top: '-7px', borderLeftWidth: '2px', borderTopWidth: '2px' }
-                : { bottom: '-7px', borderRightWidth: '2px', borderBottomWidth: '2px' }),
+                ? { top: '-6px', borderLeftWidth: '1px', borderTopWidth: '1px' }
+                : { bottom: '-6px', borderRightWidth: '1px', borderBottomWidth: '1px' }),
             }}
-            className="absolute h-3 w-3 -translate-x-1/2 rotate-45 bg-white dark:bg-[#1B2B33]"
+            className="absolute h-2.5 w-2.5 -translate-x-1/2 rotate-45 bg-white dark:border-white/15 dark:bg-[#16232B]"
           />
         </motion.div>
       )}

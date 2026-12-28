@@ -1,7 +1,18 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { BookOpen, Check, CheckCircle2, ChevronDown, ChevronUp, Crown, Lock, Star, X } from 'lucide-react';
+import {
+  BookOpen,
+  Check,
+  CheckCircle2,
+  ChevronDown,
+  ChevronUp,
+  Crown,
+  Headphones,
+  Lock,
+  Star,
+  X,
+} from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { loadPathUnits } from '../services/contentLoader';
 import { getLocalDateKey, updateUserSettings } from '../db/database';
@@ -9,12 +20,18 @@ import { ensureDailyQuests } from '../engine/dailyQuests';
 import {
   claimUnitChest,
   isUnitChestUnlocked,
-  isXpBoostActive,
   type ChestRewardMeta,
 } from '../engine/chests';
-import { getDaysUntilExam } from '../engine/examCountdown';
 import { isNodeCompleted, isNodeUnlocked, isUnitUnlocked } from '../engine/pathLock';
 import { sfx } from '../engine/sfx';
+import {
+  CHAPTER_META_BY_THEME,
+  PATH_SECTIONS,
+  STEP_LABELS,
+  getSectionForTheme,
+  orderUnitsBySections,
+  type PathSectionId,
+} from '../data/pathSections';
 import type { DailyQuestsRecord, PathNode, PathUnit, UserStatsRecord } from '../types/toeic';
 import { AppIcon } from '../components/ui/AppIcon';
 import {
@@ -33,6 +50,7 @@ export interface PathPageProps {
   onStartNode: (node: PathNode, unit: PathUnit) => void;
   onJumpToUnit: (unit: PathUnit) => void;
   onStartUnitStory?: (unitId: string) => void;
+  onOpenCourseChapter?: (chapterId: string) => void;
   onStartPlacementTest?: () => void;
   onToggleSfx?: () => void;
   onStatsChanged?: () => void;
@@ -40,8 +58,8 @@ export interface PathPageProps {
   onOpenSettings: () => void;
 }
 
-// Bounded S-curve offsets (max ±40px so discs never clip on 375px iPhone SE)
-const S_CURVE_OFFSETS = [0, -30, -40, -16, 22, 38, 12];
+// Bounded S-curve offsets (max ±34px so discs + labels never clip on 375px iPhone SE)
+const S_CURVE_OFFSETS = [0, -32, 26, -8];
 const CAST_CYCLE: ToeicAccent[] = ['US', 'UK', 'CA', 'AU'];
 
 const UNIT_GUIDES: Record<string, string[]> = {
@@ -92,28 +110,78 @@ const TreasureChest: React.FC<{
           ? 'Ouvrir le coffre de récompense'
           : 'Coffre verrouillé — termine les 4 niveaux'
     }
-    className={`group relative flex h-[62px] w-[78px] flex-col items-center justify-center transition-transform active:scale-95 ${
-      unlocked && !opened ? 'animate-duo-float' : !unlocked ? 'opacity-65 grayscale-[35%]' : ''
+    className={`group relative flex h-[58px] w-[76px] flex-col items-center justify-center transition-transform active:scale-95 ${
+      unlocked && !opened ? 'animate-duo-float' : !unlocked ? 'opacity-65 grayscale-[30%]' : ''
     }`}
   >
     <img
       src={opened ? '/assets/icons/chest-open.svg' : '/assets/icons/chest-closed.svg'}
       alt=""
-      className="h-[52px] w-[66px] object-contain drop-shadow-[0_3px_0_rgba(0,0,0,0.1)]"
+      className="h-[48px] w-[62px] object-contain drop-shadow-[0_3px_0_rgba(0,0,0,0.14)]"
       draggable={false}
     />
     {unlocked && !opened && (
-      <span className="absolute -top-2 rounded-full border border-[#E5A800] bg-[#FFC800] px-2 py-0.5 text-[9px] font-black uppercase tracking-wide text-[#4A3200] shadow-[0_2px_0_#C99200]">
+      <span className="absolute -top-2 rounded-full border border-[#E5A800] bg-[#FFC800] px-2 py-0.5 text-[9px] font-black uppercase tracking-wide text-[#4A3200]">
         Ouvrir
       </span>
     )}
     {!unlocked && !opened && (
-      <span className="absolute -bottom-1 inline-flex items-center gap-0.5 rounded-full bg-[#E5E5E5] px-1.5 py-0.5 text-[9px] font-black text-[#666666]">
+      <span className="mt-0.5 inline-flex items-center gap-0.5 rounded-full bg-[#E2E8F0] px-1.5 py-0.5 text-[9px] font-black text-[#475569] dark:bg-[#1F303B] dark:text-[#94A8B8]">
         <Lock className="h-2.5 w-2.5" /> 4/4
       </span>
     )}
   </button>
 );
+
+/** Subtle SVG curved spine linking the 4 chapter nodes */
+const ChapterCurveSpine: React.FC<{ offsets: number[]; color: string; rowCount: number }> = ({
+  offsets,
+  color,
+  rowCount,
+}) => {
+  const rowStep = 122;
+  const height = Math.max(200, (rowCount - 1) * rowStep + 64);
+  const cx = 140;
+  const pts = offsets.map((dx, i) => ({ x: cx + dx, y: 36 + i * rowStep }));
+  let d = '';
+  for (let i = 0; i < pts.length; i += 1) {
+    const p = pts[i];
+    if (i === 0) {
+      d += `M ${p.x} ${p.y}`;
+    } else {
+      const prev = pts[i - 1];
+      const midY = (prev.y + p.y) / 2;
+      d += ` C ${prev.x} ${midY}, ${p.x} ${midY}, ${p.x} ${p.y}`;
+    }
+  }
+  return (
+    <svg
+      width={280}
+      height={height}
+      viewBox={`0 0 280 ${height}`}
+      className="pointer-events-none absolute top-2 left-1/2 -translate-x-1/2"
+      aria-hidden="true"
+    >
+      <path
+        d={d}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="6"
+        strokeLinecap="round"
+        strokeDasharray="10 12"
+        className="text-[#CBD5E1] dark:text-[#233642]"
+      />
+      <path
+        d={d}
+        fill="none"
+        stroke={color}
+        strokeWidth="3"
+        strokeLinecap="round"
+        strokeOpacity="0.32"
+      />
+    </svg>
+  );
+};
 
 export const PathPage: React.FC<PathPageProps> = ({
   userStats,
@@ -122,13 +190,14 @@ export const PathPage: React.FC<PathPageProps> = ({
   onStartNode,
   onJumpToUnit,
   onStartUnitStory,
+  onOpenCourseChapter,
   onStartPlacementTest,
   onToggleSfx,
   onStatsChanged,
   onOpenStats,
   onOpenSettings,
 }) => {
-  const [units, setUnits] = useState<PathUnit[]>([]);
+  const [rawUnits, setRawUnits] = useState<PathUnit[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [selectedNode, setSelectedNode] = useState<SelectedNodeState | null>(null);
@@ -138,13 +207,15 @@ export const PathPage: React.FC<PathPageProps> = ({
   const [chestModal, setChestModal] = useState<ChestRewardMeta | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const [shakingNodeId, setShakingNodeId] = useState<string | null>(null);
+  const [activeSectionId, setActiveSectionId] = useState<PathSectionId>('sec-0');
+  const [activeChapterCode, setActiveChapterCode] = useState<string>('0.1');
 
   useEffect(() => {
     let active = true;
     loadPathUnits()
       .then((data) => {
         if (!active) return;
-        setUnits(data);
+        setRawUnits(data);
         setError(null);
       })
       .catch((err) => {
@@ -158,6 +229,34 @@ export const PathPage: React.FC<PathPageProps> = ({
       active = false;
     };
   }, []);
+
+  const units = useMemo(() => orderUnitsBySections(rawUnits), [rawUnits]);
+
+  // Track visible section & chapter while scrolling for sticky banner + TopAppBar selector
+  useEffect(() => {
+    if (loading || units.length === 0 || typeof IntersectionObserver === 'undefined') return undefined;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        const topEntry = visible[0];
+        if (!topEntry) return;
+        const theme = topEntry.target.getAttribute('data-unit-theme') as PathUnit['theme'] | null;
+        if (!theme) return;
+        const meta = CHAPTER_META_BY_THEME[theme];
+        if (meta) {
+          setActiveSectionId(meta.sectionId);
+          setActiveChapterCode(meta.code);
+        }
+      },
+      { rootMargin: '-96px 0px -65% 0px', threshold: 0.05 },
+    );
+
+    const els = document.querySelectorAll<HTMLElement>('[data-unit-theme]');
+    els.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [loading, units]);
 
   useEffect(() => {
     let active = true;
@@ -208,6 +307,14 @@ export const PathPage: React.FC<PathPageProps> = ({
     }, 2600);
   };
 
+  const handleSelectSection = (sectionId: PathSectionId) => {
+    setActiveSectionId(sectionId);
+    const el = document.querySelector<HTMLElement>(`[data-section-id="${sectionId}"]`);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
   // Find the first unlocked incomplete node
   let activeNodeId: string | null = null;
   for (const unit of units) {
@@ -230,7 +337,7 @@ export const PathPage: React.FC<PathPageProps> = ({
       return;
     }
     if (!unlocked) {
-      showToast('Valide les 4 niveaux de cette unité pour ouvrir ce coffre.');
+      showToast('Valide les 4 niveaux de ce chapitre pour ouvrir ce coffre.');
       return;
     }
 
@@ -256,9 +363,12 @@ export const PathPage: React.FC<PathPageProps> = ({
   const handleTapLockedNode = (nodeId: string) => {
     setShakingNodeId(nodeId);
     setSelectedNode(null);
-    showToast('Milo : termine la leçon précédente avec au moins 1 cœur !');
+    showToast('Termine la leçon précédente avec au moins 1 cœur !');
     window.setTimeout(() => setShakingNodeId((prev) => (prev === nodeId ? null : prev)), 400);
   };
+
+  const activeSectionMeta =
+    PATH_SECTIONS.find((s) => s.id === activeSectionId) ?? PATH_SECTIONS[0];
 
   const renderNodePopover = () => {
     if (typeof document === 'undefined' || !selectedNode) return null;
@@ -267,7 +377,7 @@ export const PathPage: React.FC<PathPageProps> = ({
     const bestScore = completedNodes[node.id];
     const vw = typeof window !== 'undefined' ? window.innerWidth : 390;
     const vh = typeof window !== 'undefined' ? window.innerHeight : 844;
-    const maxWidth = Math.min(360, vw - 32);
+    const maxWidth = Math.min(340, vw - 32);
     const leftEdge = (vw - maxWidth) / 2;
     const arrowLeft = Math.max(24, Math.min(maxWidth - 24, anchorRect.centerX - leftEdge));
     const placeAbove = anchorRect.bottom + 180 > vh - 80;
@@ -285,14 +395,14 @@ export const PathPage: React.FC<PathPageProps> = ({
             position: 'fixed',
             left: '16px',
             right: '16px',
-            maxWidth: '360px',
+            maxWidth: '340px',
             marginInline: 'auto',
             top: placeAbove ? undefined : `${anchorRect.bottom + 14}px`,
             bottom: placeAbove ? `${vh - anchorRect.top + 14}px` : undefined,
             backgroundColor: unit.color,
             borderBottomColor: unit.shadowColor,
           }}
-          className="rounded-2xl border-b-[5px] p-4 text-white shadow-xl"
+          className="rounded-2xl border-b-[4px] p-4 text-white shadow-xl"
         >
           <span
             aria-hidden="true"
@@ -303,18 +413,18 @@ export const PathPage: React.FC<PathPageProps> = ({
             }}
             className="absolute h-3.5 w-3.5 -translate-x-1/2 rotate-45"
           />
-          <h3 className="text-base font-black leading-tight">{node.title}</h3>
-          <p className="mt-0.5 text-xs font-bold text-white/90">
-            Leçon {indexInUnit + 1} sur {unit.nodes.length}
+          <div className="text-[10px] font-bold uppercase tracking-wider text-white/85">
+            {STEP_LABELS[indexInUnit] ?? `Étape ${indexInUnit + 1}`}
             {bestScore !== undefined ? ` · Record ${bestScore}%` : ''}
-          </p>
+          </div>
+          <h3 className="mt-0.5 text-base font-black leading-tight">{node.title}</h3>
           <button
             type="button"
             onClick={() => {
               setSelectedNode(null);
               onStartNode(node, unit);
             }}
-            className="mt-3 flex min-h-[44px] w-full items-center justify-center rounded-xl bg-white px-4 text-xs font-black uppercase tracking-wider shadow-[0_4px_0_rgba(0,0,0,0.16)] transition-transform active:translate-y-[3px] active:shadow-[0_1px_0_rgba(0,0,0,0.16)]"
+            className="mt-3 flex min-h-[44px] w-full items-center justify-center rounded-xl bg-white px-4 text-xs font-black uppercase tracking-wider shadow-[0_3px_0_rgba(0,0,0,0.16)] transition-transform active:translate-y-[2px]"
             style={{ color: unit.color }}
           >
             Commencer +20 XP
@@ -327,17 +437,41 @@ export const PathPage: React.FC<PathPageProps> = ({
 
   return (
     <div
-      className="mx-auto flex w-full max-w-[430px] flex-col bg-white pb-28 dark:bg-[#131F24]"
+      className="mx-auto flex w-full max-w-[430px] flex-col bg-[#F7F9FB] pb-28 dark:bg-[#0E171D]"
       onClick={() => {
         if (selectedNode) setSelectedNode(null);
       }}
     >
       <TopAppBar
         userStats={userStats}
+        activeSectionId={activeSectionId}
+        sectionUnits={units}
+        onSelectSection={handleSelectSection}
         onOpenStats={onOpenStats}
         onOpenSettings={onOpenSettings}
         onToggleSfx={onToggleSfx}
       />
+
+      {/* Discreet sticky section & chapter indicator */}
+      {!loading && units.length > 0 && (
+        <div
+          data-testid="sticky-section-banner"
+          className="sticky top-[calc(54px+env(safe-area-inset-top,0px))] z-20 border-b border-[#E2E8F0] bg-[#F7F9FB]/92 px-4 py-1.5 backdrop-blur-md dark:border-white/[0.06] dark:bg-[#0E171D]/92"
+        >
+          <div className="flex items-center justify-between gap-2 text-[11px] font-bold">
+            <span className="inline-flex items-center gap-1.5 uppercase tracking-wider text-[#64748B] dark:text-[#94A8B8]">
+              <span
+                className="h-2 w-2 rounded-full"
+                style={{ backgroundColor: activeSectionMeta.color }}
+              />
+              {activeSectionMeta.badge} · Chapitre {activeChapterCode}
+            </span>
+            <span className="font-mono text-[10px] font-bold text-[#64748B] dark:text-[#94A8B8]">
+              {activeSectionMeta.cefr}
+            </span>
+          </div>
+        </div>
+      )}
 
       <AnimatePresence>
         {toast && (
@@ -346,54 +480,14 @@ export const PathPage: React.FC<PathPageProps> = ({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             role="status"
-            className="fixed left-4 right-4 top-20 z-50 mx-auto max-w-[360px] rounded-2xl border-2 border-[#E5A800] bg-[#FFC800] px-4 py-2.5 text-center text-xs font-black text-[#4A3200] shadow-[0_4px_0_#E5A800]"
+            className="fixed left-4 right-4 top-20 z-50 mx-auto max-w-[340px] rounded-2xl border border-[#E5A800] bg-[#FFC800] px-4 py-2.5 text-center text-xs font-black text-[#4A3200] shadow-lg"
           >
             {toast}
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* Countdown J-XX & active bonuses strip */}
-      {(() => {
-        const daysLeft = getDaysUntilExam(userStats?.examDate);
-        const freezes = userStats?.streakFreezes ?? 0;
-        const shields = userStats?.shieldHearts ?? 0;
-        const boostOn = isXpBoostActive(userStats);
-        if (daysLeft === null && freezes === 0 && shields === 0 && !boostOn) return null;
-        return (
-          <div className="mx-4 mt-3 flex flex-wrap items-center gap-1.5">
-            {daysLeft !== null && (
-              <span
-                data-testid="exam-countdown-badge"
-                className="inline-flex items-center gap-1 rounded-full border-2 border-[#1CB0F6] bg-[#DDF4FF] px-2.5 py-1 font-mono text-[11px] font-black text-[#1899D6]"
-              >
-                <AppIcon name="clock" size={14} />
-                {daysLeft === 0 ? "Jour J !" : `J-${daysLeft}`}
-              </span>
-            )}
-            {freezes > 0 && (
-              <span className="inline-flex items-center gap-1 rounded-full border-2 border-[#84D8FF] bg-white px-2.5 py-1 text-[11px] font-black text-[#1899D6] dark:border-[#1CB0F6]/50 dark:bg-[#1B2B32] dark:text-[#7DD3FC]">
-                <AppIcon name="shield" size={14} />
-                {freezes} gel{freezes > 1 ? 's' : ''}
-              </span>
-            )}
-            {shields > 0 && (
-              <span className="inline-flex items-center gap-1 rounded-full border-2 border-[#FF4B4B]/40 bg-white px-2.5 py-1 text-[11px] font-black text-[#C82323] dark:border-[#FF4B4B]/50 dark:bg-[#1B2B32] dark:text-[#FF8A8A]">
-                <AppIcon name="heart" size={14} />
-                {shields} bouclier{shields > 1 ? 's' : ''}
-              </span>
-            )}
-            {boostOn && (
-              <span className="inline-flex items-center gap-1 rounded-full border-2 border-[#FFC800] bg-[#FFF3D6] px-2.5 py-1 text-[11px] font-black text-[#C76C00]">
-                <AppIcon name="bolt" size={14} />
-                XP ×2
-              </span>
-            )}
-          </div>
-        );
-      })()}
-
-      {/* Collapsible Daily Quests card (ultra-compact 1-line bar by default so Unit 0 + first node sit above fold on iPhone SE) */}
+      {/* Collapsible Daily Quests card (ultra-compact 1-line bar by default) */}
       {(() => {
         const quests = questsRecord?.quests ?? [];
         const doneTotal = quests.filter((q) => q.completed).length;
@@ -402,7 +496,7 @@ export const PathPage: React.FC<PathPageProps> = ({
         return (
           <section
             data-testid="daily-quests-card"
-            className="mx-4 mt-2.5 border-[#FFC800] bg-[#FFF8DC] px-3 py-1.5 duo-card dark:border-[#B8860B] dark:bg-[#2A2312]"
+            className="mx-4 mt-3 duo-card px-3 py-1.5"
           >
             <button
               type="button"
@@ -410,7 +504,7 @@ export const PathPage: React.FC<PathPageProps> = ({
               aria-expanded={questsExpanded}
               className="flex min-h-[38px] w-full items-center justify-between gap-2 text-left"
             >
-              <div className="flex min-w-0 items-center gap-1.5 text-xs font-black tracking-tight text-[#7A5200] dark:text-[#FFDE7A]">
+              <div className="flex min-w-0 items-center gap-1.5 text-xs font-extrabold text-[#1E293B] dark:text-[#F4F8FB]">
                 <AppIcon name="flame" size={16} />
                 <span className="truncate">Quêtes du jour · {doneTotal}/3</span>
               </div>
@@ -424,14 +518,14 @@ export const PathPage: React.FC<PathPageProps> = ({
                   />
                 </div>
                 {allClaimed && (
-                  <span className="rounded-full bg-[#58CC02] px-2 py-0.5 text-[10px] font-black text-white">
+                  <span className="rounded-md bg-[#58CC02] px-1.5 py-0.5 text-[10px] font-black text-white">
                     +50 XP
                   </span>
                 )}
                 {questsExpanded ? (
-                  <ChevronUp className="h-4 w-4 text-[#7A5200] dark:text-[#FFDE7A]" />
+                  <ChevronUp className="h-4 w-4 text-[#64748B] dark:text-[#94A8B8]" />
                 ) : (
-                  <ChevronDown className="h-4 w-4 text-[#7A5200] dark:text-[#FFDE7A]" />
+                  <ChevronDown className="h-4 w-4 text-[#64748B] dark:text-[#94A8B8]" />
                 )}
               </div>
             </button>
@@ -443,10 +537,10 @@ export const PathPage: React.FC<PathPageProps> = ({
                   return (
                     <div
                       key={q.id}
-                      className={`rounded-xl border-2 px-3 py-2 ${
+                      className={`rounded-xl border px-3 py-2 ${
                         q.completed
-                          ? 'border-[#58CC02] bg-[#E8F9D4] dark:bg-[#193017]'
-                          : 'border-[#E5E5E5] bg-white dark:border-[#3A4D56] dark:bg-[#1B2B33]'
+                          ? 'border-[#58CC02]/50 bg-[#E8F9D4] dark:border-[#58CC02]/40 dark:bg-[#193017]'
+                          : 'border-[#E2E8F0] bg-[#F7F9FB] dark:border-white/[0.08] dark:bg-[#1F303B]'
                       }`}
                     >
                       <div className="mb-1.5 flex items-center justify-between gap-2">
@@ -454,12 +548,12 @@ export const PathPage: React.FC<PathPageProps> = ({
                           className={`min-w-0 text-xs font-extrabold leading-tight ${
                             q.completed
                               ? 'text-[#2D6803] dark:text-[#9BEF57]'
-                              : 'text-[#3C3C3C] dark:text-slate-100'
+                              : 'text-[#1E293B] dark:text-[#F4F8FB]'
                           }`}
                         >
                           {q.titleFr}
                         </span>
-                        <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[11px] font-black text-[#777777] dark:text-slate-300">
+                        <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[11px] font-black text-[#64748B] dark:text-[#94A8B8]">
                           {q.completed && <CheckCircle2 className="h-3.5 w-3.5 text-[#46A302]" />}
                           {Math.min(q.target, q.progress)}/{q.target}
                         </span>
@@ -477,7 +571,7 @@ export const PathPage: React.FC<PathPageProps> = ({
                   <button
                     type="button"
                     onClick={onStartPlacementTest}
-                    className="min-h-[44px] w-full rounded-2xl border-2 border-b-[3px] border-[#84D8FF] bg-[#DDF4FF] px-3 py-2 text-xs font-black text-[#1899D6] transition-transform active:translate-y-[2px] active:border-b-2 dark:border-[#1CB0F6]/50 dark:bg-sky-950/50 dark:text-[#7ED6FF]"
+                    className="min-h-[42px] w-full rounded-xl border border-[#84D8FF] bg-[#EAF7FF] px-3 py-2 text-xs font-black text-[#0284C7] dark:border-[#1CB0F6]/40 dark:bg-[#1F303B] dark:text-[#7DD3FC]"
                   >
                     Test de placement express (5 min)
                   </button>
@@ -488,19 +582,19 @@ export const PathPage: React.FC<PathPageProps> = ({
         );
       })()}
 
-      {/* All 14 units stacked on a single continuous vertical scroll page (60fps native scroll) */}
-      <main className="flex flex-col gap-8 px-4 pt-4">
+      {/* All 4 Sections & 14 Chapters on one smooth vertical scroll */}
+      <main className="flex flex-col gap-6 px-4 pt-4">
         {loading && (
           <div className="flex flex-col items-center justify-center gap-3 py-16">
-            <MiloMascot mood="thinking" size={110} />
-            <p className="text-sm font-extrabold text-[#777777] dark:text-slate-400">
+            <MiloMascot mood="thinking" size={104} />
+            <p className="text-sm font-extrabold text-[#64748B] dark:text-[#94A8B8]">
               Préparation de ton parcours…
             </p>
           </div>
         )}
 
         {error && (
-          <div className="duo-card border-[#FF4B4B] bg-[#FFECEC] p-4 text-center text-sm font-extrabold text-[#C82323]">
+          <div className="duo-card border-[#FF4B4B] bg-[#FFECEC] p-4 text-center text-sm font-extrabold text-[#C82323] dark:bg-[#331B1E] dark:text-[#FF8A8A]">
             {error}
           </div>
         )}
@@ -515,168 +609,253 @@ export const PathPage: React.FC<PathPageProps> = ({
             const unitPct =
               unit.nodes.length > 0 ? Math.round((doneCount / unit.nodes.length) * 100) : 0;
             const castAccent = CAST_CYCLE[unitIndex % CAST_CYCLE.length];
+            const chapterMeta = CHAPTER_META_BY_THEME[unit.theme] ?? {
+              sectionId: 'sec-1' as PathSectionId,
+              code: `${unitIndex}.1`,
+              titleFr: unit.titleFr,
+              subtitleFr: unit.descriptionFr,
+              cefr: unit.cefrTier ?? 'B1',
+              courseChapterId: 'ch-1-1',
+            };
+            const secMeta = getSectionForTheme(unit.theme);
+            const prevSecId =
+              unitIndex > 0 ? getSectionForTheme(units[unitIndex - 1].theme).id : null;
+            const isSectionStart = secMeta.id !== prevSecId;
+            const hasActiveInUnit = unit.nodes.some((n) => n.id === activeNodeId);
 
             return (
-              <section
-                key={unit.theme}
-                data-unit-theme={unit.theme}
-                aria-label={unit.titleFr}
-                style={{
-                  contentVisibility: 'auto',
-                  containIntrinsicSize: '1px 520px',
-                }}
-                className={`flex flex-col scroll-mt-20 rounded-3xl transition-shadow ${
-                  focusUnitTheme === unit.theme ? 'p-1 ring-4 ring-[#FFC800]/70' : ''
-                }`}
-              >
-                {/* Jump ahead button above locked units */}
-                {!unitUnlocked && unitIndex > 0 && (
-                  <div className="mb-3 flex justify-center">
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        onJumpToUnit(unit);
-                      }}
-                      className="inline-flex min-h-[40px] items-center gap-1.5 rounded-2xl border-2 border-b-[4px] border-[#84D8FF] bg-[#DDF4FF] px-4 py-1.5 text-xs font-black uppercase tracking-wide text-[#1899D6] transition-transform active:translate-y-[2px] active:border-b-2"
-                    >
-                      Passer ici ? · Test éclair
-                    </button>
+              <React.Fragment key={unit.theme}>
+                {/* Section Divider Header */}
+                {isSectionStart && (
+                  <div
+                    data-section-id={secMeta.id}
+                    className="scroll-mt-28 pt-2 pb-1"
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <span
+                        className="h-2.5 w-2.5 shrink-0 rounded-full"
+                        style={{ backgroundColor: secMeta.color }}
+                      />
+                      <span
+                        className="text-[11px] font-black uppercase tracking-wider"
+                        style={{ color: secMeta.color }}
+                      >
+                        {secMeta.badge} · {secMeta.cefr}
+                      </span>
+                      <div className="h-px flex-1 bg-[#E2E8F0] dark:bg-white/[0.08]" />
+                    </div>
+                    <h2 className="mt-1 text-base font-black leading-snug text-[#1E293B] dark:text-[#F4F8FB]">
+                      {secMeta.titleFr}
+                    </h2>
+                    <p className="text-xs font-semibold text-[#64748B] dark:text-[#94A8B8]">
+                      {secMeta.subtitleFr}
+                    </p>
                   </div>
                 )}
 
-                {/* Compact 3D unit banner with progress bar & GUIDE button */}
-                <div
-                  className={`mb-7 flex flex-col gap-2.5 rounded-2xl border-b-[5px] px-4 py-3 text-white ${
-                    !unitUnlocked ? 'opacity-90' : ''
-                  }`}
+                <section
+                  data-unit-theme={unit.theme}
+                  aria-label={chapterMeta.titleFr}
                   style={{
-                    backgroundColor: unitUnlocked ? unit.color : '#94A3B8',
-                    borderBottomColor: unitUnlocked ? unit.shadowColor : '#64748B',
+                    contentVisibility: 'auto',
+                    containIntrinsicSize: '1px 640px',
                   }}
+                  className={`flex flex-col scroll-mt-28 rounded-2xl transition-shadow ${
+                    focusUnitTheme === unit.theme ? 'p-1 ring-4 ring-[#FFC800]/60' : ''
+                  }`}
                 >
-                  <div className="flex items-center justify-between gap-2.5">
-                    <div className="flex min-w-0 items-center gap-2.5">
-                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white/90 shadow-[0_2px_0_rgba(0,0,0,0.12)]">
-                        <BusinessIllustration
-                          name={UNIT_ILLUSTRATION_MAP[unit.theme] ?? 'briefcase'}
-                          size={36}
-                        />
-                      </span>
-                      <div className="min-w-0">
-                        <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-white/90">
-                          <span>
-                            {unit.theme === 'foundations' ? 'Unité 0' : `Unité ${unitIndex}`}
-                          </span>
-                          {unit.cefrTier && (
-                            <span className="rounded-full bg-white/25 px-2 py-0.5 text-[9px] font-black">
-                              {unit.cefrTier}
-                            </span>
-                          )}
-                        </div>
-                        <h2 className="truncate text-lg font-black leading-tight">{unit.titleFr}</h2>
-                      </div>
-                    </div>
-                    <div className="flex shrink-0 items-center gap-1.5">
-                      {unitUnlocked && onStartUnitStory && (
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            onStartUnitStory(unit.unitId ?? unit.theme);
-                          }}
-                          className="flex min-h-[44px] items-center rounded-xl border-2 border-b-[4px] border-white/35 bg-white/15 px-2.5 text-[10px] font-black uppercase tracking-wide text-white transition-transform active:translate-y-[2px] active:border-b-2"
-                          aria-label={`Ouvrir la story de ${unit.titleFr}`}
-                        >
-                          Story
-                        </button>
-                      )}
+                  {/* Discreet dark-mode-native jump button above locked chapters */}
+                  {!unitUnlocked && unitIndex > 0 && (
+                    <div className="mb-3 flex justify-center">
                       <button
                         type="button"
                         onClick={(e) => {
                           e.stopPropagation();
-                          setGuideUnit(unit);
+                          onJumpToUnit(unit);
                         }}
-                        className="flex min-h-[44px] shrink-0 items-center gap-1 rounded-xl border-2 border-b-[4px] border-white/35 bg-black/10 px-2.5 py-1.5 text-[11px] font-black uppercase tracking-wide text-white transition-transform active:translate-y-[2px] active:border-b-2"
-                        aria-label={`Ouvrir le guide de ${unit.titleFr}`}
+                        className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-[#CBD5E1] bg-white px-3.5 py-1.5 text-[11px] font-black uppercase tracking-wide text-[#0284C7] transition-transform active:translate-y-[1px] dark:border-[#2E4654] dark:bg-[#1F303B] dark:text-sky-400"
                       >
-                        <BookOpen className="h-4 w-4" />
-                        Guide
+                        Passer ici ? · Test éclair
                       </button>
                     </div>
-                  </div>
+                  )}
 
-                  {/* Integrated unit progress bar */}
-                  <div className="flex items-center gap-2">
-                    <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-black/20">
-                      <div
-                        className="h-full rounded-full bg-white transition-all duration-300"
-                        style={{ width: `${unitPct}%` }}
-                      />
+                  {/* Zero-truncation 3-row Chapter Header Card */}
+                  <div className="duo-card overflow-hidden">
+                    <div
+                      className="h-1.5 w-full"
+                      style={{
+                        backgroundColor: unitUnlocked ? unit.color : '#64748B',
+                      }}
+                    />
+                    <div className="p-3.5 space-y-2.5">
+                      {/* Row 1: Chapter badge + CEFR + Progress count */}
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-2">
+                          <span
+                            className="rounded-lg px-2 py-0.5 text-[10px] font-black uppercase tracking-wider text-white"
+                            style={{
+                              backgroundColor: unitUnlocked ? unit.color : '#475569',
+                            }}
+                          >
+                            Chapitre {chapterMeta.code}
+                          </span>
+                          <span className="rounded-md border border-[#E2E8F0] bg-[#F1F5F9] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#64748B] dark:border-white/10 dark:bg-[#1F303B] dark:text-[#94A8B8]">
+                            {chapterMeta.cefr}
+                          </span>
+                        </div>
+                        <span className="font-mono text-xs font-black text-[#64748B] dark:text-[#94A8B8]">
+                          {doneCount}/{unit.nodes.length}
+                        </span>
+                      </div>
+
+                      {/* Row 2: FULL title (never truncated!) + subtitle + icon */}
+                      <div className="flex items-start gap-3">
+                        <div className="min-w-0 flex-1">
+                          <h3
+                            data-testid={`chapter-title-${unit.theme}`}
+                            className="text-[17px] font-black leading-snug text-[#1E293B] dark:text-[#F4F8FB]"
+                          >
+                            {chapterMeta.titleFr}
+                          </h3>
+                          <p className="mt-0.5 text-xs font-semibold leading-snug text-[#64748B] dark:text-[#94A8B8]">
+                            {chapterMeta.subtitleFr}
+                          </p>
+                        </div>
+                        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#E2E8F0] bg-[#F7F9FB] dark:border-white/10 dark:bg-[#1F303B]">
+                          <BusinessIllustration
+                            name={UNIT_ILLUSTRATION_MAP[unit.theme] ?? 'briefcase'}
+                            size={34}
+                          />
+                        </span>
+                      </div>
+
+                      {/* Slim progress bar */}
+                      <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#E2E8F0] dark:bg-white/10">
+                        <div
+                          className="h-full rounded-full transition-all duration-300"
+                          style={{
+                            width: `${unitPct}%`,
+                            backgroundColor: unitUnlocked ? unit.color : '#64748B',
+                          }}
+                        />
+                      </div>
+
+                      {/* Row 3: Integrated balanced action footer */}
+                      <div className="grid grid-cols-2 gap-2 pt-0.5">
+                        <button
+                          type="button"
+                          data-testid={`chapter-course-btn-${unit.theme}`}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            if (onOpenCourseChapter) {
+                              onOpenCourseChapter(chapterMeta.courseChapterId);
+                            } else {
+                              setGuideUnit(unit);
+                            }
+                          }}
+                          className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-[#F1F5F9] px-2.5 text-xs font-extrabold text-[#1E293B] transition-transform active:translate-y-[1px] dark:border-white/10 dark:bg-[#1F303B] dark:text-[#F4F8FB]"
+                        >
+                          <BookOpen className="h-3.5 w-3.5 shrink-0" />
+                          Lire le cours
+                        </button>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            if (onStartUnitStory) {
+                              onStartUnitStory(unit.unitId ?? unit.theme);
+                            } else {
+                              setGuideUnit(unit);
+                            }
+                          }}
+                          className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-[#F1F5F9] px-2.5 text-xs font-extrabold text-[#1E293B] transition-transform active:translate-y-[1px] dark:border-white/10 dark:bg-[#1F303B] dark:text-[#F4F8FB]"
+                        >
+                          <Headphones className="h-3.5 w-3.5 shrink-0" />
+                          Story audio
+                        </button>
+                      </div>
                     </div>
-                    <span className="shrink-0 font-mono text-[11px] font-black text-white/95">
-                      {doneCount}/{unit.nodes.length}
-                    </span>
                   </div>
-                </div>
 
-                {/* S-curve 3D discs + treasure chest + Milo & cast characters inside safe margins */}
-                <div className="relative flex flex-col items-center gap-7 py-2">
-                  {/* Alternate Milo (even units) and CastCharacter (odd units) safely inset */}
+                  {/* Smooth S-curve path with SVG connector spine, step labels & zero COMMENCER overlap */}
                   <div
-                    className={`pointer-events-auto absolute top-[104px] z-10 ${
-                      unitIndex % 2 === 0 ? 'right-2' : 'left-2'
+                    className={`relative flex flex-col items-center gap-8 pb-2 ${
+                      hasActiveInUnit && unit.nodes[0]?.id === activeNodeId ? 'pt-14' : 'pt-6'
                     }`}
                   >
-                    {unitIndex % 2 === 0 ? (
-                      <MiloMascot
-                        mood={unitIndex === 0 ? 'idle' : 'celebrate'}
-                        size={86}
-                        interactive
-                        animateIdle={false}
-                      />
-                    ) : (
-                      <CastCharacter accent={castAccent} size={66} interactive animateIdle={false} />
-                    )}
-                  </div>
+                    <ChapterCurveSpine
+                      offsets={S_CURVE_OFFSETS.slice(0, unit.nodes.length)}
+                      color={unitUnlocked ? unit.color : '#64748B'}
+                      rowCount={unit.nodes.length}
+                    />
 
-                  {unit.nodes.map((node, nodeIdx) => {
-                    const offset =
-                      S_CURVE_OFFSETS[(unitIndex * 3 + nodeIdx) % S_CURVE_OFFSETS.length];
-                    const bestScore = completedNodes[node.id];
-                    const isPassed = bestScore !== undefined && isNodeCompleted(completedNodes, node.id);
-                    const isUnlocked = isNodeUnlocked(units, node.id, completedNodes, unlockedUnits);
-                    const isActive = node.id === activeNodeId;
-                    const isBoss = node.kind === 'boss';
-                    const isSelected = selectedNode?.node.id === node.id;
-                    const isShaking = shakingNodeId === node.id;
+                    {/* Milo / Cast positioned safely in opposite side margin */}
+                    <div
+                      className={`pointer-events-auto absolute top-[150px] z-10 ${
+                        unitIndex % 2 === 0 ? 'right-1' : 'left-1'
+                      }`}
+                    >
+                      {unitIndex % 2 === 0 ? (
+                        <MiloMascot
+                          mood={unitIndex === 0 ? 'idle' : 'celebrate'}
+                          size={72}
+                          interactive
+                          animateIdle={false}
+                        />
+                      ) : (
+                        <CastCharacter accent={castAccent} size={58} interactive animateIdle={false} />
+                      )}
+                    </div>
 
-                    const discBg = isPassed ? '#FFC800' : isActive ? unit.color : '#E5E5E5';
-                    const discShadow = isPassed
-                      ? '#E5A800'
-                      : isActive
-                        ? unit.shadowColor
-                        : '#AFAFAF';
-                    const iconColor = isPassed || isActive ? '#FFFFFF' : '#94A3B8';
+                    {unit.nodes.map((node, nodeIdx) => {
+                      const offset = S_CURVE_OFFSETS[nodeIdx % S_CURVE_OFFSETS.length];
+                      const bestScore = completedNodes[node.id];
+                      const isPassed =
+                        bestScore !== undefined && isNodeCompleted(completedNodes, node.id);
+                      const isUnlocked = isNodeUnlocked(
+                        units,
+                        node.id,
+                        completedNodes,
+                        unlockedUnits,
+                      );
+                      const isActive = node.id === activeNodeId;
+                      const isBoss = node.kind === 'boss';
+                      const isSelected = selectedNode?.node.id === node.id;
+                      const isShaking = shakingNodeId === node.id;
 
-                    return (
-                      <React.Fragment key={node.id}>
+                      const discBg = isPassed ? '#FFC800' : isActive ? unit.color : '#E2E8F0';
+                      const discBgDark = isPassed
+                        ? '#FFC800'
+                        : isActive
+                          ? unit.color
+                          : undefined;
+                      const discShadow = isPassed
+                        ? '#D99E00'
+                        : isActive
+                          ? unit.shadowColor
+                          : '#94A3B8';
+                      const iconColor = isPassed || isActive ? '#FFFFFF' : '#64748B';
+
+                      return (
                         <div
+                          key={node.id}
                           className={`relative flex flex-col items-center justify-center ${
-                            isSelected ? 'z-30' : 'z-10'
-                          } ${isShaking ? 'animate-duo-shake' : ''}`}
+                            isActive && nodeIdx > 0 ? 'mt-8' : ''
+                          } ${isSelected ? 'z-30' : 'z-10'} ${isShaking ? 'animate-duo-shake' : ''}`}
                           style={{ transform: `translateX(${offset}px)` }}
                           onClick={(e) => e.stopPropagation()}
                         >
-                          {/* Floating bouncing COMMENCER bubble above active node */}
+                          {/* Floating bouncing COMMENCER bubble with generous clearance */}
                           {isActive && !isSelected && (
                             <div
-                              className="animate-duo-float pointer-events-none absolute -top-12 left-1/2 z-20 whitespace-nowrap rounded-xl border-2 border-[#E5E5E5] bg-white px-3 py-1.5 text-[11px] font-black uppercase tracking-wider shadow-[0_3px_0_#E5E5E5] dark:border-[#2B3E47] dark:bg-[#1B2B33] dark:shadow-[0_3px_0_#0F191E]"
+                              data-testid="active-start-bubble"
+                              className="animate-duo-float pointer-events-none absolute -top-12 left-1/2 z-20 whitespace-nowrap rounded-xl border border-[#E2E8F0] bg-white px-3 py-1.5 text-[11px] font-black uppercase tracking-wider shadow-[0_3px_0_#CBD5E1] dark:border-white/15 dark:bg-[#16232B] dark:shadow-[0_3px_0_#0A1116]"
                               style={{ color: unit.color }}
                             >
                               Commencer
                               <span
-                                className="absolute -bottom-[7px] left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 border-b-2 border-r-2 border-[#E5E5E5] bg-white dark:border-[#2B3E47] dark:bg-[#1B2B33]"
+                                className="absolute -bottom-[6px] left-1/2 h-2.5 w-2.5 -translate-x-1/2 rotate-45 border-b border-r border-[#E2E8F0] bg-white dark:border-white/15 dark:bg-[#16232B]"
                                 aria-hidden="true"
                               />
                             </div>
@@ -686,41 +865,43 @@ export const PathPage: React.FC<PathPageProps> = ({
                           <div className="relative flex items-center justify-center">
                             {isActive && (
                               <svg
-                                width="92"
-                                height="86"
-                                viewBox="0 0 92 86"
+                                width="88"
+                                height="82"
+                                viewBox="0 0 88 82"
                                 className="pointer-events-none absolute"
                                 aria-hidden="true"
                               >
                                 <ellipse
-                                  cx="46"
-                                  cy="43"
-                                  rx="40"
-                                  ry="37"
+                                  cx="44"
+                                  cy="41"
+                                  rx="39"
+                                  ry="36"
                                   fill="none"
-                                  stroke="#E5E5E5"
-                                  strokeWidth="7"
+                                  stroke="currentColor"
+                                  strokeWidth="6"
+                                  className="text-[#E2E8F0] dark:text-[#1F303B]"
                                 />
                                 <ellipse
-                                  cx="46"
-                                  cy="43"
-                                  rx="40"
-                                  ry="37"
+                                  cx="44"
+                                  cy="41"
+                                  rx="39"
+                                  ry="36"
                                   fill="none"
                                   stroke={unit.color}
-                                  strokeWidth="7"
+                                  strokeWidth="6"
                                   strokeLinecap="round"
                                   pathLength="100"
                                   strokeDasharray="100"
-                                  strokeDashoffset={100 - Math.max(22, unitPct)}
-                                  transform="rotate(-90 46 43)"
-                                  opacity="0.45"
+                                  strokeDashoffset={100 - Math.max(24, unitPct)}
+                                  transform="rotate(-90 44 41)"
+                                  opacity="0.7"
                                 />
                               </svg>
                             )}
 
                             <button
                               type="button"
+                              data-path-node={node.id}
                               onClick={(e) => {
                                 e.stopPropagation();
                                 if (!isUnlocked) {
@@ -743,47 +924,53 @@ export const PathPage: React.FC<PathPageProps> = ({
                                       },
                                 );
                               }}
-                              aria-label={`${unit.titleFr} — ${node.title}${isUnlocked ? '' : ' (verrouillé)'}`}
-                              className="relative flex h-[64px] w-[70px] items-center justify-center rounded-full transition-transform duration-100 active:translate-y-[5px]"
+                              aria-label={`${chapterMeta.titleFr} — ${node.title}${isUnlocked ? '' : ' (verrouillé)'}`}
+                              className={`relative flex h-[60px] w-[66px] items-center justify-center rounded-full transition-transform duration-100 active:translate-y-[4px] ${
+                                !isPassed && !isActive ? 'dark:!bg-[#1F303B]' : ''
+                              }`}
                               style={{
-                                backgroundColor: discBg,
+                                backgroundColor: discBgDark ?? discBg,
                                 color: iconColor,
-                                boxShadow: `0 7px 0 ${discShadow}`,
+                                boxShadow: `0 6px 0 ${!isPassed && !isActive ? '#0A1116' : discShadow}`,
                               }}
                             >
                               <span
-                                className="pointer-events-none absolute top-[6px] h-[7px] w-[26px] rounded-full bg-white/30"
+                                className="pointer-events-none absolute top-[6px] h-[6px] w-[24px] rounded-full bg-white/30"
                                 aria-hidden="true"
                               />
                               {isPassed ? (
-                                <Check className="h-8 w-8 stroke-[3.5]" />
+                                <Check className="h-7 w-7 stroke-[3.5]" />
                               ) : !isUnlocked ? (
-                                <Lock className="h-7 w-7 stroke-[2.6]" />
+                                <Lock className="h-6 w-6 stroke-[2.5] dark:text-[#64748B]" />
                               ) : isBoss ? (
-                                <Crown className="h-8 w-8" />
+                                <Crown className="h-7 w-7" />
                               ) : (
                                 <Star
-                                  className={`h-8 w-8 ${isActive ? 'fill-white' : 'fill-[#AFAFAF]/30'}`}
+                                  className={`h-7 w-7 ${isActive ? 'fill-white' : 'fill-current opacity-50'}`}
                                 />
                               )}
                             </button>
                           </div>
+
+                          {/* Compact step label */}
+                          <span className="mt-2 rounded-full border border-[#E2E8F0] bg-white/95 px-2.5 py-0.5 text-[10px] font-bold text-[#475569] dark:border-white/[0.08] dark:bg-[#16232B] dark:text-[#94A8B8]">
+                            {STEP_LABELS[nodeIdx] ?? `${nodeIdx + 1}. Leçon`}
+                          </span>
                         </div>
+                      );
+                    })}
 
-                      </React.Fragment>
-                    );
-                  })}
-
-                  {/* Reward chest at the end of each unit (unlocked after 4/4 levels) */}
-                  <div className="mt-1 flex flex-col items-center justify-center">
-                    <TreasureChest
-                      opened={Boolean(userStats?.openedChests?.[unit.theme])}
-                      unlocked={isUnitChestUnlocked(unit, completedNodes)}
-                      onOpen={() => void handleOpenChest(unit, unitIndex)}
-                    />
+                    {/* Reward chest at the end of each chapter */}
+                    <div className="relative z-10 mt-1 flex flex-col items-center justify-center">
+                      <TreasureChest
+                        opened={Boolean(userStats?.openedChests?.[unit.theme])}
+                        unlocked={isUnitChestUnlocked(unit, completedNodes)}
+                        onOpen={() => void handleOpenChest(unit, unitIndex)}
+                      />
+                    </div>
                   </div>
-                </div>
-              </section>
+                </section>
+              </React.Fragment>
             );
           })}
       </main>
@@ -793,14 +980,14 @@ export const PathPage: React.FC<PathPageProps> = ({
       {/* Chest Reward Modal */}
       <AnimatePresence>
         {chestModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-[2px]">
             <motion.div
               data-testid="chest-reward-modal"
               initial={{ scale: 0.85, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
               transition={{ type: 'spring', stiffness: 380, damping: 24 }}
-              className="w-full max-w-[340px] rounded-3xl border-2 border-[#FFC800] bg-white p-6 text-center shadow-xl dark:bg-[#1B2B33]"
+              className="w-full max-w-[340px] rounded-3xl border border-[#FFC800] bg-white p-6 text-center shadow-xl dark:border-[#FFC800]/60 dark:bg-[#16232B]"
             >
               <img
                 src="/assets/icons/chest-open.svg"
@@ -811,16 +998,16 @@ export const PathPage: React.FC<PathPageProps> = ({
                 <AppIcon name={chestModal.icon} size={14} />
                 Bonus débloqué
               </div>
-              <h3 className="mt-2 text-2xl font-black text-[#3C3C3C] dark:text-white">
+              <h3 className="mt-2 text-2xl font-black text-[#1E293B] dark:text-[#F4F8FB]">
                 {chestModal.titleFr}
               </h3>
-              <p className="mt-1.5 text-sm font-bold text-[#777777] dark:text-slate-300">
+              <p className="mt-1.5 text-sm font-bold text-[#64748B] dark:text-[#94A8B8]">
                 {chestModal.descriptionFr}
               </p>
               <button
                 type="button"
                 onClick={() => setChestModal(null)}
-                className="mt-5 flex min-h-[46px] w-full items-center justify-center rounded-2xl border-b-4 border-[#46A302] bg-[#58CC02] text-sm font-black uppercase tracking-wider text-white transition-transform active:translate-y-[3px] active:border-b-0"
+                className="mt-5 flex min-h-[46px] w-full items-center justify-center rounded-xl border-b-[3px] border-[#46A302] bg-[#58CC02] text-sm font-black uppercase tracking-wider text-white transition-transform active:translate-y-[2px]"
               >
                 Génial !
               </button>
@@ -829,16 +1016,16 @@ export const PathPage: React.FC<PathPageProps> = ({
         )}
       </AnimatePresence>
 
-      {/* Unit Guide Sheet */}
+      {/* Unit Guide Sheet fallback */}
       <AnimatePresence>
         {guideUnit && (
-          <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/45">
+          <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/55 backdrop-blur-[2px]">
             <motion.div
               initial={{ y: '100%' }}
               animate={{ y: 0 }}
               exit={{ y: '100%' }}
               transition={{ type: 'spring', damping: 28, stiffness: 320 }}
-              className="w-full max-w-[430px] rounded-t-3xl border-t-2 border-[#E5E5E5] bg-white p-5 pb-safe dark:border-[#2B3E47] dark:bg-[#1B2B33]"
+              className="w-full max-w-[430px] rounded-t-3xl border-t border-[#E2E8F0] bg-white p-5 pb-safe dark:border-white/10 dark:bg-[#16232B]"
             >
               <div className="mb-3 flex items-center justify-between gap-2">
                 <div className="min-w-0">
@@ -848,7 +1035,7 @@ export const PathPage: React.FC<PathPageProps> = ({
                   >
                     Guide · {guideUnit.title}
                   </div>
-                  <h3 className="truncate text-xl font-black text-[#3C3C3C] dark:text-white">
+                  <h3 className="text-xl font-black text-[#1E293B] dark:text-[#F4F8FB]">
                     {guideUnit.titleFr}
                   </h3>
                 </div>
@@ -856,19 +1043,19 @@ export const PathPage: React.FC<PathPageProps> = ({
                   type="button"
                   onClick={() => setGuideUnit(null)}
                   aria-label="Fermer le guide"
-                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border-2 border-[#E5E5E5] text-[#777777] dark:border-[#2B3E47] dark:text-slate-300"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#E2E8F0] text-[#64748B] dark:border-white/10 dark:bg-[#1F303B] dark:text-[#94A8B8]"
                 >
                   <X className="h-5 w-5" />
                 </button>
               </div>
-              <p className="mb-4 text-sm font-bold text-[#777777] dark:text-slate-300">
+              <p className="mb-4 text-sm font-bold text-[#64748B] dark:text-[#94A8B8]">
                 {guideUnit.descriptionFr}
               </p>
               <ul className="space-y-2.5">
                 {(UNIT_GUIDES[guideUnit.theme] ?? [guideUnit.descriptionFr]).map((tip, i) => (
                   <li
                     key={i}
-                    className="flex items-start gap-2.5 rounded-2xl border-2 border-[#E5E5E5] bg-white p-3 text-sm font-bold text-[#3C3C3C] shadow-[0_3px_0_#E5E5E5] dark:border-[#2B3E47] dark:bg-[#131F24] dark:text-slate-100"
+                    className="flex items-start gap-2.5 rounded-2xl border border-[#E2E8F0] bg-[#F7F9FB] p-3 text-sm font-bold text-[#1E293B] dark:border-white/[0.08] dark:bg-[#1F303B] dark:text-[#F4F8FB]"
                   >
                     <span
                       className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-black text-white"
@@ -883,7 +1070,7 @@ export const PathPage: React.FC<PathPageProps> = ({
               <button
                 type="button"
                 onClick={() => setGuideUnit(null)}
-                className="mt-5 flex min-h-[48px] w-full items-center justify-center rounded-2xl bg-[#58CC02] text-sm font-black uppercase tracking-wider text-white shadow-[0_4px_0_#46A302] transition-transform active:translate-y-[3px] active:shadow-[0_1px_0_#46A302]"
+                className="mt-5 flex min-h-[48px] w-full items-center justify-center rounded-xl bg-[#58CC02] text-sm font-black uppercase tracking-wider text-white shadow-[0_3px_0_#46A302] transition-transform active:translate-y-[2px]"
               >
                 Compris !
               </button>

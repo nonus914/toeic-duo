@@ -6,9 +6,13 @@ import {
   type DailyQuestsRecord,
   type EtsThemeId,
   type ExplainCacheRecord,
+  type GrammarBlitzBankId,
+  type GrammarBlitzHistoryRecord,
   type ReviewRecord,
   type SessionRecord,
   type UserStatsRecord,
+  type VocabStatus,
+  type VocabStatusRecord,
 } from '../types/toeic';
 
 export class ToeicMasterDB extends Dexie {
@@ -19,6 +23,8 @@ export class ToeicMasterDB extends Dexie {
   userStats!: EntityTable<UserStatsRecord, 'id'>;
   dailyActivity!: EntityTable<DailyActivityRecord, 'date'>;
   dailyQuests!: EntityTable<DailyQuestsRecord, 'date'>;
+  vocabStatus!: EntityTable<VocabStatusRecord, 'wordId'>;
+  grammarBlitzHistory!: EntityTable<GrammarBlitzHistoryRecord, 'questionId'>;
 
   constructor(name = 'ToeicMasterDB') {
     super(name);
@@ -37,6 +43,17 @@ export class ToeicMasterDB extends Dexie {
       userStats: 'id',
       dailyActivity: 'date',
       dailyQuests: 'date',
+    });
+    this.version(3).stores({
+      cards: 'questionId, part, theme, grammarTag, due, isLeech, suspended',
+      reviews: '++id, questionId, part, grammarTag, reviewedAt, mode',
+      sessions: '++id, mode, status, startedAt, completedAt',
+      explainCache: 'cacheKey, questionId, createdAt',
+      userStats: 'id',
+      dailyActivity: 'date',
+      dailyQuests: 'date',
+      vocabStatus: 'wordId, status, updatedAt',
+      grammarBlitzHistory: 'questionId, bank, lastSeenAt, lastCorrect',
     });
   }
 }
@@ -417,6 +434,53 @@ export async function updateUserSettings(
   return updated;
 }
 
+export async function getVocabStatusMap(
+  database: ToeicMasterDB = db,
+): Promise<Record<string, VocabStatus>> {
+  const rows = await database.vocabStatus.toArray();
+  const map: Record<string, VocabStatus> = {};
+  for (const row of rows) {
+    map[row.wordId] = row.status;
+  }
+  return map;
+}
+
+export async function setVocabStatus(
+  wordId: string,
+  status: VocabStatus,
+  database: ToeicMasterDB = db,
+): Promise<void> {
+  await database.vocabStatus.put({
+    wordId,
+    status,
+    updatedAt: Date.now(),
+  });
+}
+
+export async function getGrammarBlitzHistory(
+  bank: GrammarBlitzBankId,
+  database: ToeicMasterDB = db,
+): Promise<GrammarBlitzHistoryRecord[]> {
+  return database.grammarBlitzHistory.where('bank').equals(bank).toArray();
+}
+
+export async function recordGrammarBlitzAttempt(
+  bank: GrammarBlitzBankId,
+  questionId: string,
+  isCorrect: boolean,
+  database: ToeicMasterDB = db,
+): Promise<void> {
+  const existing = await database.grammarBlitzHistory.get(questionId);
+  await database.grammarBlitzHistory.put({
+    questionId,
+    bank,
+    seenCount: (existing?.seenCount ?? 0) + 1,
+    correctCount: (existing?.correctCount ?? 0) + (isCorrect ? 1 : 0),
+    lastCorrect: isCorrect,
+    lastSeenAt: Date.now(),
+  });
+}
+
 export async function resetAllProgress(database: ToeicMasterDB = db): Promise<UserStatsRecord> {
   const fresh = createDefaultUserStats();
   await database.transaction(
@@ -429,6 +493,8 @@ export async function resetAllProgress(database: ToeicMasterDB = db): Promise<Us
       database.userStats,
       database.dailyActivity,
       database.dailyQuests,
+      database.vocabStatus,
+      database.grammarBlitzHistory,
     ],
     async () => {
       await Promise.all([
@@ -439,6 +505,8 @@ export async function resetAllProgress(database: ToeicMasterDB = db): Promise<Us
         database.userStats.clear(),
         database.dailyActivity.clear(),
         database.dailyQuests.clear(),
+        database.vocabStatus.clear(),
+        database.grammarBlitzHistory.clear(),
       ]);
       await database.userStats.put(fresh);
     }
