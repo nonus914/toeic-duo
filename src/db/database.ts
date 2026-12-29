@@ -11,6 +11,7 @@ import {
   type ReviewRecord,
   type SessionRecord,
   type UserStatsRecord,
+  type VocabPlaylistRecord,
   type VocabStatus,
   type VocabStatusRecord,
 } from '../types/toeic';
@@ -25,6 +26,7 @@ export class ToeicMasterDB extends Dexie {
   dailyQuests!: EntityTable<DailyQuestsRecord, 'date'>;
   vocabStatus!: EntityTable<VocabStatusRecord, 'wordId'>;
   grammarBlitzHistory!: EntityTable<GrammarBlitzHistoryRecord, 'questionId'>;
+  vocabPlaylists!: EntityTable<VocabPlaylistRecord, 'id'>;
 
   constructor(name = 'ToeicMasterDB') {
     super(name);
@@ -54,6 +56,18 @@ export class ToeicMasterDB extends Dexie {
       dailyQuests: 'date',
       vocabStatus: 'wordId, status, updatedAt',
       grammarBlitzHistory: 'questionId, bank, lastSeenAt, lastCorrect',
+    });
+    this.version(4).stores({
+      cards: 'questionId, part, theme, grammarTag, due, isLeech, suspended',
+      reviews: '++id, questionId, part, grammarTag, reviewedAt, mode',
+      sessions: '++id, mode, status, startedAt, completedAt',
+      explainCache: 'cacheKey, questionId, createdAt',
+      userStats: 'id',
+      dailyActivity: 'date',
+      dailyQuests: 'date',
+      vocabStatus: 'wordId, status, updatedAt',
+      grammarBlitzHistory: 'questionId, bank, lastSeenAt, lastCorrect',
+      vocabPlaylists: 'id, name, createdAt, updatedAt',
     });
   }
 }
@@ -481,6 +495,119 @@ export async function recordGrammarBlitzAttempt(
   });
 }
 
+export async function getVocabPlaylists(
+  database: ToeicMasterDB = db,
+): Promise<VocabPlaylistRecord[]> {
+  const rows = await database.vocabPlaylists.toArray();
+  return rows.sort((a, b) => b.updatedAt - a.updatedAt);
+}
+
+export async function createPlaylist(
+  name: string,
+  wordIds: string[] = [],
+  color?: string,
+  database: ToeicMasterDB = db,
+): Promise<VocabPlaylistRecord> {
+  const trimmed = name.trim();
+  if (!trimmed) {
+    throw new Error('Le nom de la playlist ne peut pas être vide.');
+  }
+  const now = Date.now();
+  const uniqueIds = Array.from(new Set(wordIds.filter(Boolean)));
+  const record: VocabPlaylistRecord = {
+    id: `pl-${now}-${Math.random().toString(36).slice(2, 7)}`,
+    name: trimmed,
+    color: color ?? '#1CB0F6',
+    wordIds: uniqueIds,
+    createdAt: now,
+    updatedAt: now,
+  };
+  await database.vocabPlaylists.put(record);
+  return record;
+}
+
+export async function renamePlaylist(
+  id: string,
+  name: string,
+  color?: string,
+  database: ToeicMasterDB = db,
+): Promise<VocabPlaylistRecord | null> {
+  const existing = await database.vocabPlaylists.get(id);
+  if (!existing) return null;
+  const trimmed = name.trim();
+  if (!trimmed) {
+    throw new Error('Le nom de la playlist ne peut pas être vide.');
+  }
+  const updated: VocabPlaylistRecord = {
+    ...existing,
+    name: trimmed,
+    color: color ?? existing.color,
+    updatedAt: Date.now(),
+  };
+  await database.vocabPlaylists.put(updated);
+  return updated;
+}
+
+export async function deletePlaylist(
+  id: string,
+  database: ToeicMasterDB = db,
+): Promise<void> {
+  await database.vocabPlaylists.delete(id);
+}
+
+export async function toggleWordInPlaylist(
+  playlistId: string,
+  wordId: string,
+  database: ToeicMasterDB = db,
+): Promise<{ added: boolean; playlist: VocabPlaylistRecord | null }> {
+  const existing = await database.vocabPlaylists.get(playlistId);
+  if (!existing) return { added: false, playlist: null };
+  const hasWord = existing.wordIds.includes(wordId);
+  const nextWordIds = hasWord
+    ? existing.wordIds.filter((w) => w !== wordId)
+    : [...existing.wordIds, wordId];
+  const updated: VocabPlaylistRecord = {
+    ...existing,
+    wordIds: nextWordIds,
+    updatedAt: Date.now(),
+  };
+  await database.vocabPlaylists.put(updated);
+  return { added: !hasWord, playlist: updated };
+}
+
+export async function addWordsToPlaylist(
+  playlistId: string,
+  wordIds: string[],
+  database: ToeicMasterDB = db,
+): Promise<VocabPlaylistRecord | null> {
+  const existing = await database.vocabPlaylists.get(playlistId);
+  if (!existing) return null;
+  const nextWordIds = Array.from(new Set([...existing.wordIds, ...wordIds.filter(Boolean)]));
+  const updated: VocabPlaylistRecord = {
+    ...existing,
+    wordIds: nextWordIds,
+    updatedAt: Date.now(),
+  };
+  await database.vocabPlaylists.put(updated);
+  return updated;
+}
+
+export async function removeWordFromPlaylist(
+  playlistId: string,
+  wordId: string,
+  database: ToeicMasterDB = db,
+): Promise<VocabPlaylistRecord | null> {
+  const existing = await database.vocabPlaylists.get(playlistId);
+  if (!existing) return null;
+  const updated: VocabPlaylistRecord = {
+    ...existing,
+    wordIds: existing.wordIds.filter((w) => w !== wordId),
+    updatedAt: Date.now(),
+  };
+  await database.vocabPlaylists.put(updated);
+  return updated;
+}
+
 export async function resetAllProgress(database: ToeicMasterDB = db): Promise<UserStatsRecord> {
   const fresh = createDefaultUserStats();
   await database.transaction(
@@ -495,6 +622,7 @@ export async function resetAllProgress(database: ToeicMasterDB = db): Promise<Us
       database.dailyQuests,
       database.vocabStatus,
       database.grammarBlitzHistory,
+      database.vocabPlaylists,
     ],
     async () => {
       await Promise.all([
@@ -507,6 +635,7 @@ export async function resetAllProgress(database: ToeicMasterDB = db): Promise<Us
         database.dailyQuests.clear(),
         database.vocabStatus.clear(),
         database.grammarBlitzHistory.clear(),
+        database.vocabPlaylists.clear(),
       ]);
       await database.userStats.put(fresh);
     }

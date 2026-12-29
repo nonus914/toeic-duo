@@ -774,6 +774,15 @@ export interface VocabStatusRecord {
   updatedAt: number;
 }
 
+export interface VocabPlaylistRecord {
+  id: string;
+  name: string;
+  color?: string;
+  wordIds: string[];
+  createdAt: number;
+  updatedAt: number;
+}
+
 export type GrammarBlitzBankId = 'tenses' | 'connectors';
 
 export interface GrammarBlitzHistoryRecord {

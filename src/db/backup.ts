@@ -50,12 +50,20 @@ export async function importDatabaseJson(
     throw new Error('Format de sauvegarde non reconnu (export Dexie attendu).');
   }
 
+  const dataTables = (parsed as { data?: { tables?: Array<{ name?: string }> } }).data?.tables;
+  const hasPlaylistsTable =
+    Array.isArray(dataTables) && dataTables.some((t) => t?.name === 'vocabPlaylists');
+
   await importInto(database, blob, {
     clearTablesBeforeImport: true,
     overwriteValues: true,
     acceptNameDiff: true,
     acceptVersionDiff: true,
   });
+
+  if (!hasPlaylistsTable) {
+    await database.vocabPlaylists.clear();
+  }
 }
 
 export async function downloadBackup(database: ToeicMasterDB = db): Promise<string> {

@@ -128,6 +128,15 @@ describe('Dexie JSON Backup (export/import)', () => {
       lastSeenAt: Date.now(),
     });
 
+    await sourceDb.vocabPlaylists.put({
+      id: 'pl-test-1',
+      name: 'Mots Part 7',
+      color: '#1CB0F6',
+      wordIds: ['tsl-0001-mister', 'tsl-0002-company'],
+      createdAt: Date.now(),
+      updatedAt: Date.now(),
+    });
+
     const srcStats = await sourceDb.userStats.get('singleton');
     if (srcStats) {
       await sourceDb.userStats.put({
@@ -154,6 +163,11 @@ describe('Dexie JSON Backup (export/import)', () => {
     expect(await targetDb.dailyQuests.count()).toBe(1);
     expect(await targetDb.vocabStatus.count()).toBe(1);
     expect(await targetDb.grammarBlitzHistory.count()).toBe(1);
+    expect(await targetDb.vocabPlaylists.count()).toBe(1);
+    expect((await targetDb.vocabPlaylists.get('pl-test-1'))?.wordIds).toEqual([
+      'tsl-0001-mister',
+      'tsl-0002-company',
+    ]);
     expect((await targetDb.vocabStatus.get('tsl-0001-mister'))?.status).toBe('review');
     expect((await targetDb.grammarBlitzHistory.get('mb-tense-001'))?.bank).toBe('tenses');
 
@@ -168,6 +182,34 @@ describe('Dexie JSON Backup (export/import)', () => {
 
     const importedCache = await targetDb.explainCache.get('p5-001::2');
     expect(importedCache?.explanationMd).toBe('**Bonne réponse !**');
+  });
+
+  it('imports legacy backups without vocabPlaylists safely', async () => {
+    await ensureUserStats(sourceDb);
+    await sourceDb.vocabPlaylists.put({
+      id: 'pl-old',
+      name: 'Should be cleared',
+      wordIds: ['a'],
+      createdAt: Date.now(),
+      updatedAt: Date.now(),
+    });
+    const json = await exportDatabaseJson(sourceDb);
+    const parsed = JSON.parse(json) as {
+      data: { tables: Array<{ name: string }>; data: Array<{ tableName: string }> };
+    };
+    parsed.data.tables = parsed.data.tables.filter((t) => t.name !== 'vocabPlaylists');
+    parsed.data.data = parsed.data.data.filter((d) => d.tableName !== 'vocabPlaylists');
+
+    await targetDb.vocabPlaylists.put({
+      id: 'pl-stale',
+      name: 'Stale',
+      wordIds: ['b'],
+      createdAt: Date.now(),
+      updatedAt: Date.now(),
+    });
+
+    await importDatabaseJson(JSON.stringify(parsed), targetDb);
+    expect(await targetDb.vocabPlaylists.count()).toBe(0);
   });
 
   it('rejects malformed or non-Dexie JSON backups', async () => {
@@ -231,12 +273,21 @@ describe('Dexie JSON Backup (export/import)', () => {
       createdAt: Date.now(),
     });
 
+    await sourceDb.vocabPlaylists.put({
+      id: 'pl-reset',
+      name: 'To Clear',
+      wordIds: ['tsl-0001'],
+      createdAt: Date.now(),
+      updatedAt: Date.now(),
+    });
+
     await resetAllProgress(sourceDb);
 
     expect(await sourceDb.cards.count()).toBe(0);
     expect(await sourceDb.reviews.count()).toBe(0);
     expect(await sourceDb.sessions.count()).toBe(0);
     expect(await sourceDb.explainCache.count()).toBe(0);
+    expect(await sourceDb.vocabPlaylists.count()).toBe(0);
     const stats = await sourceDb.userStats.get('singleton');
     expect(stats?.xpTotal).toBe(0);
     expect(stats?.streakDays).toBe(0);
